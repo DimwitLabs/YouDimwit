@@ -4,6 +4,7 @@ import { Icon } from '../icon/Icon';
 import { IconButton } from '../icon-button/IconButton';
 import { Button } from '../button/Button';
 import { Dialog } from '../dialog/Dialog';
+import { atLeast, useBreakpoint } from '../../internal/breakpoint';
 import './time-picker.css';
 
 export interface Time {
@@ -21,7 +22,8 @@ export interface TimePickerProps {
   /** Starts in keyboard input mode. */
   input?: boolean;
   /** Dial layout: fields above the dial, or beside it for wide, short windows. */
-  orientation?: 'vertical' | 'horizontal';
+  /** Auto puts the dial beside the selectors from the expanded breakpoint (840px), as M3 advises for larger windows. */
+  orientation?: 'vertical' | 'horizontal' | 'auto';
   /** Shown at the end of the bottom row, beside the input toggle. */
   actions?: ReactNode;
   className?: string;
@@ -42,7 +44,8 @@ export function TimePicker({ value, onChange, hour24, variant = 'dial', input: s
   const setHours = (h: number) => onChange({ ...value, hours: wrap(h, 24) });
   const setMinutes = (m: number) => onChange({ ...value, minutes: wrap(m, 60) });
   const mode = inputMode ? 'input' : variant;
-  const horizontal = mode === 'dial' && orientation === 'horizontal';
+  const bp = useBreakpoint();
+  const horizontal = mode === 'dial' && (orientation === 'horizontal' || (orientation === 'auto' && atLeast(bp, 'expanded')));
 
   const period = !hour24 && (
     <div className={cx('ydw-time-period', horizontal && 'ydw-time-period-row')} role="radiogroup" aria-label="AM or PM">
@@ -354,6 +357,7 @@ export function TimePickerDialog({ open, value, onClose, onConfirm, headline = '
   return (
     <Dialog open={open} onClose={onClose} headline={headline} className="ydw-time-dialog">
       <TimePicker
+        orientation="auto"
         {...rest}
         value={draft}
         onChange={setDraft}
