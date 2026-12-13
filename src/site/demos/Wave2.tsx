@@ -423,21 +423,51 @@ export function FabMenuDemo() {
   );
 }
 
+const shareTargets: [string, string][] = [['link', 'Copy link'], ['mail', 'Email'], ['print', 'Print'], ['qr_code', 'Show QR code']];
+const longTargets: [string, string][] = [...shareTargets, ['sms', 'Message'], ['bluetooth', 'Nearby device'], ['cloud_upload', 'Save to cloud'], ['description', 'Export as PDF'], ['photo', 'Save as image'], ['contacts', 'Send to contact'], ['note_add', 'Add to notes'], ['calendar_add_on', 'Add to calendar'], ['translate', 'Translate'], ['open_in_new', 'Open in browser']];
+
 export function BottomSheetDemo() {
-  const [open, setOpen] = useState(false);
+  const [sheet, setSheet] = useState<'short' | 'long' | null>(null);
+  const [standard, setStandard] = useState(true);
+  const targets = sheet === 'long' ? longTargets : shareTargets;
   return (
     <>
-      <p className="lead">A modal sheet from the bottom edge. Drag the handle down to dismiss; the release velocity carries into the spring, so a flick closes it.</p>
-      <div className="stage">
-        <Button onClick={() => setOpen(true)}>Open bottom sheet</Button>
+      <p className="lead">Sheets of secondary content anchored to the bottom edge. Drag the handle, or press it to step through the preset heights; a flick carries its speed into the spring.</p>
+      <h2>Modal</h2>
+      <p>Blocks the page behind a scrim until dismissed with the scrim, Esc, a downward drag or an action. It opens at no more than half the window; a taller one can be pulled up to full height and scrolled.</p>
+      <div className="stage stage-row">
+        <Button onClick={() => setSheet('short')}>Short sheet</Button>
+        <Button variant="tonal" onClick={() => setSheet('long')}>Tall sheet</Button>
       </div>
-      <BottomSheet open={open} onClose={() => setOpen(false)} aria-label="Share">
+      <BottomSheet open={sheet !== null} onClose={() => setSheet(null)} aria-label="Share">
         <List aria-label="Share options">
-          {[['link', 'Copy link'], ['mail', 'Email'], ['print', 'Print'], ['qr_code', 'Show QR code']].map(([icon, label]) => (
-            <ListItem key={label} headline={label} leading={<Icon name={icon} />} onClick={() => setOpen(false)} />
+          {targets.map(([icon, label]) => (
+            <ListItem key={label} headline={label} leading={<Icon name={icon} />} onClick={() => setSheet(null)} />
           ))}
         </List>
       </BottomSheet>
+      <h2>Standard</h2>
+      <p>Sits beside the page, which stays usable. It rests at a peek height and expands from there instead of closing.</p>
+      <div className="stage" style={{ padding: 0, position: 'relative', overflow: 'hidden', height: 440 }}>
+        <div style={{ padding: 24 }}>
+          <Button variant="outlined" onClick={() => setStandard((s) => !s)}>{standard ? 'Hide player' : 'Show player'}</Button>
+        </div>
+        <BottomSheet variant="standard" open={standard} peekHeight={112} aria-label="Now playing" style={{ position: 'absolute' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16, paddingBottom: 16 }}>
+            <div aria-hidden="true" style={{ width: 56, height: 56, flex: 'none', borderRadius: 12, background: 'linear-gradient(135deg, var(--md-sys-color-tertiary-container), var(--md-sys-color-primary))' }} />
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div className="ydw-type-title-medium">Night Ferry</div>
+              <div className="ydw-type-body-medium" style={{ color: 'var(--md-sys-color-on-surface-variant)' }}>The Harbour Lights</div>
+            </div>
+            <IconButton variant="filled" icon={<Icon name="pause" />} aria-label="Pause" />
+          </div>
+          <List aria-label="Up next">
+            {['Low Tide', 'Signal Fires', 'Lantern Street', 'Second Crossing'].map((t) => (
+              <ListItem key={t} headline={t} supporting="The Harbour Lights" leading={<Icon name="music_note" />} />
+            ))}
+          </List>
+        </BottomSheet>
+      </div>
     </>
   );
 }
