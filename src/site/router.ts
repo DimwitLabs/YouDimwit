@@ -1,0 +1,13 @@
+import { useSyncExternalStore } from 'react';
+
+const read = () => location.hash.replace(/^#\/?/, '') || 'home';
+const subscribe = (cb: () => void) => {
+  addEventListener('hashchange', cb);
+  return () => removeEventListener('hashchange', cb);
+};
+
+export function useRoute(): string {
+  return useSyncExternalStore(subscribe, read, () => 'home');
+}
+
+export const href = (route: string) => `#/${route}`;
