@@ -48,7 +48,7 @@ export const components: Entry[] = [
   { id: 'progress-indicators', icon: 'progress_activity', name: 'Progress indicators', m3: '/components/progress-indicators/overview', status: 'built', wave: 1 },
   { id: 'loading-indicator', icon: 'cached', name: 'Loading indicator', m3: '/components/loading-indicator/overview', status: 'built', wave: 1 },
 
-  { id: 'navigation-bar', icon: 'bottom_navigation', name: 'Navigation bar', m3: '/components/navigation-bar/overview', status: 'missing', wave: 2 },
+  { id: 'navigation-bar', icon: 'bottom_navigation', name: 'Navigation bar', m3: '/components/navigation-bar/overview', status: 'built', wave: 2 },
   { id: 'navigation-rail', icon: 'side_navigation', name: 'Navigation rail', m3: '/components/navigation-rail/overview', status: 'built', wave: 2 },
   { id: 'app-bars', icon: 'web', name: 'App bars', m3: '/components/app-bars/overview', status: 'built', wave: 2 },
   { id: 'toolbars', icon: 'toolbar', name: 'Toolbars', m3: '/components/toolbars/overview', status: 'missing', wave: 2 },
