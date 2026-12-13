@@ -47,7 +47,7 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
   };
 
   return (
-    <div className={cx('ydw-field', `ydw-field-${variant}`, error && 'ydw-field-error', rest.disabled && 'ydw-field-disabled', leading && 'ydw-field-has-leading', multiline && 'ydw-field-multiline', textArea && 'ydw-field-textarea', className)}>
+    <div className={cx('ydw-field', `ydw-field-${variant}`, error && 'ydw-field-error', rest.disabled && 'ydw-field-disabled', leading && 'ydw-field-has-leading', multiline && 'ydw-field-multiline', (textArea || (multiline && (rest as TextareaHTMLAttributes<HTMLTextAreaElement>).rows)) && 'ydw-field-textarea', className)}>
       <div className="ydw-field-box">
         {leading && <span className="ydw-field-leading">{leading}</span>}
         <div className="ydw-field-main">
