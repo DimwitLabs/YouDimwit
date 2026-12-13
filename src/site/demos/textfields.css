@@ -1,0 +1,47 @@
+.tf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 24px);
+  border-radius: var(--md-sys-shape-corner-large-increased);
+  background: var(--md-sys-color-surface);
+}
+.tf-form-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.tf-form-badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 20px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+.tf-form-fields {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.tf-form-fields > .tf-wide {
+  grid-column: 1 / -1;
+}
+.tf-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.tf-catalogue {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+.tf-catalogue + .stage-label {
+  margin-top: 32px;
+}
