@@ -137,7 +137,7 @@
   color: var(--md-sys-color-on-surface-variant);
 }
 .ydw-calendar-docked {
-  width: 360px;
+  width: auto;
 }
 .ydw-calendar-docked .ydw-calendar-nav {
   padding-inline: 0;
@@ -184,11 +184,21 @@
   width: 360px;
   max-width: 100%;
 }
+.ydw-date-docked > .ydw-field {
+  width: 100%;
+}
 .ydw-date-docked-menu {
+  box-sizing: border-box;
+  width: 360px;
   padding: 8px 0 8px;
   border-radius: var(--md-sys-shape-corner-large);
   background: var(--md-sys-color-surface-container-high);
   box-shadow: var(--md-sys-elevation-level3);
+}
+@supports (anchor-name: --a) {
+  .ydw-date-docked-menu.ydw-anchored {
+    position-try-fallbacks: flip-block, flip-inline, --ydw-date-fit;
+  }
 }
 .ydw-date-docked-menu .ydw-calendar-grid {
   padding-bottom: 0;
@@ -342,4 +352,14 @@
   padding-inline: 0;
   border-block: 0;
 }
+}
+
+/* When 360px does not fit beside the field on a phone, span the window with an 8px margin instead. */
+@position-try --ydw-date-fit {
+  position-area: none;
+  top: anchor(bottom);
+  left: 8px;
+  right: 8px;
+  width: auto;
+  margin: 4px 0 0;
 }
