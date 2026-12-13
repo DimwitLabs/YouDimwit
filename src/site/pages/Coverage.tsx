@@ -35,7 +35,7 @@ export function Coverage() {
                   {label[status]}
                   {e.replacedBy && (
                     <>
-                      {' by '}
+                      {', replaced in Expressive by '}
                       <a href={href(e.replacedBy)}>{allEntries.find((x) => x.id === e.replacedBy)?.name}</a>
                     </>
                   )}

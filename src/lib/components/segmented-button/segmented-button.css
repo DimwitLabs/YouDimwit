@@ -1,0 +1,54 @@
+/* Values from Compose Material 3 OutlinedSegmentedButtonTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-segmented {
+  display: inline-flex;
+  min-width: 0;
+}
+.ydw-segment {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 48px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  --ydw-icon-size: 18px;
+  transition: background-color var(--ydw-default-effects);
+}
+.ydw-segment + .ydw-segment {
+  margin-inline-start: -1px;
+}
+.ydw-segment:first-child {
+  border-start-start-radius: 20px;
+  border-end-start-radius: 20px;
+}
+.ydw-segment:last-child {
+  border-start-end-radius: 20px;
+  border-end-end-radius: 20px;
+}
+.ydw-segment[aria-pressed='true'] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.ydw-segment-icon {
+  display: inline-flex;
+}
+.ydw-segment:disabled {
+  cursor: default;
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+  border-color: rgb(from var(--md-sys-color-on-surface) r g b / 0.12);
+}
+}

@@ -10,7 +10,7 @@ export interface Entry {
   m3: string;
   status: Status;
   wave?: 1 | 2 | 3;
-  /** For `replaced`: the entry M3 Expressive recommends instead. */
+  /** Set when M3 Expressive no longer recommends this one: the entry it recommends instead. */
   replacedBy?: string;
   note?: string;
 }
@@ -68,7 +68,7 @@ export const components: Entry[] = [
 
   {
     id: 'segmented-buttons', icon: 'view_column', name: 'Segmented buttons', m3: '/components/segmented-buttons/overview',
-    status: 'replaced', replacedBy: 'button-groups', note: 'M3 Expressive replaces them with connected button groups.',
+    status: 'built', replacedBy: 'button-groups', note: 'M3 Expressive replaces them with connected button groups.',
   },
   {
     id: 'bottom-app-bar', icon: 'bottom_app_bar', name: 'Bottom app bar', m3: '/components/app-bars/overview',
