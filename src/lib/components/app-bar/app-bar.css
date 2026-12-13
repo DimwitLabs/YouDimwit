@@ -1,4 +1,4 @@
-/* Values from Compose Material 3 AppBar{Tokens,SmallTokens,MediumFlexibleTokens,LargeFlexibleTokens}. */
+/* Values from Compose Material 3 AppBar{Tokens,SmallTokens,MediumFlexibleTokens,LargeFlexibleTokens}; the search width rule from the M3 app bar guidelines. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-top-app-bar {
@@ -11,7 +11,12 @@
   background: var(--md-sys-color-surface);
   color: var(--md-sys-color-on-surface);
   height: var(--expanded);
-  transition: background-color var(--ydw-default-effects);
+  transition:
+    background-color var(--ydw-default-effects),
+    translate var(--ydw-default-spatial);
+}
+.ydw-top-app-bar[data-hidden] {
+  translate: 0 -100%;
 }
 .ydw-top-app-bar[data-scrolled] {
   background: var(--md-sys-color-surface-container);
@@ -64,6 +69,65 @@
   letter-spacing: var(--md-sys-typescale-label-medium-tracking);
 }
 
+.ydw-top-app-bar-centered.ydw-top-app-bar-small .ydw-top-app-bar-headline {
+  position: absolute;
+  inset-inline: calc(4px + max(var(--lead), var(--trail)));
+}
+.ydw-top-app-bar-centered .ydw-top-app-bar-headline {
+  text-align: center;
+}
+
+.ydw-top-app-bar-searchbar {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: max(312px, 50%);
+  height: 56px;
+  margin-inline: 8px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  transition: background-color var(--ydw-default-effects);
+}
+.ydw-top-app-bar-centered .ydw-top-app-bar-searchbar {
+  margin-inline: auto;
+}
+.ydw-top-app-bar[data-scrolled] .ydw-top-app-bar-searchbar {
+  background: var(--md-sys-color-surface-container-highest);
+}
+.ydw-top-app-bar-search-button {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding-inline: 20px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  text-align: start;
+  cursor: text;
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+}
+.ydw-top-app-bar-centered .ydw-top-app-bar-search-button {
+  text-align: center;
+}
+.ydw-top-app-bar-search-hint {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ydw-top-app-bar-search-trailing {
+  display: flex;
+  align-items: center;
+  padding-inline-end: 4px;
+  --ydw-avatar-size: 32px;
+}
+
 /*
  * The bar keeps its height and slides up by --travel, because resizing it
  * would trigger scroll anchoring and fight the scroll. Flexible bars: the
@@ -79,11 +143,21 @@
   --title-to: var(--md-sys-typescale-title-large-size);
   --line-to: var(--md-sys-typescale-title-large-line-height);
 }
-.ydw-top-app-bar-medium {
-  --expanded: 112px;
+.ydw-top-app-bar-medium .ydw-top-app-bar-subtitle {
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+.ydw-top-app-bar-large .ydw-top-app-bar-subtitle {
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
 }
 .ydw-top-app-bar-large {
-  --expanded: 120px;
   --title-from: var(--md-sys-typescale-display-small-size);
   --line-from: var(--md-sys-typescale-display-small-line-height);
 }
@@ -94,11 +168,21 @@
   bottom: calc(12px + 2px * var(--collapse));
   padding-inline: 12px;
 }
+.ydw-top-app-bar-centered:is(.ydw-top-app-bar-medium, .ydw-top-app-bar-large) .ydw-top-app-bar-headline {
+  inset-inline: calc(4px + max(var(--lead), var(--trail)) * var(--collapse));
+}
 .ydw-top-app-bar-medium .ydw-top-app-bar-title,
 .ydw-top-app-bar-large .ydw-top-app-bar-title {
   font-size: calc(var(--title-from) + (var(--title-to) - var(--title-from)) * var(--collapse));
   line-height: calc(var(--line-from) + (var(--line-to) - var(--line-from)) * var(--collapse));
   font-variation-settings: 'wdth' calc(100 - 25 * sin(var(--collapse) * 3.14159rad));
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.ydw-top-app-bar[data-collapsed] .ydw-top-app-bar-title {
+  -webkit-line-clamp: 1;
 }
 @media (prefers-reduced-motion: reduce) {
   .ydw-top-app-bar-medium .ydw-top-app-bar-title,
