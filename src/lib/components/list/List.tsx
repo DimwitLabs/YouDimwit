@@ -1,9 +1,10 @@
 import type { MouseEvent, ReactNode } from 'react';
 import { cx, useRipple } from '../../internal/interaction';
+import { Icon } from '../icon/Icon';
 import './list.css';
 
 export interface ListProps {
-  /** Expressive segmented list: each item is its own rounded segment, 2px apart. */
+  /** Expressive segmented style: each item is its own rounded segment, 2px apart. Segments use the surface colour, so place the list on a surface container. */
   segmented?: boolean;
   'aria-label'?: string;
   children: ReactNode;
@@ -18,63 +19,115 @@ export function List({ segmented, children, className, ...rest }: ListProps) {
   );
 }
 
-export interface ListItemProps {
+interface ItemContent {
   headline: ReactNode;
   supporting?: ReactNode;
   overline?: ReactNode;
+  /** An icon, or a span with `ydw-list-avatar`, an img with `ydw-list-image` or `ydw-list-video`, or a selection control. */
   leading?: ReactNode;
-  /** Trailing icon or control, such as a checkbox or switch. */
-  trailing?: ReactNode;
-  trailingText?: ReactNode;
-  /** Makes the whole item a link. */
-  href?: string;
-  /** Makes the whole item a button. Don't combine with an interactive `trailing` control. */
-  onClick?: (e: MouseEvent<HTMLElement>) => void;
-  selected?: boolean;
-  disabled?: boolean;
   /** Set when supporting text wraps to two lines, so the item grows to 88px and aligns to the top. */
   threeLine?: boolean;
   className?: string;
 }
 
-export function ListItem({ headline, supporting, overline, leading, trailing, trailingText, href, onClick, selected, disabled, threeLine, className }: ListItemProps) {
+export interface ListItemProps extends ItemContent {
+  /** A status icon or a selection control. */
+  trailing?: ReactNode;
+  trailingText?: ReactNode;
+  /** Makes the item a link. */
+  href?: string;
+  /** Makes the item a button. */
+  onClick?: (e: MouseEvent<HTMLElement>) => void;
+  /** Secondary actions, such as icon buttons, kept outside the primary target of a link or button item. */
+  actions?: ReactNode;
+  /** Set when `leading` or `trailing` is a checkbox, radio or switch: the whole item becomes its label, and a checked checkbox or radio selects the item. */
+  control?: boolean;
+  selected?: boolean;
+  disabled?: boolean;
+}
+
+function lines({ threeLine, supporting, overline }: ItemContent) {
+  return threeLine ? 3 : supporting || overline ? 2 : 1;
+}
+
+function Text({ headline, supporting, overline }: ItemContent) {
+  return (
+    <span className="ydw-list-text">
+      {overline && <span className="ydw-list-overline">{overline}</span>}
+      <span className="ydw-list-headline">{headline}</span>
+      {supporting && <span className="ydw-list-supporting">{supporting}</span>}
+    </span>
+  );
+}
+
+export function ListItem(props: ListItemProps) {
+  const { leading, trailing, trailingText, href, onClick, actions, control, selected, disabled, className } = props;
   const ripple = useRipple<HTMLElement>(disabled);
-  const interactive = !!(href || onClick);
-  const lines = threeLine ? 3 : supporting || overline ? 2 : 1;
-  const body = (
-    <>
+  const link = !!href && !disabled;
+  const Tag = link ? 'a' : onClick ? 'button' : control ? 'label' : 'div';
+  const interactive = Tag !== 'div';
+  const itemClass = cx('ydw-list-item', `ydw-list-${lines(props)}`, actions && 'ydw-list-multi', className);
+  const target = cx(
+    actions ? 'ydw-list-primary' : itemClass,
+    interactive && 'ydw-state',
+    interactive && (control ? 'ydw-focus-within' : 'ydw-focus'),
+  );
+  const primary = (
+    <Tag
+      className={target}
+      data-selected={(!actions && selected) || undefined}
+      href={link ? href : undefined}
+      aria-current={link && selected ? 'page' : undefined}
+      type={Tag === 'button' ? 'button' : undefined}
+      aria-pressed={Tag === 'button' ? selected : undefined}
+      disabled={Tag === 'button' ? disabled : undefined}
+      aria-disabled={Tag === 'div' || Tag === 'label' ? disabled || undefined : undefined}
+      onClick={onClick}
+      onPointerDown={interactive ? ripple.handlers.onPointerDown : undefined}
+    >
       {interactive && ripple.ripples}
       {leading && <span className="ydw-list-leading">{leading}</span>}
-      <span className="ydw-list-text">
-        {overline && <span className="ydw-list-overline">{overline}</span>}
-        <span className="ydw-list-headline">{headline}</span>
-        {supporting && <span className="ydw-list-supporting">{supporting}</span>}
-      </span>
+      <Text {...props} />
       {trailingText && <span className="ydw-list-trailing-text">{trailingText}</span>}
       {trailing && <span className="ydw-list-trailing">{trailing}</span>}
-    </>
+    </Tag>
   );
-  const itemClass = cx('ydw-list-item', `ydw-list-${lines}`, interactive && 'ydw-state ydw-focus', className);
-  const shared = {
-    className: itemClass,
-    'data-selected': selected || undefined,
-    onPointerDown: interactive ? ripple.handlers.onPointerDown : undefined,
-  };
   return (
     <li className="ydw-list-row">
-      {href && !disabled ? (
-        <a href={href} {...shared} aria-current={selected ? 'page' : undefined} onClick={onClick}>
-          {body}
-        </a>
-      ) : onClick ? (
-        <button type="button" {...shared} aria-pressed={selected} disabled={disabled} onClick={onClick}>
-          {body}
-        </button>
-      ) : (
-        <div {...shared} aria-disabled={disabled || undefined}>
-          {body}
+      {actions ? (
+        <div className={itemClass} data-selected={selected || undefined} aria-disabled={disabled || undefined}>
+          {primary}
+          <span className="ydw-list-actions">{actions}</span>
         </div>
+      ) : (
+        primary
       )}
+    </li>
+  );
+}
+
+export interface ListGroupProps extends ItemContent {
+  /** The nested items, revealed when the group expands. */
+  children: ReactNode;
+  defaultOpen?: boolean;
+}
+
+/** An item that expands and collapses to show nested items, built on a native details element. */
+export function ListGroup({ children, defaultOpen, ...content }: ListGroupProps) {
+  const ripple = useRipple<HTMLElement>();
+  return (
+    <li className="ydw-list-row">
+      <details className="ydw-list-group" open={defaultOpen}>
+        <summary className={cx('ydw-list-item ydw-state ydw-focus', `ydw-list-${lines(content)}`, content.className)} onPointerDown={ripple.handlers.onPointerDown}>
+          {ripple.ripples}
+          {content.leading && <span className="ydw-list-leading">{content.leading}</span>}
+          <Text {...content} />
+          <span className="ydw-list-trailing ydw-list-expand">
+            <Icon name="keyboard_arrow_down" />
+          </span>
+        </summary>
+        <ul className="ydw-list ydw-list-nested">{children}</ul>
+      </details>
     </li>
   );
 }
