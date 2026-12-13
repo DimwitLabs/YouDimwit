@@ -217,16 +217,31 @@ function ShapePage() {
 }
 
 function ElevationPage() {
+  const [lifted, setLifted] = useState(false);
   return (
     <>
-      <p className="lead">Six levels. Shadows use the shadow role; tonal surfaces carry most of the hierarchy.</p>
-      <div className="elevations">
+      <p className="lead">Six levels, from flat to floating. Shadows use the shadow role, but most hierarchy comes from tonal surfaces; elevation is kept for things that sit above the page or are being moved.</p>
+      <div className="lift-row">
         {elevationLevels.map((dp, i) => (
-          <div key={i} style={{ boxShadow: `var(--md-sys-elevation-level${i})` }}>
-            Level {i}
-            <code>{dp}dp</code>
+          <div key={i} className="lift" style={{ boxShadow: `var(--md-sys-elevation-level${i})` }}>
+            <span className="lift-level">{i}</span>
+            <span className="lift-dp">{dp}dp</span>
           </div>
         ))}
+      </div>
+      <h2>Lift on interaction</h2>
+      <p>Press and hold the card: it rises from level 1 to level 3, as a dragged or picked-up item does.</p>
+      <div className="stage">
+        <div
+          className="lift-card"
+          data-lifted={lifted || undefined}
+          onPointerDown={() => setLifted(true)}
+          onPointerUp={() => setLifted(false)}
+          onPointerLeave={() => setLifted(false)}
+        >
+          <span className="ydw-type-title-medium">Hold me</span>
+          <span className="ydw-type-body-medium">Level {lifted ? 3 : 1}</span>
+        </div>
       </div>
     </>
   );
