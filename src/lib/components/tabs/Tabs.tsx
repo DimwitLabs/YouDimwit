@@ -4,8 +4,10 @@ import './tabs.css';
 
 export interface TabItem {
   id: string;
+  /** Always required: it is the accessible name even when `iconOnly` hides it. */
   label: string;
   icon?: ReactNode;
+  /** A Badge. On primary tabs with icons it overlaps the icon; otherwise it follows the label. */
   badge?: ReactNode;
 }
 
@@ -15,34 +17,44 @@ export interface TabsProps {
   onChange: (id: string) => void;
   /** Secondary tabs sit inside content, below primary tabs or an app bar. */
   variant?: 'primary' | 'secondary';
+  /** Scrollable tabs size to their labels and scroll sideways; fixed tabs share the width equally. */
+  scrollable?: boolean;
+  /** Shows only the icons; use globally recognised ones. */
+  iconOnly?: boolean;
   'aria-label': string;
   /** Prefix for the tab ids, so panels can point back with `aria-labelledby`. Panels are `${idBase}-panel-${id}`. */
   idBase: string;
   className?: string;
 }
 
-export function Tabs({ tabs, value, onChange, variant = 'primary', idBase, className, ...rest }: TabsProps) {
+const MIN_INDICATOR = 24;
+
+export function Tabs({ tabs, value, onChange, variant = 'primary', scrollable, iconOnly, idBase, className, ...rest }: TabsProps) {
   const list = useRef<HTMLDivElement>(null);
   const [indicator, setIndicator] = useState({ left: 0, width: 0 });
 
   useLayoutEffect(() => {
+    const box = list.current;
+    const el = box?.querySelector<HTMLElement>(`[aria-selected="true"]`);
+    if (!box || !el) return;
     const measure = () => {
-      const el = list.current?.querySelector<HTMLElement>(`[aria-selected="true"]`);
-      if (!el) return;
       const target = variant === 'primary' ? el.querySelector<HTMLElement>('.ydw-tab-content') ?? el : el;
-      const box = list.current!.getBoundingClientRect();
+      const b = box.getBoundingClientRect();
       const r = target.getBoundingClientRect();
-      setIndicator({ left: r.left - box.left + list.current!.scrollLeft, width: r.width });
+      const width = Math.max(MIN_INDICATOR, r.width);
+      setIndicator({ left: r.left - b.left + box.scrollLeft + (r.width - width) / 2, width });
     };
     measure();
+    if (scrollable) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     const ro = new ResizeObserver(measure);
-    if (list.current) ro.observe(list.current);
+    ro.observe(box);
     return () => ro.disconnect();
-  }, [value, variant, tabs]);
+  }, [value, variant, tabs, scrollable]);
 
-  const onKey = (e: KeyboardEvent) => {
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const i = tabs.findIndex((t) => t.id === value);
-    const next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+    const step = getComputedStyle(e.currentTarget).direction === 'rtl' ? -1 : 1;
+    const next = e.key === 'ArrowRight' ? i + step : e.key === 'ArrowLeft' ? i - step : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
     if (next == null) return;
     e.preventDefault();
     const t = tabs[(next + tabs.length) % tabs.length];
@@ -51,17 +63,24 @@ export function Tabs({ tabs, value, onChange, variant = 'primary', idBase, class
   };
 
   return (
-    <div ref={list} role="tablist" aria-label={rest['aria-label']} className={cx('ydw-tabs', `ydw-tabs-${variant}`, className)} onKeyDown={onKey}>
+    <div
+      ref={list}
+      role="tablist"
+      aria-label={rest['aria-label']}
+      className={cx('ydw-tabs', `ydw-tabs-${variant}`, scrollable ? 'ydw-tabs-scrollable' : 'ydw-tabs-fixed', iconOnly && 'ydw-tabs-icon-only', className)}
+      onKeyDown={onKey}
+    >
       {tabs.map((t) => (
-        <Tab key={t.id} tab={t} idBase={idBase} selected={t.id === value} onSelect={() => onChange(t.id)} />
+        <Tab key={t.id} tab={t} idBase={idBase} stacked={variant === 'primary' && !!t.icon && !iconOnly} iconOnly={!!iconOnly && !!t.icon} selected={t.id === value} onSelect={() => onChange(t.id)} />
       ))}
       <span className="ydw-tabs-indicator" style={{ translate: `${indicator.left}px 0`, width: indicator.width }} />
     </div>
   );
 }
 
-function Tab({ tab, idBase, selected, onSelect }: { tab: TabItem; idBase: string; selected: boolean; onSelect: () => void }) {
+function Tab({ tab, idBase, stacked, iconOnly, selected, onSelect }: { tab: TabItem; idBase: string; stacked: boolean; iconOnly: boolean; selected: boolean; onSelect: () => void }) {
   const ripple = useRipple<HTMLButtonElement>();
+  const badgeOnIcon = stacked || iconOnly;
   return (
     <button
       type="button"
@@ -70,14 +89,20 @@ function Tab({ tab, idBase, selected, onSelect }: { tab: TabItem; idBase: string
       aria-selected={selected}
       aria-controls={`${idBase}-panel-${tab.id}`}
       tabIndex={selected ? 0 : -1}
-      className={cx('ydw-tab ydw-state ydw-focus', tab.icon && 'ydw-tab-has-icon')}
+      className={cx('ydw-tab ydw-state ydw-focus', stacked && 'ydw-tab-stacked')}
       onClick={onSelect}
       onPointerDown={ripple.handlers.onPointerDown}
     >
       {ripple.ripples}
       <span className="ydw-tab-content">
-        {tab.icon && <span className="ydw-tab-icon">{tab.icon}{tab.badge}</span>}
-        <span className="ydw-tab-label">{tab.label}</span>
+        {tab.icon && (
+          <span className="ydw-tab-icon">
+            {tab.icon}
+            {badgeOnIcon && tab.badge && <span className="ydw-tab-badge-on-icon">{tab.badge}</span>}
+          </span>
+        )}
+        <span className={iconOnly ? 'ydw-visually-hidden' : 'ydw-tab-label'}>{tab.label}</span>
+        {!badgeOnIcon && tab.badge && <span className="ydw-tab-badge">{tab.badge}</span>}
       </span>
     </button>
   );

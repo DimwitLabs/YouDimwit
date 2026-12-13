@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { NavigationBar, NavigationBarItem } from '../../lib/components/navigation-bar/NavigationBar';
-import { Tabs, TabPanel } from '../../lib/components/tabs/Tabs';
+import { Tabs, TabPanel, type TabItem } from '../../lib/components/tabs/Tabs';
 import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
 import { Button, type ButtonSize } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
@@ -80,40 +80,57 @@ export function NavigationBarDemo() {
   );
 }
 
-const tabSet = [
+const tabSet: TabItem[] = [
   { id: 'flights', label: 'Flights', icon: <Icon name="flight" /> },
-  { id: 'trips', label: 'Trips', icon: <Icon name="luggage" /> },
+  { id: 'trips', label: 'Trips', icon: <Icon name="luggage" />, badge: <Badge value={2} label="2 trip updates" /> },
   { id: 'explore', label: 'Explore', icon: <Icon name="explore" /> },
 ];
+
+function TabsStage({ idBase, tabs, label, ...props }: { idBase: string; tabs: TabItem[]; label: string; variant?: 'primary' | 'secondary'; scrollable?: boolean; iconOnly?: boolean }) {
+  const [value, setValue] = useState(tabs[0].id);
+  return (
+    <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
+      <Tabs idBase={idBase} aria-label={label} tabs={tabs} value={value} onChange={setValue} {...props} />
+      {tabs.map((t) => (
+        <TabPanel key={t.id} idBase={idBase} id={t.id} active={value === t.id}>
+          <p style={{ padding: 24, margin: 0 }}>{t.label} goes here.</p>
+        </TabPanel>
+      ))}
+    </div>
+  );
+}
+
+const cities = ['Lisbon', 'Kyoto', 'Montréal', 'Cape Town', 'Reykjavík', 'Buenos Aires', 'Hanoi', 'Tbilisi'];
 
 export function TabsDemo() {
   const [primary, setPrimary] = useState('flights');
   const [secondary, setSecondary] = useState('overview');
   return (
     <>
-      <p className="lead">Primary tabs switch between top-level views; secondary tabs work within one. The indicator slides on a spatial spring; arrow keys move between tabs.</p>
-      <h2>Primary</h2>
-      <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
-        <Tabs idBase="demo-primary" aria-label="Travel" tabs={tabSet} value={primary} onChange={setPrimary} />
-        {tabSet.map((t) => (
-          <TabPanel key={t.id} idBase="demo-primary" id={t.id} active={primary === t.id}>
-            <p style={{ padding: 24, margin: 0 }}>{t.label} content.</p>
-          </TabPanel>
-        ))}
-      </div>
+      <p className="lead">Primary tabs switch between the main views under an app bar; secondary tabs split one view further. The indicator slides on a spatial spring. Arrow keys, Home and End move between tabs.</p>
+      <h2>Primary, icon and label</h2>
+      <TabsStage idBase="tabs-p-icon" label="Travel" tabs={tabSet} />
+      <h2>Primary, label only</h2>
+      <TabsStage idBase="tabs-p-label" label="Inbox" tabs={[{ id: 'all', label: 'All' }, { id: 'unread', label: 'Unread', badge: <Badge value={12} label="12 unread" /> }, { id: 'starred', label: 'Starred' }]} />
+      <h2>Primary, icon only</h2>
+      <TabsStage idBase="tabs-p-icons" label="Player" iconOnly tabs={[{ id: 'music', label: 'Music', icon: <Icon name="music_note" /> }, { id: 'video', label: 'Video', icon: <Icon name="movie" />, badge: <Badge label="New videos" /> }, { id: 'radio', label: 'Radio', icon: <Icon name="radio" /> }]} />
       <h2>Secondary</h2>
+      <TabsStage idBase="tabs-s" variant="secondary" label="Flight details" tabs={[{ id: 'overview', label: 'Overview' }, { id: 'seats', label: 'Seats', badge: <Badge value={3} label="3 seats left" /> }, { id: 'bags', label: 'Bags' }]} />
+      <TabsStage idBase="tabs-s-icon" variant="secondary" label="Flight details with icons" tabs={[{ id: 'overview', label: 'Overview', icon: <Icon name="info" /> }, { id: 'seats', label: 'Seats', icon: <Icon name="airline_seat_recline_normal" /> }, { id: 'bags', label: 'Bags', icon: <Icon name="luggage" /> }]} />
+      <h2>Scrollable</h2>
+      <p>When the set does not fit, tabs size to their labels and scroll sideways. The first tab starts 52px in, hinting there is more.</p>
+      <TabsStage idBase="tabs-scroll" scrollable label="Cities" tabs={cities.map((c) => ({ id: c, label: c }))} />
+      <h2>Primary with secondary</h2>
       <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
-        <Tabs
-          idBase="demo-secondary"
-          variant="secondary"
-          aria-label="Flight details"
-          tabs={[{ id: 'overview', label: 'Overview' }, { id: 'seats', label: 'Seats' }, { id: 'baggage', label: 'Baggage allowance' }]}
-          value={secondary}
-          onChange={setSecondary}
-        />
-        {['overview', 'seats', 'baggage'].map((id) => (
-          <TabPanel key={id} idBase="demo-secondary" id={id} active={secondary === id}>
-            <p style={{ padding: 24, margin: 0 }}>Details for {id}.</p>
+        <Tabs idBase="tabs-n-p" aria-label="Travel" tabs={tabSet} value={primary} onChange={setPrimary} />
+        {tabSet.map((t) => (
+          <TabPanel key={t.id} idBase="tabs-n-p" id={t.id} active={primary === t.id}>
+            <Tabs idBase={`tabs-n-s-${t.id}`} variant="secondary" aria-label={`${t.label} sections`} tabs={[{ id: 'overview', label: 'Overview' }, { id: 'prices', label: 'Prices' }, { id: 'rules', label: 'Rules' }]} value={secondary} onChange={setSecondary} />
+            {['overview', 'prices', 'rules'].map((id) => (
+              <TabPanel key={id} idBase={`tabs-n-s-${t.id}`} id={id} active={secondary === id}>
+                <p style={{ padding: 24, margin: 0 }}>{t.label}: {id}.</p>
+              </TabPanel>
+            ))}
           </TabPanel>
         ))}
       </div>
