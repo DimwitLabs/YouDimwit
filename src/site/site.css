@@ -323,3 +323,37 @@ body > .site-search {
   width: auto;
   margin: 0;
 }
+
+.phone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+  margin-bottom: 8px;
+}
+.phone {
+  margin: 0;
+  max-width: 412px;
+}
+.phone-screen {
+  height: 520px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface);
+  box-shadow:
+    0 0 0 1px var(--md-sys-color-outline-variant),
+    var(--md-sys-elevation-level2);
+  scrollbar-width: none;
+}
+.phone-screen > .ydw-top-app-bar {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+.phone-note {
+  margin: 0;
+  padding: 8px 16px 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+}
