@@ -283,3 +283,24 @@ code {
     margin-inline-start: 0;
   }
 }
+
+.home-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px;
+  border-radius: 28px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  text-decoration: none;
+  transition: border-radius var(--ydw-fast-spatial);
+}
+.home-tile:active {
+  border-radius: 16px;
+}
+.home-tile strong {
+  font-size: 57px;
+  line-height: 1;
+  font-weight: 800;
+  font-variation-settings: 'opsz' 144;
+}
