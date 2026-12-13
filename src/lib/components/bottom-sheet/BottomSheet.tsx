@@ -2,6 +2,8 @@ import { useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent, 
 import { cx } from '../../internal/interaction';
 import { animateSpring, type SpringAnimation } from '../../motion/animate';
 import { motionSchemes } from '../../motion/tokens';
+import { atLeast, useBreakpoint } from '../../internal/breakpoint';
+import { SideSheet } from '../side-sheet/SideSheet';
 import './bottom-sheet.css';
 
 export interface BottomSheetProps {
@@ -14,6 +16,8 @@ export interface BottomSheetProps {
    * Standard sits beside the page, which stays usable; it collapses to `peekHeight` instead of closing.
    */
   variant?: 'modal' | 'standard';
+  /** Modal only: from the expanded breakpoint (840px) it shows as a modal side sheet, as M3 recommends on desktop. Default true. */
+  adaptive?: boolean;
   /** Standard only: the height left showing when collapsed. */
   peekHeight?: number;
   children: ReactNode;
@@ -35,7 +39,19 @@ const spring = motionSchemes.expressive.defaultSpatial;
  * between its peek height and full height. Drag the handle, or press it to
  * cycle through the heights, so no gesture is required.
  */
-export function BottomSheet({ open, onClose, variant = 'modal', peekHeight = 56, children, className, style, ...rest }: BottomSheetProps) {
+export function BottomSheet(props: BottomSheetProps) {
+  const bp = useBreakpoint();
+  const { adaptive = true, variant = 'modal' } = props;
+  if (adaptive && variant === 'modal' && atLeast(bp, 'expanded'))
+    return (
+      <SideSheet open={props.open} onClose={() => props.onClose?.()} title={props['aria-label']} className={props.className}>
+        {props.children}
+      </SideSheet>
+    );
+  return <BottomSheetBody {...props} />;
+}
+
+function BottomSheetBody({ open, onClose, variant = 'modal', peekHeight = 56, children, className, style, adaptive: _adaptive, ...rest }: BottomSheetProps) {
   const modal = variant === 'modal';
   const ref = useRef<HTMLElement>(null);
   const anim = useRef<SpringAnimation | null>(null);
