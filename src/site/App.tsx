@@ -64,10 +64,12 @@ export function App() {
   const [railExpanded, setRailExpanded] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
+  const [pane, setPane] = useState<HTMLDivElement | null>(null);
+  const scroller = windowClass === 'compact' ? null : pane;
 
   useEffect(() => {
     setModalOpen(false);
-    scrollTo(0, 0);
+    (scroller ?? window).scrollTo(0, 0);
   }, [route]);
 
   const page = resolve(route);
@@ -115,10 +117,11 @@ export function App() {
         <NavigationRail aria-label="Pages" modal open={modalOpen} onClose={() => setModalOpen(false)} header={menuButton(true, () => setModalOpen(false))}>
           {fullList}
         </NavigationRail>
-        <div className="site-body">
+        <div className="site-body" ref={setPane}>
           <TopAppBar
             variant="large"
             title={page.title}
+            scrollTarget={scroller}
             leading={windowClass === 'compact' ? menuButton(false, () => setModalOpen(true)) : undefined}
             trailing={
               <>

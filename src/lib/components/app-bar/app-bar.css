@@ -96,7 +96,7 @@
 .ydw-top-app-bar-large .ydw-top-app-bar-title {
   font-size: calc(var(--title-from) + (var(--title-to) - var(--title-from)) * var(--collapse));
   line-height: calc(var(--line-from) + (var(--line-to) - var(--line-from)) * var(--collapse));
-  font-variation-settings: 'wdth' calc(100 - 30 * sin(var(--collapse) * 3.14159rad));
+  font-variation-settings: 'wdth' calc(100 - 25 * sin(var(--collapse) * 3.14159rad));
 }
 @media (prefers-reduced-motion: reduce) {
   .ydw-top-app-bar-medium .ydw-top-app-bar-title,

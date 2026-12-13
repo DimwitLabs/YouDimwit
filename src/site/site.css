@@ -40,6 +40,20 @@ code {
   flex: 1;
   min-width: 0;
 }
+.site:not([data-window='compact']) {
+  height: 100dvh;
+  background: var(--md-sys-color-surface-container);
+}
+.site:not([data-window='compact']) .site-rail {
+  background: transparent;
+}
+.site:not([data-window='compact']) .site-body {
+  margin: 16px 16px 16px 0;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 .site-main {
   padding: 8px 16px 96px;
   max-width: 1040px;
@@ -98,9 +112,9 @@ code {
   background: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
 }
-.home-path-tertiary {
-  background: var(--md-sys-color-tertiary-container);
-  color: var(--md-sys-color-on-tertiary-container);
+.home-path-secondary {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
 }
 .home-path-title {
   margin-top: auto;
