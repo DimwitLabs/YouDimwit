@@ -1,0 +1,88 @@
+/* Values from Compose Material 3 SheetBottomTokens and DragHandleTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-bottom-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100dvh - 72px);
+  padding: 0 0 env(safe-area-inset-bottom);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large) 0 0;
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: var(--md-sys-elevation-level1);
+  overscroll-behavior: contain;
+}
+.ydw-bottom-sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+.ydw-bottom-sheet::backdrop {
+  background: rgb(from var(--md-sys-color-scrim) r g b / 0.32);
+}
+.ydw-bottom-sheet-handle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 48px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+.ydw-bottom-sheet[data-dragging] .ydw-bottom-sheet-handle {
+  cursor: grabbing;
+}
+.ydw-bottom-sheet-handle span {
+  width: 32px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--md-sys-color-on-surface-variant);
+  opacity: 0.4;
+}
+.ydw-bottom-sheet-handle:focus-visible {
+  outline-offset: -3px;
+}
+.ydw-bottom-sheet-body {
+  overflow-y: auto;
+  padding: 0 24px 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ydw-bottom-sheet:not([data-dragging]) {
+    transition:
+      translate var(--ydw-fast-effects),
+      display var(--ydw-fast-effects) allow-discrete,
+      overlay var(--ydw-fast-effects) allow-discrete;
+  }
+  .ydw-bottom-sheet:not([open]) {
+    translate: 0 100%;
+  }
+  .ydw-bottom-sheet[open]:not([data-dragging]) {
+    transition:
+      translate var(--ydw-default-spatial),
+      display var(--ydw-default-spatial) allow-discrete,
+      overlay var(--ydw-default-spatial) allow-discrete;
+    @starting-style {
+      translate: 0 100%;
+    }
+  }
+  .ydw-bottom-sheet::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--ydw-default-effects),
+      display var(--ydw-default-effects) allow-discrete,
+      overlay var(--ydw-default-effects) allow-discrete;
+  }
+  .ydw-bottom-sheet[open]::backdrop {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+}
