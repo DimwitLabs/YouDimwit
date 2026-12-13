@@ -62,7 +62,7 @@ export const components: Entry[] = [
 
   { id: 'date-pickers', icon: 'calendar_month', name: 'Date pickers', m3: '/components/date-pickers/overview', status: 'missing', wave: 3 },
   { id: 'time-pickers', icon: 'schedule', name: 'Time pickers', m3: '/components/time-pickers/overview', status: 'missing', wave: 3 },
-  { id: 'sliders', icon: 'tune', name: 'Sliders', m3: '/components/sliders/overview', status: 'missing', wave: 3 },
+  { id: 'sliders', icon: 'tune', name: 'Sliders', m3: '/components/sliders/overview', status: 'built', wave: 3 },
   { id: 'carousel', icon: 'view_carousel', name: 'Carousel', m3: '/components/carousel/overview', status: 'missing', wave: 3 },
 
   {
