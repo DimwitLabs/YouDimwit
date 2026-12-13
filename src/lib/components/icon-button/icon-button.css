@@ -1,0 +1,112 @@
+/* Sizes, spaces and shapes from Compose Material 3 IconButton{XSmall..XLarge}Tokens. */
+.ydw-icon-button {
+  --h: 40px;
+  --icon: 24px;
+  --space: 8px;
+  --square: var(--md-sys-shape-corner-medium);
+  --pressed: var(--md-sys-shape-corner-small);
+  --outline: 1px;
+  --radius: calc(var(--h) / 2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: var(--h);
+  width: calc(var(--icon) + 2 * var(--space));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  --ydw-icon-size: var(--icon);
+  transition:
+    border-radius var(--ydw-fast-spatial),
+    background-color var(--ydw-default-effects),
+    color var(--ydw-default-effects);
+}
+.ydw-icon-button.ydw-shape-square,
+.ydw-icon-button.ydw-shape-round[data-selected] {
+  --radius: var(--square);
+}
+.ydw-icon-button.ydw-shape-square[data-selected] {
+  --radius: calc(var(--h) / 2);
+}
+.ydw-icon-button:active:not(:disabled) {
+  border-radius: var(--pressed);
+}
+
+.ydw-icon-button.ydw-size-xs { --h: 32px; --icon: 20px; --space: 6px; }
+.ydw-icon-button.ydw-size-xs.ydw-width-narrow { --space: 4px; }
+.ydw-icon-button.ydw-size-xs.ydw-width-wide { --space: 10px; }
+.ydw-icon-button.ydw-size-s.ydw-width-narrow { --space: 4px; }
+.ydw-icon-button.ydw-size-s.ydw-width-wide { --space: 14px; }
+.ydw-icon-button.ydw-size-m {
+  --h: 56px;
+  --space: 16px;
+  --square: var(--md-sys-shape-corner-large);
+  --pressed: var(--md-sys-shape-corner-medium);
+}
+.ydw-icon-button.ydw-size-m.ydw-width-narrow { --space: 12px; }
+.ydw-icon-button.ydw-size-m.ydw-width-wide { --space: 24px; }
+.ydw-icon-button.ydw-size-l {
+  --h: 96px;
+  --icon: 32px;
+  --space: 32px;
+  --square: var(--md-sys-shape-corner-extra-large);
+  --pressed: var(--md-sys-shape-corner-large);
+  --outline: 2px;
+}
+.ydw-icon-button.ydw-size-l.ydw-width-narrow { --space: 16px; }
+.ydw-icon-button.ydw-size-l.ydw-width-wide { --space: 48px; }
+.ydw-icon-button.ydw-size-xl {
+  --h: 136px;
+  --icon: 40px;
+  --space: 48px;
+  --square: var(--md-sys-shape-corner-extra-large);
+  --pressed: var(--md-sys-shape-corner-large);
+  --outline: 3px;
+}
+.ydw-icon-button.ydw-size-xl.ydw-width-narrow { --space: 32px; }
+.ydw-icon-button.ydw-size-xl.ydw-width-wide { --space: 72px; }
+
+.ydw-icon-button-standard[aria-pressed='true'] {
+  color: var(--md-sys-color-primary);
+  --ydw-icon-fill: 1;
+}
+.ydw-icon-button-filled {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.ydw-icon-button-filled[aria-pressed='false'] {
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.ydw-icon-button-tonal {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.ydw-icon-button-tonal[aria-pressed='true'] {
+  background: var(--md-sys-color-secondary);
+  color: var(--md-sys-color-on-secondary);
+}
+.ydw-icon-button-outlined {
+  box-shadow: inset 0 0 0 var(--outline) var(--md-sys-color-outline-variant);
+}
+.ydw-icon-button-outlined[aria-pressed='true'] {
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  box-shadow: none;
+}
+.ydw-icon-button[aria-pressed='true'] {
+  --ydw-icon-fill: 1;
+}
+
+.ydw-icon-button:disabled {
+  cursor: default;
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+}
+.ydw-icon-button-filled:disabled,
+.ydw-icon-button-tonal:disabled {
+  background: rgb(from var(--md-sys-color-on-surface) r g b / 0.1);
+}

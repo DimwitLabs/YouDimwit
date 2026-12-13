@@ -1,6 +1,6 @@
 import { useCallback, useRef, type PointerEvent as RPointerEvent, type ReactNode } from 'react';
 
-export function cx(...parts: (string | false | null | undefined)[]): string {
+export function cx(...parts: unknown[]): string {
   return parts.filter(Boolean).join(' ');
 }
 
