@@ -19,7 +19,7 @@
   align-items: center;
   height: 56px;
   margin-inline: 12px;
-  padding-inline: 4px;
+  padding-inline: 8px; /* matches the 8px above and below the 40px buttons, so they sit concentric in the pill */
   border-radius: 28px;
   background: var(--md-sys-color-surface-container-high);
   color: var(--md-sys-color-on-surface);

@@ -120,6 +120,9 @@
   .ydw-dialog-fullscreen {
     width: 560px;
   }
+  .ydw-dialog-fullscreen .ydw-dialog-header {
+    padding: 12px 16px 0 12px;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .ydw-dialog {
