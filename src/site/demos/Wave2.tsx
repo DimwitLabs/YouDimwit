@@ -5,7 +5,7 @@ import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
 import { Button, type ButtonSize } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { SplitButton } from '../../lib/components/split-button/SplitButton';
-import { MenuItem, Menu } from '../../lib/components/menu/Menu';
+import { Menu, MenuItem } from '../../lib/components/menu/Menu';
 import { Toolbar } from '../../lib/components/toolbar/Toolbar';
 import { Fab, type FabColor, type FabSize } from '../../lib/components/fab/Fab';
 import { FabMenu } from '../../lib/components/fab-menu/FabMenu';
@@ -472,18 +472,79 @@ export function BottomSheetDemo() {
   );
 }
 
-const places: SearchResult[] = ['Lisbon', 'Lima', 'Lille', 'Lyon', 'Ljubljana', 'Oslo', 'Osaka', 'Ottawa'].map((p) => ({ id: p, label: p, supporting: 'City', icon: <Icon name="location_on" /> }));
+const places: SearchResult[] = ['Lisbon', 'Lima', 'Lille', 'Lyon', 'Ljubljana', 'Oslo', 'Osaka', 'Ottawa'].map((p) => ({ id: p, label: p, supporting: 'City', icon: <Icon name="location_on" />, group: 'Places' }));
+const recent: SearchResult[] = ['Lisbon', 'Osaka'].map((p) => ({ id: `recent-${p}`, label: p, icon: <Icon name="history" />, group: 'Recent' }));
+const suggested: SearchResult[] = ['Lyon', 'Ottawa'].map((p) => ({ id: `suggested-${p}`, label: p, icon: <Icon name="trending_up" />, group: 'Popular now' }));
 
-export function SearchDemo() {
+function Avatar() {
+  return (
+    <button type="button" aria-label="Account" className="ydw-focus" style={{ width: 48, height: 48, display: 'grid', placeItems: 'center', border: 0, background: 'none', padding: 0, cursor: 'pointer', borderRadius: '50%' }}>
+      <span aria-hidden="true" style={{ width: 30, height: 30, borderRadius: '50%', display: 'grid', placeItems: 'center', background: 'var(--md-sys-color-tertiary-container)', color: 'var(--md-sys-color-on-tertiary-container)', font: '500 14px/1 var(--md-ref-typeface-plain)' }}>
+        R
+      </span>
+    </button>
+  );
+}
+
+function CitySearch(props: { variant?: 'contained' | 'divided'; layout?: 'auto' | 'docked' | 'full-screen'; trailing?: ReactNode; leading?: ReactNode; placeholder?: string }) {
   const [q, setQ] = useState('');
   const [picked, setPicked] = useState('');
-  const results = useMemo(() => (q ? places.filter((p) => p.label.toLowerCase().startsWith(q.toLowerCase())) : places.slice(0, 4).map((p) => ({ ...p, icon: <Icon name="history" />, supporting: 'Recent' }))), [q]);
+  const results = useMemo(() => (q ? places.filter((p) => p.label.toLowerCase().startsWith(q.toLowerCase())) : [...recent, ...suggested]), [q]);
   return (
     <>
-      <p className="lead">A search bar that opens into a docked view of suggestions. It's a combobox: arrow keys move through results, Enter picks one, Esc clears and then closes.</p>
-      <div className="stage" style={{ minHeight: 420 }}>
-        <Search placeholder="Search cities" value={q} onChange={setQ} results={results} onSelect={(r) => { setPicked(r.label); setQ(r.label); }} trailing={<IconButton icon={<Icon name="mic" />} aria-label="Voice search" />} />
-        {picked && <p className="ydw-type-body-large">Picked: {picked}</p>}
+      <Search
+        {...props}
+        placeholder={props.placeholder ?? 'Search cities'}
+        value={q}
+        onChange={setQ}
+        results={results}
+        onSelect={(r) => {
+          setPicked(r.label);
+          setQ(r.label);
+        }}
+        onSubmit={(v) => setPicked(v)}
+      />
+      {picked && <p className="ydw-type-body-large" style={{ margin: '16px 12px 0' }}>Searching for {picked}</p>}
+    </>
+  );
+}
+
+export function SearchDemo() {
+  const mic = <IconButton icon={<Icon name="mic" />} aria-label="Voice search" />;
+  return (
+    <>
+      <p className="lead">A search bar that opens into focused search: suggestions before typing, results as you type. It is a combobox: arrow keys move through results, Enter picks one or searches, Esc clears and then closes, and the back arrow lets go of focus.</p>
+      <h2>Contained, docked</h2>
+      <p>The Expressive style. The bar stays a filled pill and grows wider when focused; results open in their own container just below, over a scrim. Groups are set apart by a gap and a label.</p>
+      <div className="stage" style={{ minHeight: 420, padding: '24px 12px' }}>
+        <CitySearch layout="docked" trailing={<>{mic}<Avatar /></>} />
+      </div>
+      <h2>Contained, full screen</h2>
+      <p>The default in compact windows: focused search takes over the screen. Focus the bar to try it.</p>
+      <div className="stage" style={{ padding: '24px 12px' }}>
+        <CitySearch layout="full-screen" leading={<IconButton icon={<Icon name="menu" />} aria-label="Open menu" />} trailing={mic} />
+      </div>
+      <h2>Divided</h2>
+      <p>The baseline style, no longer recommended: bar and results share one container split by a divider.</p>
+      <div className="stage" style={{ minHeight: 420, padding: '24px 12px' }}>
+        <CitySearch variant="divided" layout="docked" trailing={mic} />
+      </div>
+      <div className="stage" style={{ padding: '24px 12px' }}>
+        <span className="stage-label" style={{ marginInline: 12 }}>Full screen</span>
+        <CitySearch variant="divided" layout="full-screen" trailing={mic} />
+      </div>
+      <h2>In an app bar</h2>
+      <p>Where search is the main way in, the bar takes the app bar's title slot, between a logo and an avatar.</p>
+      <div className="stage" style={{ minHeight: 420, padding: '8px 4px', background: 'var(--md-sys-color-surface)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          <span style={{ width: 48, display: 'grid', placeItems: 'center', color: 'var(--md-sys-color-primary)' }}>
+            <Icon name="travel_explore" />
+          </span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <CitySearch layout="docked" placeholder="Search trips" />
+          </div>
+          <Avatar />
+        </div>
       </div>
     </>
   );
