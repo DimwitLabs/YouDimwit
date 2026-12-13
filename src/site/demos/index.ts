@@ -13,7 +13,7 @@ import { ProgressDemo } from './Progress';
 import { ListsDemo } from './Lists';
 import { TextFieldsDemo } from './TextFields';
 import { LoadingDemo } from './Loading';
-import { SlidersDemo } from './Wave3';
+import { DatePickersDemo, SlidersDemo } from './Wave3';
 import { BottomSheetDemo, ButtonGroupsDemo, FabMenuDemo, NavigationBarDemo, SearchDemo, SplitButtonDemo, TabsDemo, ToolbarsDemo } from './Wave2';
 import { DialogsDemo, MenusDemo, SnackbarDemo, TooltipsDemo } from './Overlays';
 
@@ -49,4 +49,5 @@ export const demos: Record<string, ComponentType> = {
   'bottom-sheets': BottomSheetDemo,
   search: SearchDemo,
   sliders: SlidersDemo,
+  'date-pickers': DatePickersDemo,
 };

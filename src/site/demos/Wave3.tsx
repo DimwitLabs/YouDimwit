@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { RangeSlider, Slider } from '../../lib/components/slider/Slider';
+import { DatePicker, DatePickerDialog, DateRangePicker, type DateRange } from '../../lib/components/date-picker/DatePicker';
+import { Button } from '../../lib/components/button/Button';
+import { Icon } from '../../lib/components/icon/Icon';
 
 export function SlidersDemo() {
   const [volume, setVolume] = useState(40);
@@ -24,6 +27,34 @@ export function SlidersDemo() {
         <div>
           <span className="stage-label">Disabled</span>
           <Slider aria-label="Brightness" value={60} onChange={() => {}} disabled />
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function DatePickersDemo() {
+  const [date, setDate] = useState<Date | null>(new Date());
+  const [range, setRange] = useState<DateRange>([null, null]);
+  const [open, setOpen] = useState(false);
+  const fmt = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
+  return (
+    <>
+      <p className="lead">A calendar grid in the viewer's own locale. Arrow keys move by day and week, Page Up and Down by month, Shift with them by year.</p>
+      <h2>Modal</h2>
+      <div className="stage stage-row">
+        <Button variant="tonal" icon={<Icon name="calendar_month" />} onClick={() => setOpen(true)}>{date ? fmt.format(date) : 'Pick a date'}</Button>
+      </div>
+      <DatePickerDialog open={open} value={date} onClose={() => setOpen(false)} onConfirm={(d) => { setDate(d); setOpen(false); }} />
+      <h2>Docked</h2>
+      <div className="stage stage-row" style={{ alignItems: 'flex-start', gap: 32 }}>
+        <div>
+          <span className="stage-label">Single</span>
+          <DatePicker value={date} onChange={setDate} />
+        </div>
+        <div>
+          <span className="stage-label">Range: {range[0] ? fmt.format(range[0]) : '…'} to {range[1] ? fmt.format(range[1]) : '…'}</span>
+          <DateRangePicker value={range} onChange={setRange} />
         </div>
       </div>
     </>
