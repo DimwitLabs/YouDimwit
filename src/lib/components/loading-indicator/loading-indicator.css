@@ -1,4 +1,4 @@
-/* Values from Compose Material 3 LoadingIndicatorTokens. */
+/* Values from Compose Material 3 LoadingIndicatorTokens: a 38dp shape in a 48dp container, kept in ratio at any size. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-loading {
@@ -11,8 +11,8 @@
   color: var(--md-sys-color-primary);
 }
 .ydw-loading svg {
-  width: 38px;
-  height: 38px;
+  width: calc(100% * 38 / 48);
+  height: calc(100% * 38 / 48);
   overflow: visible;
 }
 .ydw-loading path {
@@ -22,9 +22,5 @@
 .ydw-loading-contained {
   background: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
-}
-.ydw-loading-contained svg {
-  width: 30px;
-  height: 30px;
 }
 }
