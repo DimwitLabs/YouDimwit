@@ -50,7 +50,7 @@
   direction: ltr;
   font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
-  font-variation-settings: 'FILL' var(--ydw-icon-fill, 0), 'opsz' 24;
+  font-variation-settings: 'FILL' var(--ydw-icon-fill, 0), 'wght' var(--ydw-icon-weight, 400), 'opsz' 24;
   user-select: none;
   overflow: hidden;
 }

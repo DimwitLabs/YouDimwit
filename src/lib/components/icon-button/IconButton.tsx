@@ -1,4 +1,4 @@
-import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode, type Ref } from 'react';
 import { chain, cx, useRipple } from '../../internal/interaction';
 import type { ButtonSize } from '../button/Button';
 import './icon-button.css';
@@ -6,8 +6,9 @@ import './icon-button.css';
 export type IconButtonVariant = 'standard' | 'filled' | 'tonal' | 'outlined';
 
 export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Default buttons show it filled; toggles show it outlined until selected. */
   icon: ReactNode;
-  /** Required: an icon alone has no accessible name. */
+  /** Required: an icon alone has no accessible name. On the web M3 also wants a tooltip, so wrap it in Tooltip. */
   'aria-label': string;
   variant?: IconButtonVariant;
   size?: ButtonSize;
@@ -29,7 +30,15 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
   const classes = cx('ydw-icon-button ydw-state ydw-focus ydw-target', `ydw-icon-button-${variant}`, `ydw-size-${size}`, `ydw-width-${width}`, `ydw-shape-${shape}`, className);
   if (href)
     return (
-      <a href={href} target={target} rel={rel} aria-label={rest['aria-label']} title={rest.title} className={classes} onPointerDown={ripple.handlers.onPointerDown}>
+      <a
+        ref={ref as Ref<HTMLAnchorElement>}
+        {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
+        href={href}
+        target={target}
+        rel={rel}
+        className={classes}
+        onPointerDown={chain(ripple.handlers.onPointerDown, onPointerDown as AnchorHTMLAttributes<HTMLAnchorElement>['onPointerDown'])}
+      >
         {ripple.ripples}
         {icon}
       </a>

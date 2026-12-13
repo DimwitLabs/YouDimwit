@@ -1,4 +1,4 @@
-/* Sizes, spaces and shapes from Compose Material 3 IconButton{XSmall..XLarge}Tokens. */
+/* Sizes, spaces and shapes from Compose Material 3 IconButton{XSmall..XLarge}Tokens; colours from {Standard,Filled,FilledTonal,Outlined}IconButtonTokens. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-icon-button {
@@ -74,7 +74,6 @@
 
 .ydw-icon-button-standard[aria-pressed='true'] {
   color: var(--md-sys-color-primary);
-  --ydw-icon-fill: 1;
 }
 .ydw-icon-button-filled {
   background: var(--md-sys-color-primary);
@@ -100,7 +99,8 @@
   color: var(--md-sys-color-inverse-on-surface);
   box-shadow: none;
 }
-.ydw-icon-button[aria-pressed='true'] {
+/* M3: default icon buttons use filled glyphs; toggles go from outlined to filled. */
+.ydw-icon-button:not([aria-pressed='false']) {
   --ydw-icon-fill: 1;
 }
 
@@ -109,7 +109,8 @@
   color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
 }
 .ydw-icon-button-filled:disabled,
-.ydw-icon-button-tonal:disabled {
+.ydw-icon-button-tonal:disabled,
+.ydw-icon-button-outlined[aria-pressed='true']:disabled {
   background: rgb(from var(--md-sys-color-on-surface) r g b / 0.1);
 }
 }
