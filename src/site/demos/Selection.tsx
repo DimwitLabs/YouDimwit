@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Checkbox } from '../../lib/components/checkbox/Checkbox';
+import { Radio } from '../../lib/components/radio/Radio';
 
 export function CheckboxDemo() {
   const [items, setItems] = useState([true, false, true]);
@@ -26,6 +27,24 @@ export function CheckboxDemo() {
         <Checkbox aria-label="Disabled" disabled />
         <Checkbox aria-label="Disabled checked" disabled defaultChecked />
       </div>
+    </>
+  );
+}
+
+export function RadioDemo() {
+  const [size, setSize] = useState('Medium');
+  return (
+    <>
+      <p className="lead">Native radios: one tab stop per group, arrow keys move the selection.</p>
+      <fieldset className="stage" style={{ border: 0 }}>
+        <legend className="stage-label">Size</legend>
+        <div className="stage-col" style={{ gap: 0 }}>
+          {['Small', 'Medium', 'Large'].map((s) => (
+            <Radio key={s} name="size" label={s} value={s} checked={size === s} onChange={() => setSize(s)} />
+          ))}
+          <Radio name="size" label="Extra large (sold out)" disabled />
+        </div>
+      </fieldset>
     </>
   );
 }

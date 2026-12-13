@@ -1,0 +1,87 @@
+/* Values from Compose Material 3 RadioButtonTokens. */
+.ydw-radio {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--md-sys-color-on-surface-variant);
+  --ydw-state-color: var(--md-sys-color-on-surface);
+}
+.ydw-radio:has(:checked) {
+  color: var(--md-sys-color-primary);
+  --ydw-state-color: var(--md-sys-color-primary);
+}
+.ydw-radio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ydw-state-color);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .ydw-radio:hover::before {
+    opacity: var(--md-sys-state-hover-state-layer-opacity);
+  }
+}
+.ydw-radio:has(:focus-visible)::before {
+  opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+.ydw-radio:active::before {
+  opacity: var(--md-sys-state-pressed-state-layer-opacity);
+}
+.ydw-radio:has(:disabled) {
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+}
+.ydw-radio:has(:disabled)::before {
+  opacity: 0;
+}
+.ydw-radio-input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1;
+}
+.ydw-radio-input:focus {
+  outline: none;
+}
+.ydw-radio-input:disabled {
+  cursor: default;
+}
+.ydw-radio-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px currentColor;
+  background: radial-gradient(circle, currentColor 0 5px, transparent 5.5px) center / 0 0 no-repeat;
+  transition: background-size var(--ydw-fast-spatial);
+}
+.ydw-radio-input:checked + .ydw-radio-icon {
+  background-size: 100% 100%;
+}
+.ydw-radio:has(:focus-visible) .ydw-radio-icon {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+.ydw-radio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline-end: 8px;
+  cursor: pointer;
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+.ydw-radio-label:has(:disabled) {
+  cursor: default;
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+}
