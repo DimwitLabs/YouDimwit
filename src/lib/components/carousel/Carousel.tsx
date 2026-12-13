@@ -4,71 +4,133 @@ import { IconButton } from '../icon-button/IconButton';
 import { Icon } from '../icon/Icon';
 import './carousel.css';
 
+export type CarouselLayout = 'multi-browse' | 'hero' | 'centered-hero' | 'uncontained' | 'full-screen';
+
+export interface CarouselItem {
+  key: string;
+  label: string;
+  content: ReactNode;
+  /** Uncontained only: this item's own width, for the multi-aspect ratio layout. */
+  width?: number;
+}
+
 export interface CarouselProps {
   'aria-label': string;
-  /** Each child is one item; it fills the item and is masked to its current width. */
-  items: { key: string; label: string; content: ReactNode }[];
-  /** Multi-browse sizes items large, medium and small by position; uncontained keeps one size. */
-  layout?: 'multi-browse' | 'uncontained';
-  /** Preferred large item width in px. */
+  /** Each item's content fills it and is masked to the item's current width. */
+  items: CarouselItem[];
+  layout?: CarouselLayout;
+  /** Largest width in px for large items; uncontained items use it as their width. */
   itemWidth?: number;
   height?: number;
   className?: string;
 }
 
 const GAP = 8;
-const SMALL = 56;
+const PAD = 16;
 
 interface Keyline {
   left: number;
   width: number;
 }
 
-/** M3 keylines: large items, one medium, one small, plus an off-screen small slot on each side. */
-function keylines(container: number, large: number): { start: Keyline[]; end: Keyline[]; nLarge: number; step: number } {
-  const avail = container - SMALL - GAP;
-  let n = Math.max(1, Math.floor(avail / (large + GAP)));
-  let medium = avail - n * (large + GAP) - GAP;
-  if (medium < SMALL * 1.5 && n > 1) {
-    n -= 1;
-    medium = avail - n * (large + GAP) - GAP;
+interface Keylines {
+  start: Keyline[];
+  end: Keyline[];
+  /** Keylines that are not large: medium and small, or the small preview. */
+  tail: number;
+  nLarge: number;
+  step: number;
+  /** Shift so the first item sits on the first large keyline. */
+  lead: number;
+}
+
+/**
+ * M3 keylines inside 16px side padding, with an off-screen slot on each side.
+ * Multi-browse: large items, a medium half their width, and a 40 to 56px small.
+ * Hero: large items and one small. Centred hero: a small on each side of the large.
+ */
+function keylines(container: number, pref: number, layout: CarouselLayout): Keylines {
+  const avail = container - 2 * PAD;
+  const small = Math.min(56, Math.max(40, avail / 8));
+  let widths: number[];
+  let n: number;
+  if (layout === 'multi-browse') {
+    n = Math.max(1, Math.round((avail - small - 2 * GAP - pref / 2) / (pref + GAP)));
+    const large = Math.max(small * 2, (avail - small - (n + 1) * GAP) / (n + 0.5));
+    widths = [...Array(n).fill(large), large / 2, small];
+  } else if (layout === 'hero') {
+    n = Math.max(1, Math.floor((avail - small) / (pref + GAP)));
+    widths = [...Array(n).fill((avail - small - n * GAP) / n), small];
+  } else {
+    n = Math.max(1, Math.floor((avail - 2 * small - GAP) / (pref + GAP)));
+    widths = [small, ...Array(n).fill((avail - 2 * small - (n + 1) * GAP) / n), small];
   }
-  medium = Math.min(Math.max(medium, SMALL * 1.5), large * 0.75);
-  const L = Math.max(SMALL, (avail - medium - GAP) / n - GAP);
-  const widths = [...Array(n).fill(L), medium, SMALL];
   const build = (ws: number[]) => {
-    const out: Keyline[] = [{ left: -SMALL - GAP, width: SMALL }];
-    let x = 0;
+    const out: Keyline[] = [{ left: -ws[0], width: ws[0] }];
+    let x = PAD;
     for (const w of ws) {
       out.push({ left: x, width: w });
       x += w + GAP;
     }
-    out.push({ left: container + GAP, width: SMALL });
+    out.push({ left: container, width: ws[ws.length - 1] });
     return out;
   };
-  return { start: build(widths), end: build([...widths].reverse()), nLarge: n, step: L + GAP };
+  const centered = layout === 'centered-hero';
+  const start = build(widths);
+  return {
+    start,
+    end: centered ? start : build([...widths].reverse()),
+    tail: centered ? 0 : widths.length - n,
+    nLarge: n,
+    step: widths[centered ? 1 : 0] + GAP,
+    lead: centered ? 1 : 0,
+  };
 }
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-export function Carousel({ items, layout = 'multi-browse', itemWidth = 200, height = 220, className, ...rest }: CarouselProps) {
-  const scroller = useRef<HTMLDivElement>(null);
+export function Carousel({ layout = 'multi-browse', ...props }: CarouselProps) {
+  return layout === 'uncontained' || layout === 'full-screen' ? <FlowCarousel {...props} layout={layout} /> : <KeylineCarousel {...props} layout={layout} />;
+}
+
+function useWidth(el: React.RefObject<HTMLElement | null>) {
   const [width, setWidth] = useState(0);
-  const [offset, setOffset] = useState(0);
-
   useLayoutEffect(() => {
-    const el = scroller.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setWidth(el.clientWidth));
-    ro.observe(el);
+    const node = el.current;
+    if (!node) return;
+    const ro = new ResizeObserver(() => setWidth(node.clientWidth));
+    ro.observe(node);
     return () => ro.disconnect();
-  }, []);
+  }, [el]);
+  return width;
+}
 
-  const multi = layout === 'multi-browse' && width > 0;
-  const k = multi ? keylines(width, itemWidth) : null;
-  const step = k ? k.step : itemWidth + GAP;
-  const visibleSlots = k ? k.start.length - 2 : 0;
-  const maxOffset = Math.max(0, k ? items.length - visibleSlots + 2 : items.length - Math.floor(width / step));
+function Controls({ onGo, atStart, atEnd, vertical }: { onGo: (dir: number) => void; atStart: boolean; atEnd: boolean; vertical?: boolean }) {
+  return (
+    <div className="ydw-carousel-controls">
+      <IconButton icon={<Icon name={vertical ? 'keyboard_arrow_up' : 'chevron_left'} />} aria-label="Previous item" onClick={() => onGo(-1)} disabled={atStart} />
+      <IconButton icon={<Icon name={vertical ? 'keyboard_arrow_down' : 'chevron_right'} />} aria-label="Next item" onClick={() => onGo(1)} disabled={atEnd} />
+    </div>
+  );
+}
+
+const keyDir = (e: KeyboardEvent, vertical?: boolean): number | 'home' | 'end' | null => {
+  const rtl = getComputedStyle(e.currentTarget).direction === 'rtl' ? -1 : 1;
+  const map: Record<string, number> = vertical
+    ? { ArrowDown: 1, ArrowUp: -1, PageDown: 1, PageUp: -1 }
+    : { ArrowRight: rtl, ArrowLeft: -rtl };
+  if (e.key === 'Home') return 'home';
+  if (e.key === 'End') return 'end';
+  return map[e.key] ?? null;
+};
+
+function KeylineCarousel({ items, layout, itemWidth, height = 220, className, ...rest }: CarouselProps & { layout: CarouselLayout }) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const width = useWidth(scroller);
+  const [offset, setOffset] = useState(0);
+  const k = width > 0 ? keylines(width, itemWidth ?? (layout === 'multi-browse' ? 200 : 560), layout) : null;
+  const step = k?.step ?? 1;
+  const maxOffset = k ? Math.max(0, layout === 'centered-hero' ? items.length - 1 : items.length - k.nLarge) : 0;
 
   const onScroll = useCallback(() => {
     const el = scroller.current;
@@ -76,42 +138,50 @@ export function Carousel({ items, layout = 'multi-browse', itemWidth = 200, heig
   }, [step]);
 
   const place = (i: number): Keyline => {
-    if (!k) return { left: i * step - offset * step, width: itemWidth };
-    const blend = Math.min(1, Math.max(0, offset - (maxOffset - 2)) / 2);
-    const slot = i - offset + (blend ? lerp(0, 2, blend) : 0);
+    if (!k) return { left: 0, width: 0 };
+    const blend = k.tail ? Math.min(1, Math.max(0, offset - (maxOffset - k.tail)) / k.tail) : 0;
+    const slot = i - offset + k.lead + lerp(0, k.tail, blend);
     const lines = k.start.map((s, j) => ({ left: lerp(s.left, k.end[j].left, blend), width: lerp(s.width, k.end[j].width, blend) }));
     const p = Math.min(lines.length - 1, Math.max(0, slot + 1));
     const a = lines[Math.floor(p)];
-    const b = lines[Math.min(lines.length - 1, Math.ceil(p))];
+    const b = lines[Math.ceil(p)];
     const t = p - Math.floor(p);
     return { left: lerp(a.left, b.left, t), width: lerp(a.width, b.width, t) };
   };
 
-  const go = (dir: number) => scroller.current?.scrollBy({ left: dir * step, behavior: 'smooth' });
-  const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'ArrowRight') go(1);
-    else if (e.key === 'ArrowLeft') go(-1);
-    else return;
-    e.preventDefault();
+  const go = (dir: number | 'home' | 'end') => {
+    const el = scroller.current;
+    if (!el) return;
+    if (dir === 'home') el.scrollTo({ left: 0, behavior: 'smooth' });
+    else if (dir === 'end') el.scrollTo({ left: maxOffset * step, behavior: 'smooth' });
+    else el.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
+  const onKey = (e: KeyboardEvent) => {
+    const d = keyDir(e);
+    if (d === null) return;
+    e.preventDefault();
+    go(d);
+  };
+  const largeWidth = k ? k.start[1 + k.lead].width : 0;
 
   return (
-    <section aria-roledescription="carousel" aria-label={rest['aria-label']} className={cx('ydw-carousel', className)}>
-      <div ref={scroller} className="ydw-carousel-scroller" style={{ height }} onScroll={onScroll} onKeyDown={onKey} tabIndex={0} aria-label={`${rest['aria-label']}, use arrow keys to browse`}>
+    <section aria-roledescription="carousel" aria-label={rest['aria-label']} className={cx('ydw-carousel', `ydw-carousel-${layout}`, className)}>
+      {/* Keylines are laid out left to right; mirroring them for RTL is not done yet. */}
+      <div ref={scroller} dir="ltr" className="ydw-carousel-scroller" style={{ height }} onScroll={onScroll} onKeyDown={onKey} tabIndex={0} aria-label={`${rest['aria-label']}, arrow keys browse`}>
         <div className="ydw-carousel-track" style={{ width: width + maxOffset * step }}>
           {Array.from({ length: maxOffset + 1 }, (_, i) => (
             <span key={i} className="ydw-carousel-snap" style={{ left: i * step }} />
           ))}
-          <div className="ydw-carousel-items" style={{ width, height, ['--ydw-carousel-full' as string]: `${k ? k.step - GAP : itemWidth}px` }}>
+          <div className="ydw-carousel-items" style={{ width, height, ['--ydw-carousel-full' as string]: `${largeWidth}px` }}>
             {items.map((item, i) => {
               const { left, width: w } = place(i);
-              const hidden = left + w < 0 || left > width;
+              const hidden = left + w <= 0 || left >= width;
               return (
                 <div
                   key={item.key}
                   role="group"
                   aria-roledescription="slide"
-                  aria-label={item.label}
+                  aria-label={`${item.label}, ${i + 1} of ${items.length}`}
                   aria-hidden={hidden || undefined}
                   className="ydw-carousel-item"
                   style={{ translate: `${left}px 0`, width: Math.max(0, w) }}
@@ -123,10 +193,66 @@ export function Carousel({ items, layout = 'multi-browse', itemWidth = 200, heig
           </div>
         </div>
       </div>
-      <div className="ydw-carousel-controls">
-        <IconButton icon={<Icon name="chevron_left" />} aria-label="Previous" onClick={() => go(-1)} disabled={offset <= 0.01} />
-        <IconButton icon={<Icon name="chevron_right" />} aria-label="Next" onClick={() => go(1)} disabled={offset >= maxOffset - 0.01} />
+      <Controls onGo={go} atStart={offset <= 0.01} atEnd={offset >= maxOffset - 0.01} />
+    </section>
+  );
+}
+
+function FlowCarousel({ items, layout, itemWidth = 240, height, className, ...rest }: CarouselProps & { layout: CarouselLayout }) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const vertical = layout === 'full-screen';
+  const [edge, setEdge] = useState({ start: true, end: false });
+
+  const measure = useCallback(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const pos = Math.abs(vertical ? el.scrollTop : el.scrollLeft);
+    const room = vertical ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth;
+    setEdge({ start: pos <= 1, end: pos >= room - 1 });
+  }, [vertical]);
+  useLayoutEffect(measure, [measure, items.length]);
+
+  const go = (dir: number | 'home' | 'end') => {
+    const el = scroller.current;
+    if (!el) return;
+    const rtl = getComputedStyle(el).direction === 'rtl' ? -1 : 1;
+    const page = vertical ? el.clientHeight + 16 : (itemWidth + GAP) * rtl;
+    if (dir === 'home') el.scrollTo({ [vertical ? 'top' : 'left']: 0, behavior: 'smooth' });
+    else if (dir === 'end') el.scrollTo({ [vertical ? 'top' : 'left']: (vertical ? el.scrollHeight : el.scrollWidth) * rtl, behavior: 'smooth' });
+    else el.scrollBy({ [vertical ? 'top' : 'left']: dir * page, behavior: 'smooth' });
+  };
+  const onKey = (e: KeyboardEvent) => {
+    const d = keyDir(e, vertical);
+    if (d === null) return;
+    e.preventDefault();
+    go(d);
+  };
+
+  return (
+    <section aria-roledescription="carousel" aria-label={rest['aria-label']} className={cx('ydw-carousel', `ydw-carousel-${layout}`, className)}>
+      <div
+        ref={scroller}
+        className="ydw-carousel-scroller ydw-carousel-flow"
+        style={{ height: height ?? (vertical ? 480 : 220) }}
+        onScroll={measure}
+        onKeyDown={onKey}
+        tabIndex={0}
+        aria-label={`${rest['aria-label']}, arrow keys browse`}
+      >
+        {items.map((item, i) => (
+          <div
+            key={item.key}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${item.label}, ${i + 1} of ${items.length}`}
+            className="ydw-carousel-item"
+            style={vertical ? undefined : { width: item.width ?? itemWidth }}
+          >
+            {item.content}
+          </div>
+        ))}
       </div>
+      <Controls onGo={go} atStart={edge.start} atEnd={edge.end} vertical={vertical} />
     </section>
   );
 }
