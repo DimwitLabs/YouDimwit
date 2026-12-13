@@ -41,7 +41,7 @@ export const components: Entry[] = [
   { id: 'switch', icon: 'toggle_on', name: 'Switch', m3: '/components/switch/overview', status: 'built', wave: 1 },
   { id: 'dialogs', icon: 'chat_bubble', name: 'Dialogs', m3: '/components/dialogs/overview', status: 'built', wave: 1 },
   { id: 'menus', icon: 'menu_open', name: 'Menus', m3: '/components/menus/overview', status: 'built', wave: 1 },
-  { id: 'snackbar', icon: 'call_to_action', name: 'Snackbar', m3: '/components/snackbar/overview', status: 'missing', wave: 1 },
+  { id: 'snackbar', icon: 'call_to_action', name: 'Snackbar', m3: '/components/snackbar/overview', status: 'built', wave: 1 },
   { id: 'tooltips', icon: 'tooltip', name: 'Tooltips', m3: '/components/tooltips/overview', status: 'built', wave: 1 },
   { id: 'badges', icon: 'notifications', name: 'Badges', m3: '/components/badges/overview', status: 'built', wave: 1 },
   { id: 'divider', icon: 'horizontal_rule', name: 'Divider', m3: '/components/divider/overview', status: 'built', wave: 1 },

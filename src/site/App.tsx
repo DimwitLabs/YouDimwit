@@ -14,6 +14,7 @@ import { Coverage } from './pages/Coverage';
 import { Home } from './pages/Home';
 import { EntryIndex } from './pages/EntryIndex';
 import { ThemeSheet } from './ThemeSheet';
+import { SnackbarHost } from '../lib/components/snackbar/Snackbar';
 
 export interface SiteTheme {
   seed: string;
@@ -103,6 +104,7 @@ export function App() {
 
   return (
     <ThemeProvider global {...theme}>
+      <SnackbarHost>
       <div className="site" data-window={windowClass}>
         {windowClass !== 'compact' && (
           <NavigationRail
@@ -136,6 +138,7 @@ export function App() {
         </div>
         <ThemeSheet open={themeOpen} onClose={() => setThemeOpen(false)} theme={theme} onChange={setTheme} />
       </div>
+      </SnackbarHost>
     </ThemeProvider>
   );
 }

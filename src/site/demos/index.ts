@@ -12,7 +12,7 @@ import { BadgeDemo, DividerDemo } from './Small';
 import { ProgressDemo } from './Progress';
 import { ListsDemo } from './Lists';
 import { TextFieldsDemo } from './TextFields';
-import { DialogsDemo, MenusDemo, TooltipsDemo } from './Overlays';
+import { DialogsDemo, MenusDemo, SnackbarDemo, TooltipsDemo } from './Overlays';
 
 export const demos: Record<string, ComponentType> = {
   buttons: ButtonsDemo,
@@ -34,5 +34,6 @@ export const demos: Record<string, ComponentType> = {
   'text-fields': TextFieldsDemo,
   dialogs: DialogsDemo,
   menus: MenusDemo,
+  snackbar: SnackbarDemo,
   tooltips: TooltipsDemo,
 };

@@ -1,0 +1,77 @@
+/* Values from Compose Material 3 SnackbarTokens. */
+.ydw-snackbar-region {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 16px;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  padding-inline: 16px;
+  pointer-events: none;
+}
+.ydw-snackbar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  min-width: min(344px, 100%);
+  max-width: 672px;
+  padding: 4px 8px 4px 16px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  box-shadow: var(--md-sys-elevation-level3);
+  --ydw-icon-size: 24px;
+  transition:
+    opacity var(--ydw-fast-effects),
+    translate var(--ydw-fast-effects);
+  @starting-style {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+.ydw-snackbar[data-leaving] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ydw-snackbar {
+    transition:
+      opacity var(--ydw-default-effects),
+      translate var(--ydw-default-spatial);
+  }
+}
+.ydw-snackbar-text {
+  flex: 1;
+  padding-block: 10px;
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+.ydw-snackbar-action {
+  flex: none;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: var(--md-sys-color-inverse-primary);
+  cursor: pointer;
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+}
+.ydw-snackbar-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}

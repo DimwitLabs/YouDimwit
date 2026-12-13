@@ -4,6 +4,7 @@ import { Button } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { Icon } from '../../lib/components/icon/Icon';
 import { Menu, MenuGroup, MenuItem } from '../../lib/components/menu/Menu';
+import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
 import { Tooltip } from '../../lib/components/tooltip/Tooltip';
 
 export function DialogsDemo() {
@@ -73,6 +74,20 @@ export function MenusDemo() {
           <MenuItem label="Copy link" icon={<Icon name="link" />} />
           <MenuItem label="Email" icon={<Icon name="mail" />} />
         </Menu>
+      </div>
+    </>
+  );
+}
+
+export function SnackbarDemo() {
+  const show = useSnackbar();
+  return (
+    <>
+      <p className="lead">Brief messages at the bottom of the screen, one at a time. Ones with an action wait longer.</p>
+      <div className="stage stage-row">
+        <Button onClick={() => show('Photo saved')}>Simple</Button>
+        <Button variant="tonal" onClick={() => show('Conversation archived', { action: 'Undo', onAction: () => show('Conversation restored') })}>With action</Button>
+        <Button variant="outlined" onClick={() => show('Offline. Changes will sync when you reconnect.', { duration: 0 })}>Stays until dismissed</Button>
       </div>
     </>
   );
