@@ -55,8 +55,8 @@ export const components: Entry[] = [
   { id: 'tabs', icon: 'tab', name: 'Tabs', m3: '/components/tabs/overview', status: 'built', wave: 2 },
   { id: 'button-groups', icon: 'view_week', name: 'Button groups', m3: '/components/button-groups/overview', status: 'built', wave: 2 },
   { id: 'split-button', icon: 'splitscreen_right', name: 'Split button', m3: '/components/split-button/overview', status: 'built', wave: 2 },
-  { id: 'fab-menu', icon: 'menu', name: 'FAB menu', m3: '/components/fab-menu/overview', status: 'missing', wave: 2 },
-  { id: 'bottom-sheets', icon: 'bottom_sheets', name: 'Bottom sheets', m3: '/components/bottom-sheets/overview', status: 'missing', wave: 2 },
+  { id: 'fab-menu', icon: 'menu', name: 'FAB menu', m3: '/components/fab-menu/overview', status: 'built', wave: 2 },
+  { id: 'bottom-sheets', icon: 'bottom_sheets', name: 'Bottom sheets', m3: '/components/bottom-sheets/overview', status: 'built', wave: 2 },
   { id: 'side-sheets', icon: 'right_panel_open', name: 'Side sheets', m3: '/components/side-sheets/overview', status: 'built', wave: 2 },
   { id: 'search', icon: 'search', name: 'Search', m3: '/components/search/overview', status: 'missing', wave: 2 },
 

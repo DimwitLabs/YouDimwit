@@ -8,6 +8,9 @@ import { SplitButton } from '../../lib/components/split-button/SplitButton';
 import { MenuItem } from '../../lib/components/menu/Menu';
 import { Toolbar } from '../../lib/components/toolbar/Toolbar';
 import { Fab } from '../../lib/components/fab/Fab';
+import { FabMenu } from '../../lib/components/fab-menu/FabMenu';
+import { BottomSheet } from '../../lib/components/bottom-sheet/BottomSheet';
+import { List, ListItem } from '../../lib/components/list/List';
 import { Badge } from '../../lib/components/badge/Badge';
 import { Icon } from '../../lib/components/icon/Icon';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
@@ -164,6 +167,46 @@ export function ToolbarsDemo() {
           {['archive', 'delete', 'mark_email_unread', 'snooze', 'more_vert'].map((t) => <IconButton key={t} icon={<Icon name={t} />} aria-label={t.replace(/_/g, ' ')} />)}
         </Toolbar>
       </div>
+    </>
+  );
+}
+
+export function FabMenuDemo() {
+  const show = useSnackbar();
+  return (
+    <>
+      <p className="lead">A FAB that opens into related actions. It morphs into a round close button and the items spring up one after another.</p>
+      <div className="stage" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', minHeight: 360 }}>
+        <FabMenu
+          icon={<Icon name="add" />}
+          aria-label="Create"
+          items={[
+            { icon: <Icon name="description" />, label: 'Document', onClick: () => show('New document') },
+            { icon: <Icon name="table" />, label: 'Spreadsheet', onClick: () => show('New spreadsheet') },
+            { icon: <Icon name="slideshow" />, label: 'Presentation', onClick: () => show('New presentation') },
+            { icon: <Icon name="folder" />, label: 'Folder', onClick: () => show('New folder') },
+          ]}
+        />
+      </div>
+    </>
+  );
+}
+
+export function BottomSheetDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <p className="lead">A modal sheet from the bottom edge. Drag the handle down to dismiss; the release velocity carries into the spring, so a flick closes it.</p>
+      <div className="stage">
+        <Button onClick={() => setOpen(true)}>Open bottom sheet</Button>
+      </div>
+      <BottomSheet open={open} onClose={() => setOpen(false)} aria-label="Share">
+        <List aria-label="Share options">
+          {[['link', 'Copy link'], ['mail', 'Email'], ['print', 'Print'], ['qr_code', 'Show QR code']].map(([icon, label]) => (
+            <ListItem key={label} headline={label} leading={<Icon name={icon} />} onClick={() => setOpen(false)} />
+          ))}
+        </List>
+      </BottomSheet>
     </>
   );
 }
