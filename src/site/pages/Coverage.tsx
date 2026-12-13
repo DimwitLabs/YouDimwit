@@ -13,8 +13,7 @@ const label: Record<Status, string> = { built: 'Built', missing: 'Missing', repl
 export function Coverage() {
   const missing = allEntries.filter((e) => e.status === 'missing' || (e.status === 'built' && !hasPage(e.id)));
   return (
-    <div className="page">
-      <h1>Coverage</h1>
+    <>
       <p className="lead">
         {missing.length === 0 ? 'Nothing M3 publishes is missing.' : `${missing.length} missing.`}
       </p>
@@ -51,6 +50,6 @@ export function Coverage() {
           })}
         </tbody>
       </table>
-    </div>
+    </>
   );
 }

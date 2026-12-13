@@ -1,28 +1,30 @@
+import { Card } from '../../lib/components/card/Card';
+import { Icon } from '../../lib/components/icon/Icon';
 import { components, foundations } from '../registry';
 import { href } from '../router';
+import { EntryIndex } from './EntryIndex';
 
 export function Home() {
   const built = components.filter((c) => c.status === 'built');
   return (
-    <div className="page">
-      <h1>Material 3 Expressive, rebuilt from scratch in React</h1>
+    <>
       <p className="lead">
-        Every component, foundation and motion spec, live. Change the seed, scheme, contrast, motion and mode above; every page follows.
+        Material 3 Expressive for the web, rebuilt in React from the spec and the Compose Material 3 tokens. Every page here is built from its own components. Open the theme sheet to change the seed, scheme, contrast, motion or mode.
       </p>
-      <div className="stage-grid" style={{ marginTop: 32 }}>
-        <a className="home-tile ydw-state ydw-focus" href={href('coverage')}>
-          <strong>{built.length}</strong>
-          <span>components built</span>
-        </a>
-        <a className="home-tile ydw-state ydw-focus" href={href('color')}>
-          <strong>{foundations.length}</strong>
-          <span>foundations</span>
-        </a>
-        <a className="home-tile ydw-state ydw-focus" href={href('motion')}>
-          <strong>12</strong>
-          <span>springs, in two motion schemes</span>
-        </a>
+      <div className="home-paths">
+        <Card variant="filled" href={href('foundations')} className="home-path home-path-primary">
+          <Icon name="palette" size={40} />
+          <span className="home-path-title">Foundations</span>
+          <span>Colour, type, shape, elevation, motion and interaction states.</span>
+        </Card>
+        <Card variant="filled" href={href('components')} className="home-path home-path-tertiary">
+          <Icon name="widgets" size={40} />
+          <span className="home-path-title">Components</span>
+          <span>{built.length} components, each with every variant and state live.</span>
+        </Card>
       </div>
-    </div>
+      <h2>Foundations</h2>
+      <EntryIndex entries={foundations} />
+    </>
   );
 }
