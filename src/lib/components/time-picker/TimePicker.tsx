@@ -146,11 +146,14 @@ function Dial({ value, hour24, part, pm, onHours, onMinutes, onHourPicked }: {
   value: Time; hour24?: boolean; part: 'hours' | 'minutes'; pm: boolean; onHours: (h: number) => void; onMinutes: (m: number) => void; onHourPicked: () => void;
 }) {
   const dial = useRef<HTMLDivElement>(null);
+  const [dragAngle, setDragAngle] = useState<number | null>(null);
+  const shown = useRef(0);
   const pick = (e: RPointerEvent<HTMLDivElement>, release: boolean) => {
     const r = dial.current!.getBoundingClientRect();
     const x = e.clientX - r.left - r.width / 2;
     const y = e.clientY - r.top - r.height / 2;
     const turn = ((Math.atan2(x, -y) * 180) / Math.PI + 360) % 360;
+    setDragAngle(release ? null : turn);
     if (part === 'minutes') return onMinutes(Math.round(turn / 6) % 60);
     const h12 = Math.round(turn / 30) % 12;
     const inner = hour24 && Math.hypot(x, y) < ((R_OUTER + R_INNER) / 2) * (r.width / DIAL);
@@ -167,7 +170,10 @@ function Dial({ value, hour24, part, pm, onHours, onMinutes, onHourPicked }: {
   const angle = part === 'hours' ? (value.hours % 12) * 30 : value.minutes * 6;
   const radius = part === 'hours' && hour24 && value.hours >= 12 ? R_INNER : R_OUTER;
   const selected = (v: number) => (part === 'minutes' ? v === value.minutes : hour24 ? v === value.hours : v === (value.hours % 12 || 12));
-  const between = part === 'minutes' && value.minutes % 5 !== 0;
+  const between = part === 'minutes' && value.minutes % 5 !== 0 && dragAngle == null;
+  const target = dragAngle ?? angle;
+  const delta = ((target - shown.current) % 360 + 540) % 360 - 180;
+  shown.current += delta;
   const pos = (a: number, r: number) => ({ left: DIAL / 2 + r * Math.sin((a * Math.PI) / 180), top: DIAL / 2 - r * Math.cos((a * Math.PI) / 180) });
 
   return (
@@ -181,15 +187,17 @@ function Dial({ value, hour24, part, pm, onHours, onMinutes, onHourPicked }: {
       }}
       onPointerMove={(e) => e.buttons && pick(e, false)}
       onPointerUp={(e) => pick(e, true)}
+      onPointerCancel={() => setDragAngle(null)}
     >
-      <span className="ydw-time-hand" style={{ rotate: `${angle}deg`, height: radius }} />
-      <span className="ydw-time-knob" style={pos(angle, radius)}>{between && <i />}</span>
+      <span className="ydw-time-arm" data-dragging={dragAngle != null || undefined} style={{ rotate: `${shown.current}deg`, height: radius }}>
+        <span className="ydw-time-knob">{between && <i />}</span>
+      </span>
       <span className="ydw-time-center" />
       <span key={part} className="ydw-time-face">
       {ticks.map((t) => (
         <span
           key={`${t.r}-${t.v}`}
-          className={cx('ydw-time-tick', t.r === R_INNER && 'ydw-time-tick-inner', selected(t.v) && 'ydw-time-tick-on')}
+          className={cx('ydw-time-tick', t.r === R_INNER && 'ydw-time-tick-inner', dragAngle == null && selected(t.v) && 'ydw-time-tick-on')}
           style={pos(t.a, t.r)}
         >
           {part === 'minutes' || hour24 ? pad(t.v) : t.v}
