@@ -84,7 +84,8 @@
 .ydw-state:has(:focus-visible)::before {
   opacity: var(--md-sys-state-focus-state-layer-opacity);
 }
-.ydw-state:active::before {
+.ydw-state:active::before,
+.ydw-state[aria-expanded='true']::before {
   opacity: var(--md-sys-state-pressed-state-layer-opacity);
 }
 .ydw-state[data-dragging]::before {
