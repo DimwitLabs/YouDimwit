@@ -1,36 +1,93 @@
-/* Values from Compose Material 3 SplitButton{Small,Medium,...}Tokens. */
+/* Values from Compose Material 3 SplitButton{XSmall,Small,Medium,Large,XLarge}Tokens. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.composites {
 .ydw-split {
+  --lead-start: 16px;
+  --lead-end: 12px;
+  --trail-pad: 13px;
+  --chevron: 22px;
+  --inner: var(--md-sys-shape-corner-extra-small);
+  --inner-active: var(--md-sys-shape-corner-medium);
+  --chevron-offset: -1px;
   display: inline-flex;
   gap: 2px;
 }
+.ydw-split-xs {
+  --lead-start: 12px;
+  --lead-end: 10px;
+  --inner-active: var(--md-sys-shape-corner-small);
+}
+.ydw-split-m {
+  --lead-start: 24px;
+  --lead-end: 24px;
+  --trail-pad: 15px;
+  --chevron: 26px;
+  --chevron-offset: -2px;
+}
+.ydw-split-l {
+  --lead-start: 48px;
+  --lead-end: 48px;
+  --trail-pad: 29px;
+  --chevron: 38px;
+  --inner: var(--md-sys-shape-corner-small);
+  --inner-active: var(--md-sys-shape-corner-large-increased);
+  --chevron-offset: -3px;
+}
+.ydw-split-xl {
+  --lead-start: 64px;
+  --lead-end: 64px;
+  --trail-pad: 43px;
+  --chevron: 50px;
+  --inner: var(--md-sys-shape-corner-medium);
+  --inner-active: var(--md-sys-shape-corner-large-increased);
+  --chevron-offset: -6px;
+}
+.ydw-split:dir(rtl) {
+  --chevron-offset-dir: -1;
+}
+
 .ydw-split > .ydw-button {
-  border-radius: var(--md-sys-shape-corner-extra-small);
-}
-.ydw-split > .ydw-split-leading {
-  border-start-start-radius: calc(var(--h) / 2);
-  border-end-start-radius: calc(var(--h) / 2);
-}
-.ydw-split > .ydw-split-trailing {
-  border-start-end-radius: calc(var(--h) / 2);
-  border-end-end-radius: calc(var(--h) / 2);
-  padding-inline: 13px;
+  --corner: var(--inner);
+  --outer: calc(var(--h) / 2);
   min-width: 0;
 }
-.ydw-split-m > .ydw-split-trailing {
-  padding-inline: 15px;
+.ydw-split > .ydw-button:focus-visible,
+.ydw-split > .ydw-button:active:not(:disabled) {
+  --corner: var(--inner-active);
+}
+.ydw-split > .ydw-split-leading {
+  padding-inline: var(--lead-start) var(--lead-end);
+  border-radius: 0;
+  border-start-start-radius: var(--outer);
+  border-end-start-radius: var(--outer);
+  border-start-end-radius: var(--corner);
+  border-end-end-radius: var(--corner);
+}
+.ydw-split > .ydw-split-trailing {
+  padding-inline: var(--trail-pad);
+  border-radius: 0;
+  border-start-start-radius: var(--corner);
+  border-end-start-radius: var(--corner);
+  border-start-end-radius: var(--outer);
+  border-end-end-radius: var(--outer);
+  --ydw-icon-size: var(--chevron);
 }
 .ydw-split > .ydw-split-trailing[aria-expanded='true'] {
-  border-radius: calc(var(--h) / 2);
-}
-.ydw-split > .ydw-button:active:not(:disabled) {
-  border-radius: var(--md-sys-shape-corner-small);
+  --corner: var(--outer);
 }
 .ydw-split-chevron {
-  transition: rotate var(--ydw-fast-spatial);
+  translate: calc(var(--chevron-offset) * var(--chevron-offset-dir, 1)) 0;
 }
 .ydw-split-trailing[aria-expanded='true'] .ydw-split-chevron {
   rotate: 180deg;
+  translate: 0 0;
 }
+}
+
+@supports (anchor-name: --a) {
+  @layer ydw.composites {
+    .ydw-split-menu.ydw-anchored {
+      position-area: block-end span-inline-start;
+    }
+  }
 }

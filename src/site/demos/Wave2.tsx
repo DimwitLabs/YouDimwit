@@ -221,28 +221,40 @@ export function ButtonGroupsDemo() {
 
 export function SplitButtonDemo() {
   const show = useSnackbar();
+  const menu = (
+    <>
+      <MenuItem label="Schedule send" icon={<Icon name="schedule_send" />} onSelect={() => show('Scheduled for tomorrow, 09:00')} />
+      <MenuItem label="Save draft" icon={<Icon name="drafts" />} onSelect={() => show('Draft saved')} />
+    </>
+  );
   return (
     <>
-      <p className="lead">A primary action beside a menu of related ones. While the menu is open the trailing half turns round and its chevron flips.</p>
+      <p className="lead">A primary action with a menu of related ones beside it. Opening the menu rounds off the trailing button and turns its chevron inwards.</p>
+      <h2>Colours</h2>
       <div className="stage stage-row">
-        {(['filled', 'tonal', 'elevated', 'outlined'] as const).map((v) => (
-          <SplitButton
-            key={v}
-            variant={v}
-            label="Send"
-            icon={<Icon name="send" />}
-            onClick={() => show('Sent')}
-            menu={
-              <>
-                <MenuItem label="Schedule send" icon={<Icon name="schedule_send" />} onSelect={() => show('Scheduled for tomorrow, 09:00')} />
-                <MenuItem label="Save draft" icon={<Icon name="drafts" />} onSelect={() => show('Draft saved')} />
-              </>
-            }
-          />
+        {(['elevated', 'filled', 'tonal', 'outlined'] as const).map((v) => (
+          <SplitButton key={v} variant={v} label="Send" icon={<Icon name="send" />} onClick={() => show('Sent')} menu={menu} />
         ))}
       </div>
+      <h2>Sizes</h2>
+      <div className="stage stage-col" style={{ alignItems: 'flex-start', overflowX: 'auto' }}>
+        {sizes.map((size) => (
+          <div key={size}>
+            <span className="stage-label">{sizeNames[size]}</span>
+            <SplitButton size={size} variant="tonal" label="Export" icon={<Icon name="download" />} onClick={() => show('Exported')} menu={<><MenuItem label="As PDF" /><MenuItem label="As image" /></>} />
+          </div>
+        ))}
+      </div>
+      <h2>Leading button content</h2>
       <div className="stage stage-row">
-        <SplitButton size="m" label="Export" icon={<Icon name="download" />} menu={<><MenuItem label="As PDF" /><MenuItem label="As image" /></>} />
+        <SplitButton label="Reply" icon={<Icon name="reply" />} onClick={() => show('Replying')} menu={<><MenuItem label="Reply all" /><MenuItem label="Forward" /></>} />
+        <SplitButton label="Reply" onClick={() => show('Replying')} menu={<><MenuItem label="Reply all" /><MenuItem label="Forward" /></>} />
+        <SplitButton label="Reply" iconOnly icon={<Icon name="reply" />} onClick={() => show('Replying')} menu={<><MenuItem label="Reply all" /><MenuItem label="Forward" /></>} />
+      </div>
+      <h2>Disabled</h2>
+      <div className="stage stage-row">
+        <SplitButton disabled label="Send" icon={<Icon name="send" />} menu={menu} />
+        <SplitButton disabled variant="outlined" label="Send" icon={<Icon name="send" />} menu={menu} />
       </div>
     </>
   );
