@@ -9,7 +9,7 @@ export function CheckboxDemo() {
   const some = items.some(Boolean);
   return (
     <>
-      <p className="lead">Native checkboxes, so forms, labels and keyboard work as the browser does them.</p>
+      <p className="lead">Native checkboxes, so forms, labels and keyboard work as the browser does them. A parent checkbox turns indeterminate when only some of its children are checked.</p>
       <div className="stage stage-col">
         <Checkbox label="All toppings" checked={all} indeterminate={some && !all} onChange={() => setItems(items.map(() => !all))} />
         <div style={{ paddingInlineStart: 32, display: 'flex', flexDirection: 'column' }}>
@@ -25,8 +25,10 @@ export function CheckboxDemo() {
         <Checkbox aria-label="Indeterminate" indeterminate />
         <Checkbox aria-label="Error" error />
         <Checkbox aria-label="Checked error" error defaultChecked />
+        <Checkbox aria-label="Indeterminate error" error indeterminate />
         <Checkbox aria-label="Disabled" disabled />
         <Checkbox aria-label="Disabled checked" disabled defaultChecked />
+        <Checkbox aria-label="Disabled indeterminate" disabled indeterminate />
       </div>
     </>
   );
@@ -46,6 +48,13 @@ export function RadioDemo() {
           <Radio name="size" label="Extra large (sold out)" disabled />
         </div>
       </fieldset>
+      <h2>States</h2>
+      <div className="stage stage-row">
+        <Radio name="states-a" aria-label="Unselected" />
+        <Radio name="states-b" aria-label="Selected" defaultChecked />
+        <Radio name="states-c" aria-label="Disabled" disabled />
+        <Radio name="states-d" aria-label="Disabled selected" disabled defaultChecked />
+      </div>
     </>
   );
 }

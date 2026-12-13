@@ -28,6 +28,12 @@
   .ydw-checkbox:hover::before {
     opacity: var(--md-sys-state-hover-state-layer-opacity);
   }
+  .ydw-checkbox:not(:has(:checked, :indeterminate, :disabled), .ydw-checkbox-error):hover {
+    color: var(--md-sys-color-on-surface);
+  }
+}
+.ydw-checkbox:not(:has(:checked, :indeterminate, :disabled), .ydw-checkbox-error):is(:has(:focus-visible), :active) {
+  color: var(--md-sys-color-on-surface);
 }
 .ydw-checkbox:has(:focus-visible)::before {
   opacity: var(--md-sys-state-focus-state-layer-opacity);
@@ -41,7 +47,7 @@
 .ydw-checkbox-input {
   appearance: none;
   position: absolute;
-  inset: 0;
+  inset: -4px; /* 48px target around the 40px state layer */
   margin: 0;
   border-radius: 50%;
   cursor: pointer;
