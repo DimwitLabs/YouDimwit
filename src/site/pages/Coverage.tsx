@@ -1,5 +1,5 @@
 import { Icon } from '../../lib/components/icon/Icon';
-import { allEntries, m3Url, type Status } from '../registry';
+import { allEntries, components, m3CheckedOn, m3Url, type Status } from '../registry';
 import { href } from '../router';
 import { demos } from '../demos';
 import { foundationPages } from './foundations';
@@ -12,10 +12,14 @@ const label: Record<Status, string> = { built: 'Built', missing: 'Missing', repl
 
 export function Coverage() {
   const missing = allEntries.filter((e) => e.status === 'missing' || (e.status === 'built' && !hasPage(e.id)));
+  const built = components.filter((c) => c.status === 'built' && hasPage(c.id)).length;
+  const replaced = components.filter((c) => c.replacedBy && c.status === 'built').length;
   return (
     <>
       <p className="lead">
-        {missing.length === 0 ? 'Nothing M3 publishes is missing.' : `${missing.length} missing.`}
+        Last checked against m3.material.io on {new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(new Date(`${m3CheckedOn}T12:00:00`))}.{' '}
+        {built} of {components.length} components built, {replaced} of them replaced in Expressive
+        {missing.length > 0 && `; ${missing.length} missing`}.
       </p>
       <table className="props">
         <thead>

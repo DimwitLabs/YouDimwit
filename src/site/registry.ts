@@ -16,6 +16,9 @@ export interface Entry {
 }
 
 const M3 = 'https://m3.material.io';
+
+/** When this list was last audited against every page on m3.material.io. Update it after each audit. */
+export const m3CheckedOn = '2026-12-12';
 export const m3Url = (e: Entry) => M3 + e.m3;
 
 export const foundations: Entry[] = [
