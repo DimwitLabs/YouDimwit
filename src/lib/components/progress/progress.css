@@ -3,57 +3,54 @@
 @layer ydw.components {
 .ydw-linear {
   --p: 0;
+  --dot: 0px;
+  --gap: 4px;
+  --thickness: 4px;
   position: relative;
   width: 100%;
   min-width: 40px;
   overflow: hidden;
   color: var(--md-sys-color-primary);
 }
+.ydw-linear:dir(rtl) {
+  scale: -1 1;
+}
 .ydw-linear-active {
   position: absolute;
   inset: 0;
-  clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0 round 9999px);
+  clip-path: inset(0 calc(100% - max(var(--p) * 100%, var(--dot))) 0 0 round 9999px);
   transition: clip-path var(--ydw-default-spatial);
 }
 .ydw-linear-bar {
   position: absolute;
-  inset: 0;
+  inset-inline: 0;
+  inset-block: 0;
+  margin-block: auto;
   display: block;
+  height: var(--thickness);
   border-radius: 9999px;
   background: currentColor;
-}
-.ydw-linear-thick .ydw-linear-bar,
-.ydw-linear-thick .ydw-linear-track {
-  height: 8px;
 }
 .ydw-linear-track {
   position: absolute;
   inset-block: 0;
   inset-inline-end: 0;
-  left: calc(var(--p) * 100% + 4px);
+  left: calc(max(var(--p) * 100%, var(--dot)) + var(--gap));
   margin-block: auto;
-  height: 4px;
+  height: var(--thickness);
   border-radius: 9999px;
   background: var(--md-sys-color-secondary-container);
   transition: left var(--ydw-default-spatial);
 }
-.ydw-linear-thick .ydw-linear-track {
-  height: 8px;
-}
 .ydw-linear-stop {
   position: absolute;
-  inset-inline-end: 0;
+  right: calc((var(--thickness) - 4px) / 2);
   top: 50%;
   width: 4px;
   height: 4px;
   translate: 0 -50%;
   border-radius: 50%;
   background: var(--md-sys-color-primary);
-}
-.ydw-linear-bar {
-  height: 4px;
-  inset-block: 0;
-  margin-block: auto;
 }
 .ydw-linear-wave {
   display: block;
@@ -63,11 +60,8 @@
 .ydw-linear-wave path {
   fill: none;
   stroke: currentColor;
-  stroke-width: 4;
+  stroke-width: var(--thickness);
   stroke-linecap: round;
-}
-.ydw-linear-thick .ydw-linear-wave path {
-  stroke-width: 8;
 }
 @media (prefers-reduced-motion: no-preference) {
   .ydw-linear-wavy .ydw-linear-wave {
@@ -76,24 +70,31 @@
 }
 @keyframes ydw-wave {
   to {
-    translate: -40px 0;
+    translate: calc(-1 * var(--wavelength)) 0;
   }
 }
 
 .ydw-linear-indeterminate .ydw-linear-track {
   left: 0;
 }
+.ydw-linear-active-2 {
+  position: absolute;
+  inset: 0;
+}
 .ydw-linear-indeterminate .ydw-linear-active {
   clip-path: none;
+  overflow: hidden;
+  border-radius: 9999px;
   inset-inline: auto;
   width: 100%;
   animation: ydw-linear-1 1.75s cubic-bezier(0.2, 0, 0, 1) infinite;
   z-index: 1;
 }
-.ydw-linear-indeterminate .ydw-linear-active-2 {
+.ydw-linear-active-2 .ydw-linear-active {
   animation-name: ydw-linear-2;
 }
-.ydw-linear-indeterminate .ydw-linear-active .ydw-linear-bar {
+/* Paints the gap between the moving segments and the track in the surface colour. */
+.ydw-linear-indeterminate .ydw-linear-bar {
   box-shadow: 0 0 0 4px var(--md-sys-color-surface);
 }
 @keyframes ydw-linear-1 {
@@ -110,6 +111,9 @@
   flex: none;
   color: var(--md-sys-color-primary);
 }
+.ydw-circular-trackless {
+  color: inherit;
+}
 .ydw-circular svg {
   display: block;
   width: 100%;
@@ -120,7 +124,6 @@
 .ydw-circular circle,
 .ydw-circular path {
   fill: none;
-  stroke-width: 4;
   stroke-linecap: round;
   transition: stroke-dasharray var(--ydw-default-spatial), stroke-dashoffset var(--ydw-default-spatial);
 }
@@ -142,9 +145,10 @@
   from { rotate: -90deg; }
   to { rotate: 270deg; }
 }
+/* In pathLength units of 100. */
 @keyframes ydw-arc {
-  0% { stroke-dasharray: 2 200; stroke-dashoffset: 0; }
-  50% { stroke-dasharray: 80 200; stroke-dashoffset: -20; }
-  100% { stroke-dasharray: 2 200; stroke-dashoffset: -112; }
+  0% { stroke-dasharray: 1 100; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 70 100; stroke-dashoffset: -18; }
+  100% { stroke-dasharray: 1 100; stroke-dashoffset: -99; }
 }
 }

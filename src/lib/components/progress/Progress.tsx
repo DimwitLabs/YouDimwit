@@ -2,10 +2,12 @@ import { cx } from '../../internal/interaction';
 import './progress.css';
 
 interface ProgressProps {
-  /** 0 to 1. Omit for an indeterminate indicator. */
+  /** 0 to 1. Omit for an indeterminate indicator; switch to a value once progress is known. */
   value?: number;
-  /** Expressive wavy active indicator. */
+  /** Expressive wavy active indicator. Avoid it at very small sizes, where the wave does not read. */
   wavy?: boolean;
+  /** Active indicator and track thickness in px; 4 by default. */
+  thickness?: number;
   'aria-label': string;
   className?: string;
 }
@@ -22,75 +24,104 @@ function aria(value: number | undefined, label: string) {
   } as const;
 }
 
-const LINEAR_WAVELENGTH = 40;
 const LINEAR_AMPLITUDE = 3;
+const LINEAR_WAVELENGTH = 40;
+const LINEAR_INDETERMINATE_WAVELENGTH = 20;
+const CIRCULAR_AMPLITUDE = 1.6;
+const CIRCULAR_WAVELENGTH = 15;
+const TRACK_GAP = 4;
 
 /** Draws one period-aligned sine path across `width`; CSS clips it to the progress. */
 function wavePath(width: number, mid: number, wavelength: number, amplitude: number): string {
   let d = `M0 ${mid}`;
   for (let x = 0; x <= width + wavelength; x += wavelength / 2) {
-    const cx1 = x + wavelength / 4;
     const dir = (x / (wavelength / 2)) % 2 === 0 ? -1 : 1;
-    d += ` Q${cx1} ${mid + dir * amplitude * 2} ${x + wavelength / 2} ${mid}`;
+    d += ` Q${x + wavelength / 4} ${mid + dir * amplitude * 2} ${x + wavelength / 2} ${mid}`;
   }
   return d;
 }
 
 export interface LinearProgressProps extends ProgressProps {
-  /** Expressive thick track: 8px instead of 4px. */
+  /** Shorthand for an 8px thickness. */
   thick?: boolean;
+  /**
+   * The 4dp dot marking the end of a determinate track. Only turn it off when the track
+   * has at least 3:1 contrast with the surface behind it.
+   */
+  stop?: boolean;
 }
 
-export function LinearProgress({ value, wavy, thick, className, ...rest }: LinearProgressProps) {
+export function LinearProgress({ value, wavy, thick, thickness = thick ? 8 : 4, stop = true, className, ...rest }: LinearProgressProps) {
   const indeterminate = value == null;
-  const height = wavy ? 4 + LINEAR_AMPLITUDE * 2 + (thick ? 4 : 0) : thick ? 8 : 4;
+  const height = wavy ? thickness + LINEAR_AMPLITUDE * 2 : thickness;
+  const wavelength = indeterminate ? LINEAR_INDETERMINATE_WAVELENGTH : LINEAR_WAVELENGTH;
+  const active = (
+    <div className="ydw-linear-active">
+      {wavy ? (
+        <svg className="ydw-linear-wave" height={height} aria-hidden="true" style={{ ['--wavelength' as string]: `${wavelength}px` }}>
+          <path d={wavePath(2400, height / 2, wavelength, LINEAR_AMPLITUDE)} />
+        </svg>
+      ) : (
+        <span className="ydw-linear-bar" />
+      )}
+    </div>
+  );
   return (
     <div
       {...aria(value, rest['aria-label'])}
-      className={cx('ydw-linear', wavy && 'ydw-linear-wavy', thick && 'ydw-linear-thick', indeterminate && 'ydw-linear-indeterminate', className)}
-      style={{ ['--p' as string]: indeterminate ? undefined : clamp(value), height }}
+      className={cx('ydw-linear', wavy && 'ydw-linear-wavy', indeterminate && 'ydw-linear-indeterminate', className)}
+      style={{
+        ['--p' as string]: indeterminate ? undefined : clamp(value),
+        // At low progress the active indicator shows as a dot rather than nothing.
+        ['--dot' as string]: !indeterminate && value > 0 ? `${thickness}px` : '0px',
+        ['--thickness' as string]: `${thickness}px`,
+        ['--gap' as string]: !indeterminate && value > 0 ? `${TRACK_GAP}px` : '0px',
+        height,
+      }}
     >
-      <div className="ydw-linear-active">
-        {wavy ? (
-          <svg className="ydw-linear-wave" height={height} aria-hidden="true">
-            <path d={wavePath(2400, height / 2, LINEAR_WAVELENGTH, LINEAR_AMPLITUDE)} />
-          </svg>
-        ) : (
-          <span className="ydw-linear-bar" />
-        )}
-      </div>
-      {indeterminate && <div className="ydw-linear-active ydw-linear-active-2"><span className="ydw-linear-bar" /></div>}
+      {active}
+      {indeterminate && <div className="ydw-linear-active-2">{active}</div>}
       <div className="ydw-linear-track" />
-      {!indeterminate && <span className="ydw-linear-stop" />}
+      {!indeterminate && stop && <span className="ydw-linear-stop" />}
     </div>
   );
 }
 
 export interface CircularProgressProps extends ProgressProps {
-  /** 40 (default) or 48. */
-  size?: 40 | 48;
+  /** Diameter in px: 40 by default, 48 for the large token size; M3 allows 24 to 240. */
+  size?: number;
+  /** Hides the track and takes the surrounding text colour, for indicators inside buttons. */
+  track?: boolean;
 }
 
-export function CircularProgress({ value, wavy, size = 40, className, ...rest }: CircularProgressProps) {
+export function CircularProgress({ value, wavy, size = 40, thickness = 4, track = true, className, ...rest }: CircularProgressProps) {
   const indeterminate = value == null;
-  const stroke = 4;
-  const r = (size - stroke) / 2 - (wavy ? 1.6 : 0);
+  // The wave keeps the token proportions at 40 and 48 and scales up with larger indicators.
+  const scale = Math.max(1, size / 48);
+  const amplitude = wavy ? CIRCULAR_AMPLITUDE * scale : 0;
+  const r = (size - thickness) / 2 - amplitude;
   const c = 2 * Math.PI * r;
+  const unit = 100 / c;
   const p = indeterminate ? 0.25 : clamp(value);
-  const gap = stroke + 4;
-  const active = Math.max(0, p * c - (p > 0 && p < 1 ? gap : 0));
-  const track = Math.max(0, c - p * c - (p > 0 ? gap : 0));
-  const waveD = wavy ? circleWave(size / 2, r, 1.6, 12) : undefined;
+  const gap = (thickness + TRACK_GAP) * unit;
+  const active = p === 0 ? 0 : Math.max(0.01, p * 100 - (p < 1 ? gap : 0));
+  const trackLength = Math.max(0, 100 - p * 100 - (p > 0 ? gap : 0));
+  const waves = Math.max(3, Math.round(c / (CIRCULAR_WAVELENGTH * scale)));
+  const shape = { pathLength: 100, strokeWidth: thickness };
   return (
-    <div {...aria(value, rest['aria-label'])} className={cx('ydw-circular', indeterminate && 'ydw-circular-indeterminate', className)} style={{ width: size, height: size }}>
+    <div
+      {...aria(value, rest['aria-label'])}
+      className={cx('ydw-circular', indeterminate && 'ydw-circular-indeterminate', !track && 'ydw-circular-trackless', className)}
+      style={{ width: size, height: size }}
+    >
       <svg viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
-        {!indeterminate && track > 0 && (
-          <circle className="ydw-circular-track" cx={size / 2} cy={size / 2} r={r} pathLength={c} strokeDasharray={`${track} ${c}`} strokeDashoffset={-(p * c + gap / 2)} />
+        {track && !indeterminate && trackLength > 0 && (
+          <circle className="ydw-circular-track" cx={size / 2} cy={size / 2} r={r} {...shape} strokeDasharray={`${trackLength} 100`} strokeDashoffset={-(p * 100 + gap / 2)} />
         )}
         {wavy ? (
-          <path className="ydw-circular-active" d={waveD} pathLength={c} strokeDasharray={`${active} ${c}`} strokeDashoffset={indeterminate ? 0 : -gap / 2} />
+          <path className="ydw-circular-active" d={circleWave(size / 2, r, amplitude, waves)} {...shape} strokeDasharray={`${active} 100`} strokeDashoffset={indeterminate ? 0 : -gap / 2} />
         ) : (
-          <circle className="ydw-circular-active" cx={size / 2} cy={size / 2} r={r} pathLength={c} strokeDasharray={`${active} ${c}`} strokeDashoffset={indeterminate ? 0 : -gap / 2} />
+          <circle className="ydw-circular-active" cx={size / 2} cy={size / 2} r={r} {...shape} strokeDasharray={`${active} 100`} strokeDashoffset={indeterminate ? 0 : -gap / 2} />
         )}
       </svg>
     </div>
