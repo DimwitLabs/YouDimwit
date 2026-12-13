@@ -37,14 +37,14 @@ export function ChipsDemo() {
           <Chip variant="filter" disabled>Halal</Chip>
           <Chip variant="filter" selected disabled>Open now</Chip>
         </ChipSet>
-        <span className="stage-label" style={{ marginTop: 20 }}>Elevated, for chips over images or busy backgrounds</span>
+        <span className="stage-label" style={{ marginTop: 24 }}>Elevated, for chips over images or busy backgrounds</span>
         <ChipSet label="Diet, elevated">
           {['Dairy free', 'Nut free'].map((f) => (
             <Chip key={f} variant="filter" elevated selected={filters.has(f)} onClick={() => toggle(f)}>{f}</Chip>
           ))}
           <Chip variant="filter" elevated disabled>Kosher</Chip>
         </ChipSet>
-        <span className="stage-label" style={{ marginTop: 20 }}>Two targets: the label toggles, the arrow opens more options</span>
+        <span className="stage-label" style={{ marginTop: 24 }}>Two targets: the label toggles, the arrow opens more options</span>
         <ChipSet label="Distance">
           <Menu
             aria-label="Distance"
@@ -76,7 +76,7 @@ export function ChipsDemo() {
           <Chip variant="input" onRemove={() => {}} disabled>Archived</Chip>
           {tags.length < 3 && <Chip variant="input" icon={<Icon name="undo" />} onClick={() => setTags(['Hiking', 'Coast', 'Weekend'])}>Restore</Chip>}
         </ChipSet>
-        <span className="stage-label" style={{ marginTop: 20 }}>Avatar: people chips are fully round. Tap one to select it</span>
+        <span className="stage-label" style={{ marginTop: 24 }}>Avatar: people chips are fully round. Tap one to select it</span>
         <ChipSet label="Recipients">
           {people.map((p) => (
             <Chip
@@ -102,13 +102,13 @@ export function ChipsDemo() {
           <Chip icon={<Icon name="directions" />} elevated>Directions</Chip>
           <Chip icon={<Icon name="share" />} disabled>Share</Chip>
         </ChipSet>
-        <span className="stage-label" style={{ marginTop: 20 }}>Suggestion, outlined and elevated</span>
+        <span className="stage-label" style={{ marginTop: 24 }}>Suggestion, outlined and elevated</span>
         <ChipSet label="Replies">
           <Chip variant="suggestion">Sounds good</Chip>
           <Chip variant="suggestion" elevated>On my way</Chip>
           <Chip variant="suggestion" disabled>Running late</Chip>
         </ChipSet>
-        <span className="stage-label" style={{ marginTop: 20 }}>The Expressive replacement: square extra-small buttons</span>
+        <span className="stage-label" style={{ marginTop: 24 }}>The Expressive replacement: square extra-small buttons</span>
         <div className="stage-row" style={{ gap: 8 }}>
           <Button size="xs" shape="square" variant="outlined" icon={<Icon name="event" />}>Add to calendar</Button>
           <Button size="xs" shape="square" variant="elevated" icon={<Icon name="directions" />}>Directions</Button>

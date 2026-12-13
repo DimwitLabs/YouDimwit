@@ -5,7 +5,7 @@ import { Icon } from '../../lib/components/icon/Icon';
 const variants: ButtonVariant[] = ['elevated', 'filled', 'tonal', 'outlined', 'text'];
 const toggles = variants.filter((v) => v !== 'text');
 const sizes: ButtonSize[] = ['xs', 's', 'm', 'l', 'xl'];
-const sizeNames: Record<ButtonSize, string> = { xs: 'Extra small', s: 'Small', m: 'Medium', l: 'Large', xl: 'Extra large' };
+const sizeNames: Record<ButtonSize, string> = { xs: 'Extra small · 32', s: 'Small · 40', m: 'Medium · 56', l: 'Large · 96', xl: 'Extra large · 136' };
 const title = (v: string) => v[0].toUpperCase() + v.slice(1);
 
 export function ButtonsDemo() {
@@ -43,7 +43,7 @@ export function ButtonsDemo() {
             </Button>
           ))}
         </div>
-        <span className="stage-label" style={{ marginTop: 16 }}>Disabled, unselected and selected</span>
+        <span className="stage-label" style={{ marginTop: 24 }}>Disabled, unselected and selected</span>
         <div className="stage-row">
           {toggles.map((v) => <Button key={v} variant={v} icon={<Icon name="bookmark" />} selected={false} disabled>Save</Button>)}
           {toggles.map((v) => <Button key={v + 's'} variant={v} icon={<Icon name="bookmark" />} selected disabled>Saved</Button>)}
@@ -64,12 +64,15 @@ export function ButtonsDemo() {
       <p>Round and square share one pressed shape. A square toggle goes round when selected, the reverse of a round one.</p>
 
       <h2>Sizes</h2>
-      <div className="stage stage-col" style={{ alignItems: 'flex-start' }}>
+      <div className="stage stage-col" style={{ gap: 24 }}>
         {sizes.map((s) => (
-          <div key={s} className="stage-row">
-            <Button size={s} icon={<Icon name="send" />}>{sizeNames[s]}</Button>
-            <Button size={s} variant="tonal" shape="square">Square</Button>
-            <Button size={s} variant="outlined" icon={<Icon name="favorite" />} selected={!!on[s]} onClick={() => flip(s)}>Like</Button>
+          <div key={s}>
+            <span className="stage-label">{sizeNames[s]}</span>
+            <div className="stage-row">
+              <Button size={s} icon={<Icon name="send" />}>Send</Button>
+              <Button size={s} variant="tonal" shape="square">Square</Button>
+              <Button size={s} variant="outlined" icon={<Icon name="favorite" />} selected={!!on[s]} onClick={() => flip(s)}>Like</Button>
+            </div>
           </div>
         ))}
       </div>
