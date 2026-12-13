@@ -84,6 +84,13 @@ textarea.ydw-field-input {
   opacity: 0;
   transition: opacity var(--ydw-fast-effects);
 }
+/* Compose's 2dp prefix and suffix padding. */
+.ydw-field-affix:first-child {
+  padding-inline-end: 2px;
+}
+.ydw-field-input + .ydw-field-affix {
+  padding-inline-start: 2px;
+}
 .ydw-field:focus-within .ydw-field-affix,
 .ydw-field:has(.ydw-field-input:not(:placeholder-shown)) .ydw-field-affix {
   opacity: 1;
@@ -172,7 +179,7 @@ textarea.ydw-field-input {
 }
 .ydw-field-has-leading.ydw-field-outlined:focus-within .ydw-field-label,
 .ydw-field-has-leading.ydw-field-outlined:has(.ydw-field-input:not(:placeholder-shown)) .ydw-field-label {
-  translate: -40px -24px;
+  translate: -36px -24px; /* 52px text start back to the notch's 16px */
 }
 .ydw-field-outline {
   position: absolute;
