@@ -1,0 +1,87 @@
+.sel-grid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+}
+.sel-panel {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 16px 16px 12px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-large-increased);
+  background: var(--md-sys-color-surface);
+}
+.sel-panel-title {
+  padding: 0;
+  margin: 0 0 4px;
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+}
+.sel-muted {
+  display: block;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+.sel-panel > .sel-muted {
+  margin-bottom: 8px;
+}
+/* Pulls the 40px state layer into the panel padding so the 18px box and 20px ring line up with the title. */
+.sel-panel .ydw-checkbox-label {
+  margin-inline-start: -11px;
+}
+.sel-panel .ydw-radio-label {
+  margin-inline-start: -10px;
+  padding-block: 4px;
+}
+.sel-nested {
+  display: flex;
+  flex-direction: column;
+  padding-inline-start: 32px;
+}
+.sel-error {
+  display: block;
+  padding-inline-start: 33px;
+  color: var(--md-sys-color-error);
+  font-family: var(--md-sys-typescale-body-small-font);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+}
+.sel-panel .ydw-switch-label {
+  display: flex;
+  min-height: 56px;
+  padding-block: 8px;
+}
+.sel-panel .ydw-switch-label + .ydw-switch-label {
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.sel-matrix {
+  display: grid;
+  grid-template-columns: max-content repeat(var(--cols), minmax(72px, 120px));
+  align-items: center;
+  justify-items: center;
+  gap: 8px 16px;
+  overflow-x: auto;
+  white-space: nowrap;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+}
+.sel-matrix-row {
+  justify-self: start;
+}
+:is(.ydw-switch-label, .ydw-radio-label, .ydw-checkbox-label):has(:disabled) .sel-muted {
+  color: inherit;
+}
