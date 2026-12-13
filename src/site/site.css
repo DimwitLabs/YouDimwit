@@ -56,7 +56,7 @@ code {
 }
 .site-main {
   padding: 8px 16px 96px;
-  max-width: 1040px;
+  max-width: 1280px;
 }
 .site:not([data-window='compact']) .site-main {
   padding-inline: 16px 24px;
@@ -80,12 +80,13 @@ code {
   letter-spacing: var(--md-sys-typescale-title-medium-tracking);
   font-weight: var(--md-sys-typescale-title-medium-weight);
 }
-.site-main > p {
-  max-width: 68ch;
+.site-main > p,
+.site-main > section > p {
+  text-wrap: pretty;
 }
 .lead {
   margin: 0 0 24px;
-  max-width: 60ch;
+  text-wrap: pretty;
   color: var(--md-sys-color-on-surface-variant);
   font-family: var(--md-sys-typescale-title-large-font);
   font-size: var(--md-sys-typescale-title-large-size);
