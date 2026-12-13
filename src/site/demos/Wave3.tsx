@@ -314,10 +314,17 @@ export function CarouselDemo() {
       </div>
 
       <h2>Full-screen</h2>
-      <p>One edge-to-edge item at a time that scrolls vertically and always snaps, for immersive feeds on phones in portrait.</p>
-      <div className="stage" style={{ display: 'flex', justifyContent: 'center' }}>
-        <div style={{ width: 300, overflow: 'hidden', borderRadius: 'var(--md-sys-shape-corner-extra-large)' }}>
-          <Carousel aria-label="Places, full-screen" layout="full-screen" items={items} height={480} />
+      <p>One edge-to-edge item at a time that scrolls vertically and always snaps, for immersive feeds on phones in portrait. M3 keeps it to portrait compact and medium windows, so in a wide or landscape space the same carousel shows its items as a centred hero instead.</p>
+      <div className="stage stage-row" style={{ alignItems: 'flex-start', gap: 24 }}>
+        <div>
+          <span className="stage-label">In a phone-sized space</span>
+          <div style={{ width: 300, overflow: 'hidden', borderRadius: 'var(--md-sys-shape-corner-extra-large)' }}>
+            <Carousel aria-label="Places, full-screen" layout="full-screen" items={items} height={480} />
+          </div>
+        </div>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <span className="stage-label">The same carousel in a wide space</span>
+          <Carousel aria-label="Places, full-screen in a wide space" layout="full-screen" items={items} height={480} />
         </div>
       </div>
     </>

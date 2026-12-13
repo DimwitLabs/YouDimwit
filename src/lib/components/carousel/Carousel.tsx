@@ -89,8 +89,28 @@ function keylines(container: number, pref: number, layout: CarouselLayout): Keyl
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/**
+ * Full-screen carousels are for portrait windows at compact and medium sizes only. In a wider or
+ * landscape box the same items show as a centred hero carousel, as M3 adds items on larger screens.
+ */
 export function Carousel({ layout = 'multi-browse', ...props }: CarouselProps) {
-  return layout === 'uncontained' || layout === 'full-screen' ? <FlowCarousel {...props} layout={layout} /> : <KeylineCarousel {...props} layout={layout} />;
+  const box = useRef<HTMLDivElement>(null);
+  const [wide, setWide] = useState(false);
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el || layout !== 'full-screen') return;
+    const ro = new ResizeObserver(() => setWide(el.clientWidth >= 600 || el.clientWidth > (props.height ?? 480)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [layout, props.height]);
+  const effective = layout === 'full-screen' && wide ? 'centered-hero' : layout;
+  const carousel =
+    effective === 'uncontained' || effective === 'full-screen' ? (
+      <FlowCarousel {...props} layout={effective} />
+    ) : (
+      <KeylineCarousel {...props} layout={effective} height={layout === 'full-screen' ? Math.min(props.height ?? 480, 400) : props.height} />
+    );
+  return layout === 'full-screen' ? <div ref={box}>{carousel}</div> : carousel;
 }
 
 function useWidth(el: React.RefObject<HTMLElement | null>) {
