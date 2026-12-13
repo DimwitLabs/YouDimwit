@@ -6,6 +6,8 @@ import { motionSchemes, springTokens, springVarBase, type SpringToken } from '..
 import { springAt, springToCss } from '../../lib/motion/spring';
 import { materialShapeNames, materialShapes, Morph, morphToSvgPath, polygonToSvgPath, type MaterialShapeName } from '../../lib/shapes';
 import { useRipple } from '../../lib/internal/interaction';
+import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
+import { Button } from '../../lib/components/button/Button';
 import { animateSpring, type SpringAnimation } from '../../lib/motion/animate';
 import './foundations.css';
 
@@ -264,6 +266,51 @@ function useWidth() {
   return w;
 }
 
+const scaffoldShape: Record<Breakpoint, { rail: 'bar' | 'collapsed' | 'expanded'; panes: number; aspect: string }> = {
+  compact: { rail: 'bar', panes: 1, aspect: '9 / 16' },
+  medium: { rail: 'collapsed', panes: 1, aspect: '3 / 4' },
+  expanded: { rail: 'collapsed', panes: 2, aspect: '4 / 3' },
+  large: { rail: 'expanded', panes: 2, aspect: '16 / 10' },
+  extraLarge: { rail: 'expanded', panes: 3, aspect: '16 / 9' },
+};
+
+function ScaffoldPreview({ current }: { current: Breakpoint }) {
+  const [shown, setShown] = useState<Breakpoint>(current);
+  const names = Object.keys(breakpoints) as Breakpoint[];
+  const shape = scaffoldShape[shown];
+  return (
+    <div className="scaffold-stage">
+      <ButtonGroup connected aria-label="Breakpoint">
+        {names.map((n) => (
+          <Button key={n} size="xs" variant="tonal" selected={shown === n} onClick={() => setShown(n)}>
+            {roleLabel(n)}
+          </Button>
+        ))}
+      </ButtonGroup>
+      <div className={`scaffold scaffold-is-${shape.rail}`} style={{ aspectRatio: shape.aspect }} role="img" aria-label={`${roleLabel(shown)} layout: ${shape.rail === 'bar' ? 'navigation bar' : `${shape.rail} navigation rail`} and ${shape.panes} pane${shape.panes > 1 ? 's' : ''}`}>
+        {shape.rail !== 'bar' && (
+          <div className="scaffold-rail" aria-hidden="true">
+            {Array.from({ length: 4 }, (_, i) => <span key={i} data-active={i === 0 || undefined} />)}
+          </div>
+        )}
+        <div className="scaffold-body" aria-hidden="true">
+          {Array.from({ length: shape.panes }, (_, i) => (
+            <div key={i} className="scaffold-pane">
+              <span className="scaffold-bar" />
+              {Array.from({ length: i === 0 ? 4 : 3 }, (_, j) => <span key={j} className="scaffold-line" style={{ width: `${90 - j * 15}%` }} />)}
+            </div>
+          ))}
+        </div>
+        {shape.rail === 'bar' && (
+          <div className="scaffold-navbar" aria-hidden="true">
+            {Array.from({ length: 4 }, (_, i) => <span key={i} data-active={i === 0 || undefined} />)}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function LayoutPage() {
   const width = useWidth();
   const current = breakpointFor(width);
@@ -288,15 +335,7 @@ function LayoutPage() {
         </tbody>
       </table>
       <h2>Scaffold</h2>
-      <div className="scaffold">
-        <div className="scaffold-rail">Rail</div>
-        <div className="scaffold-panes">
-          <div className="scaffold-bar">Bar</div>
-          <div className="scaffold-pane">Pane</div>
-          {current !== 'compact' && current !== 'medium' && <div className="scaffold-pane">Pane</div>}
-          {current === 'extraLarge' && <div className="scaffold-pane">Pane</div>}
-        </div>
-      </div>
+      <ScaffoldPreview current={current} />
       <p>Bars frame the page, rails hold navigation and toolbars along the edge, and panes carry the content. Wider windows add panes rather than stretching one.</p>
       <h2>Spacing</h2>
       <p>Padding, gaps and margins come from one scale built on 8px (<code>space100</code>). Use padding and gaps on the parent before reaching for margins.</p>
