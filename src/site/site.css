@@ -62,7 +62,8 @@ code {
   padding-inline: 16px 24px;
 }
 
-.site-main h2 {
+.site-main > h2,
+.site-main > section > h2 {
   margin: 40px 0 16px;
   font-family: var(--md-sys-typescale-headline-small-font);
   font-size: var(--md-sys-typescale-headline-small-size);
@@ -70,7 +71,8 @@ code {
   letter-spacing: var(--md-sys-typescale-headline-small-tracking);
   font-weight: var(--md-sys-typescale-headline-small-weight);
 }
-.site-main h3 {
+.site-main > h3,
+.site-main > section > h3 {
   margin: 24px 0 8px;
   font-family: var(--md-sys-typescale-title-medium-font);
   font-size: var(--md-sys-typescale-title-medium-size);
@@ -78,7 +80,7 @@ code {
   letter-spacing: var(--md-sys-typescale-title-medium-tracking);
   font-weight: var(--md-sys-typescale-title-medium-weight);
 }
-.site-main p {
+.site-main > p {
   max-width: 68ch;
 }
 .lead {
