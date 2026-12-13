@@ -94,7 +94,7 @@ summary.ydw-list-item,
   color: var(--md-sys-color-on-surface-variant);
 }
 /* Pulls a control's 40px state layer into the padding, so its visible box lines up with icons. */
-.ydw-list-trailing:has(input, button) {
+.ydw-list-trailing:has(input:not([role='switch']), button) {
   margin-inline-end: -8px;
 }
 .ydw-list-item[data-selected] :is(.ydw-list-leading, .ydw-list-trailing, .ydw-list-supporting, .ydw-list-overline, .ydw-list-trailing-text, .ydw-list-actions),
