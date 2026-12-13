@@ -1,8 +1,11 @@
 import { useMemo, useState, type ComponentType } from 'react';
 import type { SiteTheme } from '../App';
 import { colorScheme, contrastRatio, cssVarName, kebab, type ColorRole } from '../../lib/tokens/color';
-import { elevationLevels, shapeScale, typeScale } from '../../lib/tokens/static';
+import { elevationLevels, shapeScale, stateLayer, typeScale } from '../../lib/tokens/static';
+import { motionSchemes, springTokens, springVarBase, type SpringToken } from '../../lib/motion/tokens';
+import { springAt, springToCss } from '../../lib/motion/spring';
 import { morph, radiiToPath, sampleShape, shapeNames, shapePath, type ShapeName } from '../../lib/shapes/shapes';
+import { useRipple } from '../../lib/internal/interaction';
 import './foundations.css';
 
 type Page = ComponentType<{ theme: SiteTheme }>;
@@ -155,9 +158,97 @@ function ElevationPage() {
   );
 }
 
+const PLOT_W = 200;
+const PLOT_H = 100;
+const plotY = (v: number) => PLOT_H - 15 - v * (PLOT_H - 35);
+
+function SpringPlot({ token, scheme }: { token: SpringToken; scheme: 'standard' | 'expressive' }) {
+  const spec = motionSchemes[scheme][token];
+  const { duration } = springToCss(spec);
+  const pts = Array.from({ length: 101 }, (_, i) => `${(i / 100) * PLOT_W},${plotY(springAt(spec, i / 100).value)}`).join(' ');
+  return (
+    <svg viewBox={`0 0 ${PLOT_W} ${PLOT_H}`} className="plot" aria-hidden="true">
+      <line x1="0" x2={PLOT_W} y1={plotY(1)} y2={plotY(1)} />
+      <polyline points={pts} />
+      <text x="4" y={PLOT_H - 2}>
+        {spec.dampingRatio} damping · {spec.stiffness} stiffness · {duration}ms · 1s shown
+      </text>
+    </svg>
+  );
+}
+
+function MotionPage({ theme }: { theme: SiteTheme }) {
+  const [on, setOn] = useState(false);
+  return (
+    <>
+      <p className="lead">
+        Motion follows interaction. Springs move what the user pressed, dragged or changed; hover only lightens a state layer. Each spring is exported as a CSS <code>linear()</code> easing with its duration, and as a JS spring for gestures.
+      </p>
+      <button className="motion-go ydw-state ydw-focus" onClick={() => setOn((o) => !o)} aria-pressed={on}>
+        Run every spring
+      </button>
+      {springTokens.map((token) => (
+        <section key={token} className="spring">
+          <h3>
+            {roleLabel(token)} <code>{springVarBase(token)}</code>
+          </h3>
+          <div className="spring-row">
+            {(['standard', 'expressive'] as const).map((scheme) => {
+              const { easing, duration } = springToCss(motionSchemes[scheme][token]);
+              const effects = token.endsWith('Effects');
+              return (
+                <div key={scheme} className={scheme === theme.motion ? 'spring-cell current' : 'spring-cell'}>
+                  <span className="stage-label">{scheme}</span>
+                  <SpringPlot token={token} scheme={scheme} />
+                  <div className="track">
+                    <div
+                      className="ball"
+                      data-on={on || undefined}
+                      style={{
+                        transition: `${effects ? 'opacity' : 'translate'} ${duration}ms ${easing}`,
+                        ...(effects ? { opacity: on ? 1 : 0.15, translate: 'none' } : null),
+                      }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </>
+  );
+}
+
+function InteractionPage() {
+  const ripple = useRipple<HTMLButtonElement>();
+  return (
+    <>
+      <p className="lead">State layers overlay the content colour at a fixed opacity. Focus rings show only for keyboard focus. Every target is at least 48px.</p>
+      <div className="states">
+        {Object.entries(stateLayer).map(([state, opacity]) => (
+          <div key={state} className="state-sample">
+            <div style={{ ['--o' as string]: opacity }} />
+            {state} <code>{opacity * 100}%</code>
+          </div>
+        ))}
+      </div>
+      <h2>Try it</h2>
+      <div className="stage stage-row">
+        <button className="state-try ydw-state ydw-focus" {...ripple.handlers}>
+          {ripple.ripples}
+          Hover, focus, press
+        </button>
+      </div>
+    </>
+  );
+}
+
 export const foundationPages: Record<string, Page> = {
   color: ColorPage,
   typography: TypographyPage,
   shape: ShapePage,
   elevation: ElevationPage,
+  motion: MotionPage,
+  interaction: InteractionPage,
 };

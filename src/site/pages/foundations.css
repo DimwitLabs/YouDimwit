@@ -116,3 +116,99 @@
   align-items: center;
   gap: 4px;
 }
+.motion-go {
+  border: 0;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: 28px;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font: 500 16px/1 var(--md-ref-typeface-plain);
+  cursor: pointer;
+  margin: 8px 0 16px;
+}
+.spring-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.spring-cell {
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: 20px;
+  padding: 12px 16px;
+  border: 2px solid transparent;
+}
+.spring-cell.current {
+  border-color: var(--md-sys-color-primary);
+}
+.plot {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  overflow: visible;
+}
+.plot polyline {
+  fill: none;
+  stroke: var(--md-sys-color-primary);
+  stroke-width: 2;
+}
+.plot line {
+  stroke: var(--md-sys-color-outline-variant);
+  stroke-dasharray: 3 3;
+}
+.plot text {
+  font-size: 8px;
+  fill: var(--md-sys-color-on-surface-variant);
+}
+.track {
+  height: 32px;
+  position: relative;
+  margin-top: 8px;
+  container-type: inline-size;
+}
+.ball {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--md-sys-color-tertiary);
+  left: 0;
+}
+.ball[data-on] {
+  translate: calc(100cqi - 32px) 0;
+}
+.states {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+.state-sample {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-transform: capitalize;
+}
+.state-sample div {
+  height: 72px;
+  border-radius: 16px;
+  background: var(--md-sys-color-surface-container);
+  position: relative;
+  overflow: hidden;
+}
+.state-sample div::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--md-sys-color-on-surface);
+  opacity: var(--o);
+}
+.state-try {
+  border: 0;
+  min-height: 72px;
+  padding: 0 32px;
+  border-radius: 20px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font: 500 16px/1 var(--md-ref-typeface-plain);
+  cursor: pointer;
+}
