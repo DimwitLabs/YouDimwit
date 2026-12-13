@@ -7,7 +7,6 @@ import {
   hexFromArgb,
 } from '@material/material-color-utilities';
 
-/** Scheme variants, named as M3 names them. */
 export const schemeVariants = [
   'tonal-spot',
   'neutral',
@@ -33,11 +32,10 @@ const variantEnum: Record<SchemeVariant, Variant> = {
   monochrome: Variant.MONOCHROME,
 };
 
-/** The contrast levels M3 offers: standard, medium and high. -1 is reduced. */
+/** -1 (reduced) exists in the engine but M3 offers only the other three. */
 export const contrastLevels = { reduced: -1, standard: 0, medium: 0.5, high: 1 } as const;
 export type ContrastLevel = keyof typeof contrastLevels;
 
-/** Every colour role, as M3 names it in camelCase. */
 export const colorRoles = [
   'primary', 'onPrimary', 'primaryContainer', 'onPrimaryContainer',
   'primaryFixed', 'primaryFixedDim', 'onPrimaryFixed', 'onPrimaryFixedVariant', 'inversePrimary',
@@ -58,12 +56,12 @@ export type ColorRole = (typeof colorRoles)[number];
 export type ColorScheme = Record<ColorRole, string>;
 
 export interface SchemeOptions {
-  /** Seed colour as #rrggbb. */
+  /** #rrggbb */
   seed: string;
   dark?: boolean;
   variant?: SchemeVariant;
   contrast?: ContrastLevel | number;
-  /** M3 colour spec. 2025 is the Expressive spec; 2021 is the original. */
+  /** 2025 is the Expressive colour spec. */
   spec?: '2021' | '2025';
 }
 
@@ -85,7 +83,6 @@ export function dynamicScheme({
   });
 }
 
-/** Resolves every colour role for one seed, mode, variant and contrast. */
 export function colorScheme(options: SchemeOptions): ColorScheme {
   const scheme = dynamicScheme(options);
   const out = {} as ColorScheme;
@@ -96,7 +93,6 @@ export function colorScheme(options: SchemeOptions): ColorScheme {
   return out;
 }
 
-/** onPrimaryContainer -> on-primary-container */
 export function kebab(role: string): string {
   return role.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
 }
@@ -105,12 +101,11 @@ export function cssVarName(role: ColorRole): string {
   return `--md-sys-color-${kebab(role)}`;
 }
 
-/** The scheme as CSS custom-property declarations. */
 export function schemeToCss(scheme: ColorScheme): string {
   return colorRoles.map((r) => `${cssVarName(r)}: ${scheme[r]};`).join('\n');
 }
 
-/** WCAG relative-luminance contrast ratio between two hex colours. */
+/** WCAG 2 contrast ratio, 1 to 21. */
 export function contrastRatio(a: string, b: string): number {
   const lum = (hex: string) => {
     const n = parseInt(hex.slice(1), 16);
@@ -124,7 +119,7 @@ export function contrastRatio(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/** Pairs of roles that must meet text contrast against each other. */
+/** Text-on-container pairs the tests hold to 4.5:1, and 7:1 at high contrast. */
 export const contrastPairs: [ColorRole, ColorRole][] = [
   ['onPrimary', 'primary'],
   ['onPrimaryContainer', 'primaryContainer'],

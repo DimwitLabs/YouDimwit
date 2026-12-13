@@ -1,7 +1,7 @@
 import { springAt, type SpringSpec } from './spring';
 
 export interface SpringAnimation {
-  /** Retargets the running spring, keeping its current velocity. */
+  /** Keeps the current velocity, so a redirected gesture does not jolt. */
   retarget(to: number): void;
   stop(): void;
   readonly value: number;
@@ -12,8 +12,8 @@ const reducedMotion = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * Drives a value with a spring on animation frames, for gestures: a drag hands
- * its release velocity to the spring, and a new target keeps the momentum.
+ * For gestures, where CSS transitions cannot take a release velocity.
+ * Jumps straight to `to` under prefers-reduced-motion.
  */
 export function animateSpring(
   spec: SpringSpec,

@@ -6,7 +6,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],
-    // The package has one extensionless import that Node cannot resolve.
+    // material-color-utilities 0.4.0 has extensionless imports that Node cannot resolve.
     server: { deps: { inline: ['@material/material-color-utilities'] } },
   },
 });

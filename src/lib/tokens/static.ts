@@ -1,4 +1,4 @@
-/** M3 type scale (baseline). Size and line height in px, tracking in px. */
+/** size, line and tracking in px; converted to rem in tokens.css. */
 export const typeScale = {
   displayLarge: { size: 57, line: 64, weight: 400, tracking: -0.25 },
   displayMedium: { size: 45, line: 52, weight: 400, tracking: 0 },
@@ -18,12 +18,11 @@ export const typeScale = {
 } as const;
 export type TypeRole = keyof typeof typeScale;
 
-/** Emphasized styles take a heavier weight. */
+/** M3 emphasized styles: 500 becomes 700, everything else becomes 500. */
 export const emphasizedWeight: Record<TypeRole, number> = Object.fromEntries(
   Object.entries(typeScale).map(([k, v]) => [k, v.weight === 500 ? 700 : 500]),
 ) as Record<TypeRole, number>;
 
-/** M3 Expressive corner scale, in px. */
 export const shapeScale = {
   none: 0,
   extraSmall: 4,
@@ -38,8 +37,7 @@ export const shapeScale = {
 } as const;
 export type ShapeToken = keyof typeof shapeScale;
 
-/** Elevation levels in dp. */
+/** In dp, indexed by level 0 to 5. */
 export const elevationLevels = [0, 1, 3, 6, 8, 12] as const;
 
-/** State-layer opacities. */
 export const stateLayer = { hover: 0.08, focus: 0.1, pressed: 0.1, dragged: 0.16 } as const;

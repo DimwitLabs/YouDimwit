@@ -1,23 +1,15 @@
-/**
- * A damped spring, as M3 specifies motion: a damping ratio and a stiffness,
- * with unit mass. Solved in closed form, so it can be sampled at any time and
- * started with any velocity (for gestures that hand off a flick).
- */
+/** M3's spring parameters, with unit mass. Solved in closed form, not stepped. */
 export interface SpringSpec {
   dampingRatio: number;
   stiffness: number;
 }
 
 export interface SpringState {
-  /** Position at time t, where 0 is the start and 1 the target. */
   value: number;
   velocity: number;
 }
 
-/**
- * Returns position and velocity at time t (seconds) for a spring released at
- * `from` with `velocity`, settling at `to`.
- */
+/** `t` is in seconds; `velocity` is in units of value per second. */
 export function springAt(
   spec: SpringSpec,
   t: number,
@@ -27,7 +19,7 @@ export function springAt(
 ): SpringState {
   const { dampingRatio: z, stiffness: k } = spec;
   const w0 = Math.sqrt(k);
-  const x0 = from - to; // displacement from rest
+  const x0 = from - to;
   const v0 = velocity;
   let x: number;
   let v: number;
@@ -58,10 +50,7 @@ export function springAt(
   return { value: to + x, velocity: v };
 }
 
-/**
- * Time in seconds until the spring stays within `threshold` of the target
- * (relative to the travel) and is nearly still.
- */
+/** Seconds until the spring stays within `threshold` of the target, as a fraction of the travel. */
 export function settleTime(spec: SpringSpec, threshold = 0.001, from = 0, to = 1, velocity = 0): number {
   const span = Math.abs(to - from) || 1;
   const dt = 1 / 600;
@@ -78,9 +67,8 @@ export function settleTime(spec: SpringSpec, threshold = 0.001, from = 0, to = 1
 }
 
 /**
- * A CSS `linear()` easing that follows the spring, and the duration it needs.
- * Points are placed densely where the curve bends and sparsely where it is
- * nearly straight, so overshoot survives the sampling.
+ * Stops are dense where the curve bends and sparse where it is straight, so
+ * overshoot survives with few points. `duration` is in ms.
  */
 export function springToCss(spec: SpringSpec, maxPoints = 48): { easing: string; duration: number } {
   const T = settleTime(spec);
@@ -91,7 +79,7 @@ export function springToCss(spec: SpringSpec, maxPoints = 48): { easing: string;
     raw.push([p, springAt(spec, p * T).value]);
   }
   raw[n][1] = 1;
-  // Ramer–Douglas–Peucker simplification down to roughly maxPoints.
+  // Ramer–Douglas–Peucker, loosened until it fits in maxPoints.
   let eps = 0.0005;
   let pts = rdp(raw, eps);
   while (pts.length > maxPoints) {
@@ -133,7 +121,7 @@ function rdp(points: [number, number][], eps: number): [number, number][] {
   return [...left.slice(0, -1), ...right];
 }
 
-/** Evaluates a CSS linear() easing produced by springToCss, for tests. */
+/** Only understands the output of springToCss; exists so tests can check it. */
 export function evalLinear(easing: string, p: number): number {
   const stops = easing
     .replace(/^linear\(|\)$/g, '')

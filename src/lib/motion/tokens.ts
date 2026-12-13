@@ -1,9 +1,8 @@
 import { springToCss, type SpringSpec } from './spring';
 
 /**
- * M3 motion schemes. Spatial springs move things (position, size, shape) and
- * may overshoot; effects springs change colour and opacity and never do.
- * Values follow the Compose Material 3 motion tokens.
+ * Spatial springs (position, size, shape) may overshoot; effects springs
+ * (colour, opacity) never do. Values from Compose Material 3's MotionTokens.
  */
 export const motionSchemes = {
   standard: {
@@ -32,10 +31,7 @@ export function springVarBase(token: SpringToken): string {
   return '--md-sys-motion-spring-' + token.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
 }
 
-/**
- * CSS declarations for one motion scheme: an easing and a duration per spring.
- * Use them together: `transition: transform var(--…-duration) var(--…)`.
- */
+/** Pair each easing with its duration: `transition: scale var(--x-duration) var(--x)`. */
 export function motionSchemeToCss(name: MotionSchemeName): string {
   return springTokens
     .map((token) => {
@@ -46,7 +42,7 @@ export function motionSchemeToCss(name: MotionSchemeName): string {
     .join('\n');
 }
 
-/** Legacy M3 easing and duration tokens, still used for simple fades. */
+/** Pre-Expressive M3 easings, still right for fades that should not spring. */
 export const easingTokens = {
   standard: 'cubic-bezier(0.2, 0, 0, 1)',
   standardAccelerate: 'cubic-bezier(0.3, 0, 1, 1)',
