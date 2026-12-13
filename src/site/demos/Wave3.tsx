@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { RangeSlider, Slider, type SliderSize } from '../../lib/components/slider/Slider';
-import { DatePicker, DatePickerDialog, DateRangePicker, type DateRange, DateRangePickerDialog, DockedDatePicker } from '../../lib/components/date-picker/DatePicker';
-import { TimePicker, type Time, TimePickerDialog } from '../../lib/components/time-picker/TimePicker';
-import { Carousel } from '../../lib/components/carousel/Carousel';
+import {
+  DatePicker, DatePickerDialog, DateRangePicker, DateRangePickerDialog, DockedDatePicker, type DateRange,
+} from '../../lib/components/date-picker/DatePicker';
+import { TimePicker, TimePickerDialog, type Time } from '../../lib/components/time-picker/TimePicker';
+import { Carousel, type CarouselItem } from '../../lib/components/carousel/Carousel';
 import { Button } from '../../lib/components/button/Button';
 import { Icon } from '../../lib/components/icon/Icon';
-import { materialShapes, polygonToSvgPath, type MaterialShapeName } from '../../lib/shapes';
 import { TextField } from '../../lib/components/text-field/TextField';
+import { materialShapes, polygonToSvgPath, type MaterialShapeName } from '../../lib/shapes';
 
 const sizes: SliderSize[] = ['xs', 's', 'm', 'l', 'xl'];
 
@@ -249,6 +251,7 @@ const slides: [string, MaterialShapeName, string, string][] = [
   ['Islands', 'puffy', 'primary', 'tertiary'],
   ['Valley', 'arch', 'tertiary', 'secondary'],
 ];
+const aspects = [16 / 9, 9 / 16, 1, 3 / 4, 16 / 9, 1, 9 / 16, 3 / 4];
 
 function Art({ label, shape, a, b }: { label: string; shape: MaterialShapeName; a: string; b: string }) {
   return (
@@ -262,17 +265,60 @@ function Art({ label, shape, a, b }: { label: string; shape: MaterialShapeName; 
 }
 
 export function CarouselDemo() {
-  const items = slides.map(([label, shape, a, b]) => ({ key: label, label, content: <Art label={label} shape={shape} a={a} b={b} /> }));
+  const [all, setAll] = useState(false);
+  const items: CarouselItem[] = slides.map(([label, shape, a, b]) => ({ key: label, label, content: <Art label={label} shape={shape} a={a} b={b} /> }));
+  const mixed = items.map((it, i) => ({ ...it, width: Math.round(200 * aspects[i]) }));
   return (
     <>
-      <p className="lead">Multi-browse sizes items large, medium and small by where they sit; they grow and shrink as you scroll, and the last items grow at the end. Uncontained keeps one size and lets the edge cut items off.</p>
+      <p className="lead">
+        Items change width as they move through a layout and their pictures slide at a different speed, a parallax. Snapping layouts settle on
+        their keylines; focus a carousel and use the arrow keys, or the buttons below it.
+      </p>
+
       <h2>Multi-browse</h2>
+      <p>Large, medium and small items at once, for browsing many pictures. Small items stay between 40 and 56px; the last items grow as you reach the end.</p>
       <div className="stage">
         <Carousel aria-label="Places" items={items} />
+        <Button variant="text" icon={<Icon name={all ? 'expand_less' : 'grid_view'} />} aria-expanded={all} onClick={() => setAll((v) => !v)}>
+          {all ? 'Hide list' : 'Show all'}
+        </Button>
+        {all && (
+          <ul>
+            {slides.map(([label]) => <li key={label}>{label}</li>)}
+          </ul>
+        )}
       </div>
-      <h2>Uncontained</h2>
+
+      <h2>Hero</h2>
+      <p>One large item in the spotlight and a small preview of the next; it moves one item at a time.</p>
       <div className="stage">
-        <Carousel aria-label="Places, uncontained" layout="uncontained" items={items} itemWidth={240} height={180} />
+        <Carousel aria-label="Featured places" layout="hero" items={items} height={240} />
+      </div>
+
+      <h2>Centred hero</h2>
+      <p>A preview on both sides keeps the large item in the middle.</p>
+      <div className="stage">
+        <Carousel aria-label="Featured places, centred" layout="centered-hero" items={items} height={240} />
+      </div>
+
+      <h2>Uncontained</h2>
+      <p>One size throughout, cut off by the edge, and free scrolling with no snap. Room for text under each item.</p>
+      <div className="stage">
+        <Carousel aria-label="Places, uncontained" layout="uncontained" items={items} itemWidth={200} height={180} />
+      </div>
+
+      <h2>Uncontained, mixed aspect ratios</h2>
+      <p>Same behaviour, with each item as wide as its picture, from tall 9:16 to wide 16:9.</p>
+      <div className="stage">
+        <Carousel aria-label="Places, mixed sizes" layout="uncontained" items={mixed} height={200} />
+      </div>
+
+      <h2>Full-screen</h2>
+      <p>One edge-to-edge item at a time that scrolls vertically and always snaps, for immersive feeds on phones in portrait.</p>
+      <div className="stage" style={{ display: 'flex', justifyContent: 'center' }}>
+        <div style={{ width: 300, overflow: 'hidden', borderRadius: 'var(--md-sys-shape-corner-extra-large)' }}>
+          <Carousel aria-label="Places, full-screen" layout="full-screen" items={items} height={480} />
+        </div>
       </div>
     </>
   );
