@@ -313,10 +313,10 @@ export function ToolbarsDemo() {
       </div>
       <h2>Floating with FAB</h2>
       <div className="stage stage-col" style={{ alignItems: 'center' }}>
-        <Toolbar aria-label="Drawing tools, with page FAB" fab={<Fab color="secondary-container" icon={<Icon name="add" />} aria-label="New page" />}>
+        <Toolbar aria-label="Drawing tools, with page FAB" fab={<Fab toolbar color="secondary-container" icon={<Icon name="add" />} aria-label="New page" />}>
           <DrawingTools mode={mode} setMode={setMode} />
         </Toolbar>
-        <Toolbar vibrant aria-label="Drawing tools, vibrant, with page FAB" fab={<Fab color="tertiary-container" icon={<Icon name="add" />} aria-label="New page" />}>
+        <Toolbar vibrant aria-label="Drawing tools, vibrant, with page FAB" fab={<Fab toolbar color="tertiary-container" icon={<Icon name="add" />} aria-label="New page" />}>
           <DrawingTools mode={mode} setMode={setMode} />
         </Toolbar>
       </div>
@@ -326,7 +326,7 @@ export function ToolbarsDemo() {
         <Toolbar vertical aria-label="Drawing tools, vertical">
           <DrawingTools vertical mode={mode} setMode={setMode} />
         </Toolbar>
-        <Toolbar vertical vibrant aria-label="Drawing tools, vertical, with FAB" fab={<Fab color="tertiary-container" icon={<Icon name="add" />} aria-label="New page" />}>
+        <Toolbar vertical vibrant aria-label="Drawing tools, vertical, with FAB" fab={<Fab toolbar color="tertiary-container" icon={<Icon name="add" />} aria-label="New page" />}>
           <DrawingTools vertical mode={mode} setMode={setMode} />
         </Toolbar>
       </div>
@@ -379,7 +379,7 @@ export function ToolbarsDemo() {
               {filler(20)}
             </div>
             <div style={{ position: 'absolute', insetInlineEnd: 16, bottom: 16 }}>
-              <Toolbar expanded={expanded} aria-label="Drawing tools, collapsing" fab={<Fab color="secondary-container" icon={<Icon name="edit" />} aria-label="Draw" onClick={() => setExpanded(true)} />}>
+              <Toolbar expanded={expanded} aria-label="Drawing tools, collapsing" fab={<Fab toolbar color="secondary-container" icon={<Icon name="edit" />} aria-label="Draw" onClick={() => setExpanded(true)} />}>
                 <DrawingTools vertical mode={mode} setMode={setMode} />
               </Toolbar>
             </div>

@@ -44,6 +44,14 @@
 .ydw-fab:active {
   box-shadow: var(--md-sys-elevation-level3);
 }
+.ydw-fab-toolbar,
+.ydw-fab-toolbar:active {
+  box-shadow: var(--md-sys-elevation-level1);
+}
+.ydw-fab-toolbar.ydw-fab-m,
+.ydw-fab-toolbar.ydw-fab-m:active {
+  box-shadow: var(--md-sys-elevation-level2);
+}
 .ydw-fab-lowered,
 .ydw-fab-lowered:active {
   box-shadow: none;

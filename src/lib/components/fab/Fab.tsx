@@ -18,10 +18,12 @@ export interface FabProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   expanded?: boolean;
   /** Drops the shadow, for FABs placed on a surface such as a toolbar. */
   lowered?: boolean;
+  /** Sits beside a floating toolbar: level 1 elevation (level 2 for the medium FAB), from FloatingToolbarFabTokens. */
+  toolbar?: boolean;
 }
 
 export const Fab = forwardRef<HTMLButtonElement, FabProps>(function Fab(
-  { icon, color = 'primary-container', size = 's', label, expanded = true, lowered, className, onPointerDown, type = 'button', ...rest },
+  { icon, color = 'primary-container', size = 's', label, expanded = true, lowered, toolbar, className, onPointerDown, type = 'button', ...rest },
   ref,
 ) {
   const ripple = useRipple<HTMLButtonElement>(rest.disabled);
@@ -34,7 +36,7 @@ export const Fab = forwardRef<HTMLButtonElement, FabProps>(function Fab(
       {...rest}
       data-expanded={extended && (expanded || !icon) ? '' : undefined}
       onPointerDown={chain(ripple.handlers.onPointerDown, onPointerDown)}
-      className={cx('ydw-fab ydw-state ydw-focus', `ydw-fab-${color}`, `ydw-fab-${size}`, extended && 'ydw-fab-extended', lowered && 'ydw-fab-lowered', className)}
+      className={cx('ydw-fab ydw-state ydw-focus', `ydw-fab-${color}`, `ydw-fab-${size}`, extended && 'ydw-fab-extended', lowered && 'ydw-fab-lowered', toolbar && 'ydw-fab-toolbar', className)}
     >
       {ripple.ripples}
       {icon && <span className="ydw-fab-icon">{icon}</span>}
