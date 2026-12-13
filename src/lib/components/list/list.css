@@ -1,4 +1,4 @@
-/* Values from Compose Material 3 ListTokens. */
+/* Values from Compose Material 3 ListTokens and ExpandedListTokens. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-list {
@@ -9,13 +9,12 @@
 .ydw-list-row {
   display: block;
 }
-.ydw-list-item {
+.ydw-list-item,
+.ydw-list-primary {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   width: 100%;
-  min-height: 56px;
-  padding: 8px 16px;
   border: 0;
   background: transparent;
   color: var(--md-sys-color-on-surface);
@@ -23,6 +22,11 @@
   text-decoration: none;
   font: inherit;
   --ydw-icon-size: 24px;
+}
+.ydw-list-item {
+  min-height: 56px;
+  padding: 10px 16px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
   transition:
     background-color var(--ydw-default-effects),
     border-radius var(--ydw-fast-spatial);
@@ -36,19 +40,52 @@
   padding-block: 12px;
 }
 a.ydw-list-item,
-button.ydw-list-item {
+button.ydw-list-item,
+label.ydw-list-item,
+summary.ydw-list-item,
+.ydw-list-primary {
   cursor: pointer;
 }
-.ydw-list-item[data-selected] {
-  background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+.ydw-list-item:active,
+.ydw-list-item:focus-visible,
+.ydw-list-item:has(:focus-visible),
+.ydw-list-item[data-selected],
+.ydw-list-item:has(input:checked:not([role='switch'])) {
   border-radius: var(--md-sys-shape-corner-large);
 }
-.ydw-list-item:disabled,
-.ydw-list-item[aria-disabled='true'] {
-  cursor: default;
-  opacity: 0.38;
+.ydw-list-item[data-selected],
+.ydw-list-item:has(input:checked:not([role='switch'])) {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
 }
+
+.ydw-list-multi {
+  padding-block: 0;
+  padding-inline: 0 16px;
+  align-items: stretch;
+}
+.ydw-list-primary {
+  flex: 1;
+  min-width: 0;
+  align-items: inherit;
+  padding: 10px 12px 10px 16px;
+  border-radius: inherit;
+}
+.ydw-list-3 .ydw-list-primary {
+  padding-block: 12px;
+}
+.ydw-list-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.ydw-list-3 .ydw-list-actions {
+  align-items: flex-start;
+  padding-top: 4px;
+}
+
 .ydw-list-leading,
 .ydw-list-trailing {
   display: flex;
@@ -56,13 +93,13 @@ button.ydw-list-item {
   align-items: center;
   color: var(--md-sys-color-on-surface-variant);
 }
-.ydw-list-item[data-selected] .ydw-list-leading,
-.ydw-list-item[data-selected] .ydw-list-trailing,
-.ydw-list-item[data-selected] .ydw-list-supporting {
-  color: inherit;
-}
-.ydw-list-trailing {
+/* Pulls a control's 40px state layer into the padding, so its visible box lines up with icons. */
+.ydw-list-trailing:has(input, button) {
   margin-inline-end: -8px;
+}
+.ydw-list-item[data-selected] :is(.ydw-list-leading, .ydw-list-trailing, .ydw-list-supporting, .ydw-list-overline, .ydw-list-trailing-text, .ydw-list-actions),
+.ydw-list-item:has(input:checked:not([role='switch'])) :is(.ydw-list-leading, .ydw-list-trailing, .ydw-list-supporting, .ydw-list-overline, .ydw-list-trailing-text) {
+  color: inherit;
 }
 .ydw-list-text {
   display: flex;
@@ -100,28 +137,121 @@ button.ydw-list-item {
   font-weight: var(--md-sys-typescale-label-small-weight);
 }
 
-.ydw-list-segmented {
+.ydw-list-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  object-fit: cover;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+}
+.ydw-list-image,
+.ydw-list-video {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: var(--md-sys-shape-corner-small);
+}
+.ydw-list-video {
+  width: 100px;
+}
+
+.ydw-list-item:disabled,
+.ydw-list-item[aria-disabled='true'],
+.ydw-list-item:has(input:disabled) {
+  cursor: default;
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+}
+:is(.ydw-list-item:disabled, .ydw-list-item[aria-disabled='true'], .ydw-list-item:has(input:disabled)) > :not(.ydw-list-text, .ydw-list-actions, .ydw-ripple-host),
+:is(.ydw-list-item:disabled, .ydw-list-item[aria-disabled='true'], .ydw-list-item:has(input:disabled)) :is(.ydw-list-supporting, .ydw-list-overline) {
+  color: inherit;
+}
+.ydw-list-item[data-selected]:is(:disabled, [aria-disabled='true']),
+.ydw-list-item:has(input:checked:disabled:not([role='switch'])) {
+  background: rgb(from var(--md-sys-color-on-surface) r g b / 0.12);
+}
+
+.ydw-list-group > summary {
+  list-style: none;
+}
+.ydw-list-group > summary::-webkit-details-marker {
+  display: none;
+}
+.ydw-list-expand {
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  transition: background-color var(--ydw-default-effects);
+}
+.ydw-list-expand > .ydw-icon {
+  transition: rotate var(--ydw-default-spatial);
+}
+.ydw-list-group[open] .ydw-list-expand {
+  background: var(--md-sys-color-surface-container);
+}
+.ydw-list-group[open] .ydw-list-expand > .ydw-icon {
+  rotate: 180deg;
+}
+.ydw-list-group {
+  interpolate-size: allow-keywords;
+}
+.ydw-list-group::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--ydw-default-spatial),
+    content-visibility var(--ydw-default-spatial) allow-discrete;
+}
+.ydw-list-group[open]::details-content {
+  block-size: auto;
+}
+.ydw-list-nested {
+  padding: 0;
+}
+
+.ydw-list-segmented,
+.ydw-list-segmented .ydw-list-nested {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
-.ydw-list-segmented .ydw-list-item {
-  background: var(--md-sys-color-surface-container);
-  border-radius: var(--md-sys-shape-corner-extra-small);
+.ydw-list-segmented .ydw-list-nested {
+  padding-top: 2px;
 }
-.ydw-list-segmented .ydw-list-row:first-child .ydw-list-item {
+.ydw-list-segmented .ydw-list-item {
+  background: var(--md-sys-color-surface);
+}
+.ydw-list-segmented > .ydw-list-row:first-child > .ydw-list-item,
+.ydw-list-segmented > .ydw-list-row:first-child > .ydw-list-group > .ydw-list-item {
   border-start-start-radius: var(--md-sys-shape-corner-large);
   border-start-end-radius: var(--md-sys-shape-corner-large);
 }
-.ydw-list-segmented .ydw-list-row:last-child .ydw-list-item {
+.ydw-list-segmented > .ydw-list-row:last-child > .ydw-list-item,
+.ydw-list-segmented > .ydw-list-row:last-child > .ydw-list-group:not([open]) > .ydw-list-item,
+.ydw-list-segmented > .ydw-list-row:last-child .ydw-list-nested > .ydw-list-row:last-child > .ydw-list-item {
   border-end-start-radius: var(--md-sys-shape-corner-large);
   border-end-end-radius: var(--md-sys-shape-corner-large);
 }
-.ydw-list-segmented .ydw-list-item[data-selected] {
-  background: var(--md-sys-color-secondary-container);
+.ydw-list-segmented .ydw-list-item:is(:active, :focus-visible, :has(:focus-visible), [data-selected], :has(input:checked:not([role='switch']))) {
   border-radius: var(--md-sys-shape-corner-large);
 }
-.ydw-list-segmented .ydw-list-item:active:not(:disabled) {
-  border-radius: var(--md-sys-shape-corner-large);
+.ydw-list-segmented .ydw-list-item[data-selected],
+.ydw-list-segmented .ydw-list-item:has(input:checked:not([role='switch'])) {
+  background: var(--md-sys-color-secondary-container);
+}
+.ydw-list-segmented .ydw-list-item[data-selected]:is(:disabled, [aria-disabled='true']),
+.ydw-list-segmented .ydw-list-item:has(input:checked:disabled:not([role='switch'])) {
+  background: rgb(from var(--md-sys-color-on-surface) r g b / 0.12);
 }
 }
