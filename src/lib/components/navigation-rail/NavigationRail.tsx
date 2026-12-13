@@ -10,13 +10,19 @@ export interface NavigationRailProps {
   modal?: boolean;
   open?: boolean;
   onClose?: () => void;
-  /** Sits above the items: a menu button to expand, and the page's FAB. */
+  /** Sits above the items, always top-aligned: a menu button to expand, and the page's FAB (lowered, extended when expanded). */
   header?: ReactNode;
+  /** Groups the items at the top (default) or the vertical centre, which is easier to reach on tablets. */
+  align?: 'top' | 'center';
+  /** For immersive layouts: the standard rail disappears when collapsed and only the menu button brings it back. */
+  hideWhenCollapsed?: boolean;
+  /** A divider on the edge next to the content, to set the rail apart from content scrolling under it. */
+  divider?: boolean;
   children: ReactNode;
   className?: string;
 }
 
-export function NavigationRail({ expanded, modal, open, onClose, header, children, className, ...rest }: NavigationRailProps) {
+export function NavigationRail({ expanded, modal, open, onClose, header, align = 'top', hideWhenCollapsed, divider, children, className, ...rest }: NavigationRailProps) {
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -29,7 +35,7 @@ export function NavigationRail({ expanded, modal, open, onClose, header, childre
   const body = (
     <>
       {header && <div className="ydw-rail-header">{header}</div>}
-      <nav className="ydw-rail-items" aria-label={rest['aria-label']}>
+      <nav className={cx('ydw-rail-items', align === 'center' && 'ydw-rail-items-center')} aria-label={rest['aria-label']}>
         {children}
       </nav>
     </>
@@ -52,7 +58,15 @@ export function NavigationRail({ expanded, modal, open, onClose, header, childre
     );
   }
 
-  return <div className={cx('ydw-rail', expanded ? 'ydw-rail-expanded' : 'ydw-rail-collapsed', className)}>{body}</div>;
+  const hidden = hideWhenCollapsed && !expanded;
+  return (
+    <div
+      className={cx('ydw-rail', expanded ? 'ydw-rail-expanded' : 'ydw-rail-collapsed', hidden && 'ydw-rail-hidden', divider && 'ydw-rail-divider', className)}
+      inert={hidden || undefined}
+    >
+      {body}
+    </div>
+  );
 }
 
 export interface NavigationRailItemProps {
@@ -69,14 +83,13 @@ export function NavigationRailItem({ icon, label, href, active, badge, onClick }
   const content = (
     <>
       <span className="ydw-rail-indicator ydw-state">
+        <span className="ydw-rail-pill" />
         {ripple.ripples}
         <span className="ydw-rail-icon">{icon}</span>
         <span className="ydw-rail-label ydw-rail-label-inline">{label}</span>
         {badge && <span className="ydw-rail-badge">{badge}</span>}
       </span>
-      <span className="ydw-rail-label ydw-rail-label-below" aria-hidden="true">
-        {label}
-      </span>
+      <span className="ydw-rail-label ydw-rail-label-below">{label}</span>
     </>
   );
   const props = {

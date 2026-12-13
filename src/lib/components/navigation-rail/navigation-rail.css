@@ -9,7 +9,22 @@
   padding-top: 44px;
   overflow-x: hidden;
   overflow-y: auto;
-  transition: width var(--ydw-default-spatial);
+  interpolate-size: allow-keywords;
+  transition:
+    width var(--ydw-default-spatial),
+    padding var(--ydw-default-spatial);
+}
+.ydw-rail-divider {
+  border-inline-end: 1px solid var(--md-sys-color-outline-variant);
+}
+.ydw-rail-collapsed.ydw-rail-hidden {
+  width: 0;
+  padding-inline: 0;
+  border: 0;
+  visibility: hidden;
+  transition:
+    width var(--ydw-default-spatial),
+    visibility var(--ydw-default-spatial) allow-discrete;
 }
 .ydw-rail-collapsed {
   width: 96px;
@@ -40,6 +55,9 @@
 .ydw-rail-collapsed .ydw-rail-items {
   align-items: center;
 }
+.ydw-rail-items-center {
+  margin-block: auto;
+}
 
 .ydw-rail-item {
   display: flex;
@@ -67,13 +85,32 @@
   border-radius: 9999px;
   color: var(--md-sys-color-on-surface-variant);
   transition:
-    background-color var(--ydw-default-effects),
+    color var(--ydw-default-effects),
     width var(--ydw-default-spatial);
 }
 .ydw-rail-item[data-active] .ydw-rail-indicator {
-  background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
   --ydw-icon-fill: 1;
+}
+/* The active indicator grows out from the icon when a destination is chosen. */
+.ydw-rail-pill {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: var(--md-sys-color-secondary-container);
+  opacity: 0;
+  scale: 0.4 1;
+  transition:
+    opacity var(--ydw-fast-effects),
+    scale var(--ydw-fast-spatial);
+}
+.ydw-rail-item[data-active] .ydw-rail-pill {
+  opacity: 1;
+  scale: 1;
+}
+.ydw-rail-expanded .ydw-rail-pill {
+  transform-origin: 28px 50%;
 }
 .ydw-rail-icon {
   display: flex;
@@ -91,6 +128,12 @@
 }
 .ydw-rail-label-inline {
   display: none;
+}
+.ydw-rail-label-below {
+  max-width: 80px;
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
 }
 .ydw-rail-badge {
   position: absolute;
@@ -155,7 +198,8 @@
 
 .ydw-rail-modal {
   position: fixed;
-  inset: 0 auto 0 0;
+  inset-block: 0;
+  inset-inline: 0 auto;
   height: 100dvh;
   max-height: none;
   margin: 0;
@@ -189,6 +233,14 @@
       translate var(--ydw-fast-effects),
       display var(--ydw-fast-effects) allow-discrete,
       overlay var(--ydw-fast-effects) allow-discrete;
+  }
+  .ydw-rail-modal[open]:dir(rtl) {
+    @starting-style {
+      translate: 100% 0;
+    }
+  }
+  .ydw-rail-modal:not([open]):dir(rtl) {
+    translate: 100% 0;
   }
   .ydw-rail-modal::backdrop {
     opacity: 0;
