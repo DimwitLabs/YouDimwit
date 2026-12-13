@@ -1,90 +1,149 @@
-import { useEffect, useId, useRef, type PointerEvent as RPointerEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { cx } from '../../internal/interaction';
-import { animateSpring } from '../../motion/animate';
+import { animateSpring, type SpringAnimation } from '../../motion/animate';
 import { motionSchemes } from '../../motion/tokens';
 import './bottom-sheet.css';
 
 export interface BottomSheetProps {
   open: boolean;
-  onClose: () => void;
+  /** Called when a modal sheet asks to close: scrim, Esc, a drag down, or the handle when there is one height. */
+  onClose?: () => void;
   'aria-label': string;
+  /**
+   * Modal (default) sits on a scrim and blocks the page, like a dialog.
+   * Standard sits beside the page, which stays usable; it collapses to `peekHeight` instead of closing.
+   */
+  variant?: 'modal' | 'standard';
+  /** Standard only: the height left showing when collapsed. */
+  peekHeight?: number;
   children: ReactNode;
   className?: string;
+  /** For example `position: absolute`, to keep a standard sheet inside a positioned region instead of the window. */
+  style?: CSSProperties;
 }
 
+type Detent = 'peek' | 'half' | 'full';
+
+const HALF = 0.5;
 const DISMISS_FRACTION = 0.35;
 const FLING_PX_PER_S = 900;
+const spring = motionSchemes.expressive.defaultSpatial;
 
 /**
- * A modal bottom sheet on a native modal dialog. Drag the handle down to
- * dismiss: the release velocity carries into the spring, so a flick closes
- * it and a slow drag past a third of its height does too.
+ * A bottom sheet with preset heights. A modal sheet opens at no more than
+ * half the window and can be pulled to full height; a standard sheet rests
+ * between its peek height and full height. Drag the handle, or press it to
+ * cycle through the heights, so no gesture is required.
  */
-export function BottomSheet({ open, onClose, children, className, ...rest }: BottomSheetProps) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const titleId = useId();
-  const drag = useRef<{ startY: number; lastY: number; lastT: number; v: number } | null>(null);
+export function BottomSheet({ open, onClose, variant = 'modal', peekHeight = 56, children, className, style, ...rest }: BottomSheetProps) {
+  const modal = variant === 'modal';
+  const ref = useRef<HTMLElement>(null);
+  const anim = useRef<SpringAnimation | null>(null);
+  const y = useRef(0);
+  const drag = useRef<{ startY: number; from: number; lastY: number; lastT: number; v: number; moved: boolean } | null>(null);
+  const [detent, setDetent] = useState<Detent>(modal ? 'half' : 'peek');
+  const [mounted, setMounted] = useState(open);
+  const dragged = useRef(false);
+  if (open && !mounted) setMounted(true);
 
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (open && !d.open) {
-      d.style.translate = '';
-      d.showModal();
+  const sheetHeight = () => ref.current?.getBoundingClientRect().height ?? 0;
+  const roomHeight = () => (ref.current?.offsetParent as HTMLElement | null)?.clientHeight || window.innerHeight;
+
+  const offsets = () => {
+    const h = sheetHeight();
+    const half = Math.max(0, h - roomHeight() * HALF);
+    return { full: 0, half, peek: Math.max(0, h - peekHeight), closed: h };
+  };
+  const detents = (): Detent[] => {
+    const o = offsets();
+    const list: Detent[] = modal ? ['full'] : ['peek', 'full'];
+    if (o.half > 0 && (modal || o.half < o.peek)) list.splice(modal ? 0 : 1, 0, 'half');
+    return list;
+  };
+
+  const setY = (v: number) => {
+    y.current = v;
+    if (ref.current) ref.current.style.translate = `0 ${Math.max(0, v)}px`;
+  };
+  const springTo = (to: number, velocity = 0, done?: () => void) => {
+    anim.current?.stop();
+    anim.current = animateSpring(spring, { from: y.current, to, velocity, onUpdate: setY, onDone: done });
+  };
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || !mounted) return;
+    if (open) {
+      if (el instanceof HTMLDialogElement && !el.open) el.showModal();
+      const start = modal ? (offsets().half > 0 ? 'half' : 'full') : 'peek';
+      setDetent(start);
+      setY(offsets().closed);
+      springTo(offsets()[start]);
+    } else {
+      springTo(offsets().closed, 0, () => {
+        if (el instanceof HTMLDialogElement) el.close();
+        setMounted(false);
+      });
     }
-    if (!open && d.open) d.close();
-  }, [open]);
+    return () => anim.current?.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, mounted]);
 
-  const setY = (y: number) => {
-    if (ref.current) ref.current.style.translate = `0 ${Math.max(0, y)}px`;
+  const goTo = (d: Detent, velocity = 0) => {
+    setDetent(d);
+    springTo(offsets()[d], velocity);
+  };
+
+  const onHandle = () => {
+    const list = detents();
+    const i = list.indexOf(detent);
+    if (modal && list.length === 1) return onClose?.();
+    goTo(i === list.length - 1 ? list[0] : list[i + 1]);
   };
 
   const onDown = (e: RPointerEvent<HTMLElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { startY: e.clientY, lastY: e.clientY, lastT: e.timeStamp, v: 0 };
-    ref.current?.setAttribute('data-dragging', '');
+    anim.current?.stop();
+    drag.current = { startY: e.clientY, from: y.current, lastY: e.clientY, lastT: e.timeStamp, v: 0, moved: false };
   };
   const onMove = (e: RPointerEvent<HTMLElement>) => {
     const d = drag.current;
     if (!d) return;
+    if (Math.abs(e.clientY - d.startY) > 4 && !d.moved) {
+      d.moved = true;
+      ref.current?.setAttribute('data-dragging', '');
+    }
     const dt = (e.timeStamp - d.lastT) / 1000 || 1 / 60;
     d.v = (e.clientY - d.lastY) / dt;
     d.lastY = e.clientY;
     d.lastT = e.timeStamp;
-    setY(e.clientY - d.startY);
+    setY(d.from + e.clientY - d.startY);
   };
-  const onUp = (e: RPointerEvent<HTMLElement>) => {
+  const onUp = () => {
     const d = drag.current;
-    const sheet = ref.current;
     drag.current = null;
-    if (!d || !sheet) return;
-    sheet.removeAttribute('data-dragging');
-    const offset = Math.max(0, e.clientY - d.startY);
-    const height = sheet.getBoundingClientRect().height;
-    const dismiss = d.v > FLING_PX_PER_S || offset > height * DISMISS_FRACTION;
-    animateSpring(motionSchemes.expressive.defaultSpatial, {
-      from: offset,
-      to: dismiss ? height : 0,
-      velocity: d.v,
-      onUpdate: setY,
-      onDone: () => dismiss && onClose(),
-    });
+    dragged.current = !!d?.moved;
+    if (!d?.moved) return;
+    ref.current?.removeAttribute('data-dragging');
+    const o = offsets();
+    const list = detents();
+    const lowest = o[list[0]];
+    if (modal && (d.v > FLING_PX_PER_S || y.current > lowest + (o.closed - lowest) * DISMISS_FRACTION)) return onClose?.();
+    const projected = y.current + d.v * 0.15;
+    const nearest = list.reduce((a, b) => (Math.abs(o[b] - projected) < Math.abs(o[a] - projected) ? b : a));
+    goTo(nearest, d.v);
   };
 
-  return (
-    <dialog
-      ref={ref}
-      className={cx('ydw-bottom-sheet', className)}
-      aria-label={rest['aria-label']}
-      aria-describedby={titleId}
-      onClose={onClose}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-    >
+  if (!mounted) return null;
+
+  const handleLabel = modal && detents().length === 1 ? 'Close sheet' : detent === 'full' ? 'Collapse sheet' : 'Expand sheet';
+  const body = (
+    <>
       <button
         type="button"
         className="ydw-bottom-sheet-handle ydw-focus"
-        aria-label="Close sheet"
-        onClick={onClose}
+        aria-label={handleLabel}
+        onClick={() => (dragged.current ? (dragged.current = false) : onHandle())}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
@@ -92,9 +151,32 @@ export function BottomSheet({ open, onClose, children, className, ...rest }: Bot
       >
         <span />
       </button>
-      <div id={titleId} className="ydw-bottom-sheet-body">
+      <div className="ydw-bottom-sheet-body">
         {children}
       </div>
+    </>
+  );
+
+  if (!modal)
+    return (
+      <section ref={ref} style={style} aria-label={rest['aria-label']} data-detent={detent} className={cx('ydw-bottom-sheet ydw-bottom-sheet-standard', className)}>
+        {body}
+      </section>
+    );
+  return (
+    <dialog
+      ref={ref as RefObject<HTMLDialogElement | null>}
+      style={style}
+      aria-label={rest['aria-label']}
+      data-detent={detent}
+      className={cx('ydw-bottom-sheet', className)}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose?.();
+      }}
+      onClick={(e) => e.target === e.currentTarget && onClose?.()}
+    >
+      {body}
     </dialog>
   );
 }
