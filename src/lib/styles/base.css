@@ -1,0 +1,175 @@
+/* Hover only changes a state layer's opacity; springs are for press, drag and state changes. */
+.ydw-theme {
+  --ydw-motion-scale: 1;
+  --ydw-fast-spatial: calc(var(--md-sys-motion-spring-fast-spatial-duration) * var(--ydw-motion-scale))
+    var(--md-sys-motion-spring-fast-spatial);
+  --ydw-default-spatial: calc(var(--md-sys-motion-spring-default-spatial-duration) * var(--ydw-motion-scale))
+    var(--md-sys-motion-spring-default-spatial);
+  --ydw-slow-spatial: calc(var(--md-sys-motion-spring-slow-spatial-duration) * var(--ydw-motion-scale))
+    var(--md-sys-motion-spring-slow-spatial);
+  --ydw-fast-effects: var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects);
+  --ydw-default-effects: var(--md-sys-motion-spring-default-effects-duration)
+    var(--md-sys-motion-spring-default-effects);
+  --ydw-slow-effects: var(--md-sys-motion-spring-slow-effects-duration) var(--md-sys-motion-spring-slow-effects);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-ref-typeface-plain);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ydw-theme {
+    --ydw-motion-scale: 0; /* spatial only: fades still play, since they carry state */
+  }
+}
+
+.ydw-theme *,
+.ydw-theme *::before,
+.ydw-theme *::after {
+  box-sizing: border-box;
+}
+
+.ydw-icon {
+  font-family: 'Material Symbols Rounded';
+  font-weight: normal;
+  font-style: normal;
+  font-size: var(--ydw-icon-size, 24px);
+  line-height: 1;
+  width: 1em;
+  height: 1em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' var(--ydw-icon-fill, 0), 'opsz' 24;
+  user-select: none;
+  overflow: hidden;
+}
+.ydw-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.ydw-state {
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+.ydw-state::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ydw-state-color, currentColor);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+@media (hover: hover) {
+  .ydw-state:hover::before {
+    opacity: var(--md-sys-state-hover-state-layer-opacity);
+  }
+}
+.ydw-state:focus-visible::before,
+.ydw-state:has(:focus-visible)::before {
+  opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+.ydw-state:active::before {
+  opacity: var(--md-sys-state-pressed-state-layer-opacity);
+}
+.ydw-state[data-dragging]::before {
+  opacity: var(--md-sys-state-dragged-state-layer-opacity);
+}
+.ydw-state:disabled::before,
+.ydw-state[aria-disabled='true']::before {
+  opacity: 0;
+}
+
+.ydw-focus:focus-visible,
+.ydw-focus-within:has(:focus-visible) {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+.ydw-focus:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.ydw-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--ydw-state-color, currentColor);
+  opacity: var(--md-sys-state-pressed-state-layer-opacity);
+  transform: scale(0);
+  z-index: -1;
+  animation: ydw-ripple var(--md-sys-motion-spring-slow-effects-duration) var(--md-sys-motion-spring-slow-effects)
+    forwards;
+}
+.ydw-ripple[data-releasing] {
+  transition: opacity var(--ydw-default-effects);
+  opacity: 0;
+}
+@keyframes ydw-ripple {
+  to {
+    transform: scale(1);
+  }
+}
+.ydw-ripple-host {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* M3 minimum touch target, without growing the visual. */
+.ydw-target::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, 48px);
+  height: max(100%, 48px);
+  translate: -50% -50%;
+}
+
+.ydw-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ydw-popover {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
+  inset: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ydw-popover {
+    opacity: 0;
+    transition:
+      opacity var(--ydw-fast-effects),
+      display var(--ydw-fast-effects),
+      overlay var(--ydw-fast-effects);
+    transition-behavior: allow-discrete;
+  }
+  .ydw-popover:popover-open {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
