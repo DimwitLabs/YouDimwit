@@ -49,7 +49,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export function ThemeSheet({ open, onClose, theme, onChange }: { open: boolean; onClose(): void; theme: SiteTheme; onChange(t: SiteTheme): void }) {
   return (
-    <SideSheet open={open} onClose={onClose} title="Theme">
+    <SideSheet open={open} onClose={onClose} title="Theme" modal="auto">
       <Section title="Seed colour">
         <div className="theme-seeds" role="radiogroup" aria-label="Seed colour">
           {seeds.map((s) => (

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from 'react
 import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
 import { IconButton } from '../icon-button/IconButton';
+import { atLeast, useBreakpoint } from '../../internal/breakpoint';
 import './side-sheet.css';
 
 export interface SideSheetProps {
@@ -14,8 +15,9 @@ export interface SideSheetProps {
   /**
    * Modal (default): a native modal dialog over a scrim, for compact windows.
    * Standard (false): sits beside the content and leaves it usable; place it at the end of a flex row.
+   * Auto: modal below the expanded breakpoint (840px), standard from it, as M3 recommends.
    */
-  modal?: boolean;
+  modal?: boolean | 'auto';
   /** Shows a back button before the title, for a sheet with more than one level. */
   onBack?: () => void;
   /** Modal only: insets the sheet 16px from the window edges, with all corners rounded. */
@@ -24,7 +26,9 @@ export interface SideSheetProps {
 }
 
 /** An M3 side sheet on the trailing edge (the left edge in right-to-left layouts). */
-export function SideSheet({ open, onClose, title, children, actions, modal = true, onBack, detached, className }: SideSheetProps) {
+export function SideSheet({ open, onClose, title, children, actions, modal: modalProp = true, onBack, detached, className }: SideSheetProps) {
+  const bp = useBreakpoint();
+  const modal = modalProp === 'auto' ? !atLeast(bp, 'expanded') : modalProp;
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
