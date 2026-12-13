@@ -17,6 +17,7 @@
   background: var(--md-sys-color-surface-container-low);
   color: var(--md-sys-color-on-surface);
   box-shadow: var(--md-sys-elevation-level1);
+  overflow: clip;
   overscroll-behavior: contain;
   translate: 0 100%;
 }

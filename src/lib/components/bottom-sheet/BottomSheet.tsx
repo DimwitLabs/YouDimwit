@@ -44,6 +44,7 @@ export function BottomSheet({ open, onClose, variant = 'modal', peekHeight = 56,
   const [detent, setDetent] = useState<Detent>(modal ? 'half' : 'peek');
   const [mounted, setMounted] = useState(open);
   const dragged = useRef(false);
+  const [single, setSingle] = useState(false);
   if (open && !mounted) setMounted(true);
 
   const sheetHeight = () => ref.current?.getBoundingClientRect().height ?? 0;
@@ -77,6 +78,7 @@ export function BottomSheet({ open, onClose, variant = 'modal', peekHeight = 56,
       if (el instanceof HTMLDialogElement && !el.open) el.showModal();
       const start = modal ? (offsets().half > 0 ? 'half' : 'full') : 'peek';
       setDetent(start);
+      setSingle(detents().length === 1);
       setY(offsets().closed);
       springTo(offsets()[start]);
     } else {
@@ -86,7 +88,6 @@ export function BottomSheet({ open, onClose, variant = 'modal', peekHeight = 56,
       });
     }
     return () => anim.current?.stop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, mounted]);
 
   const goTo = (d: Detent, velocity = 0) => {
@@ -136,7 +137,7 @@ export function BottomSheet({ open, onClose, variant = 'modal', peekHeight = 56,
 
   if (!mounted) return null;
 
-  const handleLabel = modal && detents().length === 1 ? 'Close sheet' : detent === 'full' ? 'Collapse sheet' : 'Expand sheet';
+  const handleLabel = modal && single ? 'Close sheet' : detent === 'full' ? 'Collapse sheet' : 'Expand sheet';
   const body = (
     <>
       <button
