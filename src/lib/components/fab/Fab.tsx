@@ -2,11 +2,14 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { chain, cx, useRipple } from '../../internal/interaction';
 import './fab.css';
 
-export type FabColor = 'primary-container' | 'secondary-container' | 'tertiary-container' | 'primary' | 'secondary' | 'tertiary';
-export type FabSize = 's' | 'm' | 'l';
+/** `surface` is a baseline style that M3 Expressive no longer recommends. */
+export type FabColor = 'primary-container' | 'secondary-container' | 'tertiary-container' | 'primary' | 'secondary' | 'tertiary' | 'surface';
+/** `s` is the 56dp FAB, `m` the 80dp medium FAB, `l` the 96dp large FAB; `xs` is the 40dp small FAB, no longer recommended and icon-only. */
+export type FabSize = 'xs' | 's' | 'm' | 'l';
 
 export interface FabProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  icon: ReactNode;
+  /** Required unless it is an extended FAB, which may be label-only. */
+  icon?: ReactNode;
   color?: FabColor;
   size?: FabSize;
   /** Makes it an extended FAB; the label is also its accessible name. */
@@ -29,12 +32,12 @@ export const Fab = forwardRef<HTMLButtonElement, FabProps>(function Fab(
       type={type}
       aria-label={extended ? label : rest['aria-label']}
       {...rest}
-      data-expanded={extended && expanded ? '' : undefined}
+      data-expanded={extended && (expanded || !icon) ? '' : undefined}
       onPointerDown={chain(ripple.handlers.onPointerDown, onPointerDown)}
       className={cx('ydw-fab ydw-state ydw-focus', `ydw-fab-${color}`, `ydw-fab-${size}`, extended && 'ydw-fab-extended', lowered && 'ydw-fab-lowered', className)}
     >
       {ripple.ripples}
-      <span className="ydw-fab-icon">{icon}</span>
+      {icon && <span className="ydw-fab-icon">{icon}</span>}
       {extended && (
         <span className="ydw-fab-label" aria-hidden="true">
           <span>{label}</span>

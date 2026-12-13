@@ -1,4 +1,4 @@
-/* Values from Compose Material 3 Fab{Baseline,Medium,Large}Tokens, ExtendedFab{Small,Medium,Large}Tokens and Fab*ColorTokens. */
+/* Values from Compose Material 3 Fab{Small,Baseline,Medium,Large}Tokens, ExtendedFab{Small,Medium,Large}Tokens and Fab*ColorTokens. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-fab {
@@ -18,10 +18,23 @@
   box-shadow: var(--md-sys-elevation-level3);
   cursor: pointer;
   --ydw-icon-size: var(--icon);
+  --ydw-icon-fill: 1;
   transition:
     box-shadow var(--ydw-default-effects),
     padding var(--ydw-default-spatial),
-    border-radius var(--ydw-fast-spatial);
+    border-radius var(--ydw-fast-spatial),
+    scale var(--ydw-default-spatial),
+    display var(--ydw-default-spatial) allow-discrete;
+}
+/* M3: a FAB grows out from its centre when it appears and shrinks back when it leaves. */
+@starting-style {
+  .ydw-fab {
+    scale: 0;
+  }
+}
+.ydw-fab[hidden] {
+  display: none;
+  scale: 0;
 }
 @media (hover: hover) {
   .ydw-fab:hover {
@@ -42,6 +55,10 @@
 }
 .ydw-fab-icon {
   display: flex;
+}
+.ydw-fab-xs {
+  --h: 40px;
+  --radius: var(--md-sys-shape-corner-medium);
 }
 .ydw-fab-m {
   --h: 80px;
@@ -70,11 +87,12 @@
   overflow: hidden;
   white-space: nowrap;
   opacity: 0;
-  font-family: var(--md-sys-typescale-label-large-font);
-  font-size: var(--md-sys-typescale-label-large-size);
-  line-height: var(--md-sys-typescale-label-large-line-height);
-  letter-spacing: var(--md-sys-typescale-label-large-tracking);
-  font-weight: var(--md-sys-typescale-label-large-weight);
+  /* M3 page moves the small extended FAB from label large to title medium; Compose tokens still say label large. */
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
   transition:
     grid-template-columns var(--ydw-default-spatial),
     opacity var(--ydw-fast-effects);
@@ -86,7 +104,7 @@
   grid-template-columns: 1fr;
   opacity: 1;
 }
-.ydw-fab-extended[data-expanded] .ydw-fab-label > span {
+.ydw-fab-extended[data-expanded] .ydw-fab-icon + .ydw-fab-label > span {
   padding-inline-start: var(--gap);
 }
 .ydw-fab-m .ydw-fab-label {
@@ -110,6 +128,7 @@
 .ydw-fab-primary { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
 .ydw-fab-secondary { background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary); }
 .ydw-fab-tertiary { background: var(--md-sys-color-tertiary); color: var(--md-sys-color-on-tertiary); }
+.ydw-fab-surface { background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-primary); }
 
 .ydw-fab:disabled {
   cursor: default;
