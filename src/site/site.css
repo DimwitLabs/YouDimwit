@@ -250,3 +250,32 @@ code {
   font-size: var(--md-sys-typescale-title-small-size);
   font-weight: var(--md-sys-typescale-title-small-weight);
 }
+
+.carousel-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.carousel-art svg {
+  width: 70%;
+  max-width: 160px;
+  min-width: 40px;
+}
+.carousel-art span {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: 12px;
+  color: var(--md-sys-color-on-primary);
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}
+@container (max-width: 120px) {
+  .carousel-art span {
+    opacity: 0;
+  }
+}
