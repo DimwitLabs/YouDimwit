@@ -61,9 +61,12 @@
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
 }
 textarea.ydw-field-input {
-  resize: vertical;
-  min-height: 72px;
+  resize: none;
   field-sizing: content;
+}
+.ydw-field-textarea textarea.ydw-field-input {
+  resize: vertical;
+  field-sizing: fixed;
 }
 .ydw-field-input::placeholder {
   color: var(--md-sys-color-on-surface-variant);
@@ -140,9 +143,20 @@ textarea.ydw-field-input {
   .ydw-field-filled:not(.ydw-field-disabled) .ydw-field-box:hover {
     box-shadow: inset 0 -1px 0 var(--md-sys-color-on-surface);
   }
+  .ydw-field-outlined:not(.ydw-field-disabled, :focus-within) .ydw-field-box:hover .ydw-field-label {
+    color: var(--md-sys-color-on-surface);
+  }
+  .ydw-field-error:not(:focus-within) .ydw-field-box:hover {
+    --accent: var(--md-sys-color-on-error-container);
+  }
+  .ydw-field-error:not(:focus-within) .ydw-field-box:hover :is(.ydw-field-label, .ydw-field-trailing) {
+    color: var(--md-sys-color-on-error-container);
+  }
 }
-.ydw-field-filled:focus-within .ydw-field-box,
 .ydw-field-filled.ydw-field-error .ydw-field-box {
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+.ydw-field-filled:focus-within .ydw-field-box {
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 
@@ -178,11 +192,13 @@ textarea.ydw-field-input {
     border-color: var(--md-sys-color-on-surface);
   }
 }
-.ydw-field-outlined:focus-within .ydw-field-outline,
 .ydw-field-outlined.ydw-field-error .ydw-field-outline {
   border-color: var(--accent);
-  border-width: 2px;
-  padding-inline: 11px;
+}
+.ydw-field-outlined:focus-within .ydw-field-outline {
+  border-color: var(--accent);
+  border-width: 3px;
+  padding-inline: 10px;
 }
 .ydw-field-outline legend {
   max-width: 0;
@@ -221,12 +237,19 @@ textarea.ydw-field-input {
 }
 
 .ydw-field-disabled {
-  opacity: 0.38;
+  --disabled: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+}
+.ydw-field-disabled :is(.ydw-field-input, .ydw-field-label, .ydw-field-affix, .ydw-field-leading, .ydw-field-trailing, .ydw-field-support) {
+  color: var(--disabled);
 }
 .ydw-field-disabled .ydw-field-input {
   cursor: default;
 }
 .ydw-field-filled.ydw-field-disabled .ydw-field-box {
-  background: rgb(from var(--md-sys-color-on-surface) r g b / 0.1);
+  background: rgb(from var(--md-sys-color-on-surface) r g b / 0.04);
+  box-shadow: inset 0 -1px 0 var(--disabled);
+}
+.ydw-field-outlined.ydw-field-disabled .ydw-field-outline {
+  border-color: rgb(from var(--md-sys-color-on-surface) r g b / 0.12);
 }
 }

@@ -1,5 +1,6 @@
 import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
 import { cx } from '../../internal/interaction';
+import { Icon } from '../icon/Icon';
 import './text-field.css';
 
 type Shared = {
@@ -10,7 +11,7 @@ type Shared = {
   prefix?: string;
   suffix?: string;
   supporting?: ReactNode;
-  /** Replaces the supporting text, turns the field red and sets aria-invalid. */
+  /** Replaces the supporting text, turns the field red, sets aria-invalid and shows an error icon unless `trailing` is set. */
   error?: string;
   className?: string;
 };
@@ -18,11 +19,18 @@ type Shared = {
 export type TextFieldProps = Shared &
   (
     | ({ multiline?: false } & Omit<InputHTMLAttributes<HTMLInputElement>, 'prefix'>)
-    | ({ multiline: true } & TextareaHTMLAttributes<HTMLTextAreaElement>)
+    | ({
+        /** Starts as one line and grows with the text. */
+        multiline: true;
+        /** A fixed-height text area of `rows` lines that scrolls, which M3 prefers on the web for long answers. */
+        textArea?: boolean;
+      } & TextareaHTMLAttributes<HTMLTextAreaElement>)
   );
 
 export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, TextFieldProps>(function TextField(props, ref) {
-  const { label, variant = 'filled', leading, trailing, prefix, suffix, supporting, error, className, multiline, ...rest } = props;
+  const { label, variant = 'filled', leading, trailing, prefix, suffix, supporting, error, className, multiline, ...fieldProps } = props;
+  const { textArea, ...rest } = fieldProps as typeof fieldProps & { textArea?: boolean };
+  const end = trailing ?? (error && <Icon name="error" />);
   const id = useId();
   const inputId = rest.id ?? id;
   const helpId = `${inputId}-help`;
@@ -39,7 +47,7 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
   };
 
   return (
-    <div className={cx('ydw-field', `ydw-field-${variant}`, error && 'ydw-field-error', rest.disabled && 'ydw-field-disabled', leading && 'ydw-field-has-leading', multiline && 'ydw-field-multiline', className)}>
+    <div className={cx('ydw-field', `ydw-field-${variant}`, error && 'ydw-field-error', rest.disabled && 'ydw-field-disabled', leading && 'ydw-field-has-leading', multiline && 'ydw-field-multiline', textArea && 'ydw-field-textarea', className)}>
       <div className="ydw-field-box">
         {leading && <span className="ydw-field-leading">{leading}</span>}
         <div className="ydw-field-main">
@@ -47,6 +55,7 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
           {multiline ? (
             <textarea
               ref={ref as React.Ref<HTMLTextAreaElement>}
+              rows={textArea ? 4 : 1}
               {...(rest as TextareaHTMLAttributes<HTMLTextAreaElement>)}
               {...common}
               onChange={(e) => {
@@ -71,7 +80,7 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
             {rest.required && <span aria-hidden="true">*</span>}
           </label>
         </div>
-        {trailing && <span className="ydw-field-trailing">{trailing}</span>}
+        {end && <span className="ydw-field-trailing">{end}</span>}
         {variant === 'outlined' && (
           <fieldset className="ydw-field-outline" aria-hidden="true">
             <legend>
