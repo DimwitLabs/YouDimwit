@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { Search, type SearchResult } from '../lib/components/search/Search';
 import { IconButton } from '../lib/components/icon-button/IconButton';
 import { Icon } from '../lib/components/icon/Icon';
@@ -45,7 +44,7 @@ export function SiteSearch({ compact }: { compact: boolean }) {
 
   if (compact && !active) return <IconButton icon={<Icon name="search" />} aria-label="Search pages" onClick={() => setActive(true)} />;
 
-  const view = (
+  return (
     <div
       ref={box}
       className="site-search"
@@ -70,6 +69,4 @@ export function SiteSearch({ compact }: { compact: boolean }) {
       />
     </div>
   );
-  // The app bar's actions use translate, which would trap a fixed full-screen view inside them.
-  return compact ? createPortal(view, document.body) : view;
 }

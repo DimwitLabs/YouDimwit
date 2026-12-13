@@ -316,14 +316,6 @@ code {
   min-width: 0;
 }
 
-body > .site-search {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  width: auto;
-  margin: 0;
-}
-
 .phone-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));

@@ -35,7 +35,8 @@
   align-items: center;
   height: 64px;
   align-self: flex-start;
-  translate: 0 calc(var(--travel) * var(--collapse));
+  position: relative;
+  top: calc(var(--travel) * var(--collapse)); /* not translate: a transform would trap fixed children such as a search scrim */
   color: var(--md-sys-color-on-surface-variant);
 }
 .ydw-top-app-bar-leading {
