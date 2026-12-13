@@ -1,0 +1,90 @@
+.small-panel {
+  overflow: hidden;
+  border-radius: var(--md-sys-shape-corner-large-increased);
+  background: var(--md-sys-color-surface);
+}
+.small-stage-tight {
+  padding: 8px;
+}
+
+.small-article {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 0 16px;
+}
+.small-article > :not(.ydw-divider) {
+  margin: 0;
+  padding-inline: 16px;
+}
+
+.small-stats {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding: 16px;
+}
+.small-stat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.small-stat-value {
+  font-family: var(--md-sys-typescale-headline-small-font);
+  font-size: var(--md-sys-typescale-headline-small-size);
+  line-height: var(--md-sys-typescale-headline-small-line-height);
+  font-weight: var(--md-sys-typescale-headline-small-weight);
+}
+.small-muted {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.small-badges {
+  display: grid;
+  gap: 24px 8px;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+}
+.small-badge-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.small-badge-cell > .ydw-badged {
+  color: var(--md-sys-color-on-surface);
+  margin-top: 8px;
+}
+
+.small-nav {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 8px 16px;
+  border-radius: var(--md-sys-shape-corner-large-increased);
+  background: var(--md-sys-color-surface-container);
+}
+.small-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 80px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.small-nav-item[data-active] {
+  color: var(--md-sys-color-on-surface);
+}
+.small-nav-pill {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 32px;
+  border-radius: 16px;
+}
+.small-nav-item[data-active] .small-nav-pill {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
