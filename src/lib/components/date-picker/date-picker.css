@@ -1,4 +1,4 @@
-/* Values from Compose Material 3 DatePickerModalTokens. */
+/* Values from Compose Material 3 DatePickerModalTokens and DateInputModalTokens; docked and full-screen layouts from the M3 date picker spec. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.composites {
 .ydw-calendar {
@@ -13,7 +13,7 @@
   height: 48px;
   padding-inline: 4px;
 }
-.ydw-calendar-month {
+.ydw-calendar-menu {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -29,10 +29,14 @@
   font-weight: var(--md-sys-typescale-label-large-weight);
   letter-spacing: var(--md-sys-typescale-label-large-tracking);
 }
+.ydw-calendar-menu:disabled {
+  cursor: default;
+  opacity: 0.38;
+}
 .ydw-calendar-caret {
   transition: rotate var(--ydw-fast-spatial);
 }
-.ydw-calendar-month[aria-expanded='true'] .ydw-calendar-caret {
+.ydw-calendar-menu[aria-expanded='true'] .ydw-calendar-caret {
   rotate: 180deg;
 }
 .ydw-calendar-arrows {
@@ -129,7 +133,75 @@
   color: var(--md-sys-color-on-primary);
 }
 
+.ydw-calendar-day[data-outside] {
+  color: var(--md-sys-color-on-surface-variant);
+}
+.ydw-calendar-docked {
+  width: 360px;
+}
+.ydw-calendar-docked .ydw-calendar-nav {
+  padding-inline: 0;
+}
+.ydw-calendar-docked .ydw-calendar-menu {
+  padding: 0 4px 0 8px;
+}
+.ydw-calendar-list {
+  display: flex;
+  flex-direction: column;
+  height: 288px;
+  overflow-y: auto;
+  padding: 8px 0;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+.ydw-calendar-option {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  text-align: start;
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+}
+.ydw-calendar-check {
+  visibility: hidden;
+}
+.ydw-calendar-option[aria-selected='true'] {
+  background: var(--md-sys-color-surface-variant);
+}
+.ydw-calendar-option[aria-selected='true'] .ydw-calendar-check {
+  visibility: visible;
+}
+
+.ydw-date-docked {
+  display: inline-block;
+  width: 360px;
+  max-width: 100%;
+}
+.ydw-date-docked-menu {
+  padding: 8px 0 8px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-high);
+  box-shadow: var(--md-sys-elevation-level3);
+}
+.ydw-date-docked-menu .ydw-calendar-grid {
+  padding-bottom: 0;
+}
+.ydw-date-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 4px 12px 4px;
+}
+
 .ydw-date-dialog {
+  width: 360px;
   padding: 16px 12px 12px;
 }
 .ydw-date-dialog .ydw-dialog-headline {
@@ -139,20 +211,126 @@
   font-size: var(--md-sys-typescale-label-large-size);
   line-height: var(--md-sys-typescale-label-large-line-height);
   font-weight: var(--md-sys-typescale-label-large-weight);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
 }
-.ydw-date-dialog-date {
-  margin: 36px 12px 12px;
+.ydw-date-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ydw-date-dialog .ydw-date-header {
+  margin: 20px 0 12px 12px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+.ydw-date-headline {
+  margin: 0;
   color: var(--md-sys-color-on-surface-variant);
   font-family: var(--md-sys-typescale-headline-large-font);
   font-size: var(--md-sys-typescale-headline-large-size);
   line-height: var(--md-sys-typescale-headline-large-line-height);
+  font-weight: var(--md-sys-typescale-headline-large-weight);
 }
 .ydw-date-dialog .ydw-dialog-body {
   overflow: visible;
 }
 .ydw-date-dialog .ydw-dialog-actions {
   margin-top: 8px;
+}
+.ydw-date-input-body {
+  padding: 8px 12px 0;
+}
+.ydw-date-input-body .ydw-field {
+  width: 100%;
+}
+.ydw-date-input-range {
+  display: flex;
+  gap: 8px;
+  padding: 16px 24px;
+}
+
+.ydw-date-full {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  overscroll-behavior: contain;
+}
+.ydw-date-full[open] {
+  display: flex;
+  flex-direction: column;
+}
+.ydw-date-full::backdrop {
+  background: rgb(from var(--md-sys-color-scrim) r g b / 0.32);
+}
+@media (min-width: 600px) {
+  .ydw-date-full {
+    width: 360px;
+    height: min(720px, calc(100dvh - 48px));
+    margin: auto;
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    box-shadow: var(--md-sys-elevation-level3);
+  }
+}
+.ydw-date-full-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 12px 0 4px;
+}
+.ydw-date-full-header {
+  padding: 0 12px 12px 56px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+.ydw-date-full-label {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+}
+.ydw-date-full-headline {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+}
+.ydw-date-full-weekdays {
+  padding: 0 12px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+.ydw-date-full-months {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+.ydw-date-full-months .ydw-calendar {
+  width: auto;
+  margin-inline: auto;
+  max-width: 480px;
+}
+.ydw-date-full-month {
+  margin: 0;
+  padding: 16px 24px 8px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-title-small-font);
+  font-size: var(--md-sys-typescale-title-small-size);
+  line-height: var(--md-sys-typescale-title-small-line-height);
+  font-weight: var(--md-sys-typescale-title-small-weight);
+  letter-spacing: var(--md-sys-typescale-title-small-tracking);
+}
+.ydw-date-dialog[data-scrolls] .ydw-dialog-body {
+  margin-inline: 0;
+  padding-inline: 0;
+  border-block: 0;
 }
 }
