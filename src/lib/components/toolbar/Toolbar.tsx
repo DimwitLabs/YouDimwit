@@ -24,6 +24,8 @@ export interface ToolbarProps {
 
 const FOCUSABLE = 'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled)';
 const isTextEntry = (el: Element) => el.matches('input, textarea, select');
+/** Skips the items of menus opened from the toolbar. */
+const controls = (bar: HTMLElement | null) => [...(bar?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])].filter((el) => !el.closest('[popover]'));
 
 function useHiddenOnScroll(enabled: boolean | undefined, target: HTMLElement | null | undefined) {
   const [hidden, setHidden] = useState(false);
@@ -52,13 +54,13 @@ export function Toolbar({ type = 'floating', vibrant, vertical, fab, expanded = 
   const collapsed = !!fab && !expanded;
 
   useLayoutEffect(() => {
-    const items = [...(ref.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])];
+    const items = controls(ref.current);
     current.current = Math.min(current.current, items.length - 1);
     items.forEach((el, i) => (el.tabIndex = i === current.current ? 0 : -1));
   });
 
   const onFocus = (e: FocusEvent<HTMLDivElement>) => {
-    const items = [...e.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE)];
+    const items = controls(e.currentTarget);
     const i = items.indexOf(e.target as HTMLElement);
     if (i < 0) return;
     items[current.current]?.setAttribute('tabindex', '-1');
@@ -69,8 +71,8 @@ export function Toolbar({ type = 'floating', vibrant, vertical, fab, expanded = 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const prev = vertical ? 'ArrowUp' : 'ArrowLeft';
     const next = vertical ? 'ArrowDown' : 'ArrowRight';
-    if (![prev, next, 'Home', 'End'].includes(e.key) || isTextEntry(e.target as Element)) return;
-    const items = [...e.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE)];
+    if (![prev, next, 'Home', 'End'].includes(e.key) || isTextEntry(e.target as Element) || (e.target as Element).closest('[popover]')) return;
+    const items = controls(e.currentTarget);
     const rtl = !vertical && getComputedStyle(e.currentTarget).direction === 'rtl';
     const step = (e.key === next) !== rtl ? 1 : -1;
     const i = items.indexOf(document.activeElement as HTMLElement);
