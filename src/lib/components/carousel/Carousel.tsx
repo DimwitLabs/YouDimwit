@@ -35,6 +35,8 @@ interface Keyline {
 
 interface Keylines {
   start: Keyline[];
+  /** Centred hero only: the mid-scroll arrangement, a small slot either side of the large ones. */
+  mid: Keyline[];
   end: Keyline[];
   /** Keylines that are not large: medium and small, or the small preview. */
   tail: number;
@@ -47,7 +49,8 @@ interface Keylines {
 /**
  * M3 keylines inside 16px side padding, with an off-screen slot on each side.
  * Multi-browse: large items, a medium half their width, and a 40 to 56px small.
- * Hero: large items and one small. Centred hero: a small on each side of the large.
+ * Hero: large items and one small. Centred hero: a small on each side of the large, shifting
+ * at the ends so the first and last items reach the edge with no empty slot.
  */
 function keylines(container: number, pref: number, layout: CarouselLayout): Keylines {
   const avail = container - 2 * PAD;
@@ -77,13 +80,27 @@ function keylines(container: number, pref: number, layout: CarouselLayout): Keyl
   };
   const centered = layout === 'centered-hero';
   const start = build(widths);
+  if (centered) {
+    const small2 = widths[0];
+    const large = widths.slice(1, -1);
+    return {
+      start: build([...large, small2, small2]),
+      mid: start,
+      end: build([small2, small2, ...large]),
+      tail: 0,
+      nLarge: n,
+      step: widths[1] + GAP,
+      lead: 0,
+    };
+  }
   return {
     start,
-    end: centered ? start : build([...widths].reverse()),
-    tail: centered ? 0 : widths.length - n,
+    mid: start,
+    end: build([...widths].reverse()),
+    tail: widths.length - n,
     nLarge: n,
-    step: widths[centered ? 1 : 0] + GAP,
-    lead: centered ? 1 : 0,
+    step: widths[0] + GAP,
+    lead: 0,
   };
 }
 
@@ -150,7 +167,7 @@ function KeylineCarousel({ items, layout, itemWidth, height = 220, className, ..
   const [offset, setOffset] = useState(0);
   const k = width > 0 ? keylines(width, itemWidth ?? (layout === 'multi-browse' ? 200 : 560), layout) : null;
   const step = k?.step ?? 1;
-  const maxOffset = k ? Math.max(0, layout === 'centered-hero' ? items.length - 1 : items.length - k.nLarge) : 0;
+  const maxOffset = k ? Math.max(0, items.length - k.nLarge) : 0;
 
   const onScroll = useCallback(() => {
     const el = scroller.current;
@@ -159,6 +176,17 @@ function KeylineCarousel({ items, layout, itemWidth, height = 220, className, ..
 
   const place = (i: number): Keyline => {
     if (!k) return { left: 0, width: 0 };
+    if (layout === 'centered-hero') {
+      const toMid = Math.min(1, Math.max(0, offset));
+      const toEnd = maxOffset > 1 ? Math.min(1, Math.max(0, offset - (maxOffset - 1))) : 0;
+      const [from, to, t] = toEnd > 0 ? [k.mid, k.end, toEnd] : [k.start, k.mid, toMid];
+      const lines = from.map((s, j) => ({ left: lerp(s.left, to[j].left, t), width: lerp(s.width, to[j].width, t) }));
+      const p = Math.min(lines.length - 1, Math.max(0, i - offset + toMid + toEnd + 1));
+      const a = lines[Math.floor(p)];
+      const b = lines[Math.ceil(p)];
+      const f = p - Math.floor(p);
+      return { left: lerp(a.left, b.left, f), width: lerp(a.width, b.width, f) };
+    }
     const blend = k.tail ? Math.min(1, Math.max(0, offset - (maxOffset - k.tail)) / k.tail) : 0;
     const slot = i - offset + k.lead + lerp(0, k.tail, blend);
     const lines = k.start.map((s, j) => ({ left: lerp(s.left, k.end[j].left, blend), width: lerp(s.width, k.end[j].width, blend) }));
