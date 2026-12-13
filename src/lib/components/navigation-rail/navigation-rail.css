@@ -176,7 +176,7 @@
 .ydw-rail-section {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 4px;
 }
 .ydw-rail-section + .ydw-rail-section,
 .ydw-rail-item + .ydw-rail-section {
