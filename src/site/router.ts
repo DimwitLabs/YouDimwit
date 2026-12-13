@@ -10,4 +10,5 @@ export function useRoute(): string {
   return useSyncExternalStore(subscribe, read, () => 'home');
 }
 
-export const href = (route: string) => `#/${route}`;
+/** Plain #name, because the published preview passes only that form through its URL. */
+export const href = (route: string) => `#${route}`;
