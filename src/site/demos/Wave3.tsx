@@ -182,6 +182,8 @@ export function DatePickersDemo() {
 }
 
 export function TimePickersDemo() {
+  const [dial12, setDial12] = useState<Time>({ hours: 9, minutes: 45 });
+  const [dial24, setDial24] = useState<Time>({ hours: 18, minutes: 20 });
   const [alarm, setAlarm] = useState<Time>({ hours: 7, minutes: 30 });
   const [shift, setShift] = useState<Time>({ hours: 21, minutes: 5 });
   const [meeting, setMeeting] = useState<Time>({ hours: 14, minutes: 30 });
@@ -225,6 +227,24 @@ export function TimePickersDemo() {
         </div>
       </div>
 
+      <h2>Dial</h2>
+      <p>The dial is a modal picker; here it sits in its dialog's frame so you can try it on the page. Drag around the face or tap a number: picking an hour moves on to minutes, and the numbers swap with a spring. Press the keyboard icon to type instead.</p>
+      <div className="stage stage-row" style={{ alignItems: 'flex-start', gap: 24 }}>
+        <div className="time-frame">
+          <span className="stage-label">12-hour</span>
+          <TimePicker value={dial12} onChange={setDial12} />
+        </div>
+        <div className="time-frame">
+          <span className="stage-label">24-hour</span>
+          <TimePicker hour24 value={dial24} onChange={setDial24} />
+        </div>
+      </div>
+      <div className="stage">
+        <div className="time-frame">
+          <span className="stage-label">Horizontal, for wide and short windows</span>
+          <TimePicker orientation="horizontal" value={dial12} onChange={setDial12} />
+        </div>
+      </div>
       <h2>Dial, in a dialog</h2>
       <p>Pick the hour on the dial and it moves on to minutes. The fields above take the arrow keys. On a 24-hour dial the outer ring is 00 to 11 and the inner ring 12 to 23. Use the horizontal layout when the window is wide and short.</p>
       <div className="stage stage-row">

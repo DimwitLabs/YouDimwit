@@ -185,6 +185,7 @@ function Dial({ value, hour24, part, pm, onHours, onMinutes, onHourPicked }: {
       <span className="ydw-time-hand" style={{ rotate: `${angle}deg`, height: radius }} />
       <span className="ydw-time-knob" style={pos(angle, radius)}>{between && <i />}</span>
       <span className="ydw-time-center" />
+      <span key={part} className="ydw-time-face">
       {ticks.map((t) => (
         <span
           key={`${t.r}-${t.v}`}
@@ -194,6 +195,7 @@ function Dial({ value, hour24, part, pm, onHours, onMinutes, onHourPicked }: {
           {part === 'minutes' || hour24 ? pad(t.v) : t.v}
         </span>
       ))}
+      </span>
     </div>
   );
 }

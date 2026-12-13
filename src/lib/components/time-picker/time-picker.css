@@ -288,6 +288,22 @@
   gap: 8px;
 }
 
+.ydw-time-face {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ydw-time-face {
+    transition:
+      opacity var(--ydw-fast-effects),
+      scale var(--ydw-default-spatial);
+    @starting-style {
+      opacity: 0;
+      scale: 0.85;
+    }
+  }
+}
 .ydw-time-dialog {
   min-width: 0;
   max-width: calc(100vw - 32px);
