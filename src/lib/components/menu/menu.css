@@ -1,7 +1,8 @@
-/* Values from Compose Material 3 StandardMenuTokens, VibrantMenuTokens and SegmentedMenuTokens. */
+/* Values from Compose Material 3 MenuTokens, StandardMenuTokens, VibrantMenuTokens and SegmentedMenuTokens. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-menu {
+  --ydw-menu-corner: var(--md-sys-shape-corner-large);
   min-width: 112px;
   max-width: 280px;
   max-height: min(70vh, 480px);
@@ -16,31 +17,45 @@
 .ydw-menu:popover-open {
   display: flex;
 }
+.ydw-menu-group,
+.ydw-menu:not(:has(> .ydw-menu-group)) {
+  padding: 4px;
+  border-radius: var(--ydw-menu-corner);
+  background: var(--md-sys-color-surface-container-low);
+  box-shadow: var(--md-sys-elevation-level2);
+  transition: border-radius var(--ydw-default-spatial);
+}
 .ydw-menu-group {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 4px;
-  border-radius: var(--md-sys-shape-corner-large);
-  background: var(--md-sys-color-surface-container-low);
-  box-shadow: var(--md-sys-elevation-level2);
+  border-radius: var(--md-sys-shape-corner-small);
 }
-.ydw-menu:not(:has(.ydw-menu-group)) {
-  padding: 4px;
-  border-radius: var(--md-sys-shape-corner-large);
-  background: var(--md-sys-color-surface-container-low);
-  box-shadow: var(--md-sys-elevation-level2);
+.ydw-menu-group:first-child {
+  border-start-start-radius: var(--ydw-menu-corner);
+  border-start-end-radius: var(--ydw-menu-corner);
 }
-.ydw-menu:has(.ydw-menu-group) {
+.ydw-menu-group:last-child {
+  border-end-start-radius: var(--ydw-menu-corner);
+  border-end-end-radius: var(--ydw-menu-corner);
+}
+.ydw-menu:has(> .ydw-menu-group) {
   overflow: visible;
-  gap: 2px;
 }
+/* The menu holding the focused submenu gets the inactive shape; the deepest open submenu gets the active one. */
+.ydw-menu:has(> .ydw-menu-sub:popover-open, > .ydw-menu-group > .ydw-menu-sub:popover-open) {
+  --ydw-menu-corner: var(--md-sys-shape-corner-small);
+}
+.ydw-menu-sub:popover-open:not(:has(.ydw-menu-sub:popover-open)) {
+  --ydw-menu-corner: 24px;
+}
+
 .ydw-menu-item {
   display: flex;
   align-items: center;
   gap: 12px;
   min-height: 44px;
-  padding: 8px 12px;
+  padding: 8px 16px;
   border: 0;
   border-radius: var(--md-sys-shape-corner-extra-small);
   background: transparent;
@@ -53,16 +68,21 @@
     background-color var(--ydw-default-effects),
     border-radius var(--ydw-fast-spatial);
 }
-.ydw-menu-item:first-child {
+.ydw-menu-item:first-child,
+.ydw-menu-group-label + .ydw-menu-item {
   border-start-start-radius: var(--md-sys-shape-corner-medium);
   border-start-end-radius: var(--md-sys-shape-corner-medium);
 }
-.ydw-menu-item:last-child {
+.ydw-menu-item:last-child,
+.ydw-menu-item:has(+ .ydw-menu-sub:last-child) {
   border-end-start-radius: var(--md-sys-shape-corner-medium);
   border-end-end-radius: var(--md-sys-shape-corner-medium);
 }
 .ydw-menu-item:focus-visible {
   outline-offset: -3px;
+}
+.ydw-menu-item[aria-expanded='true']::before {
+  opacity: var(--md-sys-state-hover-state-layer-opacity);
 }
 .ydw-menu-item[data-selected] {
   background: var(--md-sys-color-tertiary-container);
@@ -77,7 +97,7 @@
   display: flex;
   color: var(--md-sys-color-on-surface-variant);
 }
-.ydw-menu-item[data-selected] .ydw-menu-icon {
+.ydw-menu-item[data-selected] :is(.ydw-menu-icon, .ydw-menu-supporting, .ydw-menu-trailing) {
   color: inherit;
 }
 .ydw-menu-text {
@@ -104,20 +124,79 @@
   font-size: var(--md-sys-typescale-label-small-size);
   font-weight: var(--md-sys-typescale-label-small-weight);
 }
+.ydw-menu-badge {
+  display: flex;
+}
+.ydw-menu-group-label {
+  padding: 8px 16px 4px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+}
+.ydw-menu-divider {
+  flex: none;
+  height: 1px;
+  margin: 6px 12px;
+  background: var(--md-sys-color-outline-variant);
+}
 
 .ydw-menu-vibrant .ydw-menu-group,
-.ydw-menu-vibrant:not(:has(.ydw-menu-group)) {
+.ydw-menu-vibrant:not(:has(> .ydw-menu-group)),
+.ydw-menu-vibrant .ydw-menu-sub:not(:has(> .ydw-menu-group)) {
   background: var(--md-sys-color-tertiary-container);
   color: var(--md-sys-color-on-tertiary-container);
 }
-.ydw-menu-vibrant .ydw-menu-icon,
-.ydw-menu-vibrant .ydw-menu-supporting,
-.ydw-menu-vibrant .ydw-menu-trailing {
+.ydw-menu-vibrant .ydw-menu-divider {
+  background: rgb(from var(--md-sys-color-on-tertiary-container) r g b / 0.24);
+}
+.ydw-menu-vibrant :is(.ydw-menu-icon, .ydw-menu-supporting, .ydw-menu-trailing, .ydw-menu-group-label) {
   color: inherit;
+}
+@media (hover: hover) {
+  .ydw-menu-vibrant .ydw-menu-item:not([data-selected]):hover .ydw-menu-icon {
+    color: var(--md-sys-color-tertiary);
+  }
 }
 .ydw-menu-vibrant .ydw-menu-item[data-selected] {
   background: var(--md-sys-color-tertiary);
   color: var(--md-sys-color-on-tertiary);
+}
+
+.ydw-menu-baseline,
+.ydw-menu-baseline .ydw-menu-sub {
+  --ydw-menu-corner: var(--md-sys-shape-corner-extra-small);
+  padding: 0;
+}
+.ydw-menu-baseline .ydw-menu-group,
+.ydw-menu-baseline:not(:has(> .ydw-menu-group)),
+.ydw-menu-baseline .ydw-menu-sub:not(:has(> .ydw-menu-group)) {
+  padding: 8px 0;
+  background: var(--md-sys-color-surface-container);
+}
+.ydw-menu-baseline .ydw-menu-item {
+  min-height: 48px;
+  padding-inline: 12px;
+  border-radius: 0;
+  --ydw-icon-size: 24px;
+}
+.ydw-menu-baseline .ydw-menu-item[data-selected] {
+  background: var(--md-sys-color-surface-container-highest);
+  color: inherit;
+}
+.ydw-menu-baseline .ydw-menu-divider {
+  margin: 8px 0;
+}
+
+@supports (anchor-name: --a) {
+  .ydw-menu-sub.ydw-anchored {
+    position-area: inline-end span-block-end;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+    margin-block: -4px 0;
+    margin-inline: 8px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -129,6 +208,10 @@
       scale var(--ydw-fast-spatial),
       display var(--ydw-fast-effects) allow-discrete,
       overlay var(--ydw-fast-effects) allow-discrete;
+  }
+  .ydw-menu-sub {
+    transform-origin: left top;
+    scale: 0.9 1;
   }
   .ydw-menu:popover-open {
     scale: 1;
