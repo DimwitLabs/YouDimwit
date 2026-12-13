@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { RangeSlider, Slider } from '../../lib/components/slider/Slider';
 import { DatePicker, DatePickerDialog, DateRangePicker, type DateRange } from '../../lib/components/date-picker/DatePicker';
+import { TimePicker, type Time } from '../../lib/components/time-picker/TimePicker';
 import { Button } from '../../lib/components/button/Button';
 import { Icon } from '../../lib/components/icon/Icon';
 
@@ -56,6 +57,20 @@ export function DatePickersDemo() {
           <span className="stage-label">Range: {range[0] ? fmt.format(range[0]) : '…'} to {range[1] ? fmt.format(range[1]) : '…'}</span>
           <DateRangePicker value={range} onChange={setRange} />
         </div>
+      </div>
+    </>
+  );
+}
+
+export function TimePickersDemo() {
+  const [t, setT] = useState<Time>({ hours: 14, minutes: 30 });
+  const [t24, setT24] = useState<Time>({ hours: 21, minutes: 5 });
+  return (
+    <>
+      <p className="lead">Pick the hour on the dial, then the minute. Drag around the dial, use the arrow keys on the selectors, or switch to keyboard input.</p>
+      <div className="stage stage-row" style={{ alignItems: 'flex-start', gap: 32 }}>
+        <TimePicker value={t} onChange={setT} />
+        <TimePicker value={t24} onChange={setT24} hour24 />
       </div>
     </>
   );
