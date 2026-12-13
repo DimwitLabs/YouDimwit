@@ -49,17 +49,19 @@ export function ListsDemo() {
 
       <h2>Leading content and line counts</h2>
       <p>An item grows to 56, 72 or 88px with its text. Three-line items align their content to the top.</p>
-      <div className="stage">
+      <div className="stage" style={half}>
         <List segmented aria-label="Leading content">
           <ListItem headline="Text only" />
           <ListItem headline="Leading icon" supporting="Gives a quick visual cue" leading={<Icon name="lightbulb" />} />
           <ListItem headline="Riya Shah" supporting="Avatar for a person" leading={avatar('R')} trailingText="10:42" />
+        </List>
+        <List segmented aria-label="Media and three lines">
           <ListItem overline="Gallery" headline="Leading image" supporting="56px square, small corners" leading={swatch('tertiary')} />
-          <ListItem headline="Leading video" supporting="A wider thumbnail that can open a player" leading={swatch('secondary', 'ydw-list-video')} trailingText="3:24" />
+          <ListItem headline="Leading video" supporting="A wider thumbnail" leading={swatch('secondary', 'ydw-list-video')} trailingText="3:24" />
           <ListItem
             threeLine
             headline="Three lines"
-            supporting="Supporting text that wraps to a second line pushes the item to 88px, and the leading and trailing content move to the top."
+            supporting="Two lines of text make it 88px tall, with its icons pinned to the top."
             leading={avatar('T')}
             trailing={<Icon name="lock" />}
           />
@@ -67,10 +69,10 @@ export function ListsDemo() {
       </div>
 
       <h2>Selection modes</h2>
-      <p>A list uses one mode at a time.</p>
+      <p>A list uses one mode at a time. In selection lists the whole item is the label, so a tap anywhere on it toggles the control.</p>
       <div className="stage" style={half}>
         <div>
-          <span className="stage-label">Single action: each item is one link</span>
+          <span className="stage-label">Single action: each item is a link</span>
           <List segmented aria-label="Settings sections">
             {[['wifi', 'Network'], ['notifications', 'Notifications'], ['palette', 'Display']].map(([icon, label]) => (
               <ListItem key={label} headline={label} leading={<Icon name={icon} />} trailing={<Icon name="chevron_right" />} href="#lists" />
@@ -78,7 +80,7 @@ export function ListsDemo() {
           </List>
         </div>
         <div>
-          <span className="stage-label">Single select: a radio, and the whole item is its label</span>
+          <span className="stage-label">Single select: radios</span>
           <List segmented aria-label="Ringtone">
             {['Chime', 'Marimba', 'Pulse'].map((r) => (
               <ListItem key={r} control headline={r} leading={<Radio name="ring" value={r} checked={ring === r} onChange={() => setRing(r)} />} />
@@ -96,7 +98,7 @@ export function ListsDemo() {
           </List>
         </div>
         <div>
-          <span className="stage-label">Multi select: switches for settings</span>
+          <span className="stage-label">Multi select: switches</span>
           <List segmented aria-label="Notifications">
             <ListItem control headline="Delivery updates" leading={<Icon name="local_shipping" />} trailing={<Switch defaultChecked />} />
             <ListItem control headline="Offers" supporting="At most one a week" leading={<Icon name="sell" />} trailing={<Switch />} />
@@ -104,7 +106,7 @@ export function ListsDemo() {
           </List>
         </div>
         <div>
-          <span className="stage-label">Multi action: a primary target and trailing icon buttons</span>
+          <span className="stage-label">Multi action: icon buttons</span>
           <List segmented aria-label="Albums">
             {['Trip photos', 'Garden', 'Old phone'].map((a, i) => (
               <ListItem
@@ -124,7 +126,7 @@ export function ListsDemo() {
           </List>
         </div>
         <div>
-          <span className="stage-label">Non-interactive: for scanning only</span>
+          <span className="stage-label">Non-interactive</span>
           <List segmented aria-label="Opening hours">
             {[['Monday to Friday', '8:00–18:00'], ['Saturday', '9:00–14:00'], ['Sunday', 'Closed']].map(([d, h]) => (
               <ListItem key={d} headline={d} trailingText={h} />
@@ -160,7 +162,8 @@ export function ListsDemo() {
 
       <h2>Dividers</h2>
       <p>Gaps separate items in contained lists; keep dividers for uncontained lists that need a stronger break.</p>
-      <div className="stage" style={{ padding: 0, overflow: 'hidden', background: 'var(--md-sys-color-surface)' }}>
+      <div className="stage" style={{ padding: 8 }}>
+        <div style={{ borderRadius: 20, overflow: 'hidden', background: 'var(--md-sys-color-surface)' }}>
         <List aria-label="Messages">
           <ListItem headline="Riya Shah" supporting="Lunch on Thursday?" leading={avatar('R')} trailingText="10:42" href="#lists" />
           <li role="presentation"><Divider inset="start" style={{ marginInlineStart: 68 }} /></li>
@@ -168,6 +171,7 @@ export function ListsDemo() {
           <li role="presentation"><Divider inset="start" style={{ marginInlineStart: 68 }} /></li>
           <ListItem headline="Quarterly review" supporting="Slides are in the shared folder" leading={avatar('Q')} trailingText="Sep 3" href="#lists" />
         </List>
+        </div>
       </div>
     </>
   );
