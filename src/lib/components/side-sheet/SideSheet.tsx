@@ -9,34 +9,64 @@ export interface SideSheetProps {
   onClose: () => void;
   title: string;
   children: ReactNode;
+  /** Buttons at the bottom, start-aligned, above a divider. */
   actions?: ReactNode;
+  /**
+   * Modal (default): a native modal dialog over a scrim, for compact windows.
+   * Standard (false): sits beside the content and leaves it usable; place it at the end of a flex row.
+   */
+  modal?: boolean;
+  /** Shows a back button before the title, for a sheet with more than one level. */
+  onBack?: () => void;
+  /** Modal only: insets the sheet 16px from the window edges, with all corners rounded. */
+  detached?: boolean;
   className?: string;
 }
 
-/** A modal side sheet: a native modal dialog, so focus, Esc and the back gesture come from the browser. */
-export function SideSheet({ open, onClose, title, children, actions, className }: SideSheetProps) {
+/** An M3 side sheet on the trailing edge (the left edge in right-to-left layouts). */
+export function SideSheet({ open, onClose, title, children, actions, modal = true, onBack, detached, className }: SideSheetProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
   useEffect(() => {
     const d = ref.current;
-    if (!d) return;
+    if (!d || !modal) return;
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();
-  }, [open]);
+  }, [open, modal]);
+
+  const content = (
+    <>
+      <div className={cx('ydw-side-sheet-head', onBack && 'ydw-side-sheet-head-back')}>
+        {onBack && <IconButton icon={<Icon name="arrow_back" />} aria-label="Back" onClick={onBack} />}
+        <h2 id={titleId}>{title}</h2>
+        <IconButton icon={<Icon name="close" />} aria-label="Close" onClick={onClose} />
+      </div>
+      <div className="ydw-side-sheet-body">{children}</div>
+      {actions && <div className="ydw-side-sheet-actions">{actions}</div>}
+    </>
+  );
+
+  if (!modal)
+    return (
+      <aside className={cx('ydw-side-sheet-standard', className)} aria-labelledby={titleId} data-open={open || undefined} inert={!open || undefined}>
+        <div className="ydw-side-sheet-panel">{content}</div>
+      </aside>
+    );
 
   const onBackdrop = (e: MouseEvent<HTMLDialogElement>) => {
     if (e.target === e.currentTarget) onClose();
   };
 
   return (
-    <dialog ref={ref} className={cx('ydw-side-sheet', className)} aria-labelledby={titleId} onClose={onClose} onClick={onBackdrop}>
-      <div className="ydw-side-sheet-head">
-        <h2 id={titleId}>{title}</h2>
-        <IconButton icon={<Icon name="close" />} aria-label="Close" onClick={onClose} />
-      </div>
-      <div className="ydw-side-sheet-body">{children}</div>
-      {actions && <div className="ydw-side-sheet-actions">{actions}</div>}
+    <dialog
+      ref={ref}
+      className={cx('ydw-side-sheet', detached && 'ydw-side-sheet-detached', className)}
+      aria-labelledby={titleId}
+      onClose={onClose}
+      onClick={onBackdrop}
+    >
+      {content}
     </dialog>
   );
 }
