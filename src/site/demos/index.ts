@@ -5,6 +5,7 @@ import { ChipsDemo } from './Chips';
 import { CardsDemo } from './Cards';
 import { NavigationRailDemo } from './NavigationRail';
 import { AppBarsDemo } from './AppBars';
+import { SideSheetsDemo } from './SideSheets';
 
 export const demos: Record<string, ComponentType> = {
   buttons: ButtonsDemo,
@@ -13,4 +14,5 @@ export const demos: Record<string, ComponentType> = {
   cards: CardsDemo,
   'navigation-rail': NavigationRailDemo,
   'app-bars': AppBarsDemo,
+  'side-sheets': SideSheetsDemo,
 };
