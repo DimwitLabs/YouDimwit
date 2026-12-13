@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ThemeProvider, type ThemeMode } from '../lib/theme/ThemeProvider';
-import type { ContrastLevel, SchemeVariant } from '../lib/tokens/color';
+import { schemeVariants, type ContrastLevel, type SchemeVariant } from '../lib/tokens/color';
 import type { MotionSchemeName } from '../lib/motion/tokens';
 import { Icon } from '../lib/components/icon/Icon';
 import { IconButton } from '../lib/components/icon-button/IconButton';
@@ -56,16 +56,37 @@ function destinationOf(route: string): string {
   return route;
 }
 
+const THEME_KEY = 'ydw-site-theme';
+const defaultTheme: SiteTheme = { seed: '#6750a4', mode: 'system', variant: 'tonal-spot', contrast: 'standard', motion: 'expressive' };
+
+/** Restores the viewer's last theme; storage can be missing or blocked in a sandboxed frame, so any failure falls back to the default. */
+function loadTheme(): SiteTheme {
+  try {
+    const saved = JSON.parse(localStorage.getItem(THEME_KEY) ?? 'null') as Partial<SiteTheme> | null;
+    if (!saved) return defaultTheme;
+    return {
+      seed: /^#[0-9a-f]{6}$/i.test(saved.seed ?? '') ? saved.seed! : defaultTheme.seed,
+      mode: (['system', 'light', 'dark'] as const).find((m) => m === saved.mode) ?? defaultTheme.mode,
+      variant: schemeVariants.find((v) => v === saved.variant) ?? defaultTheme.variant,
+      contrast: (['standard', 'medium', 'high'] as const).find((c) => c === saved.contrast) ?? defaultTheme.contrast,
+      motion: (['expressive', 'standard'] as const).find((m) => m === saved.motion) ?? defaultTheme.motion,
+    };
+  } catch {
+    return defaultTheme;
+  }
+}
+
 export function App() {
   const route = useRoute();
   const windowClass = useWindowClass();
-  const [theme, setTheme] = useState<SiteTheme>({
-    seed: '#6750a4',
-    mode: 'system',
-    variant: 'tonal-spot',
-    contrast: 'standard',
-    motion: 'expressive',
-  });
+  const [theme, setTheme] = useState<SiteTheme>(loadTheme);
+  useEffect(() => {
+    try {
+      localStorage.setItem(THEME_KEY, JSON.stringify(theme));
+    } catch {
+      return;
+    }
+  }, [theme]);
   const [railExpanded, setRailExpanded] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
