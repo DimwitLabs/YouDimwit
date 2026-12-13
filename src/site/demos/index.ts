@@ -8,6 +8,7 @@ import { AppBarsDemo } from './AppBars';
 import { SideSheetsDemo } from './SideSheets';
 import { CheckboxDemo, RadioDemo, SwitchDemo } from './Selection';
 import { BadgeDemo, DividerDemo } from './Small';
+import { ProgressDemo } from './Progress';
 import { ListsDemo } from './Lists';
 
 export const demos: Record<string, ComponentType> = {
@@ -23,5 +24,6 @@ export const demos: Record<string, ComponentType> = {
   switch: SwitchDemo,
   divider: DividerDemo,
   badges: BadgeDemo,
+  'progress-indicators': ProgressDemo,
   lists: ListsDemo,
 };
