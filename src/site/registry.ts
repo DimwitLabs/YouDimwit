@@ -33,7 +33,7 @@ export const components: Entry[] = [
   { id: 'fab', icon: 'add_circle', name: 'FAB', m3: '/components/floating-action-button/overview', status: 'missing', wave: 1 },
   { id: 'extended-fab', icon: 'edit_square', name: 'Extended FAB', m3: '/components/extended-fab/overview', status: 'missing', wave: 1 },
   { id: 'chips', icon: 'label', name: 'Chips', m3: '/components/chips/overview', status: 'built', wave: 1 },
-  { id: 'cards', icon: 'web_asset', name: 'Cards', m3: '/components/cards/overview', status: 'missing', wave: 1 },
+  { id: 'cards', icon: 'web_asset', name: 'Cards', m3: '/components/cards/overview', status: 'built', wave: 1 },
   { id: 'lists', icon: 'list', name: 'Lists', m3: '/components/lists/overview', status: 'missing', wave: 1 },
   { id: 'text-fields', icon: 'text_fields', name: 'Text fields', m3: '/components/text-fields/overview', status: 'missing', wave: 1 },
   { id: 'checkbox', icon: 'check_box', name: 'Checkbox', m3: '/components/checkbox/overview', status: 'missing', wave: 1 },
