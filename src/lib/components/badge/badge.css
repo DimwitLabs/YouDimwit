@@ -10,6 +10,7 @@
   height: 16px;
   overflow: hidden;
   white-space: nowrap;
+  unicode-bidi: plaintext; /* keeps 999+ from flipping to +999 in right-to-left layouts */
   padding: 0 4px;
   border-radius: 8px;
   background: var(--md-sys-color-error);
