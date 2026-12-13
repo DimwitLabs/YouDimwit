@@ -1,0 +1,117 @@
+.cards-grid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+.cards-grid-stretch {
+  align-items: stretch;
+}
+.cards-grid-tiles {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+}
+
+.cards-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 140px;
+  color: var(--on);
+  background:
+    radial-gradient(circle at 80% 20%, rgb(from var(--on) r g b / 0.18) 0 24%, transparent 25%),
+    radial-gradient(circle at 12% 110%, rgb(from var(--on) r g b / 0.14) 0 34%, transparent 35%),
+    linear-gradient(135deg, var(--bg), color-mix(in srgb, var(--bg) 70%, var(--on)));
+  --ydw-icon-size: 48px;
+}
+.cards-media-primary { --bg: var(--md-sys-color-primary-container); --on: var(--md-sys-color-on-primary-container); }
+.cards-media-secondary { --bg: var(--md-sys-color-secondary-container); --on: var(--md-sys-color-on-secondary-container); }
+.cards-media-tertiary { --bg: var(--md-sys-color-tertiary-container); --on: var(--md-sys-color-on-tertiary-container); }
+
+.cards-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+.cards-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+/* Pulls the 40px overflow button up and out so its glyph lines up with the title and the 16px edge. */
+.cards-head > .ydw-icon-button {
+  margin: -8px -8px 0 0;
+}
+.cards-head > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.cards-muted {
+  color: var(--md-sys-color-on-surface-variant);
+}
+.cards-text {
+  margin: 0;
+  text-wrap: pretty;
+}
+.cards-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.cards-tile {
+  gap: 4px;
+  padding: 16px;
+  min-height: 136px;
+}
+.cards-tile-icon {
+  margin-bottom: auto;
+}
+.cards-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.ydw-card[data-disabled] .cards-tile-icon {
+  background: rgb(from var(--md-sys-color-on-surface) r g b / 0.12);
+  color: inherit;
+}
+.ydw-card[data-disabled] .cards-muted {
+  color: inherit;
+}
+
+.cards-drag {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 16px 16px 12px;
+}
+
+.cards-place-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 20px;
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.cards-horizontal {
+  flex-direction: row;
+}
+.cards-horizontal .cards-media {
+  width: 112px;
+  height: auto;
+  flex: none;
+  --ydw-icon-size: 40px;
+}
