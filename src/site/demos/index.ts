@@ -6,6 +6,7 @@ import { CardsDemo } from './Cards';
 import { NavigationRailDemo } from './NavigationRail';
 import { AppBarsDemo } from './AppBars';
 import { SideSheetsDemo } from './SideSheets';
+import { FabDemo } from './Fabs';
 import { CheckboxDemo, RadioDemo, SwitchDemo } from './Selection';
 import { BadgeDemo, DividerDemo } from './Small';
 import { ProgressDemo } from './Progress';
@@ -20,6 +21,7 @@ export const demos: Record<string, ComponentType> = {
   'navigation-rail': NavigationRailDemo,
   'app-bars': AppBarsDemo,
   'side-sheets': SideSheetsDemo,
+  fab: FabDemo,
   checkbox: CheckboxDemo,
   'radio-button': RadioDemo,
   switch: SwitchDemo,

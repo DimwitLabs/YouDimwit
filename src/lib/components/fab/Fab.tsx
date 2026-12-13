@@ -1,0 +1,45 @@
+import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { chain, cx, useRipple } from '../../internal/interaction';
+import './fab.css';
+
+export type FabColor = 'primary-container' | 'secondary-container' | 'tertiary-container' | 'primary' | 'secondary' | 'tertiary';
+export type FabSize = 's' | 'm' | 'l';
+
+export interface FabProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  icon: ReactNode;
+  color?: FabColor;
+  size?: FabSize;
+  /** Makes it an extended FAB; the label is also its accessible name. */
+  label?: string;
+  /** Extended FABs only: false collapses it to an icon-only FAB, keeping the label as its name. */
+  expanded?: boolean;
+  /** Drops the shadow, for FABs placed on a surface such as a toolbar. */
+  lowered?: boolean;
+}
+
+export const Fab = forwardRef<HTMLButtonElement, FabProps>(function Fab(
+  { icon, color = 'primary-container', size = 's', label, expanded = true, lowered, className, onPointerDown, type = 'button', ...rest },
+  ref,
+) {
+  const ripple = useRipple<HTMLButtonElement>(rest.disabled);
+  const extended = label != null;
+  return (
+    <button
+      ref={ref}
+      type={type}
+      aria-label={extended ? label : rest['aria-label']}
+      {...rest}
+      data-expanded={extended && expanded ? '' : undefined}
+      onPointerDown={chain(ripple.handlers.onPointerDown, onPointerDown)}
+      className={cx('ydw-fab ydw-state ydw-focus', `ydw-fab-${color}`, `ydw-fab-${size}`, extended && 'ydw-fab-extended', lowered && 'ydw-fab-lowered', className)}
+    >
+      {ripple.ripples}
+      <span className="ydw-fab-icon">{icon}</span>
+      {extended && (
+        <span className="ydw-fab-label" aria-hidden="true">
+          <span>{label}</span>
+        </span>
+      )}
+    </button>
+  );
+});

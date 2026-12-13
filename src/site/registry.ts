@@ -30,7 +30,7 @@ export const foundations: Entry[] = [
 export const components: Entry[] = [
   { id: 'buttons', icon: 'smart_button', name: 'Buttons', m3: '/components/buttons/overview', status: 'built', wave: 1 },
   { id: 'icon-buttons', icon: 'radio_button_checked', name: 'Icon buttons', m3: '/components/icon-buttons/overview', status: 'built', wave: 1 },
-  { id: 'fab', icon: 'add_circle', name: 'FAB', m3: '/components/floating-action-button/overview', status: 'missing', wave: 1 },
+  { id: 'fab', icon: 'add_circle', name: 'FAB', m3: '/components/floating-action-button/overview', status: 'built', wave: 1 },
   { id: 'extended-fab', icon: 'edit_square', name: 'Extended FAB', m3: '/components/extended-fab/overview', status: 'missing', wave: 1 },
   { id: 'chips', icon: 'label', name: 'Chips', m3: '/components/chips/overview', status: 'built', wave: 1 },
   { id: 'cards', icon: 'web_asset', name: 'Cards', m3: '/components/cards/overview', status: 'built', wave: 1 },
