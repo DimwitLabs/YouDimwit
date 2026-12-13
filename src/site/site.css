@@ -11,7 +11,7 @@ body {
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
   font-weight: var(--md-sys-typescale-body-large-weight);
 }
-a {
+a:not([class]) {
   color: var(--md-sys-color-primary);
 }
 code {
