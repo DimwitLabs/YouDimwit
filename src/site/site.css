@@ -307,3 +307,19 @@ code {
   background: var(--md-sys-color-surface-container-high);
   box-shadow: var(--md-sys-elevation-level3);
 }
+
+.site-search {
+  width: clamp(240px, 32vw, 400px);
+  margin-inline-end: 8px;
+}
+.site-search .ydw-search {
+  min-width: 0;
+}
+
+body > .site-search {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: auto;
+  margin: 0;
+}

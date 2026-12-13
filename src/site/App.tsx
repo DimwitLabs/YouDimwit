@@ -14,6 +14,7 @@ import { Coverage } from './pages/Coverage';
 import { Home } from './pages/Home';
 import { EntryIndex } from './pages/EntryIndex';
 import { ThemeSheet } from './ThemeSheet';
+import { SiteSearch } from './SiteSearch';
 import { breakpointFor } from '../lib/tokens/static';
 import { SnackbarHost } from '../lib/components/snackbar/Snackbar';
 
@@ -152,6 +153,7 @@ export function App() {
             leading={windowClass === 'compact' ? menuButton(false, () => setModalOpen(true)) : undefined}
             trailing={
               <>
+                <SiteSearch compact={windowClass === 'compact'} />
                 {page.entry && (
                   <IconButton icon={<Icon name="open_in_new" />} aria-label={`${page.entry.name} on m3.material.io`} title="M3 spec" href={m3Url(page.entry)} target="_blank" rel="noreferrer" />
                 )}
