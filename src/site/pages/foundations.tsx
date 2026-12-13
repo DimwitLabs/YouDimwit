@@ -1,11 +1,12 @@
-import { useMemo, useState, type ComponentType } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import type { SiteTheme } from '../App';
 import { colorScheme, contrastRatio, cssVarName, kebab, type ColorRole } from '../../lib/tokens/color';
 import { elevationLevels, shapeScale, stateLayer, typeScale } from '../../lib/tokens/static';
 import { motionSchemes, springTokens, springVarBase, type SpringToken } from '../../lib/motion/tokens';
 import { springAt, springToCss } from '../../lib/motion/spring';
-import { morph, radiiToPath, sampleShape, shapeNames, shapePath, type ShapeName } from '../../lib/shapes/shapes';
+import { materialShapeNames, materialShapes, Morph, morphToSvgPath, polygonToSvgPath, type MaterialShapeName } from '../../lib/shapes';
 import { useRipple } from '../../lib/internal/interaction';
+import { animateSpring, type SpringAnimation } from '../../lib/motion/animate';
 import './foundations.css';
 
 type Page = ComponentType<{ theme: SiteTheme }>;
@@ -87,14 +88,24 @@ function TypographyPage() {
 }
 
 function ShapePage() {
-  const [a, setA] = useState<ShapeName>('cookie9');
-  const [b, setB] = useState<ShapeName>('pill');
-  const [p, setP] = useState(0);
-  const ra = useMemo(() => sampleShape(a), [a]);
-  const rb = useMemo(() => sampleShape(b), [b]);
+  const [pair, setPair] = useState<[MaterialShapeName, MaterialShapeName]>(['cookie9Sided', 'cookie9Sided']);
+  const morph = useMemo(() => new Morph(materialShapes[pair[0]], materialShapes[pair[1]]), [pair]);
+  const path = useRef<SVGPathElement>(null);
+  const anim = useRef<SpringAnimation | null>(null);
+
+  useEffect(() => {
+    anim.current?.stop();
+    anim.current = animateSpring(motionSchemes.expressive.defaultSpatial, {
+      from: 0,
+      to: 1,
+      onUpdate: (v) => path.current?.setAttribute('d', morphToSvgPath(morph, Math.min(1.05, Math.max(-0.05, v)), 100)),
+    });
+    return () => anim.current?.stop();
+  }, [morph]);
+
   return (
     <>
-      <p className="lead">The corner scale, and the Expressive shape library. Any two shapes morph into each other.</p>
+      <p className="lead">The corner scale, and the 35 shapes of the Expressive library, ported from Android's graphics-shapes. Tap a shape to morph into it.</p>
       <h2>Corner scale</h2>
       <div className="corners">
         {Object.entries(shapeScale).map(([name, px]) => (
@@ -106,37 +117,28 @@ function ShapePage() {
           </div>
         ))}
       </div>
-      <h2>Morph</h2>
-      <div className="morph">
-        <svg viewBox="0 0 100 100" aria-label={`${a} morphing into ${b}`} role="img">
-          <path d={radiiToPath(morph(ra, rb, p))} />
-        </svg>
-        <div className="stage-col">
-          <label className="site-select">
-            <span>From</span>
-            <select value={a} onChange={(e) => setA(e.target.value as ShapeName)}>
-              {shapeNames.map((n) => <option key={n}>{n}</option>)}
-            </select>
-          </label>
-          <label className="site-select">
-            <span>To</span>
-            <select value={b} onChange={(e) => setB(e.target.value as ShapeName)}>
-              {shapeNames.map((n) => <option key={n}>{n}</option>)}
-            </select>
-          </label>
-          <input type="range" min={0} max={1} step={0.01} value={p} onChange={(e) => setP(+e.target.value)} aria-label="Morph progress" />
-        </div>
-      </div>
       <h2>Library</h2>
-      <div className="shapes">
-        {shapeNames.map((n) => (
-          <figure key={n}>
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <path d={shapePath(n)} />
-            </svg>
-            <figcaption>{n}</figcaption>
-          </figure>
-        ))}
+      <div className="shape-stage">
+        <svg viewBox="0 0 100 100" className="shape-preview" role="img" aria-label={`Morphing into ${pair[1]}`}>
+          <path ref={path} d={polygonToSvgPath(materialShapes[pair[1]], 100)} />
+        </svg>
+        <div className="shapes" role="radiogroup" aria-label="Shape">
+          {materialShapeNames.map((n) => (
+            <button
+              key={n}
+              type="button"
+              role="radio"
+              aria-checked={pair[1] === n}
+              className="shape-tile ydw-state ydw-focus"
+              onClick={() => setPair(([, to]) => [to, n])}
+            >
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <path d={polygonToSvgPath(materialShapes[n], 100)} />
+              </svg>
+              <span>{n}</span>
+            </button>
+          ))}
+        </div>
       </div>
     </>
   );
