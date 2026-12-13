@@ -11,6 +11,8 @@ import { Button } from '../../lib/components/button/Button';
 import { animateSpring, type SpringAnimation } from '../../lib/motion/animate';
 import './foundations.css';
 import { hexFromArgb } from '@material/material-color-utilities';
+import { Slider } from '../../lib/components/slider/Slider';
+import { Switch } from '../../lib/components/switch/Switch';
 
 type Page = ComponentType<{ theme: SiteTheme }>;
 
@@ -101,22 +103,56 @@ function ColorPage({ theme }: { theme: SiteTheme }) {
   );
 }
 
+const typeGroups: { name: string; sample: string; roles: string[] }[] = [
+  { name: 'Display', sample: 'Springs settle', roles: ['displayLarge', 'displayMedium', 'displaySmall'] },
+  { name: 'Headline', sample: 'Shapes that answer a press', roles: ['headlineLarge', 'headlineMedium', 'headlineSmall'] },
+  { name: 'Title', sample: 'Colour from a single seed', roles: ['titleLarge', 'titleMedium', 'titleSmall'] },
+  { name: 'Body', sample: 'Every role in the scheme is a tone from one of six palettes, so contrast holds in light and dark.', roles: ['bodyLarge', 'bodyMedium', 'bodySmall'] },
+  { name: 'Label', sample: 'Save changes', roles: ['labelLarge', 'labelMedium', 'labelSmall'] },
+];
+
 function TypographyPage() {
   const [emphasized, setEmphasized] = useState(false);
+  const [weight, setWeight] = useState(400);
+  const [width, setWidth] = useState(100);
   return (
     <>
-      <p className="lead">Fifteen baseline styles, each with an emphasized weight. Roboto Flex throughout.</p>
-      <label className="check-row">
-        <input type="checkbox" checked={emphasized} onChange={(e) => setEmphasized(e.target.checked)} /> Emphasized
-      </label>
-      <div className="type-list">
-        {Object.entries(typeScale).map(([role, t]) => (
-          <div key={role} className="type-row">
-            <span className={`ydw-type-${kebab(role)}${emphasized ? '-emphasized' : ''}`}>{roleLabel(role)}</span>
-            <code>
-              {t.size}/{t.line} · {t.tracking}
-            </code>
-          </div>
+      <p className="lead">Fifteen roles in five groups, each with an emphasized weight for moments that need more presence. Roboto is the baseline typeface; it is variable, so weight and width move freely.</p>
+      <div className="specimen">
+        <span className="specimen-aa" style={{ fontWeight: weight, fontVariationSettings: `'wdth' ${width}` }}>Aa</span>
+        <div className="specimen-side">
+          <p className="specimen-name">Roboto</p>
+          <p className="specimen-line" style={{ fontWeight: weight, fontVariationSettings: `'wdth' ${width}` }}>The quick spring settles on the pressed shape.</p>
+          <label className="specimen-control">
+            <span>Weight {weight}</span>
+            <Slider aria-label="Weight" value={weight} onChange={setWeight} min={100} max={900} step={10} />
+          </label>
+          <label className="specimen-control">
+            <span>Width {width}</span>
+            <Slider aria-label="Width" value={width} onChange={setWidth} min={75} max={100} />
+          </label>
+        </div>
+      </div>
+      <div className="type-head">
+        <h2>Type scale</h2>
+        <Switch label="Emphasized" checked={emphasized} onChange={(e) => setEmphasized(e.target.checked)} />
+      </div>
+      <div className="type-groups">
+        {typeGroups.map((g) => (
+          <section key={g.name} className="type-group" aria-label={g.name}>
+            <span className="type-group-name">{g.name}</span>
+            {g.roles.map((role) => {
+              const t = typeScale[role as keyof typeof typeScale];
+              return (
+                <div key={role} className="type-sample">
+                  <span className={`ydw-type-${kebab(role)}${emphasized ? '-emphasized' : ''}`}>{g.sample}</span>
+                  <span className="type-meta">
+                    {roleLabel(role)} · {t.size}/{t.line} · {emphasized ? (t.weight === 500 ? 700 : 500) : t.weight}
+                  </span>
+                </div>
+              );
+            })}
+          </section>
         ))}
       </div>
     </>
