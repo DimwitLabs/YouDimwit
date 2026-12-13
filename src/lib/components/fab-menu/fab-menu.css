@@ -87,6 +87,11 @@
     visibility var(--ydw-fast-effects);
   transition-delay: calc(var(--i) * 30ms);
 }
+/* Visibility flips at once on open, so the first item can take focus straight away. */
+.ydw-fab-menu[data-open] .ydw-fab-menu-item {
+  transition-property: box-shadow, scale, opacity;
+  transition-delay: 0s, calc(var(--i) * 30ms), calc(var(--i) * 30ms);
+}
 .ydw-fab-menu-item:dir(rtl) {
   transform-origin: left bottom;
 }
