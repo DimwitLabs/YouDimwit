@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { NavigationBar, NavigationBarItem } from '../../lib/components/navigation-bar/NavigationBar';
+import { Tabs, TabPanel } from '../../lib/components/tabs/Tabs';
 import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
 import { Button } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
@@ -31,6 +32,47 @@ export function NavigationBarDemo() {
           </div>
         </section>
       ))}
+    </>
+  );
+}
+
+const tabSet = [
+  { id: 'flights', label: 'Flights', icon: <Icon name="flight" /> },
+  { id: 'trips', label: 'Trips', icon: <Icon name="luggage" /> },
+  { id: 'explore', label: 'Explore', icon: <Icon name="explore" /> },
+];
+
+export function TabsDemo() {
+  const [primary, setPrimary] = useState('flights');
+  const [secondary, setSecondary] = useState('overview');
+  return (
+    <>
+      <p className="lead">Primary tabs switch between top-level views; secondary tabs work within one. The indicator slides on a spatial spring; arrow keys move between tabs.</p>
+      <h2>Primary</h2>
+      <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
+        <Tabs idBase="demo-primary" aria-label="Travel" tabs={tabSet} value={primary} onChange={setPrimary} />
+        {tabSet.map((t) => (
+          <TabPanel key={t.id} idBase="demo-primary" id={t.id} active={primary === t.id}>
+            <p style={{ padding: 24, margin: 0 }}>{t.label} content.</p>
+          </TabPanel>
+        ))}
+      </div>
+      <h2>Secondary</h2>
+      <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
+        <Tabs
+          idBase="demo-secondary"
+          variant="secondary"
+          aria-label="Flight details"
+          tabs={[{ id: 'overview', label: 'Overview' }, { id: 'seats', label: 'Seats' }, { id: 'baggage', label: 'Baggage allowance' }]}
+          value={secondary}
+          onChange={setSecondary}
+        />
+        {['overview', 'seats', 'baggage'].map((id) => (
+          <TabPanel key={id} idBase="demo-secondary" id={id} active={secondary === id}>
+            <p style={{ padding: 24, margin: 0 }}>Details for {id}.</p>
+          </TabPanel>
+        ))}
+      </div>
     </>
   );
 }
