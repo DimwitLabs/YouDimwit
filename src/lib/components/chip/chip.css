@@ -1,17 +1,18 @@
-/* Values from Compose Material 3 ChipsTokens and FilterChipTokens. */
+/* Values from Compose Material 3 ChipsTokens (Expressive filter and input), AssistChipTokens and SuggestionChipTokens. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-chip {
   --radius: var(--md-sys-shape-corner-small);
+  --pad: 16px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   height: 32px;
-  padding: 0 16px;
+  padding: 0 var(--pad);
   border: 0;
   border-radius: var(--radius);
   background: transparent;
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--md-sys-color-on-surface);
   box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
   font-family: var(--md-sys-typescale-label-large-font);
   font-size: var(--md-sys-typescale-label-large-size);
@@ -27,26 +28,60 @@
     color var(--ydw-default-effects),
     box-shadow var(--ydw-default-effects);
 }
-.ydw-chip:active:not(:disabled) {
-  border-radius: calc(var(--radius) / 2);
-}
-.ydw-chip-has-icon {
-  padding-inline-start: 8px;
+.ydw-chip-suggestion {
+  color: var(--md-sys-color-on-surface-variant);
 }
 .ydw-chip-icon {
   display: inline-flex;
   color: var(--md-sys-color-primary);
 }
-.ydw-chip-filter .ydw-chip-icon,
-.ydw-chip-input .ydw-chip-icon {
-  color: inherit;
-}
-.ydw-chip-input {
-  padding: 0 12px;
+.ydw-chip-has-icon {
+  padding-inline-start: 8px;
 }
 .ydw-chip-elevated {
   box-shadow: var(--md-sys-elevation-level1);
   background: var(--md-sys-color-surface-container-low);
+}
+.ydw-chip-elevated:active:not(:disabled) {
+  box-shadow: var(--md-sys-elevation-level2);
+}
+
+.ydw-chip-expressive {
+  --radius: var(--md-sys-shape-corner-medium);
+  gap: 4px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.ydw-chip-expressive .ydw-chip-icon {
+  color: inherit;
+}
+.ydw-chip-input {
+  --pad: 12px;
+}
+.ydw-chip-expressive[data-selected],
+.ydw-chip-has-avatar {
+  --radius: var(--md-sys-shape-corner-full);
+}
+.ydw-chip-expressive:active:not(:disabled) {
+  border-radius: var(--md-sys-shape-corner-small);
+}
+.ydw-chip-has-avatar {
+  padding-inline-start: 4px;
+}
+.ydw-chip-avatar {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-size: var(--md-sys-typescale-label-medium-size);
+}
+.ydw-chip-avatar > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .ydw-chip[data-selected] {
   background: var(--md-sys-color-secondary-container);
@@ -56,13 +91,20 @@
 .ydw-chip-elevated[data-selected] {
   box-shadow: var(--md-sys-elevation-level1);
 }
+
 .ydw-chip:disabled {
   cursor: default;
   color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
   box-shadow: inset 0 0 0 1px rgb(from var(--md-sys-color-on-surface) r g b / 0.12);
 }
+.ydw-chip-expressive:disabled {
+  box-shadow: inset 0 0 0 1px rgb(from var(--md-sys-color-on-surface) r g b / 0.1);
+}
 .ydw-chip:disabled .ydw-chip-icon {
   color: inherit;
+}
+.ydw-chip:disabled .ydw-chip-avatar {
+  opacity: 0.38;
 }
 .ydw-chip[data-selected]:disabled,
 .ydw-chip-elevated:disabled {
@@ -73,20 +115,19 @@
 .ydw-chip-group {
   display: inline-flex;
   position: relative;
-  border-radius: var(--md-sys-shape-corner-small);
 }
-.ydw-chip-group .ydw-chip {
-  padding-inline-end: 36px;
+.ydw-chip-has-action {
+  padding-inline-end: 30px;
 }
-.ydw-chip-remove {
+.ydw-chip-action {
   position: absolute;
   inset-inline-end: 4px;
-  top: 4px;
-  width: 24px;
-  height: 24px;
+  top: 3px;
+  width: 26px;
+  height: 26px;
   border: 0;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--md-sys-shape-corner-full);
   background: transparent;
   color: var(--md-sys-color-on-surface-variant);
   display: grid;
@@ -94,8 +135,12 @@
   cursor: pointer;
   --ydw-icon-size: 18px;
 }
-.ydw-chip-group[data-selected] .ydw-chip-remove {
+.ydw-chip-group[data-selected] .ydw-chip-action {
   color: var(--md-sys-color-on-secondary-container);
+}
+.ydw-chip-action:disabled {
+  cursor: default;
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
 }
 
 .ydw-chip-set {
