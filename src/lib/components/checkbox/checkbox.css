@@ -1,0 +1,113 @@
+/* Values from Compose Material 3 CheckboxTokens. */
+.ydw-checkbox {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--md-sys-color-on-surface-variant);
+  --ydw-state-color: var(--md-sys-color-on-surface);
+}
+.ydw-checkbox:has(:checked, :indeterminate) {
+  --ydw-state-color: var(--md-sys-color-primary);
+}
+.ydw-checkbox::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ydw-state-color);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .ydw-checkbox:hover::before {
+    opacity: var(--md-sys-state-hover-state-layer-opacity);
+  }
+}
+.ydw-checkbox:has(:focus-visible)::before {
+  opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+.ydw-checkbox:active::before {
+  opacity: var(--md-sys-state-pressed-state-layer-opacity);
+}
+.ydw-checkbox:has(:disabled)::before {
+  opacity: 0;
+}
+.ydw-checkbox-input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1;
+}
+.ydw-checkbox-input:focus {
+  outline: none;
+}
+.ydw-checkbox-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  overflow: visible;
+  box-shadow: inset 0 0 0 2px currentColor;
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2;
+  stroke-linecap: square;
+  transition:
+    background-color var(--ydw-fast-effects),
+    box-shadow var(--ydw-fast-effects);
+}
+.ydw-checkbox:has(:focus-visible) .ydw-checkbox-box {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+.ydw-checkbox-input:is(:checked, :indeterminate) + .ydw-checkbox-box {
+  background: var(--ydw-box, var(--md-sys-color-primary));
+  box-shadow: none;
+  stroke: var(--ydw-mark, var(--md-sys-color-on-primary));
+}
+.ydw-checkbox-check,
+.ydw-checkbox-dash {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--ydw-fast-spatial);
+}
+.ydw-checkbox-input:checked:not(:indeterminate) + svg .ydw-checkbox-check,
+.ydw-checkbox-input:indeterminate + svg .ydw-checkbox-dash {
+  stroke-dashoffset: 0;
+}
+.ydw-checkbox-error {
+  color: var(--md-sys-color-error);
+  --ydw-state-color: var(--md-sys-color-error);
+  --ydw-box: var(--md-sys-color-error);
+  --ydw-mark: var(--md-sys-color-on-error);
+}
+.ydw-checkbox-input:disabled {
+  cursor: default;
+}
+.ydw-checkbox:has(:disabled) {
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+  --ydw-box: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+  --ydw-mark: var(--md-sys-color-surface);
+}
+
+.ydw-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline-end: 8px;
+  cursor: pointer;
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+.ydw-checkbox-label:has(:disabled) {
+  cursor: default;
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+}
