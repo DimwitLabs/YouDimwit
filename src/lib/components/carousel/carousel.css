@@ -1,4 +1,4 @@
-/* Sizes from the M3 carousel spec (no Compose token file): 16px side padding, 8px top, bottom and gaps, 40 to 56px small items, 28px corners. */
+/* Sizes from the M3 carousel spec (no Compose token file): 16px side padding, 8px top, bottom and gaps, 40 to 56px small items, 28px corners. The controls' 8px inset lines their glyphs up with the 16px item edge. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.composites {
 .ydw-carousel {
@@ -97,5 +97,9 @@
   display: flex;
   justify-content: flex-end;
   gap: 4px;
+  padding-inline: 8px;
+}
+.ydw-carousel-full-screen .ydw-carousel-controls {
+  justify-content: center;
 }
 }
