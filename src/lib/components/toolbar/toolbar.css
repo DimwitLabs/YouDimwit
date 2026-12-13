@@ -1,0 +1,55 @@
+/* Values from Compose Material 3 {Docked,Floating,Standard,Vibrant}ToolbarTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.composites {
+.ydw-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.ydw-toolbar .ydw-icon-button[aria-pressed='true'],
+.ydw-toolbar .ydw-button[aria-pressed='true'] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.ydw-toolbar-vibrant {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+.ydw-toolbar-vibrant .ydw-icon-button {
+  color: var(--md-sys-color-on-primary-container);
+}
+.ydw-toolbar-vibrant .ydw-icon-button[aria-pressed='true'],
+.ydw-toolbar-vibrant .ydw-button[aria-pressed='true'] {
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+.ydw-toolbar-docked {
+  height: 64px;
+  padding-inline: 16px;
+  justify-content: space-between;
+  gap: clamp(4px, 2vw, 32px);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.ydw-toolbar-floating {
+  height: 64px;
+  padding-inline: 8px;
+  border-radius: 9999px;
+  box-shadow: var(--md-sys-elevation-level3);
+}
+.ydw-toolbar-floating.ydw-toolbar-vertical {
+  flex-direction: column;
+  height: auto;
+  width: 64px;
+  padding: 8px 0;
+}
+.ydw-toolbar-with-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ydw-toolbar-with-fab.ydw-toolbar-vertical {
+  flex-direction: column;
+}
+}

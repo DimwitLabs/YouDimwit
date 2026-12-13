@@ -51,7 +51,7 @@ export const components: Entry[] = [
   { id: 'navigation-bar', icon: 'bottom_navigation', name: 'Navigation bar', m3: '/components/navigation-bar/overview', status: 'built', wave: 2 },
   { id: 'navigation-rail', icon: 'side_navigation', name: 'Navigation rail', m3: '/components/navigation-rail/overview', status: 'built', wave: 2 },
   { id: 'app-bars', icon: 'web', name: 'App bars', m3: '/components/app-bars/overview', status: 'built', wave: 2 },
-  { id: 'toolbars', icon: 'toolbar', name: 'Toolbars', m3: '/components/toolbars/overview', status: 'missing', wave: 2 },
+  { id: 'toolbars', icon: 'toolbar', name: 'Toolbars', m3: '/components/toolbars/overview', status: 'built', wave: 2 },
   { id: 'tabs', icon: 'tab', name: 'Tabs', m3: '/components/tabs/overview', status: 'built', wave: 2 },
   { id: 'button-groups', icon: 'view_week', name: 'Button groups', m3: '/components/button-groups/overview', status: 'built', wave: 2 },
   { id: 'split-button', icon: 'splitscreen_right', name: 'Split button', m3: '/components/split-button/overview', status: 'built', wave: 2 },

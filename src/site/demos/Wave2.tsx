@@ -6,6 +6,8 @@ import { Button } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { SplitButton } from '../../lib/components/split-button/SplitButton';
 import { MenuItem } from '../../lib/components/menu/Menu';
+import { Toolbar } from '../../lib/components/toolbar/Toolbar';
+import { Fab } from '../../lib/components/fab/Fab';
 import { Badge } from '../../lib/components/badge/Badge';
 import { Icon } from '../../lib/components/icon/Icon';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
@@ -135,6 +137,32 @@ export function SplitButtonDemo() {
       </div>
       <div className="stage stage-row">
         <SplitButton size="m" label="Export" icon={<Icon name="download" />} menu={<><MenuItem label="As PDF" /><MenuItem label="As image" /></>} />
+      </div>
+    </>
+  );
+}
+
+export function ToolbarsDemo() {
+  const [mode, setMode] = useState('draw');
+  const tools = ['draw', 'ink_highlighter', 'ink_eraser', 'shapes'];
+  return (
+    <>
+      <p className="lead">Floating toolbars are pills over content, optionally with a FAB beside them. Docked toolbars span the bottom edge and replace the bottom app bar.</p>
+      <h2>Floating</h2>
+      <div className="stage stage-col" style={{ alignItems: 'center' }}>
+        <Toolbar aria-label="Drawing tools" fab={<Fab icon={<Icon name="add" />} aria-label="New page" />}>
+          {tools.map((t) => <IconButton key={t} icon={<Icon name={t} />} aria-label={t.replace(/_/g, ' ')} selected={mode === t} onClick={() => setMode(t)} />)}
+        </Toolbar>
+        <Toolbar aria-label="Drawing tools, vibrant" vibrant>
+          {tools.map((t) => <IconButton key={t} icon={<Icon name={t} />} aria-label={t.replace(/_/g, ' ')} selected={mode === t} onClick={() => setMode(t)} />)}
+        </Toolbar>
+      </div>
+      <h2>Docked</h2>
+      <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
+        <div style={{ height: 96 }} />
+        <Toolbar type="docked" aria-label="Message actions">
+          {['archive', 'delete', 'mark_email_unread', 'snooze', 'more_vert'].map((t) => <IconButton key={t} icon={<Icon name={t} />} aria-label={t.replace(/_/g, ' ')} />)}
+        </Toolbar>
       </div>
     </>
   );
