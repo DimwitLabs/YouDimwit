@@ -260,7 +260,18 @@ code {
   .site {
     grid-template-columns: minmax(0, 1fr);
   }
+  .site-top {
+    position: static;
+    padding-top: 20px;
+    row-gap: 16px;
+  }
   .site-menu {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 30;
+    background: var(--md-sys-color-surface-container-high);
+    box-shadow: var(--md-sys-elevation-level2);
     display: grid;
     place-items: center;
   }
@@ -281,6 +292,9 @@ code {
   }
   .site-controls {
     margin-inline-start: 0;
+  }
+  .site-brand {
+    margin-inline-start: 56px;
   }
 }
 
