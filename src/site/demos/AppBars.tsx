@@ -43,7 +43,16 @@ function Scroller({ label, children, ...bar }: Omit<TopAppBarProps, 'scrollTarge
   return (
     <figure className="phone">
       <figcaption className="stage-label">{label}</figcaption>
-      <div ref={setEl} className="phone-screen">
+      <div className="phone-screen">
+        <div className="phone-status" aria-hidden="true">
+          <span>9:41</span>
+          <span className="phone-status-icons">
+            <Icon name="signal_cellular_alt" size={16} />
+            <Icon name="wifi" size={16} />
+            <Icon name="battery_full" size={16} />
+          </span>
+        </div>
+        <div ref={setEl} className="phone-scroll">
         <TopAppBar {...bar} scrollTarget={el} />
         {children && <p className="phone-note">{children}</p>}
         <List aria-label="Ingredients">
@@ -51,6 +60,7 @@ function Scroller({ label, children, ...bar }: Omit<TopAppBarProps, 'scrollTarge
             <ListItem key={name} headline={name} supporting={amount} leading={<Icon name="nutrition" />} />
           ))}
         </List>
+        </div>
       </div>
     </figure>
   );

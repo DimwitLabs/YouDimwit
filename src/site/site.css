@@ -335,19 +335,38 @@ body > .site-search {
   max-width: 412px;
 }
 .phone-screen {
-  height: 520px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  height: 560px;
+  overflow: hidden;
   border-radius: var(--md-sys-shape-corner-extra-large);
   background: var(--md-sys-color-surface);
   box-shadow:
     0 0 0 1px var(--md-sys-color-outline-variant),
     var(--md-sys-elevation-level2);
-  scrollbar-width: none;
 }
-.phone-screen > .ydw-top-app-bar {
-  border-start-start-radius: inherit;
-  border-start-end-radius: inherit;
+.phone-status {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 8px 24px 0;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+}
+.phone-status-icons {
+  display: flex;
+  gap: 4px;
+}
+.phone-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
 }
 .phone-note {
   margin: 0;
