@@ -1,3 +1,4 @@
+/* Values from Compose Material 3 DividerTokens; insets from the M3 divider spec. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-divider {
