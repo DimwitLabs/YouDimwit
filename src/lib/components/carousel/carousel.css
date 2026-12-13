@@ -1,0 +1,64 @@
+/* Sizes from the M3 carousel spec: 8px gaps, 40 to 56px small items, extra-large corners. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.composites {
+.ydw-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ydw-carousel-scroller {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+}
+.ydw-carousel-scroller::-webkit-scrollbar {
+  display: none;
+}
+.ydw-carousel-scroller:focus-visible {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+.ydw-carousel-track {
+  position: relative;
+  height: 100%;
+}
+.ydw-carousel-snap {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+}
+.ydw-carousel-items {
+  position: sticky;
+  left: 0;
+  overflow: hidden;
+}
+.ydw-carousel-item {
+  container-type: inline-size;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-highest);
+}
+.ydw-carousel-item > * {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--ydw-carousel-full);
+  height: 100%;
+  translate: -50% 0;
+}
+.ydw-carousel-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+}
