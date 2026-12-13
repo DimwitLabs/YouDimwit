@@ -175,3 +175,23 @@
     }
   }
 }
+
+@supports (anchor-name: --a) {
+  .ydw-anchored {
+    inset: auto;
+    margin: 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    margin-block: var(--ydw-gap, 4px);
+  }
+  .ydw-anchored-above {
+    position-area: block-start center;
+    position-try-fallbacks: flip-block;
+  }
+}
+@supports not (anchor-name: --a) {
+  .ydw-anchored {
+    position: fixed;
+    margin: 0;
+  }
+}
