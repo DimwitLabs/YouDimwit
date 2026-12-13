@@ -2,7 +2,7 @@ import { useEffect, useId, type CSSProperties, type RefObject } from 'react';
 
 const supportsAnchor = () => typeof CSS !== 'undefined' && CSS.supports('anchor-name: --a');
 
-export type Placement = 'below' | 'above';
+export type Placement = 'below' | 'above' | 'end';
 
 /**
  * Tethers a popover to its trigger with CSS anchor positioning. Where that is
@@ -19,6 +19,13 @@ export function useAnchor(trigger: RefObject<HTMLElement | null>, popover: RefOb
       const t = trigger.current?.getBoundingClientRect();
       if (!t || !pop.matches(':popover-open')) return;
       const p = pop.getBoundingClientRect();
+      if (placement === 'end') {
+        const fitsAfter = t.right + gap + p.width <= innerWidth - 8;
+        pop.style.inset = 'auto';
+        pop.style.left = `${fitsAfter ? t.right + gap : Math.max(8, t.left - p.width - gap)}px`;
+        pop.style.top = `${Math.min(Math.max(8, t.top), innerHeight - p.height - 8)}px`;
+        return;
+      }
       const roomBelow = innerHeight - t.bottom;
       const below = placement === 'below' ? roomBelow >= p.height + gap || roomBelow > t.top : t.top < p.height + gap;
       const top = below ? t.bottom + gap : t.top - p.height - gap;

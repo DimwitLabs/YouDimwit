@@ -252,7 +252,7 @@ export function SubMenu({ label, icon, disabled, children, ...rest }: SubMenuPro
   const subRef = useRef<HTMLDivElement>(null);
   const ripple = useRipple<HTMLButtonElement>(disabled);
   const [open, setOpen] = useState(false);
-  const { triggerStyle, popoverStyle } = useAnchor(triggerRef, subRef, 'below', 0);
+  const { triggerStyle, popoverStyle } = useAnchor(triggerRef, subRef, 'end', 0);
 
   const openAndFocus = () => {
     if (disabled) return;
