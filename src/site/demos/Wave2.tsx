@@ -277,27 +277,114 @@ export function SplitButtonDemo() {
   );
 }
 
-export function ToolbarsDemo() {
-  const [mode, setMode] = useState('draw');
-  const tools = ['draw', 'ink_highlighter', 'ink_eraser', 'shapes'];
+const tools: [string, string][] = [['draw', 'Pen'], ['ink_highlighter', 'Highlighter'], ['ink_eraser', 'Eraser'], ['shapes', 'Shapes']];
+
+function DrawingTools({ mode, setMode, vertical }: { mode: string; setMode: (m: string) => void; vertical?: boolean }) {
   return (
     <>
-      <p className="lead">Floating toolbars are pills over content, optionally with a FAB beside them. Docked toolbars span the bottom edge and replace the bottom app bar.</p>
-      <h2>Floating</h2>
+      {tools.map(([icon, label]) => (
+        <IconButton key={icon} width={vertical ? 'default' : 'wide'} icon={<Icon name={icon} />} aria-label={label} selected={mode === icon} onClick={() => setMode(icon)} />
+      ))}
+    </>
+  );
+}
+
+export function ToolbarsDemo() {
+  const [mode, setMode] = useState('draw');
+  const [hideScroller, setHideScroller] = useState<HTMLDivElement | null>(null);
+  const [expanded, setExpanded] = useState(true);
+  const [lastY, setLastY] = useState(0);
+  return (
+    <>
+      <p className="lead">Floating toolbars hold actions for the page and sit over its content. Docked toolbars span the bottom edge in place of the bottom app bar. Each is one tab stop: arrow keys move between its controls.</p>
+      <h2>Floating, standard and vibrant</h2>
       <div className="stage stage-col" style={{ alignItems: 'center' }}>
-        <Toolbar aria-label="Drawing tools" fab={<Fab icon={<Icon name="add" />} aria-label="New page" />}>
-          {tools.map((t) => <IconButton key={t} icon={<Icon name={t} />} aria-label={t.replace(/_/g, ' ')} selected={mode === t} onClick={() => setMode(t)} />)}
+        <Toolbar aria-label="Drawing tools">
+          <DrawingTools mode={mode} setMode={setMode} />
+          <Menu aria-label="More drawing options" trigger={(p) => <IconButton {...p} icon={<Icon name="more_vert" />} aria-label="More" />}>
+            <MenuItem label="Ruler" icon={<Icon name="straighten" />} />
+            <MenuItem label="Lasso" icon={<Icon name="gesture_select" />} />
+          </Menu>
         </Toolbar>
-        <Toolbar aria-label="Drawing tools, vibrant" vibrant>
-          {tools.map((t) => <IconButton key={t} icon={<Icon name={t} />} aria-label={t.replace(/_/g, ' ')} selected={mode === t} onClick={() => setMode(t)} />)}
+        <Toolbar aria-label="Editing tools" vibrant>
+          <DrawingTools mode={mode} setMode={setMode} />
+          <IconButton variant="filled" icon={<Icon name="check" />} aria-label="Done" />
+        </Toolbar>
+      </div>
+      <h2>Floating with FAB</h2>
+      <div className="stage stage-col" style={{ alignItems: 'center' }}>
+        <Toolbar aria-label="Drawing tools, with page FAB" fab={<Fab color="secondary-container" icon={<Icon name="add" />} aria-label="New page" />}>
+          <DrawingTools mode={mode} setMode={setMode} />
+        </Toolbar>
+        <Toolbar vibrant aria-label="Drawing tools, vibrant, with page FAB" fab={<Fab color="tertiary-container" icon={<Icon name="add" />} aria-label="New page" />}>
+          <DrawingTools mode={mode} setMode={setMode} />
+        </Toolbar>
+      </div>
+      <h2>Vertical</h2>
+      <p>For medium windows and up, at least 24px from the edge, and opposite a navigation rail.</p>
+      <div className="stage stage-row" style={{ alignItems: 'flex-start', gap: 48 }}>
+        <Toolbar vertical aria-label="Drawing tools, vertical">
+          <DrawingTools vertical mode={mode} setMode={setMode} />
+        </Toolbar>
+        <Toolbar vertical vibrant aria-label="Drawing tools, vertical, with FAB" fab={<Fab color="tertiary-container" icon={<Icon name="add" />} aria-label="New page" />}>
+          <DrawingTools vertical mode={mode} setMode={setMode} />
         </Toolbar>
       </div>
       <h2>Docked</h2>
       <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
-        <div style={{ height: 96 }} />
+        <span className="stage-label" style={{ padding: '16px 16px 48px' }}>Evenly spaced, standard</span>
         <Toolbar type="docked" aria-label="Message actions">
-          {['archive', 'delete', 'mark_email_unread', 'snooze', 'more_vert'].map((t) => <IconButton key={t} icon={<Icon name={t} />} aria-label={t.replace(/_/g, ' ')} />)}
+          {[['archive', 'Archive'], ['delete', 'Delete'], ['mark_email_unread', 'Mark unread'], ['snooze', 'Snooze'], ['more_vert', 'More']].map(([icon, label]) => (
+            <IconButton key={icon} icon={<Icon name={icon} />} aria-label={label} />
+          ))}
         </Toolbar>
+      </div>
+      <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
+        <span className="stage-label" style={{ padding: '16px 16px 48px' }}>Key action in the middle, vibrant</span>
+        <Toolbar type="docked" vibrant aria-label="Camera controls">
+          <IconButton icon={<Icon name="photo_library" />} aria-label="Gallery" />
+          <IconButton icon={<Icon name="flash_off" />} aria-label="Flash" />
+          <IconButton variant="filled" width="wide" icon={<Icon name="photo_camera" />} aria-label="Take photo" />
+          <IconButton icon={<Icon name="timer" />} aria-label="Timer" />
+          <IconButton icon={<Icon name="cameraswitch" />} aria-label="Switch camera" />
+        </Toolbar>
+      </div>
+      <h2>On scroll</h2>
+      <div className="stage-grid">
+        <div>
+          <span className="stage-label">Docked, slides away</span>
+          <div className="stage" style={{ padding: 0, overflow: 'hidden', position: 'relative', margin: 0 }}>
+            <div ref={setHideScroller} style={{ height: 300, overflowY: 'auto', padding: '16px 16px 80px' }}>{filler(20)}</div>
+            <div style={{ position: 'absolute', insetInline: 0, bottom: 0 }}>
+              <Toolbar type="docked" hideOnScroll scrollTarget={hideScroller} aria-label="Reader actions">
+                {[['bookmark', 'Bookmark'], ['text_fields', 'Text size'], ['share', 'Share'], ['more_vert', 'More']].map(([icon, label]) => (
+                  <IconButton key={icon} icon={<Icon name={icon} />} aria-label={label} />
+                ))}
+              </Toolbar>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span className="stage-label">Floating, collapses to its FAB</span>
+          <div className="stage" style={{ padding: 0, overflow: 'hidden', position: 'relative', margin: 0 }}>
+            <div
+              style={{ height: 300, overflowY: 'auto', padding: '16px 16px 96px' }}
+              onScroll={(e) => {
+                const y = e.currentTarget.scrollTop;
+                if (Math.abs(y - lastY) < 4) return;
+                setExpanded(y < lastY || y <= 0);
+                setLastY(y);
+              }}
+            >
+              {filler(20)}
+            </div>
+            <div style={{ position: 'absolute', insetInlineEnd: 16, bottom: 16 }}>
+              <Toolbar expanded={expanded} aria-label="Drawing tools, collapsing" fab={<Fab color="secondary-container" icon={<Icon name="edit" />} aria-label="Draw" onClick={() => setExpanded(true)} />}>
+                <DrawingTools vertical mode={mode} setMode={setMode} />
+              </Toolbar>
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );
