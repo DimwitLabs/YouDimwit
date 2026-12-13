@@ -1,9 +1,51 @@
 import { useState } from 'react';
+import { Dialog } from '../../lib/components/dialog/Dialog';
 import { Button } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { Icon } from '../../lib/components/icon/Icon';
 import { Menu, MenuGroup, MenuItem } from '../../lib/components/menu/Menu';
 import { Tooltip } from '../../lib/components/tooltip/Tooltip';
+
+export function DialogsDemo() {
+  const [basic, setBasic] = useState(false);
+  const [destructive, setDestructive] = useState(false);
+  return (
+    <>
+      <p className="lead">Native modal dialogs: focus moves in and returns, Esc and the back gesture close them, and the page behind is inert.</p>
+      <div className="stage stage-row">
+        <Button onClick={() => setBasic(true)}>Basic dialog</Button>
+        <Button variant="tonal" onClick={() => setDestructive(true)}>With icon</Button>
+      </div>
+      <Dialog
+        open={basic}
+        onClose={() => setBasic(false)}
+        headline="Use location service?"
+        actions={
+          <>
+            <Button variant="text" onClick={() => setBasic(false)}>Disagree</Button>
+            <Button variant="text" autoFocus onClick={() => setBasic(false)}>Agree</Button>
+          </>
+        }
+      >
+        <p>Apps can use your location to show nearby places. Your location is never shared outside this device.</p>
+      </Dialog>
+      <Dialog
+        open={destructive}
+        onClose={() => setDestructive(false)}
+        icon={<Icon name="delete" />}
+        headline="Delete 3 photos?"
+        actions={
+          <>
+            <Button variant="text" autoFocus onClick={() => setDestructive(false)}>Cancel</Button>
+            <Button variant="text" onClick={() => setDestructive(false)}>Delete</Button>
+          </>
+        }
+      >
+        <p>They move to the bin and are deleted for good after 30 days.</p>
+      </Dialog>
+    </>
+  );
+}
 
 export function MenusDemo() {
   const [view, setView] = useState('Grid');
