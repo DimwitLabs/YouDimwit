@@ -43,8 +43,9 @@ const snap = (v: number, min: number, max: number, step: number) =>
 
 // Half the 4px handle plus the 6px space on each side of it.
 const GAP = 8;
-const ICON_PAD = 8;
 const ICON: Record<SliderSize, number> = { xs: 0, s: 0, m: 24, l: 24, xl: 32 };
+// 8px from the end, or centred in the 28px corner of XL, whose 32px icon would otherwise crowd the curve.
+const ICON_PAD: Record<SliderSize, number> = { xs: 8, s: 8, m: 8, l: 8, xl: 12 };
 
 export function Slider({ centered, icon, ...props }: SliderProps) {
   return (
@@ -136,9 +137,9 @@ function SliderBase({
     return vertical ? { bottom: start, height: len } : { insetInlineStart: start, width: len };
   };
   const at = (f: number): CSSProperties => (vertical ? { bottom: `${f * 100}%` } : { insetInlineStart: `${f * 100}%` });
-  // End stops sit 4px inside the track ends; the 4px dot is centred elsewhere.
+  // End stops sit at the centre of the track's corner radius, so they stay clear of its curve.
   const stopAt = (f: number): CSSProperties => {
-    const p = `clamp(4px, ${f * 100}% - 2px, 100% - 8px)`;
+    const p = `clamp(var(--radius) - 2px, ${f * 100}% - 2px, 100% - var(--radius) - 2px)`;
     return vertical ? { bottom: p } : { insetInlineStart: p };
   };
 
@@ -151,11 +152,12 @@ function SliderBase({
   const hiddenStop = (f: number) => length > 0 && handles.some((h) => Math.abs(px(h) - px(f)) < GAP + 2);
 
   const iconSize = ICON[size];
-  const iconOnActive = length > 0 && px(handles[0]) - GAP >= iconSize + 2 * ICON_PAD;
+  const iconPad = ICON_PAD[size];
+  const iconOnActive = length > 0 && px(handles[0]) - GAP >= iconSize + 2 * iconPad;
   const iconStyle: CSSProperties = iconOnActive
-    ? (vertical ? { bottom: ICON_PAD } : { insetInlineStart: ICON_PAD })
-    : (vertical ? { bottom: `calc(${handles[0] * 100}% + ${GAP + ICON_PAD}px)` } : { insetInlineStart: `calc(${handles[0] * 100}% + ${GAP + ICON_PAD}px)` });
-  const showIcon = icon && iconSize > 0 && length > 0 && (iconOnActive || length - px(handles[0]) - GAP >= iconSize + 2 * ICON_PAD);
+    ? (vertical ? { bottom: iconPad } : { insetInlineStart: iconPad })
+    : (vertical ? { bottom: `calc(${handles[0] * 100}% + ${GAP + iconPad}px)` } : { insetInlineStart: `calc(${handles[0] * 100}% + ${GAP + iconPad}px)` });
+  const showIcon = icon && iconSize > 0 && length > 0 && (iconOnActive || length - px(handles[0]) - GAP >= iconSize + 2 * iconPad);
 
   return (
     <div className={cx('ydw-slider', `ydw-slider-${size}`, vertical && 'ydw-slider-vertical', disabled && 'ydw-slider-disabled', className)}>
