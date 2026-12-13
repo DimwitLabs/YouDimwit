@@ -1,0 +1,84 @@
+/* Values from Compose Material 3 {Primary,Secondary}NavigationTabTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-tabs {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--md-sys-color-surface);
+  box-shadow: inset 0 -1px 0 var(--md-sys-color-surface-variant);
+}
+.ydw-tab {
+  flex: 1 0 auto;
+  min-width: 90px;
+  height: 48px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  font-family: var(--md-sys-typescale-title-small-font);
+  font-size: var(--md-sys-typescale-title-small-size);
+  line-height: var(--md-sys-typescale-title-small-line-height);
+  letter-spacing: var(--md-sys-typescale-title-small-tracking);
+  font-weight: var(--md-sys-typescale-title-small-weight);
+  white-space: nowrap;
+  transition: color var(--ydw-default-effects);
+}
+.ydw-tab:focus-visible {
+  outline-offset: -3px;
+}
+.ydw-tab-has-icon {
+  height: 64px;
+}
+.ydw-tab-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  justify-content: center;
+}
+.ydw-tab-icon {
+  position: relative;
+  display: flex;
+}
+.ydw-tab[aria-selected='true'] {
+  color: var(--md-sys-color-primary);
+  --ydw-icon-fill: 1;
+}
+.ydw-tabs-secondary .ydw-tab[aria-selected='true'] {
+  color: var(--md-sys-color-on-surface);
+}
+.ydw-tabs-secondary .ydw-tab-content {
+  flex-direction: row;
+  gap: 8px;
+}
+.ydw-tabs-secondary .ydw-tab-has-icon {
+  height: 48px;
+}
+.ydw-tabs-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--md-sys-color-primary);
+  pointer-events: none;
+  transition:
+    translate var(--ydw-default-spatial),
+    width var(--ydw-default-spatial);
+}
+.ydw-tabs-secondary .ydw-tabs-indicator {
+  height: 2px;
+  border-radius: 0;
+}
+.ydw-tab-panel:focus-visible {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+}
