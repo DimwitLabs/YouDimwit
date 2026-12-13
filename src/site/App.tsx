@@ -14,6 +14,7 @@ import { Coverage } from './pages/Coverage';
 import { Home } from './pages/Home';
 import { EntryIndex } from './pages/EntryIndex';
 import { ThemeSheet } from './ThemeSheet';
+import { breakpointFor } from '../lib/tokens/static';
 import { SnackbarHost } from '../lib/components/snackbar/Snackbar';
 
 export interface SiteTheme {
@@ -27,7 +28,10 @@ export interface SiteTheme {
 type WindowClass = 'compact' | 'medium' | 'expanded';
 
 function useWindowClass(): WindowClass {
-  const read = (): WindowClass => (innerWidth < 600 ? 'compact' : innerWidth < 1200 ? 'medium' : 'expanded');
+  const read = (): WindowClass => {
+    const b = breakpointFor(innerWidth);
+    return b === 'compact' ? 'compact' : b === 'medium' || b === 'expanded' ? 'medium' : 'expanded';
+  };
   const [c, setC] = useState(read);
   useEffect(() => {
     const on = () => setC(read());

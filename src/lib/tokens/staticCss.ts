@@ -1,4 +1,4 @@
-import { elevationLevels, emphasizedWeight, shapeScale, stateLayer, typeScale } from './static';
+import { elevationLevels, emphasizedWeight, shapeScale, spacingScale, stateLayer, typeScale } from './static';
 import { easingTokens } from '../motion/tokens';
 
 const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
@@ -28,6 +28,7 @@ export function staticTokensCss(): string {
   }
   for (const [name, px] of Object.entries(shapeScale))
     lines.push(`  --md-sys-shape-corner-${kebab(name)}: ${px}px;`);
+  for (const [name, px] of Object.entries(spacingScale)) lines.push(`  --md-sys-measurement-${name}: ${px}px;`);
   elevationLevels.forEach((dp, i) => lines.push(`  --md-sys-elevation-level${i}: ${elevationShadow(dp)};`));
   for (const [k, v] of Object.entries(stateLayer)) lines.push(`  --md-sys-state-${k}-state-layer-opacity: ${v};`);
   for (const [k, v] of Object.entries(easingTokens)) lines.push(`  --md-sys-motion-easing-${kebab(k)}: ${v};`);

@@ -41,3 +41,34 @@ export type ShapeToken = keyof typeof shapeScale;
 export const elevationLevels = [0, 1, 3, 6, 8, 12] as const;
 
 export const stateLayer = { hover: 0.08, focus: 0.1, pressed: 0.1, dragged: 0.16 } as const;
+
+/** md.sys.measurement.space* in px; space100 is the 8dp base. Matches Compose MeasurementTokens. */
+export const spacingScale = {
+  space0: 0,
+  space25: 2,
+  space50: 4,
+  space75: 6,
+  space100: 8,
+  space125: 10,
+  space150: 12,
+  space175: 14,
+  space200: 16,
+  space250: 20,
+  space300: 24,
+  space400: 32,
+  space450: 36,
+  space500: 40,
+  space600: 48,
+  space700: 56,
+  space800: 64,
+  space900: 72,
+} as const;
+
+/** Minimum window widths in px for M3's five breakpoints. CSS variables cannot drive media queries, so these stay in JS. */
+export const breakpoints = { compact: 0, medium: 600, expanded: 840, large: 1200, extraLarge: 1600 } as const;
+export type Breakpoint = keyof typeof breakpoints;
+
+export function breakpointFor(width: number): Breakpoint {
+  const names = Object.keys(breakpoints) as Breakpoint[];
+  return names.filter((n) => width >= breakpoints[n]).pop()!;
+}

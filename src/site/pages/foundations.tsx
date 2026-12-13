@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import type { SiteTheme } from '../App';
 import { colorScheme, contrastRatio, cssVarName, kebab, type ColorRole } from '../../lib/tokens/color';
-import { elevationLevels, shapeScale, stateLayer, typeScale } from '../../lib/tokens/static';
+import { breakpointFor, breakpoints, elevationLevels, shapeScale, spacingScale, stateLayer, typeScale, type Breakpoint } from '../../lib/tokens/static';
 import { motionSchemes, springTokens, springVarBase, type SpringToken } from '../../lib/motion/tokens';
 import { springAt, springToCss } from '../../lib/motion/spring';
 import { materialShapeNames, materialShapes, Morph, morphToSvgPath, polygonToSvgPath, type MaterialShapeName } from '../../lib/shapes';
@@ -246,7 +246,75 @@ function InteractionPage() {
   );
 }
 
+const breakpointUse: Record<Breakpoint, string> = {
+  compact: 'One pane. Navigation bar, or a modal rail from the app bar.',
+  medium: 'One pane, sometimes two. Collapsed navigation rail.',
+  expanded: 'Two panes. Navigation rail.',
+  large: 'Two panes, wider. Expanded navigation rail.',
+  extraLarge: 'Up to three panes. Expanded navigation rail.',
+};
+
+function useWidth() {
+  const [w, setW] = useState(() => innerWidth);
+  useEffect(() => {
+    const on = () => setW(innerWidth);
+    addEventListener('resize', on);
+    return () => removeEventListener('resize', on);
+  }, []);
+  return w;
+}
+
+function LayoutPage() {
+  const width = useWidth();
+  const current = breakpointFor(width);
+  const names = Object.keys(breakpoints) as Breakpoint[];
+  return (
+    <>
+      <p className="lead">The Expressive layout system: five breakpoints, a scaffold of bars, rails and panes, and an 8dp spacing scale. This site follows it; resize the window to watch it change.</p>
+      <h2>Breakpoints</h2>
+      <p>Your window is {width}px wide, which is <strong>{roleLabel(current)}</strong>.</p>
+      <table className="props">
+        <thead>
+          <tr><th>Breakpoint</th><th>Width</th><th>Typical layout</th></tr>
+        </thead>
+        <tbody>
+          {names.map((n, i) => (
+            <tr key={n} className={n === current ? 'layout-current' : undefined}>
+              <td>{roleLabel(n)}</td>
+              <td>{names[i + 1] ? `${breakpoints[n]}–${breakpoints[names[i + 1]] - 1}px` : `${breakpoints[n]}px and up`}</td>
+              <td>{breakpointUse[n]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <h2>Scaffold</h2>
+      <div className="scaffold">
+        <div className="scaffold-rail">Rail</div>
+        <div className="scaffold-panes">
+          <div className="scaffold-bar">Bar</div>
+          <div className="scaffold-pane">Pane</div>
+          {current !== 'compact' && current !== 'medium' && <div className="scaffold-pane">Pane</div>}
+          {current === 'extraLarge' && <div className="scaffold-pane">Pane</div>}
+        </div>
+      </div>
+      <p>Bars frame the page, rails hold navigation and toolbars along the edge, and panes carry the content. Wider windows add panes rather than stretching one.</p>
+      <h2>Spacing</h2>
+      <p>Padding, gaps and margins come from one scale built on 8px (<code>space100</code>). Use padding and gaps on the parent before reaching for margins.</p>
+      <div className="spacing-scale">
+        {Object.entries(spacingScale).map(([name, px]) => (
+          <div key={name} className="spacing-row">
+            <code>--md-sys-measurement-{name}</code>
+            <span className="spacing-bar" style={{ width: px }} />
+            <span>{px}px</span>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export const foundationPages: Record<string, Page> = {
+  layout: LayoutPage,
   color: ColorPage,
   typography: TypographyPage,
   shape: ShapePage,
