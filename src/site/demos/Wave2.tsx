@@ -2,10 +2,10 @@ import { useMemo, useState } from 'react';
 import { NavigationBar, NavigationBarItem } from '../../lib/components/navigation-bar/NavigationBar';
 import { Tabs, TabPanel } from '../../lib/components/tabs/Tabs';
 import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
-import { Button } from '../../lib/components/button/Button';
+import { Button, type ButtonSize } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { SplitButton } from '../../lib/components/split-button/SplitButton';
-import { MenuItem } from '../../lib/components/menu/Menu';
+import { MenuItem, Menu } from '../../lib/components/menu/Menu';
 import { Toolbar } from '../../lib/components/toolbar/Toolbar';
 import { Fab } from '../../lib/components/fab/Fab';
 import { FabMenu } from '../../lib/components/fab-menu/FabMenu';
@@ -16,6 +16,8 @@ import { Badge } from '../../lib/components/badge/Badge';
 import { Icon } from '../../lib/components/icon/Icon';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
 
+const sizes: ButtonSize[] = ['xs', 's', 'm', 'l', 'xl'];
+const sizeNames: Record<ButtonSize, string> = { xs: 'Extra small', s: 'Small', m: 'Medium', l: 'Large', xl: 'Extra large' };
 const dests = [
   ['home', 'Home'],
   ['explore', 'Explore'],
@@ -86,32 +88,99 @@ export function TabsDemo() {
   );
 }
 
+const formatting: [string, string][] = [['bold', 'format_bold'], ['italic', 'format_italic'], ['underline', 'format_underlined'], ['strike', 'strikethrough_s']];
+
 export function ButtonGroupsDemo() {
   const [format, setFormat] = useState<Record<string, boolean>>({ bold: true });
-  const [range, setRange] = useState('Week');
+  const [range, setRange] = useState<string | null>('Week');
+  const [days, setDays] = useState<string[]>(['Mon', 'Wed']);
+  const [view, setView] = useState('List');
+  const toggleFormat = (f: string) => setFormat((s) => ({ ...s, [f]: !s[f] }));
   return (
     <>
-      <p className="lead">Standard groups space buttons apart, and a pressed button widens while its neighbours give way. Connected groups replace segmented buttons.</p>
-      <h2>Standard</h2>
-      <div className="stage stage-col">
-        <ButtonGroup aria-label="Formatting">
-          {[['bold', 'format_bold'], ['italic', 'format_italic'], ['underline', 'format_underlined']].map(([f, icon]) => (
-            <IconButton key={f} variant="tonal" icon={<Icon name={icon} />} aria-label={f} selected={!!format[f]} onClick={() => setFormat((s) => ({ ...s, [f]: !s[f] }))} />
-          ))}
-        </ButtonGroup>
+      <p className="lead">Standard groups keep buttons apart; press one and it widens while its neighbours make room. Connected groups replace segmented buttons: they fill their container and only the pressed button changes shape.</p>
+      <h2>Standard sizes</h2>
+      <div className="stage stage-col" style={{ alignItems: 'flex-start', overflowX: 'auto' }}>
+        {sizes.map((size) => (
+          <div key={size}>
+            <span className="stage-label">{sizeNames[size]}</span>
+            <ButtonGroup aria-label={`Formatting, ${sizeNames[size]}`}>
+              {formatting.slice(0, size === 'xl' ? 3 : 4).map(([f, icon]) => (
+                <IconButton key={f} size={size} variant="tonal" icon={<Icon name={icon} />} aria-label={f} selected={!!format[f]} onClick={() => toggleFormat(f)} />
+              ))}
+            </ButtonGroup>
+          </div>
+        ))}
+      </div>
+      <h2>Common layouts</h2>
+      <div className="stage stage-col" style={{ alignItems: 'flex-start' }}>
+        <span className="stage-label">Label buttons</span>
         <ButtonGroup aria-label="Playback">
           <Button variant="tonal" icon={<Icon name="skip_previous" />}>Back</Button>
           <Button icon={<Icon name="play_arrow" />}>Play</Button>
           <Button variant="tonal" icon={<Icon name="skip_next" />}>Next</Button>
         </ButtonGroup>
+        <span className="stage-label">Label and icon buttons, square shape</span>
+        <ButtonGroup aria-label="Draft">
+          <Button shape="square" variant="outlined">Discard</Button>
+          <Button shape="square">Save</Button>
+          <IconButton shape="square" variant="outlined" icon={<Icon name="share" />} aria-label="Share" />
+        </ButtonGroup>
+        <span className="stage-label">Overflow menu at the trailing end</span>
+        <ButtonGroup aria-label="Message">
+          <IconButton variant="filled" icon={<Icon name="reply" />} aria-label="Reply" />
+          <IconButton variant="tonal" icon={<Icon name="forward" />} aria-label="Forward" />
+          <IconButton variant="tonal" icon={<Icon name="archive" />} aria-label="Archive" />
+          <Menu aria-label="More message actions" trigger={(p) => <IconButton {...p} variant="tonal" icon={<Icon name="more_vert" />} aria-label="More" />}>
+            <MenuItem label="Mark unread" icon={<Icon name="mark_email_unread" />} />
+            <MenuItem label="Snooze" icon={<Icon name="snooze" />} />
+          </Menu>
+        </ButtonGroup>
+        <span className="stage-label">Disabled</span>
+        <ButtonGroup aria-label="Unavailable actions">
+          <Button variant="tonal" disabled>Undo</Button>
+          <Button variant="tonal" disabled>Redo</Button>
+        </ButtonGroup>
       </div>
-      <h2>Connected</h2>
-      <div className="stage" style={{ maxWidth: 420 }}>
+      <h2>Connected: single-select</h2>
+      <p>Pressing the selected option again clears it.</p>
+      <div className="stage" style={{ maxWidth: 480 }}>
         <ButtonGroup connected aria-label="Range">
           {['Day', 'Week', 'Month', 'Year'].map((r) => (
-            <Button key={r} variant="tonal" selected={range === r} onClick={() => setRange(r)}>{r}</Button>
+            <Button key={r} variant="tonal" selected={range === r} onClick={() => setRange(range === r ? null : r)}>{r}</Button>
           ))}
         </ButtonGroup>
+      </div>
+      <h2>Connected: selection required</h2>
+      <p>One option always stays selected.</p>
+      <div className="stage" style={{ maxWidth: 480 }}>
+        <ButtonGroup connected aria-label="View">
+          {[['List', 'view_list'], ['Grid', 'grid_view'], ['Map', 'map']].map(([v, icon]) => (
+            <Button key={v} icon={<Icon name={icon} />} selected={view === v} onClick={() => setView(v)}>{v}</Button>
+          ))}
+        </ButtonGroup>
+      </div>
+      <h2>Connected: multi-select</h2>
+      <div className="stage" style={{ maxWidth: 480 }}>
+        <ButtonGroup connected aria-label="Repeat on">
+          {['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d) => (
+            <Button key={d} variant="outlined" selected={days.includes(d)} onClick={() => setDays(days.includes(d) ? days.filter((x) => x !== d) : [...days, d])}>{d}</Button>
+          ))}
+        </ButtonGroup>
+      </div>
+      <h2>Connected sizes, round and square</h2>
+      <div className="stage stage-col">
+        {sizes.map((size) => (
+          <div key={size} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+            {(['round', 'square'] as const).map((shape) => (
+              <ButtonGroup key={shape} connected shape={shape} aria-label={`Text alignment, ${sizeNames[size]}, ${shape}`}>
+                {[['left', 'format_align_left'], ['center', 'format_align_center'], ['right', 'format_align_right']].map(([a, icon]) => (
+                  <IconButton key={a} size={size} variant="filled" icon={<Icon name={icon} />} aria-label={`Align ${a}`} selected={format[`align-${size}`] ? a === 'center' : a === 'left'} onClick={() => setFormat((s) => ({ ...s, [`align-${size}`]: a === 'center' }))} />
+                ))}
+              </ButtonGroup>
+            ))}
+          </div>
+        ))}
       </div>
     </>
   );
