@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import type { SiteTheme } from '../App';
-import { colorScheme, contrastRatio, cssVarName, kebab, type ColorRole } from '../../lib/tokens/color';
+import { colorScheme, contrastRatio, cssVarName, kebab, type ColorRole, dynamicScheme } from '../../lib/tokens/color';
 import { breakpointFor, breakpoints, elevationLevels, shapeScale, spacingScale, stateLayer, typeScale, type Breakpoint } from '../../lib/tokens/static';
 import { motionSchemes, springTokens, springVarBase, type SpringToken } from '../../lib/motion/tokens';
 import { springAt, springToCss } from '../../lib/motion/spring';
@@ -10,55 +10,89 @@ import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
 import { Button } from '../../lib/components/button/Button';
 import { animateSpring, type SpringAnimation } from '../../lib/motion/animate';
 import './foundations.css';
+import { hexFromArgb } from '@material/material-color-utilities';
 
 type Page = ComponentType<{ theme: SiteTheme }>;
 
-const families: { name: string; roles: [ColorRole, ColorRole][] }[] = [
-  { name: 'Primary', roles: [['primary', 'onPrimary'], ['primaryContainer', 'onPrimaryContainer'], ['primaryFixed', 'onPrimaryFixed'], ['primaryFixedDim', 'onPrimaryFixedVariant']] },
-  { name: 'Secondary', roles: [['secondary', 'onSecondary'], ['secondaryContainer', 'onSecondaryContainer'], ['secondaryFixed', 'onSecondaryFixed'], ['secondaryFixedDim', 'onSecondaryFixedVariant']] },
-  { name: 'Tertiary', roles: [['tertiary', 'onTertiary'], ['tertiaryContainer', 'onTertiaryContainer'], ['tertiaryFixed', 'onTertiaryFixed'], ['tertiaryFixedDim', 'onTertiaryFixedVariant']] },
-  { name: 'Error', roles: [['error', 'onError'], ['errorContainer', 'onErrorContainer']] },
-  {
-    name: 'Surface',
-    roles: [
-      ['surfaceDim', 'onSurface'], ['surface', 'onSurface'], ['surfaceBright', 'onSurface'],
-      ['surfaceContainerLowest', 'onSurface'], ['surfaceContainerLow', 'onSurface'], ['surfaceContainer', 'onSurface'],
-      ['surfaceContainerHigh', 'onSurface'], ['surfaceContainerHighest', 'onSurfaceVariant'],
-      ['inverseSurface', 'inverseOnSurface'],
-    ],
-  },
-  { name: 'Outline', roles: [['outline', 'surface'], ['outlineVariant', 'onSurface']] },
-];
-
 const roleLabel = (r: string) => kebab(r).replace(/-/g, ' ');
 
+const palettes: [string, 'primaryPalette' | 'secondaryPalette' | 'tertiaryPalette' | 'neutralPalette' | 'neutralVariantPalette' | 'errorPalette'][] = [
+  ['Primary', 'primaryPalette'],
+  ['Secondary', 'secondaryPalette'],
+  ['Tertiary', 'tertiaryPalette'],
+  ['Neutral', 'neutralPalette'],
+  ['Neutral variant', 'neutralVariantPalette'],
+  ['Error', 'errorPalette'],
+];
+const TONES = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 99, 100];
+
+const accents: { name: string; main: [ColorRole, ColorRole]; rest: [ColorRole, ColorRole][] }[] = [
+  { name: 'Primary', main: ['primary', 'onPrimary'], rest: [['primaryContainer', 'onPrimaryContainer'], ['primaryFixed', 'onPrimaryFixed'], ['primaryFixedDim', 'onPrimaryFixedVariant']] },
+  { name: 'Secondary', main: ['secondary', 'onSecondary'], rest: [['secondaryContainer', 'onSecondaryContainer'], ['secondaryFixed', 'onSecondaryFixed'], ['secondaryFixedDim', 'onSecondaryFixedVariant']] },
+  { name: 'Tertiary', main: ['tertiary', 'onTertiary'], rest: [['tertiaryContainer', 'onTertiaryContainer'], ['tertiaryFixed', 'onTertiaryFixed'], ['tertiaryFixedDim', 'onTertiaryFixedVariant']] },
+  { name: 'Error', main: ['error', 'onError'], rest: [['errorContainer', 'onErrorContainer']] },
+];
+const surfaceLadder: ColorRole[] = ['surfaceContainerLowest', 'surfaceContainerLow', 'surfaceContainer', 'surfaceContainerHigh', 'surfaceContainerHighest'];
+
 function ColorPage({ theme }: { theme: SiteTheme }) {
-  const [light, dark] = useMemo(
-    () => [false, true].map((d) => colorScheme({ seed: theme.seed, variant: theme.variant, contrast: theme.contrast, dark: d })),
-    [theme.seed, theme.variant, theme.contrast],
-  );
+  const dark = theme.mode === 'dark' || (theme.mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  const scheme = useMemo(() => colorScheme({ seed: theme.seed, variant: theme.variant, contrast: theme.contrast, dark }), [theme, dark]);
+  const dyn = useMemo(() => dynamicScheme({ seed: theme.seed, variant: theme.variant, contrast: theme.contrast, dark }), [theme, dark]);
+  const ratio = (bg: ColorRole, fg: ColorRole) => contrastRatio(scheme[fg], scheme[bg]).toFixed(1);
   return (
     <>
-      <p className="lead">
-        One seed makes every role, through <code>material-color-utilities</code> on the 2025 Expressive spec. Each swatch shows its pair's contrast ratio in light and dark.
-      </p>
-      {families.map((f) => (
-        <section key={f.name}>
-          <h2>{f.name}</h2>
-          <div className="swatches">
-            {f.roles.map(([bg, fg]) => (
-              <div key={bg} className="swatch" style={{ background: `var(${cssVarName(bg)})`, color: `var(${cssVarName(fg)})` }}>
-                <span className="swatch-name">{roleLabel(bg)}</span>
-                <span className="swatch-meta">
-                  on: {roleLabel(fg)}
-                  <br />
-                  {contrastRatio(light[fg], light[bg]).toFixed(1)} light · {contrastRatio(dark[fg], dark[bg]).toFixed(1)} dark
-                </span>
+      <p className="lead">One seed colour grows six tonal palettes, and every role in the scheme is a tone picked from them. Change the seed, scheme or contrast in the theme sheet and everything here follows.</p>
+      <h2>Tonal palettes</h2>
+      <div className="palettes">
+        {palettes.map(([label, key]) => (
+          <div key={key} className="palette">
+            <span className="palette-name">{label}</span>
+            <div className="palette-tones">
+              {TONES.map((t) => (
+                <span key={t} style={{ background: hexFromArgb(dyn[key].tone(t)), color: t < 60 ? '#fff' : '#000' }}>{t}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <h2>Accent roles</h2>
+      <div className="accents">
+        {accents.map((a) => (
+          <div key={a.name} className="accent">
+            <div className="accent-main" style={{ background: `var(${cssVarName(a.main[0])})`, color: `var(${cssVarName(a.main[1])})` }}>
+              <span className="accent-aa">Aa</span>
+              <span className="accent-name">{roleLabel(a.main[0])}</span>
+              <span className="contrast-badge">{ratio(...a.main)}:1</span>
+            </div>
+            {a.rest.map(([bg, fg]) => (
+              <div key={bg} className="accent-sub" style={{ background: `var(${cssVarName(bg)})`, color: `var(${cssVarName(fg)})` }}>
+                <span>{roleLabel(bg)}</span>
+                <span className="contrast-badge">{ratio(bg, fg)}:1</span>
               </div>
             ))}
           </div>
-        </section>
-      ))}
+        ))}
+      </div>
+      <h2>Surfaces</h2>
+      <p>Containers step up in tone so hierarchy comes from colour rather than shadow. Each sits inside the one before it here.</p>
+      <div className="ladder">
+        {surfaceLadder.reduceRight<React.ReactNode>(
+          (inner, role) => (
+            <div className="ladder-step" style={{ background: `var(${cssVarName(role)})` }}>
+              <span>{roleLabel(role)}</span>
+              {inner}
+            </div>
+          ),
+          null,
+        )}
+      </div>
+      <div className="surface-row">
+        {(['surfaceDim', 'surface', 'surfaceBright', 'inverseSurface', 'outline', 'outlineVariant'] as ColorRole[]).map((r) => (
+          <div key={r} className="surface-chip" style={{ background: `var(${cssVarName(r)})`, color: r === 'inverseSurface' ? 'var(--md-sys-color-inverse-on-surface)' : r === 'outline' ? 'var(--md-sys-color-surface)' : 'var(--md-sys-color-on-surface)' }}>
+            {roleLabel(r)}
+          </div>
+        ))}
+      </div>
       <h2>Usage</h2>
       <pre className="code">{`<ThemeProvider seed="${theme.seed}" variant="${theme.variant}" contrast="${theme.contrast}" mode="${theme.mode}" global>
   <App />
@@ -248,14 +282,6 @@ function InteractionPage() {
   );
 }
 
-const breakpointUse: Record<Breakpoint, string> = {
-  compact: 'One pane. Navigation bar, or a modal rail from the app bar.',
-  medium: 'One pane, sometimes two. Collapsed navigation rail.',
-  expanded: 'Two panes. Navigation rail.',
-  large: 'Two panes, wider. Expanded navigation rail.',
-  extraLarge: 'Up to three panes. Expanded navigation rail.',
-};
-
 function useWidth() {
   const [w, setW] = useState(() => innerWidth);
   useEffect(() => {
@@ -360,4 +386,11 @@ export const foundationPages: Record<string, Page> = {
   elevation: ElevationPage,
   motion: MotionPage,
   interaction: InteractionPage,
+};
+const breakpointUse: Record<Breakpoint, string> = {
+  compact: 'One pane. Navigation bar, or a modal rail from the app bar.',
+  medium: 'One pane, sometimes two. Collapsed navigation rail.',
+  expanded: 'Two panes. Navigation rail.',
+  large: 'Two panes, wider. Expanded navigation rail.',
+  extraLarge: 'Up to three panes. Expanded navigation rail.',
 };
