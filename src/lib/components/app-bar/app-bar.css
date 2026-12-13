@@ -1,0 +1,106 @@
+/* Values from Compose Material 3 AppBar{Tokens,SmallTokens,MediumFlexibleTokens,LargeFlexibleTokens}. */
+.ydw-top-app-bar {
+  --expanded: 64px;
+  --collapse: 0;
+  --travel: calc(var(--expanded) - 64px);
+  position: sticky;
+  top: calc(-1 * var(--travel));
+  z-index: 10;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  height: var(--expanded);
+  transition: background-color var(--ydw-default-effects);
+}
+.ydw-top-app-bar[data-scrolled] {
+  background: var(--md-sys-color-surface-container);
+}
+.ydw-top-app-bar-row {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding-inline: 4px;
+}
+.ydw-top-app-bar-leading,
+.ydw-top-app-bar-trailing {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  align-self: flex-start;
+  translate: 0 calc(var(--travel) * var(--collapse));
+  color: var(--md-sys-color-on-surface-variant);
+}
+.ydw-top-app-bar-leading {
+  color: var(--md-sys-color-on-surface);
+}
+.ydw-top-app-bar-trailing {
+  margin-inline-start: auto;
+}
+.ydw-top-app-bar-headline {
+  min-width: 0;
+  padding-inline: 12px;
+}
+.ydw-top-app-bar-title {
+  margin: 0;
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+  letter-spacing: var(--md-sys-typescale-title-large-tracking);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ydw-top-app-bar-subtitle {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+}
+
+/*
+ * The bar keeps its height and slides up by --travel, because resizing it
+ * would trigger scroll anchoring and fight the scroll. Flexible bars: the
+ * headline sits below the actions and shrinks into the row as --collapse
+ * goes 0 to 1. Its width axis narrows most at the midpoint
+ * (sin(pi * collapse)), so the title condenses in transit and lands at
+ * normal width at both ends.
+ */
+.ydw-top-app-bar-medium,
+.ydw-top-app-bar-large {
+  --title-from: var(--md-sys-typescale-headline-medium-size);
+  --line-from: var(--md-sys-typescale-headline-medium-line-height);
+  --title-to: var(--md-sys-typescale-title-large-size);
+  --line-to: var(--md-sys-typescale-title-large-line-height);
+}
+.ydw-top-app-bar-medium {
+  --expanded: 112px;
+}
+.ydw-top-app-bar-large {
+  --expanded: 120px;
+  --title-from: var(--md-sys-typescale-display-small-size);
+  --line-from: var(--md-sys-typescale-display-small-line-height);
+}
+.ydw-top-app-bar-medium .ydw-top-app-bar-headline,
+.ydw-top-app-bar-large .ydw-top-app-bar-headline {
+  position: absolute;
+  inset-inline: calc(4px + var(--lead) * var(--collapse)) calc(4px + var(--trail) * var(--collapse));
+  bottom: calc(12px + 2px * var(--collapse));
+  padding-inline: 12px;
+}
+.ydw-top-app-bar-medium .ydw-top-app-bar-title,
+.ydw-top-app-bar-large .ydw-top-app-bar-title {
+  font-size: calc(var(--title-from) + (var(--title-to) - var(--title-from)) * var(--collapse));
+  line-height: calc(var(--line-from) + (var(--line-to) - var(--line-from)) * var(--collapse));
+  font-variation-settings: 'wdth' calc(100 - 30 * sin(var(--collapse) * 3.14159rad));
+}
+@media (prefers-reduced-motion: reduce) {
+  .ydw-top-app-bar-medium .ydw-top-app-bar-title,
+  .ydw-top-app-bar-large .ydw-top-app-bar-title {
+    font-variation-settings: normal;
+  }
+}
