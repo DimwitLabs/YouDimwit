@@ -1,16 +1,22 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent as RPointerEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as RPointerEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
 import './slider.css';
+
+export type SliderSize = 'xs' | 's' | 'm' | 'l' | 'xl';
 
 interface Common {
   min?: number;
   max?: number;
   step?: number;
-  /** Shows a dot at each step, for discrete sliders. */
+  /** Shows a dot at each step: the stops configuration. */
   stops?: boolean;
-  /** Shows the value above the handle while it is dragged or focused. */
+  /** Shows the value beside the handle while it is dragged or focused. */
   valueLabel?: boolean;
   format?: (v: number) => string;
+  /** Values grow upwards when vertical. */
+  orientation?: 'horizontal' | 'vertical';
+  /** Track thickness: 16, 24, 40, 56 or 96px. */
+  size?: SliderSize;
   disabled?: boolean;
   name?: string;
   className?: string;
@@ -20,6 +26,10 @@ export interface SliderProps extends Common {
   value: number;
   onChange: (value: number) => void;
   'aria-label': string;
+  /** The active track starts at the middle of the range, for values either side of a default. */
+  centered?: boolean;
+  /** Inset icon inside the track; shown only on standard sliders of size m and up. */
+  icon?: ReactNode;
 }
 
 export interface RangeSliderProps extends Common {
@@ -31,8 +41,22 @@ export interface RangeSliderProps extends Common {
 const snap = (v: number, min: number, max: number, step: number) =>
   Math.min(max, Math.max(min, Math.round((v - min) / step) * step + min));
 
-export function Slider(props: SliderProps) {
-  return <SliderBase {...props} values={[props.value]} labels={[props['aria-label']]} onValues={(v) => props.onChange(v[0])} />;
+// Half the 4px handle plus the 6px space on each side of it.
+const GAP = 8;
+const ICON_PAD = 8;
+const ICON: Record<SliderSize, number> = { xs: 0, s: 0, m: 24, l: 24, xl: 32 };
+
+export function Slider({ centered, icon, ...props }: SliderProps) {
+  return (
+    <SliderBase
+      {...props}
+      values={[props.value]}
+      labels={[props['aria-label']]}
+      onValues={(v) => props.onChange(v[0])}
+      centered={centered}
+      icon={centered ? undefined : icon}
+    />
+  );
 }
 
 export function RangeSlider(props: RangeSliderProps) {
@@ -40,12 +64,23 @@ export function RangeSlider(props: RangeSliderProps) {
 }
 
 function SliderBase({
-  values, labels, onValues, min = 0, max = 100, step = 1, stops, valueLabel, format = String, disabled, name, className,
-}: Common & { values: number[]; labels: string[]; onValues: (v: number[]) => void }) {
+  values, labels, onValues, centered, icon, min = 0, max = 100, step = 1, stops, valueLabel, format = String,
+  orientation = 'horizontal', size = 'xs', disabled, name, className,
+}: Common & { values: number[]; labels: string[]; onValues: (v: number[]) => void; centered?: boolean; icon?: ReactNode }) {
   const track = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState<number | null>(null);
-  const frac = (v: number) => (v - min) / (max - min);
+  const [length, setLength] = useState(0);
+  const vertical = orientation === 'vertical';
   const range = values.length === 2;
+  const frac = (v: number) => (v - min) / (max - min);
+
+  useLayoutEffect(() => {
+    const el = track.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => setLength(vertical ? el.clientHeight : el.clientWidth));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [vertical]);
 
   const set = (i: number, v: number) => {
     const next = [...values];
@@ -54,27 +89,33 @@ function SliderBase({
     if (next[i] !== values[i]) onValues(next);
   };
 
-  const fromPointer = (clientX: number) => {
+  const rtl = () => !vertical && getComputedStyle(track.current!).direction === 'rtl';
+
+  const fromPointer = (e: RPointerEvent) => {
     const r = track.current!.getBoundingClientRect();
-    const f = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
-    return min + f * (max - min);
+    const f = vertical ? (r.bottom - e.clientY) / r.height : rtl() ? (r.right - e.clientX) / r.width : (e.clientX - r.left) / r.width;
+    return min + Math.min(1, Math.max(0, f)) * (max - min);
   };
 
   const onDown = (e: RPointerEvent<HTMLDivElement>) => {
     if (disabled || e.button !== 0) return;
-    const v = fromPointer(e.clientX);
+    const v = fromPointer(e);
     const i = range ? (Math.abs(v - values[0]) <= Math.abs(v - values[1]) ? 0 : 1) : 0;
     e.currentTarget.setPointerCapture(e.pointerId);
     setDragging(i);
     set(i, v);
     track.current?.querySelectorAll<HTMLElement>('[role=slider]')[i]?.focus();
   };
-  const onMove = (e: RPointerEvent<HTMLDivElement>) => dragging != null && set(dragging, fromPointer(e.clientX));
+  const onMove = (e: RPointerEvent<HTMLDivElement>) => dragging != null && set(dragging, fromPointer(e));
   const onUp = () => setDragging(null);
 
   const onKey = (i: number) => (e: KeyboardEvent) => {
-    const big = Math.max(step, (max - min) / 10);
-    const delta: Record<string, number> = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step, PageUp: big, PageDown: -big };
+    const big = Math.max(step, snap((max - min) / 10, 0, max - min, step));
+    const by = e.shiftKey ? big : step;
+    const back = rtl() ? -1 : 1;
+    const delta: Record<string, number> = {
+      ArrowRight: by * back, ArrowLeft: -by * back, ArrowUp: by, ArrowDown: -by, PageUp: big, PageDown: -big,
+    };
     if (e.key in delta) set(i, values[i] + delta[e.key]);
     else if (e.key === 'Home') set(i, min);
     else if (e.key === 'End') set(i, max);
@@ -82,29 +123,64 @@ function SliderBase({
     e.preventDefault();
   };
 
-  const lo = range ? frac(values[0]) : 0;
-  const hi = frac(values[values.length - 1]);
-  const stopCount = stops ? Math.round((max - min) / step) : 0;
+  const handles = values.map(frac);
+  const mid = 0.5;
+  const [activeFrom, activeTo] = range ? handles : centered ? [Math.min(mid, handles[0]), Math.max(mid, handles[0])] : [0, handles[0]];
+  const nearHandle = (f: number) => handles.some((h) => Math.abs(h - f) < 1e-9);
+
+  const along = (from: number, to: number): CSSProperties => {
+    const s = from === 0 ? 0 : nearHandle(from) ? GAP : 0;
+    const e = to === 1 ? 0 : nearHandle(to) ? GAP : 0;
+    const start = `calc(${from * 100}% + ${s}px)`;
+    const len = `max(0px, calc(${(to - from) * 100}% - ${s + e}px))`;
+    return vertical ? { bottom: start, height: len } : { insetInlineStart: start, width: len };
+  };
+  const at = (f: number): CSSProperties => (vertical ? { bottom: `${f * 100}%` } : { insetInlineStart: `${f * 100}%` });
+  // End stops sit 4px inside the track ends; the 4px dot is centred elsewhere.
+  const stopAt = (f: number): CSSProperties => {
+    const p = `clamp(4px, ${f * 100}% - 2px, 100% - 8px)`;
+    return vertical ? { bottom: p } : { insetInlineStart: p };
+  };
+
+  const cuts = [0, ...handles, 1];
+  const inactive = cuts.slice(1).map((to, k) => [cuts[k], to] as const).filter(([a, b]) => a < activeFrom || b > activeTo);
+  const stopFracs = stops
+    ? Array.from({ length: Math.round((max - min) / step) + 1 }, (_, k) => k / Math.round((max - min) / step))
+    : range || centered ? [0, 1] : [1];
+  const px = (f: number) => f * length;
+  const hiddenStop = (f: number) => length > 0 && handles.some((h) => Math.abs(px(h) - px(f)) < GAP + 2);
+
+  const iconSize = ICON[size];
+  const iconOnActive = length > 0 && px(handles[0]) - GAP >= iconSize + 2 * ICON_PAD;
+  const iconStyle: CSSProperties = iconOnActive
+    ? (vertical ? { bottom: ICON_PAD } : { insetInlineStart: ICON_PAD })
+    : (vertical ? { bottom: `calc(${handles[0] * 100}% + ${GAP + ICON_PAD}px)` } : { insetInlineStart: `calc(${handles[0] * 100}% + ${GAP + ICON_PAD}px)` });
+  const showIcon = icon && iconSize > 0 && length > 0 && (iconOnActive || length - px(handles[0]) - GAP >= iconSize + 2 * ICON_PAD);
 
   return (
-    <div
-      className={cx('ydw-slider', range && 'ydw-slider-range', disabled && 'ydw-slider-disabled', className)}
-      style={{ ['--lo' as string]: lo, ['--hi' as string]: hi }}
-    >
+    <div className={cx('ydw-slider', `ydw-slider-${size}`, vertical && 'ydw-slider-vertical', disabled && 'ydw-slider-disabled', className)}>
       <div ref={track} className="ydw-slider-track" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
-        {range && <span className="ydw-slider-inactive ydw-slider-before" />}
-        <span className="ydw-slider-active" />
-        <span className="ydw-slider-inactive ydw-slider-after" />
-        {stops &&
-          Array.from({ length: stopCount + 1 }, (_, k) => k / stopCount).map((f) => (
-            <span key={f} className="ydw-slider-stop" data-on={(f >= lo && f <= hi) || undefined} style={{ left: `${f * 100}%` }} />
-          ))}
+        {inactive.map(([a, b], k) => (
+          <span key={k} className={cx('ydw-slider-part', a === 0 && 'ydw-slider-first', b === 1 && 'ydw-slider-last')} style={along(a, b)} />
+        ))}
+        <span className={cx('ydw-slider-part ydw-slider-active', activeFrom === 0 && 'ydw-slider-first', activeTo === 1 && 'ydw-slider-last')} style={along(activeFrom, activeTo)} />
+        {stopFracs.map((f) =>
+          hiddenStop(f) ? null : (
+            <span key={f} className="ydw-slider-stop" data-on={(f >= activeFrom && f <= activeTo) || undefined} style={stopAt(f)} />
+          ),
+        )}
+        {showIcon && (
+          <span className="ydw-slider-icon" data-on={iconOnActive || undefined} style={iconStyle} aria-hidden="true">
+            {icon}
+          </span>
+        )}
         {values.map((v, i) => (
           <span
             key={i}
             role="slider"
             tabIndex={disabled ? -1 : 0}
             aria-label={labels[i]}
+            aria-orientation={orientation}
             aria-valuemin={range && i === 1 ? values[0] : min}
             aria-valuemax={range && i === 0 ? values[1] : max}
             aria-valuenow={v}
@@ -112,7 +188,7 @@ function SliderBase({
             aria-disabled={disabled || undefined}
             className="ydw-slider-handle ydw-focus"
             data-dragging={dragging === i || undefined}
-            style={{ left: `${frac(v) * 100}%` }}
+            style={at(handles[i])}
             onKeyDown={onKey(i)}
           >
             {valueLabel && <span className="ydw-slider-value" aria-hidden="true">{format(v)}</span>}
