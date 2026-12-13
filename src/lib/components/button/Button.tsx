@@ -9,9 +9,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   shape?: 'round' | 'square';
+  /** One icon, leading by default; M3 asks for a filled glyph once a toggle is selected, which this sets. */
   icon?: ReactNode;
+  /** Puts the icon after the label, for menu triggers; M3 otherwise keeps icons leading. */
   trailingIcon?: boolean;
-  /** Makes it a toggle button: sets aria-pressed and swaps round and square when selected. */
+  /** Makes it a toggle button: sets aria-pressed and swaps round and square when selected. M3 has no text toggle. */
   selected?: boolean;
 }
 
