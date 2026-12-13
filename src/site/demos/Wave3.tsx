@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { RangeSlider, Slider, type SliderSize } from '../../lib/components/slider/Slider';
-import { DatePicker, DatePickerDialog, DateRangePicker, type DateRange } from '../../lib/components/date-picker/DatePicker';
+import { DatePicker, DatePickerDialog, DateRangePicker, type DateRange, DateRangePickerDialog, DockedDatePicker } from '../../lib/components/date-picker/DatePicker';
 import { TimePicker, type Time } from '../../lib/components/time-picker/TimePicker';
 import { Carousel } from '../../lib/components/carousel/Carousel';
 import { Button } from '../../lib/components/button/Button';
@@ -108,27 +108,71 @@ export function SlidersDemo() {
 }
 
 export function DatePickersDemo() {
+  const [docked, setDocked] = useState<Date | null>(new Date());
+  const [soon, setSoon] = useState<Date | null>(null);
   const [date, setDate] = useState<Date | null>(new Date());
-  const [range, setRange] = useState<DateRange>([null, null]);
-  const [open, setOpen] = useState(false);
+  const [birthday, setBirthday] = useState<Date | null>(null);
+  const [trip, setTrip] = useState<DateRange>([null, null]);
+  const [inline, setInline] = useState<Date | null>(new Date());
+  const [inlineRange, setInlineRange] = useState<DateRange>([null, null]);
+  const [open, setOpen] = useState<'picker' | 'input' | 'range' | null>(null);
   const fmt = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
+  const today = new Date();
+  const inMonth = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
+  const show = (d: Date | null) => (d ? fmt.format(d) : 'none yet');
   return (
     <>
-      <p className="lead">A calendar grid in the viewer's own locale. Arrow keys move by day and week, Page Up and Down by month, Shift with them by year.</p>
-      <h2>Modal</h2>
-      <div className="stage stage-row">
-        <Button variant="tonal" icon={<Icon name="calendar_month" />} onClick={() => setOpen(true)}>{date ? fmt.format(date) : 'Pick a date'}</Button>
-      </div>
-      <DatePickerDialog open={open} value={date} onClose={() => setOpen(false)} onConfirm={(d) => { setDate(d); setOpen(false); }} />
+      <p className="lead">
+        Calendars follow the viewer's locale. In a grid, arrows move by day and week, Home and End to the ends of the week, Page Up and Down by month,
+        and Shift with them by year.
+      </p>
+
       <h2>Docked</h2>
+      <p>A text field with a calendar that drops below it, for wider windows. Type the date, or open the calendar and use the month and year menus.</p>
       <div className="stage stage-row" style={{ alignItems: 'flex-start', gap: 32 }}>
         <div>
-          <span className="stage-label">Single</span>
-          <DatePicker value={date} onChange={setDate} />
+          <span className="stage-label">Chosen: {show(docked)}</span>
+          <DockedDatePicker label="Delivery date" value={docked} onChange={setDocked} />
         </div>
         <div>
-          <span className="stage-label">Range: {range[0] ? fmt.format(range[0]) : '…'} to {range[1] ? fmt.format(range[1]) : '…'}</span>
-          <DateRangePicker value={range} onChange={setRange} />
+          <span className="stage-label">Limited to the next 30 days: {show(soon)}</span>
+          <DockedDatePicker label="Appointment" value={soon} onChange={setSoon} min={today} max={inMonth} />
+        </div>
+      </div>
+
+      <h2>Modal</h2>
+      <p>A dialog for phones. The pencil switches to typing the date; the calendar icon switches back.</p>
+      <div className="stage stage-row">
+        <Button variant="tonal" icon={<Icon name="calendar_month" />} onClick={() => setOpen('picker')}>Event: {show(date)}</Button>
+      </div>
+      <DatePickerDialog open={open === 'picker'} value={date} onClose={() => setOpen(null)} onConfirm={(d) => { setDate(d); setOpen(null); }} />
+
+      <h2>Modal input</h2>
+      <p>Starts on the text field, for dates far from today such as a birthday, where paging through months would be slow.</p>
+      <div className="stage stage-row">
+        <Button variant="tonal" icon={<Icon name="cake" />} onClick={() => setOpen('input')}>Birthday: {show(birthday)}</Button>
+      </div>
+      <DatePickerDialog open={open === 'input'} input value={birthday} max={today} onClose={() => setOpen(null)} onConfirm={(d) => { setBirthday(d); setOpen(null); }} />
+
+      <h2>Range, full-screen</h2>
+      <p>Months scroll vertically; tap a start and an end. It fills a phone screen and sits in a dialog on wider windows. Close discards, Save keeps.</p>
+      <div className="stage stage-row">
+        <Button variant="tonal" icon={<Icon name="date_range" />} onClick={() => setOpen('range')}>
+          Trip: {trip[0] ? `${fmt.format(trip[0])} – ${trip[1] ? fmt.format(trip[1]) : '…'}` : 'none yet'}
+        </Button>
+      </div>
+      <DateRangePickerDialog open={open === 'range'} value={trip} min={today} onClose={() => setOpen(null)} onConfirm={(r) => { setTrip(r); setOpen(null); }} />
+
+      <h2>Calendar on its own</h2>
+      <p>The modal calendar without its dialog, for placing on a surface of your own.</p>
+      <div className="stage stage-row" style={{ alignItems: 'flex-start', gap: 32 }}>
+        <div>
+          <span className="stage-label">Single: {show(inline)}</span>
+          <DatePicker value={inline} onChange={setInline} />
+        </div>
+        <div>
+          <span className="stage-label">Range: {inlineRange[0] ? fmt.format(inlineRange[0]) : '…'} to {inlineRange[1] ? fmt.format(inlineRange[1]) : '…'}</span>
+          <DateRangePicker value={inlineRange} onChange={setInlineRange} />
         </div>
       </div>
     </>
