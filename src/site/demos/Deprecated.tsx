@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { SegmentedButton } from '../../lib/components/segmented-button/SegmentedButton';
+import { BottomAppBar } from '../../lib/components/bottom-app-bar/BottomAppBar';
+import { IconButton } from '../../lib/components/icon-button/IconButton';
+import { Fab } from '../../lib/components/fab/Fab';
 import { Icon } from '../../lib/components/icon/Icon';
 import { href } from '../router';
 
@@ -43,6 +46,23 @@ export function SegmentedButtonsDemo() {
           onChange={setSizes}
           segments={['xs', 's', 'm', 'l', 'xl'].map((v) => ({ value: v, label: v.toUpperCase(), disabled: v === 'xs' }))}
         />
+      </div>
+    </>
+  );
+}
+
+export function BottomAppBarDemo() {
+  return (
+    <>
+      <Replaced by="toolbars" name="docked toolbar" />
+      <p className="lead">Up to four actions along the bottom edge of a phone screen, with an optional FAB at the end.</p>
+      <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
+        <div style={{ height: 160 }} />
+        <BottomAppBar aria-label="Note actions" fab={<Fab lowered color="secondary-container" icon={<Icon name="add" />} aria-label="New note" />}>
+          {['check_box', 'brush', 'mic', 'image'].map((i) => (
+            <IconButton key={i} icon={<Icon name={i} />} aria-label={i.replace('_', ' ')} />
+          ))}
+        </BottomAppBar>
       </div>
     </>
   );

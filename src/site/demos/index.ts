@@ -13,7 +13,7 @@ import { ProgressDemo } from './Progress';
 import { ListsDemo } from './Lists';
 import { TextFieldsDemo } from './TextFields';
 import { LoadingDemo } from './Loading';
-import { SegmentedButtonsDemo } from './Deprecated';
+import { BottomAppBarDemo, SegmentedButtonsDemo } from './Deprecated';
 import { CarouselDemo, DatePickersDemo, SlidersDemo, TimePickersDemo } from './Wave3';
 import { BottomSheetDemo, ButtonGroupsDemo, FabMenuDemo, NavigationBarDemo, SearchDemo, SplitButtonDemo, TabsDemo, ToolbarsDemo } from './Wave2';
 import { DialogsDemo, MenusDemo, SnackbarDemo, TooltipsDemo } from './Overlays';
@@ -54,4 +54,5 @@ export const demos: Record<string, ComponentType> = {
   'time-pickers': TimePickersDemo,
   carousel: CarouselDemo,
   'segmented-buttons': SegmentedButtonsDemo,
+  'bottom-app-bar': BottomAppBarDemo,
 };

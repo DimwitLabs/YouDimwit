@@ -72,7 +72,7 @@ export const components: Entry[] = [
   },
   {
     id: 'bottom-app-bar', icon: 'bottom_app_bar', name: 'Bottom app bar', m3: '/components/app-bars/overview',
-    status: 'replaced', replacedBy: 'toolbars', note: 'M3 Expressive replaces it with the docked toolbar.',
+    status: 'built', replacedBy: 'toolbars', note: 'M3 Expressive replaces it with the docked toolbar.',
   },
   {
     id: 'navigation-drawer', icon: 'menu', name: 'Navigation drawer', m3: '/components/navigation-drawer/overview',
