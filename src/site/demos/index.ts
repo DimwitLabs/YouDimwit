@@ -13,7 +13,7 @@ import { ProgressDemo } from './Progress';
 import { ListsDemo } from './Lists';
 import { TextFieldsDemo } from './TextFields';
 import { LoadingDemo } from './Loading';
-import { BottomSheetDemo, ButtonGroupsDemo, FabMenuDemo, NavigationBarDemo, SplitButtonDemo, TabsDemo, ToolbarsDemo } from './Wave2';
+import { BottomSheetDemo, ButtonGroupsDemo, FabMenuDemo, NavigationBarDemo, SearchDemo, SplitButtonDemo, TabsDemo, ToolbarsDemo } from './Wave2';
 import { DialogsDemo, MenusDemo, SnackbarDemo, TooltipsDemo } from './Overlays';
 
 export const demos: Record<string, ComponentType> = {
@@ -46,4 +46,5 @@ export const demos: Record<string, ComponentType> = {
   toolbars: ToolbarsDemo,
   'fab-menu': FabMenuDemo,
   'bottom-sheets': BottomSheetDemo,
+  search: SearchDemo,
 };

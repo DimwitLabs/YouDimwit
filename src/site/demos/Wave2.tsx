@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { NavigationBar, NavigationBarItem } from '../../lib/components/navigation-bar/NavigationBar';
 import { Tabs, TabPanel } from '../../lib/components/tabs/Tabs';
 import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
@@ -10,6 +10,7 @@ import { Toolbar } from '../../lib/components/toolbar/Toolbar';
 import { Fab } from '../../lib/components/fab/Fab';
 import { FabMenu } from '../../lib/components/fab-menu/FabMenu';
 import { BottomSheet } from '../../lib/components/bottom-sheet/BottomSheet';
+import { Search, type SearchResult } from '../../lib/components/search/Search';
 import { List, ListItem } from '../../lib/components/list/List';
 import { Badge } from '../../lib/components/badge/Badge';
 import { Icon } from '../../lib/components/icon/Icon';
@@ -207,6 +208,23 @@ export function BottomSheetDemo() {
           ))}
         </List>
       </BottomSheet>
+    </>
+  );
+}
+
+const places: SearchResult[] = ['Lisbon', 'Lima', 'Lille', 'Lyon', 'Ljubljana', 'Oslo', 'Osaka', 'Ottawa'].map((p) => ({ id: p, label: p, supporting: 'City', icon: <Icon name="location_on" /> }));
+
+export function SearchDemo() {
+  const [q, setQ] = useState('');
+  const [picked, setPicked] = useState('');
+  const results = useMemo(() => (q ? places.filter((p) => p.label.toLowerCase().startsWith(q.toLowerCase())) : places.slice(0, 4).map((p) => ({ ...p, icon: <Icon name="history" />, supporting: 'Recent' }))), [q]);
+  return (
+    <>
+      <p className="lead">A search bar that opens into a docked view of suggestions. It's a combobox: arrow keys move through results, Enter picks one, Esc clears and then closes.</p>
+      <div className="stage" style={{ minHeight: 420 }}>
+        <Search placeholder="Search cities" value={q} onChange={setQ} results={results} onSelect={(r) => { setPicked(r.label); setQ(r.label); }} trailing={<IconButton icon={<Icon name="mic" />} aria-label="Voice search" />} />
+        {picked && <p className="ydw-type-body-large">Picked: {picked}</p>}
+      </div>
     </>
   );
 }

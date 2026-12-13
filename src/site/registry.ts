@@ -58,7 +58,7 @@ export const components: Entry[] = [
   { id: 'fab-menu', icon: 'menu', name: 'FAB menu', m3: '/components/fab-menu/overview', status: 'built', wave: 2 },
   { id: 'bottom-sheets', icon: 'bottom_sheets', name: 'Bottom sheets', m3: '/components/bottom-sheets/overview', status: 'built', wave: 2 },
   { id: 'side-sheets', icon: 'right_panel_open', name: 'Side sheets', m3: '/components/side-sheets/overview', status: 'built', wave: 2 },
-  { id: 'search', icon: 'search', name: 'Search', m3: '/components/search/overview', status: 'missing', wave: 2 },
+  { id: 'search', icon: 'search', name: 'Search', m3: '/components/search/overview', status: 'built', wave: 2 },
 
   { id: 'date-pickers', icon: 'calendar_month', name: 'Date pickers', m3: '/components/date-pickers/overview', status: 'missing', wave: 3 },
   { id: 'time-pickers', icon: 'schedule', name: 'Time pickers', m3: '/components/time-pickers/overview', status: 'missing', wave: 3 },
