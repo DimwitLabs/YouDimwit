@@ -1,0 +1,16 @@
+.ydw-divider {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+.ydw-divider-inset-start {
+  margin-inline-start: 16px;
+}
+.ydw-divider-inset-both {
+  margin-inline: 16px;
+}
+.ydw-divider-vertical {
+  border-top: 0;
+  border-inline-start: 1px solid var(--md-sys-color-outline-variant);
+  align-self: stretch;
+}
