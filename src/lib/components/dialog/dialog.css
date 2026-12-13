@@ -1,4 +1,4 @@
-/* Values from Compose Material 3 DialogTokens. */
+/* Values from Compose Material 3 DialogTokens and ScrimTokens; full-screen sizes from the M3 dialog specs. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-dialog {
@@ -52,12 +52,74 @@
 .ydw-dialog-body > :last-child {
   margin-bottom: 0;
 }
+.ydw-dialog[data-scrolls] .ydw-dialog-body {
+  margin-inline: -24px;
+  padding-inline: 24px;
+  border-block: 1px solid var(--md-sys-color-outline-variant);
+}
 .ydw-dialog-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
   margin-top: 24px;
+}
+.ydw-dialog-actions-stacked {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.ydw-dialog-fullscreen {
+  padding: 0;
+}
+.ydw-dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding-inline: 4px 12px;
+  color: var(--md-sys-color-on-surface);
+}
+.ydw-dialog-fullscreen .ydw-dialog-headline {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  letter-spacing: var(--md-sys-typescale-title-large-tracking);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+}
+.ydw-dialog-header-actions {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+.ydw-dialog-fullscreen .ydw-dialog-body {
+  flex: 1;
+  padding: 8px 24px 24px;
+}
+.ydw-dialog-fullscreen[data-scrolls] .ydw-dialog-body {
+  margin-inline: 0;
+  border-bottom: 0;
+}
+@media (max-width: 599px) {
+  .ydw-dialog-fullscreen {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+@media (min-width: 600px) {
+  .ydw-dialog-fullscreen {
+    width: 560px;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .ydw-dialog {
@@ -88,6 +150,32 @@
       opacity var(--ydw-default-effects),
       display var(--ydw-default-effects) allow-discrete,
       overlay var(--ydw-default-effects) allow-discrete;
+  }
+  @media (max-width: 599px) {
+    .ydw-dialog-fullscreen,
+    .ydw-dialog-fullscreen[open] {
+      scale: 1;
+    }
+    .ydw-dialog-fullscreen {
+      translate: 0 48px;
+      transition:
+        opacity var(--ydw-fast-effects),
+        translate var(--ydw-fast-spatial),
+        display var(--ydw-fast-effects) allow-discrete,
+        overlay var(--ydw-fast-effects) allow-discrete;
+    }
+    .ydw-dialog-fullscreen[open] {
+      translate: 0 0;
+      transition:
+        opacity var(--ydw-default-effects),
+        translate var(--ydw-default-spatial),
+        display var(--ydw-default-spatial) allow-discrete,
+        overlay var(--ydw-default-spatial) allow-discrete;
+      @starting-style {
+        translate: 0 48px;
+        scale: 1;
+      }
+    }
   }
   .ydw-dialog[open]::backdrop {
     opacity: 1;
