@@ -7,7 +7,7 @@ import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { SplitButton } from '../../lib/components/split-button/SplitButton';
 import { MenuItem, Menu } from '../../lib/components/menu/Menu';
 import { Toolbar } from '../../lib/components/toolbar/Toolbar';
-import { Fab } from '../../lib/components/fab/Fab';
+import { Fab, type FabColor, type FabSize } from '../../lib/components/fab/Fab';
 import { FabMenu } from '../../lib/components/fab-menu/FabMenu';
 import { BottomSheet } from '../../lib/components/bottom-sheet/BottomSheet';
 import { Search, type SearchResult } from '../../lib/components/search/Search';
@@ -390,22 +390,34 @@ export function ToolbarsDemo() {
   );
 }
 
+const createItems = (show: (m: string) => void) => [
+  { icon: <Icon name="description" />, label: 'Document', onClick: () => show('New document') },
+  { icon: <Icon name="table" />, label: 'Spreadsheet', onClick: () => show('New spreadsheet') },
+  { icon: <Icon name="slideshow" />, label: 'Presentation', onClick: () => show('New presentation') },
+  { icon: <Icon name="folder" />, label: 'Folder', onClick: () => show('New folder') },
+];
+
 export function FabMenuDemo() {
   const show = useSnackbar();
+  const items = createItems(show);
+  const colours: FabColor[] = ['primary-container', 'secondary-container', 'tertiary-container', 'primary', 'secondary', 'tertiary'];
+  const fabSizes: [FabSize, string][] = [['s', 'FAB'], ['m', 'Medium FAB'], ['l', 'Large FAB']];
   return (
     <>
-      <p className="lead">A FAB that opens into related actions. It morphs into a round close button and the items spring up one after another.</p>
-      <div className="stage" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', minHeight: 360 }}>
-        <FabMenu
-          icon={<Icon name="add" />}
-          aria-label="Create"
-          items={[
-            { icon: <Icon name="description" />, label: 'Document', onClick: () => show('New document') },
-            { icon: <Icon name="table" />, label: 'Spreadsheet', onClick: () => show('New spreadsheet') },
-            { icon: <Icon name="slideshow" />, label: 'Presentation', onClick: () => show('New presentation') },
-            { icon: <Icon name="folder" />, label: 'Folder', onClick: () => show('New folder') },
-          ]}
-        />
+      <p className="lead">A FAB that opens into two to six related actions. It turns into a round close button and the items spring out of its top corner. Arrow keys move through the items; Esc closes.</p>
+      <h2>Colour sets</h2>
+      <p>The menu takes the primary, secondary or tertiary set that matches its FAB, whether that FAB is a container colour or the solid one.</p>
+      <div className="stage" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', alignItems: 'flex-end', gap: 24, paddingTop: 320 }}>
+        {colours.map((c) => (
+          <FabMenu key={c} color={c} icon={<Icon name="add" />} aria-label={`Create, ${c.replace('-', ' ')}`} items={items.slice(0, 3)} />
+        ))}
+      </div>
+      <h2>From any FAB size</h2>
+      <p>The close button is always 56px and shares the FAB's top trailing corner.</p>
+      <div className="stage" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', gap: 24, paddingTop: 340 }}>
+        {fabSizes.map(([s, name]) => (
+          <FabMenu key={s} size={s} icon={<Icon name="edit" />} aria-label={`Compose, from ${name}`} items={items} />
+        ))}
       </div>
     </>
   );
