@@ -1,14 +1,23 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
 import './snackbar.css';
 
 export interface SnackbarOptions {
+  /** One short text button. */
   action?: string;
   onAction?: () => void;
-  /** Shows a close button; required for snackbars that should not time out. */
+  /** Puts a long action on its own line under the text. */
+  actionOnNewLine?: boolean;
+  /** Shows a close button. Defaults to on for snackbars that stay until dismissed. */
   dismissible?: boolean;
-  /** Milliseconds; 0 keeps it until dismissed. Defaults to 4000, or 10000 with an action. */
+  /**
+   * Milliseconds; 0 keeps it until acted on or dismissed. Defaults to 4000, or 0 with an action,
+   * since M3 keeps actionable snackbars on screen. On the web, also show auto-dismissed messages inline.
+   */
   duration?: number;
+  /** Replaces the snackbar on screen at once, for an update that makes it outdated, instead of queueing. */
+  replace?: boolean;
 }
 
 interface Item extends SnackbarOptions {
@@ -25,7 +34,8 @@ export function SnackbarHost({ children }: { children: ReactNode }) {
   const [queue, setQueue] = useState<Item[]>([]);
   const next = useRef(0);
   const show = useCallback((message: string, options: SnackbarOptions = {}) => {
-    setQueue((q) => [...q, { id: next.current++, message, ...options }]);
+    const item = { id: next.current++, message, ...options };
+    setQueue((q) => (options.replace ? [item] : [...q, item]));
   }, []);
   const current = queue[0];
   const dismiss = useCallback(() => setQueue((q) => q.slice(1)), []);
@@ -43,7 +53,8 @@ export function SnackbarHost({ children }: { children: ReactNode }) {
 function Snackbar({ item, onDone }: { item: Item; onDone: () => void }) {
   const [leaving, setLeaving] = useState(false);
   const leave = useCallback(() => setLeaving(true), []);
-  const duration = item.duration ?? (item.action ? 10000 : 4000);
+  const duration = item.duration ?? (item.action ? 0 : 4000);
+  const dismissible = item.dismissible ?? duration === 0;
 
   useEffect(() => {
     if (!duration) return;
@@ -52,7 +63,7 @@ function Snackbar({ item, onDone }: { item: Item; onDone: () => void }) {
   }, [duration, leave]);
 
   return (
-    <div className="ydw-snackbar" data-leaving={leaving || undefined} onAnimationEnd={() => leaving && onDone()} onTransitionEnd={() => leaving && onDone()}>
+    <div className={cx('ydw-snackbar', item.actionOnNewLine && 'ydw-snackbar-stacked')} data-leaving={leaving || undefined} onAnimationEnd={() => leaving && onDone()} onTransitionEnd={() => leaving && onDone()}>
       <span className="ydw-snackbar-text">{item.message}</span>
       {item.action && (
         <button
@@ -66,7 +77,7 @@ function Snackbar({ item, onDone }: { item: Item; onDone: () => void }) {
           {item.action}
         </button>
       )}
-      {(item.dismissible || duration === 0) && (
+      {dismissible && (
         <button type="button" className="ydw-snackbar-close ydw-state ydw-focus" aria-label="Dismiss" onClick={leave}>
           <Icon name="close" />
         </button>

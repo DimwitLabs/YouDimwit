@@ -81,13 +81,45 @@ export function MenusDemo() {
 
 export function SnackbarDemo() {
   const show = useSnackbar();
+  const [saved, setSaved] = useState(false);
   return (
     <>
-      <p className="lead">Brief messages at the bottom of the screen, one at a time. Ones with an action wait longer.</p>
+      <p className="lead">
+        Brief messages at the bottom of the window, one at a time. Plain ones leave after four seconds, so on the web say the same thing inline too; ones with an action stay until acted on or closed.
+      </p>
+      <h2>Configurations</h2>
       <div className="stage stage-row">
-        <Button onClick={() => show('Photo saved')}>Simple</Button>
-        <Button variant="tonal" onClick={() => show('Conversation archived', { action: 'Undo', onAction: () => show('Conversation restored') })}>With action</Button>
-        <Button variant="outlined" onClick={() => show('Offline. Changes will sync when you reconnect.', { duration: 0 })}>Stays until dismissed</Button>
+        <Button
+          onClick={() => {
+            setSaved(true);
+            show('Photo saved');
+          }}
+        >
+          {saved ? 'Saved' : 'Single line'}
+        </Button>
+        <Button variant="tonal" onClick={() => show('Conversation archived', { action: 'Undo', onAction: () => show('Conversation restored', { replace: true }) })}>Single line with action</Button>
+        <Button variant="outlined" onClick={() => show('Your library is synced. Downloads for offline listening finish once you join Wi-Fi.')}>Two lines</Button>
+        <Button variant="outlined" onClick={() => show('Two files could not be uploaded because the folder is full.', { action: 'Retry' })}>Two lines with action</Button>
+        <Button
+          variant="outlined"
+          onClick={() => show('This chat is now shared with your whole team, including new members.', { action: 'Change who can see it', actionOnNewLine: true })}
+        >
+          Longer action
+        </Button>
+      </div>
+      <h2>Behaviour</h2>
+      <div className="stage stage-row">
+        <Button variant="text" onClick={() => show('Offline. Changes sync when you reconnect.', { duration: 0 })}>Stays until closed</Button>
+        <Button variant="text" onClick={() => ['Uploading 1 of 3', 'Uploading 2 of 3', 'Uploading 3 of 3'].forEach((m) => show(m, { duration: 1500 }))}>Queue three</Button>
+        <Button
+          variant="text"
+          onClick={() => {
+            show('Sending…', { duration: 0, dismissible: false });
+            setTimeout(() => show('Message sent', { replace: true }), 1200);
+          }}
+        >
+          Replace an outdated one
+        </Button>
       </div>
     </>
   );
