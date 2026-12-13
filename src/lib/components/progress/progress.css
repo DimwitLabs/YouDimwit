@@ -1,0 +1,147 @@
+/* Values from Compose Material 3 {Linear,Circular}ProgressIndicatorTokens and ProgressIndicatorTokens. */
+.ydw-linear {
+  --p: 0;
+  position: relative;
+  width: 100%;
+  min-width: 40px;
+  overflow: hidden;
+  color: var(--md-sys-color-primary);
+}
+.ydw-linear-active {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0 round 9999px);
+  transition: clip-path var(--ydw-default-spatial);
+}
+.ydw-linear-bar {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 9999px;
+  background: currentColor;
+}
+.ydw-linear-thick .ydw-linear-bar,
+.ydw-linear-thick .ydw-linear-track {
+  height: 8px;
+}
+.ydw-linear-track {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  left: calc(var(--p) * 100% + 4px);
+  margin-block: auto;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--md-sys-color-secondary-container);
+  transition: left var(--ydw-default-spatial);
+}
+.ydw-linear-thick .ydw-linear-track {
+  height: 8px;
+}
+.ydw-linear-stop {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: var(--md-sys-color-primary);
+}
+.ydw-linear-bar {
+  height: 4px;
+  inset-block: 0;
+  margin-block: auto;
+}
+.ydw-linear-wave {
+  display: block;
+  width: 2400px;
+  overflow: visible;
+}
+.ydw-linear-wave path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.ydw-linear-thick .ydw-linear-wave path {
+  stroke-width: 8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ydw-linear-wavy .ydw-linear-wave {
+    animation: ydw-wave 1s linear infinite;
+  }
+}
+@keyframes ydw-wave {
+  to {
+    translate: -40px 0;
+  }
+}
+
+.ydw-linear-indeterminate .ydw-linear-track {
+  left: 0;
+}
+.ydw-linear-indeterminate .ydw-linear-active {
+  clip-path: none;
+  inset-inline: auto;
+  width: 100%;
+  animation: ydw-linear-1 1.75s cubic-bezier(0.2, 0, 0, 1) infinite;
+  z-index: 1;
+}
+.ydw-linear-indeterminate .ydw-linear-active-2 {
+  animation-name: ydw-linear-2;
+}
+.ydw-linear-indeterminate .ydw-linear-active .ydw-linear-bar {
+  box-shadow: 0 0 0 4px var(--md-sys-color-surface);
+}
+@keyframes ydw-linear-1 {
+  0% { left: -35%; width: 35%; }
+  60%, 100% { left: 100%; width: 60%; }
+}
+@keyframes ydw-linear-2 {
+  0%, 40% { left: -100%; width: 30%; }
+  100% { left: 110%; width: 15%; }
+}
+
+.ydw-circular {
+  display: inline-block;
+  flex: none;
+  color: var(--md-sys-color-primary);
+}
+.ydw-circular svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  rotate: -90deg;
+  overflow: visible;
+}
+.ydw-circular circle,
+.ydw-circular path {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dasharray var(--ydw-default-spatial), stroke-dashoffset var(--ydw-default-spatial);
+}
+.ydw-circular-active {
+  stroke: currentColor;
+}
+.ydw-circular-track {
+  stroke: var(--md-sys-color-secondary-container);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ydw-circular-indeterminate svg {
+    animation: ydw-spin 1.4s linear infinite;
+  }
+  .ydw-circular-indeterminate .ydw-circular-active {
+    animation: ydw-arc 1.4s cubic-bezier(0.2, 0, 0, 1) infinite;
+  }
+}
+@keyframes ydw-spin {
+  from { rotate: -90deg; }
+  to { rotate: 270deg; }
+}
+@keyframes ydw-arc {
+  0% { stroke-dasharray: 2 200; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 80 200; stroke-dashoffset: -20; }
+  100% { stroke-dasharray: 2 200; stroke-dashoffset: -112; }
+}
