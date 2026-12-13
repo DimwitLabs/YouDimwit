@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import type { SiteTheme } from '../App';
-import { colorScheme, contrastRatio, cssVarName, kebab, type ColorRole, dynamicScheme } from '../../lib/tokens/color';
+import { colorScheme, contrastRatio, cssVarName, dynamicScheme, kebab, type ColorRole } from '../../lib/tokens/color';
+import { hexFromArgb } from '@material/material-color-utilities';
 import { breakpointFor, breakpoints, elevationLevels, shapeScale, spacingScale, stateLayer, typeScale, type Breakpoint } from '../../lib/tokens/static';
 import { motionSchemes, springTokens, springVarBase, type SpringToken } from '../../lib/motion/tokens';
 import { springAt, springToCss } from '../../lib/motion/spring';
@@ -8,13 +9,14 @@ import { materialShapeNames, materialShapes, Morph, morphToSvgPath, polygonToSvg
 import { useRipple } from '../../lib/internal/interaction';
 import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
 import { Button } from '../../lib/components/button/Button';
-import { animateSpring, type SpringAnimation } from '../../lib/motion/animate';
-import './foundations.css';
-import { hexFromArgb } from '@material/material-color-utilities';
 import { Slider } from '../../lib/components/slider/Slider';
 import { Switch } from '../../lib/components/switch/Switch';
+import { Icon } from '../../lib/components/icon/Icon';
+import { animateSpring, type SpringAnimation } from '../../lib/motion/animate';
+import './foundations.css';
 
 type Page = ComponentType<{ theme: SiteTheme }>;
+
 
 const roleLabel = (r: string) => kebab(r).replace(/-/g, ' ');
 
@@ -416,29 +418,54 @@ function ScaffoldPreview({ current }: { current: Breakpoint }) {
   );
 }
 
+const RULER_MAX = 1920;
+const breakpointNav: Record<Breakpoint, [string, string]> = {
+  compact: ['bottom_navigation', 'Navigation bar'],
+  medium: ['side_navigation', 'Collapsed rail'],
+  expanded: ['side_navigation', 'Rail'],
+  large: ['menu_open', 'Expanded rail'],
+  extraLarge: ['menu_open', 'Expanded rail'],
+};
+
+function BreakpointRuler({ width, current }: { width: number; current: Breakpoint }) {
+  const names = Object.keys(breakpoints) as Breakpoint[];
+  return (
+    <div className="ruler">
+      <div className="ruler-track">
+        {names.map((n, i) => {
+          const from = breakpoints[n];
+          const to = names[i + 1] ? breakpoints[names[i + 1]] : RULER_MAX;
+          const panes = n === 'compact' || n === 'medium' ? 1 : n === 'extraLarge' ? 3 : 2;
+          return (
+            <div key={n} className="ruler-seg" data-current={n === current || undefined} style={{ flexGrow: to - from }}>
+              <span className="ruler-name">{roleLabel(n)}</span>
+              <span className="ruler-range">{names[i + 1] ? `${from}–${to - 1}` : `${from}+`}</span>
+              <span className="ruler-panes" aria-label={`${panes} pane${panes > 1 ? 's' : ''}`}>
+                {Array.from({ length: panes }, (_, k) => <i key={k} />)}
+              </span>
+              <span className="ruler-nav">
+                <Icon name={breakpointNav[n][0]} size={18} />
+                {breakpointNav[n][1]}
+              </span>
+            </div>
+          );
+        })}
+        <span className="ruler-marker" style={{ left: `${Math.min(width, RULER_MAX) / RULER_MAX * 100}%` }} aria-hidden="true">
+          <span>You · {width}px</span>
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function LayoutPage() {
   const width = useWidth();
   const current = breakpointFor(width);
-  const names = Object.keys(breakpoints) as Breakpoint[];
   return (
     <>
       <p className="lead">The Expressive layout system: five breakpoints, a scaffold of bars, rails and panes, and an 8dp spacing scale. This site follows it; resize the window to watch it change.</p>
       <h2>Breakpoints</h2>
-      <p>Your window is {width}px wide, which is <strong>{roleLabel(current)}</strong>.</p>
-      <table className="props">
-        <thead>
-          <tr><th>Breakpoint</th><th>Width</th><th>Typical layout</th></tr>
-        </thead>
-        <tbody>
-          {names.map((n, i) => (
-            <tr key={n} className={n === current ? 'layout-current' : undefined}>
-              <td>{roleLabel(n)}</td>
-              <td>{names[i + 1] ? `${breakpoints[n]}–${breakpoints[names[i + 1]] - 1}px` : `${breakpoints[n]}px and up`}</td>
-              <td>{breakpointUse[n]}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <BreakpointRuler width={width} current={current} />
       <h2>Scaffold</h2>
       <ScaffoldPreview current={current} />
       <p>Bars frame the page, rails hold navigation and toolbars along the edge, and panes carry the content. Wider windows add panes rather than stretching one.</p>
@@ -465,11 +492,4 @@ export const foundationPages: Record<string, Page> = {
   elevation: ElevationPage,
   motion: MotionPage,
   interaction: InteractionPage,
-};
-const breakpointUse: Record<Breakpoint, string> = {
-  compact: 'One pane. Navigation bar, or a modal rail from the app bar.',
-  medium: 'One pane, sometimes two. Collapsed navigation rail.',
-  expanded: 'Two panes. Navigation rail.',
-  large: 'Two panes, wider. Expanded navigation rail.',
-  extraLarge: 'Up to three panes. Expanded navigation rail.',
 };
