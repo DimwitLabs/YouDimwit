@@ -14,6 +14,8 @@ import { Search, type SearchResult } from '../../lib/components/search/Search';
 import { List, ListItem } from '../../lib/components/list/List';
 import { Badge } from '../../lib/components/badge/Badge';
 import { Icon } from '../../lib/components/icon/Icon';
+import { Switch } from '../../lib/components/switch/Switch';
+import { atLeast, useBreakpoint } from '../../lib/internal/breakpoint';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
 
 const sizes: ButtonSize[] = ['xs', 's', 'm', 'l', 'xl'];
@@ -429,17 +431,25 @@ const longTargets: [string, string][] = [...shareTargets, ['sms', 'Message'], ['
 export function BottomSheetDemo() {
   const [sheet, setSheet] = useState<'short' | 'long' | null>(null);
   const [standard, setStandard] = useState(true);
+  const [keepBottom, setKeepBottom] = useState(false);
+  const wide = atLeast(useBreakpoint(), 'expanded');
   const targets = sheet === 'long' ? longTargets : shareTargets;
   return (
     <>
       <p className="lead">Sheets of secondary content anchored to the bottom edge. Drag the handle, or press it to step through the preset heights; a flick carries its speed into the spring.</p>
       <h2>Modal</h2>
       <p>Blocks the page behind a scrim until dismissed with the scrim, Esc, a downward drag or an action. It opens at no more than half the window; a taller one can be pulled up to full height and scrolled.</p>
+      {wide && (
+        <p>
+          Your window is wide, so this modal sheet opens from the side: M3 swaps bottom sheets for side sheets from the expanded breakpoint (840px), where a sheet across the bottom would be a long thin strip. Turn the switch on to keep it at the bottom anyway.
+        </p>
+      )}
       <div className="stage stage-row">
         <Button onClick={() => setSheet('short')}>Short sheet</Button>
         <Button variant="tonal" onClick={() => setSheet('long')}>Tall sheet</Button>
+        {wide && <Switch label="Keep at the bottom" checked={keepBottom} onChange={(e) => setKeepBottom(e.target.checked)} />}
       </div>
-      <BottomSheet open={sheet !== null} onClose={() => setSheet(null)} aria-label="Share">
+      <BottomSheet open={sheet !== null} onClose={() => setSheet(null)} aria-label="Share" adaptive={!keepBottom}>
         <List aria-label="Share options">
           {targets.map(([icon, label]) => (
             <ListItem key={label} headline={label} leading={<Icon name={icon} />} onClick={() => setSheet(null)} />
