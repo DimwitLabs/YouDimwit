@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Checkbox } from '../../lib/components/checkbox/Checkbox';
 import { Radio } from '../../lib/components/radio/Radio';
+import { Switch } from '../../lib/components/switch/Switch';
 
 export function CheckboxDemo() {
   const [items, setItems] = useState([true, false, true]);
@@ -45,6 +46,22 @@ export function RadioDemo() {
           <Radio name="size" label="Extra large (sold out)" disabled />
         </div>
       </fieldset>
+    </>
+  );
+}
+
+export function SwitchDemo() {
+  return (
+    <>
+      <p className="lead">The handle grows when on and grows further while pressed, on a fast spatial spring.</p>
+      <div className="stage stage-col" style={{ maxWidth: 360 }}>
+        <Switch label="Wi-Fi" defaultChecked />
+        <Switch label="Bluetooth" />
+        <Switch label="Airplane mode" icons />
+        <Switch label="Battery saver" icons defaultChecked />
+        <Switch label="Location (managed)" disabled defaultChecked />
+        <Switch label="Hotspot (unavailable)" disabled />
+      </div>
     </>
   );
 }

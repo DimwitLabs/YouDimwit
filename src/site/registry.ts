@@ -38,7 +38,7 @@ export const components: Entry[] = [
   { id: 'text-fields', icon: 'text_fields', name: 'Text fields', m3: '/components/text-fields/overview', status: 'missing', wave: 1 },
   { id: 'checkbox', icon: 'check_box', name: 'Checkbox', m3: '/components/checkbox/overview', status: 'built', wave: 1 },
   { id: 'radio-button', icon: 'radio_button_checked', name: 'Radio button', m3: '/components/radio-button/overview', status: 'built', wave: 1 },
-  { id: 'switch', icon: 'toggle_on', name: 'Switch', m3: '/components/switch/overview', status: 'missing', wave: 1 },
+  { id: 'switch', icon: 'toggle_on', name: 'Switch', m3: '/components/switch/overview', status: 'built', wave: 1 },
   { id: 'dialogs', icon: 'chat_bubble', name: 'Dialogs', m3: '/components/dialogs/overview', status: 'missing', wave: 1 },
   { id: 'menus', icon: 'menu_open', name: 'Menus', m3: '/components/menus/overview', status: 'missing', wave: 1 },
   { id: 'snackbar', icon: 'call_to_action', name: 'Snackbar', m3: '/components/snackbar/overview', status: 'missing', wave: 1 },
