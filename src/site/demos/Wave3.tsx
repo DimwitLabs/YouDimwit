@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { RangeSlider, Slider, type SliderSize } from '../../lib/components/slider/Slider';
 import { DatePicker, DatePickerDialog, DateRangePicker, type DateRange, DateRangePickerDialog, DockedDatePicker } from '../../lib/components/date-picker/DatePicker';
-import { TimePicker, type Time } from '../../lib/components/time-picker/TimePicker';
+import { TimePicker, type Time, TimePickerDialog } from '../../lib/components/time-picker/TimePicker';
 import { Carousel } from '../../lib/components/carousel/Carousel';
 import { Button } from '../../lib/components/button/Button';
 import { Icon } from '../../lib/components/icon/Icon';
@@ -180,15 +180,61 @@ export function DatePickersDemo() {
 }
 
 export function TimePickersDemo() {
-  const [t, setT] = useState<Time>({ hours: 14, minutes: 30 });
-  const [t24, setT24] = useState<Time>({ hours: 21, minutes: 5 });
+  const [alarm, setAlarm] = useState<Time>({ hours: 7, minutes: 30 });
+  const [shift, setShift] = useState<Time>({ hours: 21, minutes: 5 });
+  const [meeting, setMeeting] = useState<Time>({ hours: 14, minutes: 30 });
+  const [open, setOpen] = useState<'vertical' | 'horizontal' | '24' | 'scroll' | null>(null);
+  const fmt = (t: Time, h24?: boolean) =>
+    h24 ? `${String(t.hours).padStart(2, '0')}:${String(t.minutes).padStart(2, '0')}` : `${t.hours % 12 || 12}:${String(t.minutes).padStart(2, '0')} ${t.hours >= 12 ? 'PM' : 'AM'}`;
+  const confirm = (t: Time) => {
+    setMeeting(t);
+    setOpen(null);
+  };
   return (
     <>
-      <p className="lead">Pick the hour on the dial, then the minute. Drag around the dial, use the arrow keys on the selectors, or switch to keyboard input.</p>
-      <div className="stage stage-row" style={{ alignItems: 'flex-start', gap: 32 }}>
-        <TimePicker value={t} onChange={setT} />
-        <TimePicker value={t24} onChange={setT24} hour24 />
+      <p className="lead">
+        Three pickers: scroll and input sit inline with the page, the dial lives in a dialog. Each one has a keyboard button that swaps to typed input,
+        and 24-hour clocks drop the AM and PM buttons.
+      </p>
+
+      <h2>Scroll</h2>
+      <p>Swipe a column and it snaps to a value; tap the value above or below to step. Focus a column and use the arrow keys.</p>
+      <div className="stage stage-row" style={{ alignItems: 'flex-start', gap: 48 }}>
+        <div>
+          <span className="stage-label">12-hour, alarm at {fmt(alarm)}</span>
+          <TimePicker variant="scroll" value={alarm} onChange={setAlarm} />
+        </div>
+        <div>
+          <span className="stage-label">24-hour, shift ends {fmt(shift, true)}</span>
+          <TimePicker variant="scroll" hour24 value={shift} onChange={setShift} />
+        </div>
       </div>
+
+      <h2>Input</h2>
+      <p>Type the hour and minute; arrow keys nudge them. A number out of range turns the field red and says why below.</p>
+      <div className="stage stage-row" style={{ alignItems: 'flex-start', gap: 48 }}>
+        <div>
+          <span className="stage-label">12-hour, {fmt(alarm)}</span>
+          <TimePicker variant="scroll" input value={alarm} onChange={setAlarm} />
+        </div>
+        <div>
+          <span className="stage-label">24-hour, {fmt(shift, true)}</span>
+          <TimePicker variant="scroll" input hour24 value={shift} onChange={setShift} />
+        </div>
+      </div>
+
+      <h2>Dial, in a dialog</h2>
+      <p>Pick the hour on the dial and it moves on to minutes. The fields above take the arrow keys. On a 24-hour dial the outer ring is 00 to 11 and the inner ring 12 to 23. Use the horizontal layout when the window is wide and short.</p>
+      <div className="stage stage-row">
+        <Button variant="tonal" icon={<Icon name="schedule" />} onClick={() => setOpen('vertical')}>Meeting: {fmt(meeting)}</Button>
+        <Button variant="outlined" onClick={() => setOpen('horizontal')}>Horizontal dial</Button>
+        <Button variant="outlined" onClick={() => setOpen('24')}>24-hour dial</Button>
+        <Button variant="outlined" onClick={() => setOpen('scroll')}>Scroll in a dialog</Button>
+      </div>
+      <TimePickerDialog open={open === 'vertical'} value={meeting} onClose={() => setOpen(null)} onConfirm={confirm} />
+      <TimePickerDialog open={open === 'horizontal'} orientation="horizontal" value={meeting} onClose={() => setOpen(null)} onConfirm={confirm} />
+      <TimePickerDialog open={open === '24'} hour24 value={meeting} onClose={() => setOpen(null)} onConfirm={confirm} />
+      <TimePickerDialog open={open === 'scroll'} variant="scroll" value={meeting} onClose={() => setOpen(null)} onConfirm={confirm} />
     </>
   );
 }
