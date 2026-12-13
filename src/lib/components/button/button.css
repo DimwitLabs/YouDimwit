@@ -30,6 +30,7 @@
   text-decoration: none;
   transition:
     border-radius var(--ydw-fast-spatial),
+    padding var(--ydw-fast-spatial),
     background-color var(--ydw-default-effects),
     color var(--ydw-default-effects),
     box-shadow var(--ydw-default-effects);

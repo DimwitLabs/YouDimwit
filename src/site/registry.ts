@@ -53,7 +53,7 @@ export const components: Entry[] = [
   { id: 'app-bars', icon: 'web', name: 'App bars', m3: '/components/app-bars/overview', status: 'built', wave: 2 },
   { id: 'toolbars', icon: 'toolbar', name: 'Toolbars', m3: '/components/toolbars/overview', status: 'missing', wave: 2 },
   { id: 'tabs', icon: 'tab', name: 'Tabs', m3: '/components/tabs/overview', status: 'missing', wave: 2 },
-  { id: 'button-groups', icon: 'view_week', name: 'Button groups', m3: '/components/button-groups/overview', status: 'missing', wave: 2 },
+  { id: 'button-groups', icon: 'view_week', name: 'Button groups', m3: '/components/button-groups/overview', status: 'built', wave: 2 },
   { id: 'split-button', icon: 'splitscreen_right', name: 'Split button', m3: '/components/split-button/overview', status: 'missing', wave: 2 },
   { id: 'fab-menu', icon: 'menu', name: 'FAB menu', m3: '/components/fab-menu/overview', status: 'missing', wave: 2 },
   { id: 'bottom-sheets', icon: 'bottom_sheets', name: 'Bottom sheets', m3: '/components/bottom-sheets/overview', status: 'missing', wave: 2 },
