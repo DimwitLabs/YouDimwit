@@ -34,7 +34,7 @@ export const components: Entry[] = [
   { id: 'extended-fab', icon: 'edit_square', name: 'Extended FAB', m3: '/components/extended-fab/overview', status: 'missing', wave: 1 },
   { id: 'chips', icon: 'label', name: 'Chips', m3: '/components/chips/overview', status: 'built', wave: 1 },
   { id: 'cards', icon: 'web_asset', name: 'Cards', m3: '/components/cards/overview', status: 'built', wave: 1 },
-  { id: 'lists', icon: 'list', name: 'Lists', m3: '/components/lists/overview', status: 'missing', wave: 1 },
+  { id: 'lists', icon: 'list', name: 'Lists', m3: '/components/lists/overview', status: 'built', wave: 1 },
   { id: 'text-fields', icon: 'text_fields', name: 'Text fields', m3: '/components/text-fields/overview', status: 'missing', wave: 1 },
   { id: 'checkbox', icon: 'check_box', name: 'Checkbox', m3: '/components/checkbox/overview', status: 'built', wave: 1 },
   { id: 'radio-button', icon: 'radio_button_checked', name: 'Radio button', m3: '/components/radio-button/overview', status: 'built', wave: 1 },
