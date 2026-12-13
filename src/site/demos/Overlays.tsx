@@ -3,48 +3,150 @@ import { Dialog } from '../../lib/components/dialog/Dialog';
 import { Button } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { Icon } from '../../lib/components/icon/Icon';
-import { Menu, MenuGroup, MenuItem, ContextMenu, MenuDivider, SubMenu } from '../../lib/components/menu/Menu';
+import { Badge } from '../../lib/components/badge/Badge';
+import { Radio } from '../../lib/components/radio/Radio';
+import { TextField } from '../../lib/components/text-field/TextField';
+import { ContextMenu, Menu, MenuDivider, MenuGroup, MenuItem, SubMenu } from '../../lib/components/menu/Menu';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
 import { Tooltip } from '../../lib/components/tooltip/Tooltip';
-import { Badge } from '../../lib/components/badge/Badge';
+
+const ringtones = ['Chime', 'Marimba', 'Pebble', 'Ripple', 'Skylark', 'Tidepool', 'Woodblock', 'Zephyr'];
 
 export function DialogsDemo() {
-  const [basic, setBasic] = useState(false);
-  const [destructive, setDestructive] = useState(false);
+  const [which, setWhich] = useState<string | null>(null);
+  const [tone, setTone] = useState<string | null>(null);
+  const [draft, setDraft] = useState({ title: '', place: '' });
+  const [discard, setDiscard] = useState(false);
+  const close = () => setWhich(null);
+  const closeEvent = () => (draft.title || draft.place ? setDiscard(true) : close());
   return (
     <>
-      <p className="lead">Native modal dialogs: focus moves in and returns, Esc and the back gesture close them, and the page behind is inert.</p>
+      <p className="lead">
+        Native modal dialogs: focus moves in and returns, Esc and the back gesture close them, and the page behind is inert. Basic dialogs float over a scrim; full-screen ones take the whole window on phones.
+      </p>
+      <h2>Basic</h2>
       <div className="stage stage-row">
-        <Button onClick={() => setBasic(true)}>Basic dialog</Button>
-        <Button variant="tonal" onClick={() => setDestructive(true)}>With icon</Button>
+        <Button onClick={() => setWhich('basic')}>Two actions</Button>
+        <Button variant="tonal" onClick={() => setWhich('icon')}>With icon</Button>
+        <Button variant="outlined" onClick={() => setWhich('ack')}>Acknowledge only</Button>
+        <Button variant="outlined" onClick={() => setWhich('stacked')}>Stacked buttons</Button>
+        <Button variant="outlined" onClick={() => setWhich('list')}>Scrolling choice</Button>
+        <Button variant="text" onClick={() => setWhich('persistent')}>Ignores the scrim</Button>
       </div>
+      <h2>Full-screen</h2>
+      <div className="stage stage-row">
+        <Button icon={<Icon name="add" />} onClick={() => setWhich('full')}>New event</Button>
+        <span className="ydw-type-body-medium">Full-screen below 600px wide; a floating dialog above it. Close it with text typed to see the discard check.</span>
+      </div>
+
       <Dialog
-        open={basic}
-        onClose={() => setBasic(false)}
-        headline="Use location service?"
+        open={which === 'basic'}
+        onClose={close}
+        headline="Share your location?"
         actions={
           <>
-            <Button variant="text" onClick={() => setBasic(false)}>Disagree</Button>
-            <Button variant="text" autoFocus onClick={() => setBasic(false)}>Agree</Button>
+            <Button variant="text" onClick={close}>Not now</Button>
+            <Button variant="text" autoFocus onClick={close}>Share</Button>
           </>
         }
       >
-        <p>Apps can use your location to show nearby places. Your location is never shared outside this device.</p>
+        <p>Nearby results get better when the app knows roughly where you are. You can turn this off in settings at any time.</p>
       </Dialog>
       <Dialog
-        open={destructive}
-        onClose={() => setDestructive(false)}
+        open={which === 'icon'}
+        onClose={close}
         icon={<Icon name="delete" />}
         headline="Delete 3 photos?"
         actions={
           <>
-            <Button variant="text" autoFocus onClick={() => setDestructive(false)}>Cancel</Button>
-            <Button variant="text" onClick={() => setDestructive(false)}>Delete</Button>
+            <Button variant="text" autoFocus onClick={close}>Cancel</Button>
+            <Button variant="text" onClick={close}>Delete</Button>
           </>
         }
       >
-        <p>They move to the bin and are deleted for good after 30 days.</p>
+        <p>They go to the bin and are removed for good after 30 days.</p>
       </Dialog>
+      <Dialog open={which === 'ack'} onClose={close} headline="Backup finished" actions={<Button variant="text" onClick={close}>Got it</Button>}>
+        <p>All 1,204 files are copied. The next backup runs tonight.</p>
+      </Dialog>
+      <Dialog
+        open={which === 'stacked'}
+        onClose={close}
+        headline="Turn on sync for this device?"
+        stackedActions
+        actions={
+          <>
+            <Button variant="text" onClick={close}>Sync photos and contacts</Button>
+            <Button variant="text" onClick={close}>Keep this device separate</Button>
+          </>
+        }
+      >
+        <p>Long button labels stack, with the confirming action on top.</p>
+      </Dialog>
+      <Dialog
+        open={which === 'list'}
+        onClose={close}
+        headline="Ringtone"
+        actions={
+          <>
+            <Button variant="text" onClick={close}>Cancel</Button>
+            <Button variant="text" disabled={!tone} onClick={close}>OK</Button>
+          </>
+        }
+      >
+        <div role="radiogroup" aria-label="Ringtone" style={{ display: 'grid', gap: 8 }}>
+          {ringtones.map((t) => (
+            <Radio key={t} name="ringtone" label={t} checked={tone === t} onChange={() => setTone(t)} />
+          ))}
+        </div>
+      </Dialog>
+      <Dialog
+        open={which === 'persistent'}
+        onClose={close}
+        persistent
+        headline="Finish setting up?"
+        actions={
+          <>
+            <Button variant="text" onClick={close}>Later</Button>
+            <Button variant="text" onClick={close}>Continue</Button>
+          </>
+        }
+      >
+        <p>Clicking the scrim does nothing here; Esc still closes it.</p>
+      </Dialog>
+      <Dialog
+        open={which === 'full'}
+        onClose={closeEvent}
+        fullScreen
+        headline="New event"
+        actions={<Button variant="text" onClick={() => { setDraft({ title: '', place: '' }); close(); }}>Save</Button>}
+      >
+        <div style={{ display: 'grid', gap: 16 }}>
+          <TextField label="Title" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
+          <TextField label="Place" value={draft.place} onChange={(e) => setDraft({ ...draft, place: e.target.value })} />
+          <TextField label="Notes" multiline rows={4} />
+        </div>
+      </Dialog>
+      <Dialog
+        open={discard}
+        onClose={() => setDiscard(false)}
+        headline="Discard this event?"
+        actions={
+          <>
+            <Button variant="text" autoFocus onClick={() => setDiscard(false)}>Keep editing</Button>
+            <Button
+              variant="text"
+              onClick={() => {
+                setDiscard(false);
+                setDraft({ title: '', place: '' });
+                close();
+              }}
+            >
+              Discard
+            </Button>
+          </>
+        }
+      />
     </>
   );
 }
