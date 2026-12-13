@@ -5,6 +5,7 @@
   min-width: 40px;
   max-width: 320px;
   min-height: 24px;
+  max-height: 56px;
   padding: 4px 8px;
   border-radius: var(--md-sys-shape-corner-extra-small);
   background: var(--md-sys-color-inverse-surface);
@@ -37,6 +38,12 @@
   font-size: var(--md-sys-typescale-body-medium-size);
   line-height: var(--md-sys-typescale-body-medium-line-height);
   letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+@supports (anchor-name: --a) {
+  .ydw-tooltip-below {
+    position-area: block-end center;
+    position-try-fallbacks: flip-block;
+  }
 }
 .ydw-tooltip-actions {
   display: flex;

@@ -4,75 +4,95 @@ import { useAnchor } from '../../internal/anchor';
 import './tooltip.css';
 
 const SHOW_DELAY_MS = 500;
-const HIDE_DELAY_MS = 150;
+const HIDE_DELAY_MS = 1500;
+const LONG_PRESS_MS = 500;
 const supportsHint = () => typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype && (() => {
   const el = document.createElement('div');
   el.setAttribute('popover', 'hint');
   return el.popover === 'hint';
 })();
 
+// Only one tooltip may show at a time, across every Tooltip on the page.
+let shown: HTMLElement | null = null;
+
 export interface TooltipProps {
   /** One focusable element; it gets aria-describedby pointing at the tooltip. */
   children: ReactElement<Record<string, unknown>>;
   /** Plain tooltips: short text only. */
   text?: string;
-  /** Rich tooltips: a subhead, supporting text and actions; they stay open while hovered or focused. */
+  /** Plain tooltips sit above by default; use below for controls in a top app bar. */
+  placement?: 'above' | 'below';
+  /** Rich tooltips: a subhead, supporting text and up to two text buttons; they stay open while hovered or focused. */
   subhead?: string;
   supporting?: ReactNode;
   actions?: ReactNode;
+  /** Rich tooltips only: opens on click instead of hover and stays until the person interacts elsewhere. Not for icon buttons. */
+  persistent?: boolean;
 }
 
-export function Tooltip({ children, text, subhead, supporting, actions }: TooltipProps) {
+export function Tooltip({ children, text, placement = 'above', subhead, supporting, actions, persistent }: TooltipProps) {
   const id = useId();
   const trigger = useRef<HTMLElement>(null);
   const tip = useRef<HTMLDivElement>(null);
   const rich = !text;
-  const { triggerStyle, popoverStyle } = useAnchor(trigger, tip, rich ? 'below' : 'above');
+  const sticky = rich && persistent;
+  const { triggerStyle, popoverStyle } = useAnchor(trigger, tip, rich ? 'below' : placement);
   const timer = useRef(0);
 
   useEffect(() => {
     const t = trigger.current;
     const p = tip.current;
     if (!t || !p) return;
+    const open = () => p.matches(':popover-open');
+    const showNow = () => {
+      clearTimeout(timer.current);
+      if (open()) return;
+      if (shown && shown !== p && shown.matches(':popover-open')) shown.hidePopover();
+      p.showPopover();
+      shown = p;
+    };
     const schedule = (fn: () => void, ms: number) => {
       clearTimeout(timer.current);
       timer.current = window.setTimeout(fn, ms);
     };
-    const show = () => schedule(() => !p.matches(':popover-open') && p.showPopover(), SHOW_DELAY_MS);
-    const showNow = () => schedule(() => !p.matches(':popover-open') && p.showPopover(), 0);
-    const hide = () => schedule(() => p.matches(':popover-open') && p.hidePopover(), HIDE_DELAY_MS);
+    const show = () => schedule(showNow, SHOW_DELAY_MS);
+    const hide = () => schedule(() => open() && p.hidePopover(), HIDE_DELAY_MS);
     const keepOpen = () => clearTimeout(timer.current);
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && p.matches(':popover-open') && p.hidePopover();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && open() && p.hidePopover();
     let pressTimer = 0;
-    const onTouchStart = () => (pressTimer = window.setTimeout(showNow, 500));
+    const onTouchStart = () => (pressTimer = window.setTimeout(showNow, LONG_PRESS_MS));
     const onTouchEnd = () => clearTimeout(pressTimer);
     const onFocus = (e: FocusEvent) => (e.target as HTMLElement).matches(':focus-visible') && showNow();
-    t.addEventListener('pointerenter', show);
-    t.addEventListener('pointerleave', hide);
-    t.addEventListener('focusin', onFocus);
-    t.addEventListener('focusout', hide);
-    t.addEventListener('touchstart', onTouchStart, { passive: true });
-    t.addEventListener('touchend', onTouchEnd);
-    p.addEventListener('pointerenter', keepOpen);
-    p.addEventListener('pointerleave', hide);
-    p.addEventListener('focusin', keepOpen);
-    p.addEventListener('focusout', hide);
-    document.addEventListener('keydown', onKey);
+    // Light dismiss closes the tooltip on pointerdown, before the click that would reopen it.
+    let openAtPress = false;
+    const onPress = () => (openAtPress = open());
+    const onClick = () => {
+      if (!openAtPress) (open() ? p.hidePopover() : showNow());
+      openAtPress = false;
+    };
+
+    const on: [EventTarget, string, EventListener][] = sticky
+      ? [[t, 'pointerdown', onPress], [t, 'click', onClick]]
+      : [
+          [t, 'pointerenter', show],
+          [t, 'pointerleave', hide],
+          [t, 'focusin', onFocus as EventListener],
+          [t, 'focusout', hide],
+          [t, 'touchstart', onTouchStart],
+          [t, 'touchend', onTouchEnd],
+          [p, 'pointerenter', keepOpen],
+          [p, 'pointerleave', hide],
+          [p, 'focusin', keepOpen],
+          [p, 'focusout', hide],
+          [document, 'keydown', onKey as EventListener],
+        ];
+    for (const [target, type, fn] of on) target.addEventListener(type, fn, type === 'touchstart' ? { passive: true } : undefined);
     return () => {
       clearTimeout(timer.current);
-      t.removeEventListener('pointerenter', show);
-      t.removeEventListener('pointerleave', hide);
-      t.removeEventListener('focusin', onFocus);
-      t.removeEventListener('focusout', hide);
-      t.removeEventListener('touchstart', onTouchStart);
-      t.removeEventListener('touchend', onTouchEnd);
-      p.removeEventListener('pointerenter', keepOpen);
-      p.removeEventListener('pointerleave', hide);
-      p.removeEventListener('focusin', keepOpen);
-      p.removeEventListener('focusout', hide);
-      document.removeEventListener('keydown', onKey);
+      clearTimeout(pressTimer);
+      for (const [target, type, fn] of on) target.removeEventListener(type, fn);
     };
-  }, []);
+  }, [sticky]);
 
   return (
     <>
@@ -86,7 +106,11 @@ export function Tooltip({ children, text, subhead, supporting, actions }: Toolti
         id={id}
         role="tooltip"
         popover={rich ? 'auto' : supportsHint() ? ('hint' as 'auto') : 'manual'}
-        className={cx('ydw-tooltip ydw-popover ydw-anchored', rich ? 'ydw-tooltip-rich' : 'ydw-tooltip-plain ydw-anchored-above')}
+        className={cx(
+          'ydw-tooltip ydw-popover ydw-anchored',
+          rich ? 'ydw-tooltip-rich' : 'ydw-tooltip-plain',
+          !rich && (placement === 'above' ? 'ydw-anchored-above' : 'ydw-tooltip-below'),
+        )}
         style={popoverStyle}
       >
         {rich ? (

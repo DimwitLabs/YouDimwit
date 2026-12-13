@@ -96,7 +96,10 @@ export function SnackbarDemo() {
 export function TooltipsDemo() {
   return (
     <>
-      <p className="lead">Plain tooltips label icon-only controls on hover, keyboard focus or long press. Rich tooltips add a heading and actions and stay open while you use them.</p>
+      <p className="lead">
+        Plain tooltips label icon-only controls on hover, keyboard focus or long press. Rich tooltips add a subhead and up to two text buttons and stay open while you use them. Both leave 1.5 seconds after the pointer does, and only one shows at a time.
+      </p>
+      <h2>Plain</h2>
       <div className="stage stage-row" style={{ gap: 24, paddingBlock: 48 }}>
         <Tooltip text="Add to favourites">
           <IconButton icon={<Icon name="favorite" />} aria-label="Favourite" />
@@ -104,8 +107,38 @@ export function TooltipsDemo() {
         <Tooltip text="Print">
           <IconButton icon={<Icon name="print" />} aria-label="Print" />
         </Tooltip>
-        <Tooltip subhead="Shared drives" supporting="Files here belong to the team, so they stay when someone leaves." actions={<Button variant="text">Learn more</Button>}>
-          <Button variant="outlined" icon={<Icon name="info" />}>Rich tooltip</Button>
+        <Tooltip text="Search" placement="below">
+          <IconButton icon={<Icon name="search" />} aria-label="Search" />
+        </Tooltip>
+        <span className="ydw-type-body-medium">Above by default; below for controls in a top app bar.</span>
+      </div>
+      <h2>Rich</h2>
+      <div className="stage stage-row" style={{ gap: 24, paddingBlock: 48 }}>
+        <Tooltip
+          subhead="Shared drives"
+          supporting="Files here belong to the team, so they stay put when someone leaves."
+          actions={
+            <>
+              <Button variant="text">Learn more</Button>
+              <Button variant="text">Create one</Button>
+            </>
+          }
+        >
+          <Button variant="outlined" icon={<Icon name="info" />}>Subhead and two buttons</Button>
+        </Tooltip>
+        <Tooltip subhead="Offline mode" supporting="Recent files open without a connection.">
+          <Button variant="outlined">Subhead only</Button>
+        </Tooltip>
+        <Tooltip supporting="Grouping keeps related tabs together." actions={<Button variant="text">Try it</Button>}>
+          <Button variant="outlined">Text and one button</Button>
+        </Tooltip>
+        <Tooltip
+          persistent
+          subhead="New: quick filters"
+          supporting="Pick a filter to narrow the list. This stays until you click elsewhere."
+          actions={<Button variant="text">Got it</Button>}
+        >
+          <Button variant="tonal">Persistent (click)</Button>
         </Tooltip>
       </div>
     </>
