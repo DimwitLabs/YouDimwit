@@ -1,63 +1,84 @@
-/* Values from Compose Material 3 StandardButtonGroupSmallTokens and ConnectedButtonGroupSmallTokens. */
+/* Values from Compose Material 3 StandardButtonGroupSmallTokens and ConnectedButtonGroupSmallTokens; other sizes from the M3 button group specs. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.composites {
 .ydw-button-group {
+  --ydw-press-growth: 0px;
   display: inline-flex;
   align-items: center;
   gap: 12px;
 }
-.ydw-button-group > .ydw-button:active:not(:disabled) {
-  padding-inline: calc(var(--pad) * 1.4);
+.ydw-button-group:has(> .ydw-size-xs) {
+  gap: 18px;
 }
-.ydw-button-group > .ydw-button:has(+ .ydw-button:active:not(:disabled)),
-.ydw-button-group > .ydw-button:active:not(:disabled) + .ydw-button {
-  padding-inline: calc(var(--pad) * 0.6);
+.ydw-button-group:has(> .ydw-size-m, > .ydw-size-l, > .ydw-size-xl) {
+  gap: 8px;
 }
-.ydw-button-group > .ydw-icon-button:active:not(:disabled) {
-  width: calc(var(--icon) + 3 * var(--space));
-}
-.ydw-button-group > .ydw-icon-button:has(+ .ydw-icon-button:active:not(:disabled)),
-.ydw-button-group > .ydw-icon-button:active:not(:disabled) + .ydw-icon-button {
-  width: calc(var(--icon) + var(--space));
-}
-.ydw-button-group > .ydw-icon-button {
-  transition:
-    border-radius var(--ydw-fast-spatial),
-    width var(--ydw-fast-spatial),
-    background-color var(--ydw-default-effects),
-    color var(--ydw-default-effects);
+
+.ydw-button-group:not(.ydw-button-group-connected) {
+  & > .ydw-button:active:not(:disabled) {
+    padding-inline: calc(var(--pad) + var(--ydw-press-growth) / 2);
+  }
+  & > .ydw-button:has(+ :active:not(:disabled)),
+  & > :active:not(:disabled) + .ydw-button {
+    padding-inline: max(0px, calc(var(--pad) - var(--ydw-press-growth) / 4));
+  }
+  & > .ydw-icon-button {
+    --base-width: calc(var(--icon) + 2 * var(--space));
+    transition:
+      border-radius var(--ydw-fast-spatial),
+      width var(--ydw-fast-spatial),
+      background-color var(--ydw-default-effects),
+      color var(--ydw-default-effects);
+  }
+  & > .ydw-icon-button:active:not(:disabled) {
+    width: calc(var(--base-width) + var(--ydw-press-growth));
+  }
+  & > .ydw-icon-button:has(+ :active:not(:disabled)),
+  & > :active:not(:disabled) + .ydw-icon-button {
+    width: calc(var(--base-width) - var(--ydw-press-growth) / 2);
+  }
 }
 
 .ydw-button-group-connected {
-  gap: 2px;
   display: flex;
+  gap: 2px;
 }
 .ydw-button-group-connected > * {
-  flex: 1;
-  --inner: var(--md-sys-shape-corner-small);
+  flex: 1 1 0;
+  min-width: 48px;
+  --corner: var(--md-sys-shape-corner-small);
+  --inner: var(--corner);
   --outer: calc(var(--h) / 2);
-  border-radius: var(--inner);
+  --start: var(--inner);
+  --end: var(--inner);
+  border-start-start-radius: var(--start);
+  border-end-start-radius: var(--start);
+  border-start-end-radius: var(--end);
+  border-end-end-radius: var(--end);
+}
+.ydw-button-group-connected > .ydw-size-xs {
+  --corner: var(--md-sys-shape-corner-extra-small);
+}
+.ydw-button-group-connected > .ydw-size-l {
+  --corner: var(--md-sys-shape-corner-large);
+}
+.ydw-button-group-connected > .ydw-size-xl {
+  --corner: var(--md-sys-shape-corner-large-increased);
+}
+.ydw-button-group-square > * {
+  --outer: var(--corner);
 }
 .ydw-button-group-connected > :first-child {
-  border-start-start-radius: var(--outer);
-  border-end-start-radius: var(--outer);
+  --start: var(--outer);
 }
 .ydw-button-group-connected > :last-child {
-  border-start-end-radius: var(--outer);
-  border-end-end-radius: var(--outer);
+  --end: var(--outer);
 }
 .ydw-button-group-connected > [data-selected] {
-  border-radius: var(--outer);
+  --inner: calc(var(--h) / 2);
+  --outer: calc(var(--h) / 2);
 }
 .ydw-button-group-connected > :active:not(:disabled) {
   --inner: var(--md-sys-shape-corner-extra-small);
-  border-radius: var(--inner);
-}
-.ydw-button-group-connected > .ydw-button:active:not(:disabled) {
-  padding-inline: var(--pad);
-}
-.ydw-button-group-connected > .ydw-button:has(+ .ydw-button:active),
-.ydw-button-group-connected > .ydw-button:active + .ydw-button {
-  padding-inline: var(--pad);
 }
 }
