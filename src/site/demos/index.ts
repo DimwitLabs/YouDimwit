@@ -3,10 +3,12 @@ import { ButtonsDemo } from './Buttons';
 import { IconButtonsDemo } from './IconButtons';
 import { ChipsDemo } from './Chips';
 import { CardsDemo } from './Cards';
+import { NavigationRailDemo } from './NavigationRail';
 
 export const demos: Record<string, ComponentType> = {
   buttons: ButtonsDemo,
   'icon-buttons': IconButtonsDemo,
   chips: ChipsDemo,
   cards: CardsDemo,
+  'navigation-rail': NavigationRailDemo,
 };
