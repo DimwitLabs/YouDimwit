@@ -1,0 +1,27 @@
+/* Values from Compose Material 3 LoadingIndicatorTokens. */
+.ydw-loading {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--md-sys-color-primary);
+}
+.ydw-loading svg {
+  width: 38px;
+  height: 38px;
+  overflow: visible;
+}
+.ydw-loading path {
+  fill: currentColor;
+  transform-origin: 50px 50px;
+}
+.ydw-loading-contained {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+.ydw-loading-contained svg {
+  width: 30px;
+  height: 30px;
+}

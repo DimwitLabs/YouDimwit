@@ -12,6 +12,7 @@ import { BadgeDemo, DividerDemo } from './Small';
 import { ProgressDemo } from './Progress';
 import { ListsDemo } from './Lists';
 import { TextFieldsDemo } from './TextFields';
+import { LoadingDemo } from './Loading';
 import { DialogsDemo, MenusDemo, SnackbarDemo, TooltipsDemo } from './Overlays';
 
 export const demos: Record<string, ComponentType> = {
@@ -36,4 +37,5 @@ export const demos: Record<string, ComponentType> = {
   menus: MenusDemo,
   snackbar: SnackbarDemo,
   tooltips: TooltipsDemo,
+  'loading-indicator': LoadingDemo,
 };
