@@ -76,7 +76,7 @@ export const components: Entry[] = [
   },
   {
     id: 'navigation-drawer', icon: 'menu', name: 'Navigation drawer', m3: '/components/navigation-drawer/overview',
-    status: 'replaced', replacedBy: 'navigation-rail', note: 'M3 Expressive replaces it with the expanded navigation rail, including its modal form.',
+    status: 'built', replacedBy: 'navigation-rail', note: 'M3 Expressive replaces it with the expanded navigation rail, including its modal form.',
   },
 ];
 

@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { SegmentedButton } from '../../lib/components/segmented-button/SegmentedButton';
 import { BottomAppBar } from '../../lib/components/bottom-app-bar/BottomAppBar';
+import { NavigationDrawer, NavigationDrawerItem, NavigationDrawerSection } from '../../lib/components/navigation-drawer/NavigationDrawer';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { Fab } from '../../lib/components/fab/Fab';
+import { Button } from '../../lib/components/button/Button';
 import { Icon } from '../../lib/components/icon/Icon';
 import { href } from '../router';
 
@@ -64,6 +66,48 @@ export function BottomAppBarDemo() {
           ))}
         </BottomAppBar>
       </div>
+    </>
+  );
+}
+
+const folders = [
+  ['inbox', 'Inbox', '24'],
+  ['send', 'Outbox', ''],
+  ['favorite', 'Favourites', ''],
+  ['delete', 'Trash', ''],
+];
+
+export function NavigationDrawerDemo() {
+  const [active, setActive] = useState('Inbox');
+  const [open, setOpen] = useState(false);
+  const items = (
+    <>
+      <NavigationDrawerSection label="Folders">
+        {folders.map(([icon, label, badge]) => (
+          <NavigationDrawerItem key={label} icon={<Icon name={icon} />} label={label} badge={badge || undefined} active={active === label} onClick={() => { setActive(label); setOpen(false); }} />
+        ))}
+      </NavigationDrawerSection>
+      <NavigationDrawerSection label="Labels">
+        {['Family', 'School', 'Work'].map((l) => (
+          <NavigationDrawerItem key={l} icon={<Icon name="label" />} label={l} active={active === l} onClick={() => { setActive(l); setOpen(false); }} />
+        ))}
+      </NavigationDrawerSection>
+    </>
+  );
+  return (
+    <>
+      <Replaced by="navigation-rail" name="expanded navigation rail" />
+      <p className="lead">A 360px panel of destinations. Standard drawers sit beside the content; modal ones slide over it behind a scrim.</p>
+      <h2>Standard</h2>
+      <div className="stage" style={{ padding: 0, overflow: 'hidden', display: 'flex', height: 520 }}>
+        <NavigationDrawer aria-label="Mail" headline="Mail">{items}</NavigationDrawer>
+        <div style={{ flex: 1, padding: 24 }} className="ydw-type-body-large">{active}</div>
+      </div>
+      <h2>Modal</h2>
+      <div className="stage">
+        <Button variant="tonal" icon={<Icon name="menu" />} onClick={() => setOpen(true)}>Open drawer</Button>
+      </div>
+      <NavigationDrawer modal open={open} onClose={() => setOpen(false)} aria-label="Mail, modal" headline="Mail">{items}</NavigationDrawer>
     </>
   );
 }
