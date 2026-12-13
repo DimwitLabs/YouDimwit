@@ -5,10 +5,14 @@
   display: flex;
   align-items: stretch;
   justify-content: space-around;
-  height: 64px;
+  height: calc(64px + env(safe-area-inset-bottom));
   background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface-variant);
   padding-bottom: env(safe-area-inset-bottom);
+  transition: translate var(--ydw-default-spatial);
+}
+.ydw-nav-bar[data-hidden]:not(:focus-within) {
+  translate: 0 100%;
 }
 .ydw-nav-bar-item {
   flex: 1;
@@ -37,8 +41,26 @@
   gap: 4px;
   width: 56px;
   height: 32px;
-  border-radius: 9999px;
-  transition: background-color var(--ydw-default-effects);
+  border-radius: var(--md-sys-shape-corner-full);
+  transition: color var(--ydw-default-effects);
+}
+/* The pill grows from the icon's centre along one axis only, as on a flat shared plane. */
+.ydw-nav-bar-indicator::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: var(--md-sys-color-secondary-container);
+  scale: 0 1;
+  opacity: 0;
+  transition:
+    scale var(--ydw-fast-spatial),
+    opacity var(--ydw-fast-effects);
+}
+.ydw-nav-bar-item[data-active] .ydw-nav-bar-indicator::after {
+  scale: 1 1;
+  opacity: 1;
 }
 .ydw-nav-bar-icon {
   position: relative;
@@ -46,12 +68,15 @@
 }
 .ydw-nav-bar-badge {
   position: absolute;
-  inset-inline-start: calc(100% - 8px);
+  inset-inline-start: calc(100% - 12px);
   top: -2px;
   display: flex;
 }
+.ydw-nav-bar-badge:has(.ydw-badge-small) {
+  inset-inline-start: calc(100% - 6px);
+  top: 0;
+}
 .ydw-nav-bar-item[data-active] .ydw-nav-bar-indicator {
-  background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
   --ydw-icon-fill: 1;
 }
@@ -72,6 +97,15 @@
 .ydw-nav-bar-label-inline {
   display: none;
 }
+
+.ydw-nav-bar-horizontal {
+  justify-content: center;
+  padding-inline: 16px;
+}
+.ydw-nav-bar-horizontal .ydw-nav-bar-item {
+  flex: 0 1 auto;
+  padding-inline: 4px;
+}
 .ydw-nav-bar-horizontal .ydw-nav-bar-indicator {
   width: auto;
   height: 40px;
@@ -81,7 +115,7 @@
   display: inline;
 }
 .ydw-nav-bar-horizontal .ydw-nav-bar-icon:has(.ydw-nav-bar-badge) {
-  margin-inline-end: 10px;
+  margin-inline-end: 4px;
 }
 .ydw-nav-bar-horizontal .ydw-nav-bar-label-below {
   display: none;

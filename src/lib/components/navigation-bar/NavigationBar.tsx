@@ -1,19 +1,47 @@
-import type { MouseEvent, ReactNode } from 'react';
+import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { cx, useRipple } from '../../internal/interaction';
 import './navigation-bar.css';
 
 export interface NavigationBarProps {
   'aria-label': string;
-  /** Horizontal items put the label beside the icon, for medium-width windows. */
+  /** Horizontal items put the label beside the icon and centre the items, for medium windows. */
   horizontal?: boolean;
+  /** Slides the bar away while scrolling down and back while scrolling up. Leave off when a screen reader is in use. */
+  hideOnScroll?: boolean;
+  /** The element that scrolls; the window when omitted. */
+  scrollTarget?: HTMLElement | null;
   children: ReactNode;
   className?: string;
 }
 
-/** Three to five destinations along the bottom of compact windows. */
-export function NavigationBar({ horizontal, children, className, ...rest }: NavigationBarProps) {
+function useHiddenOnScroll(enabled: boolean | undefined, target: HTMLElement | null | undefined) {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    if (!enabled) return setHidden(false);
+    const el: HTMLElement | Window = target ?? window;
+    const read = () => (target ? target.scrollTop : window.scrollY);
+    let last = read();
+    const onScroll = () => {
+      const y = read();
+      if (Math.abs(y - last) < 4) return;
+      setHidden(y > last && y > 0);
+      last = y;
+    };
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => el.removeEventListener('scroll', onScroll);
+  }, [enabled, target]);
+  return hidden;
+}
+
+/** Three to five destinations along the bottom of compact and medium windows. */
+export function NavigationBar({ horizontal, hideOnScroll, scrollTarget, children, className, ...rest }: NavigationBarProps) {
+  const hidden = useHiddenOnScroll(hideOnScroll, scrollTarget);
   return (
-    <nav aria-label={rest['aria-label']} className={cx('ydw-nav-bar', horizontal && 'ydw-nav-bar-horizontal', className)}>
+    <nav
+      aria-label={rest['aria-label']}
+      data-hidden={hidden || undefined}
+      className={cx('ydw-nav-bar', horizontal && 'ydw-nav-bar-horizontal', className)}
+    >
       {children}
     </nav>
   );
@@ -24,6 +52,7 @@ export interface NavigationBarItemProps {
   label: string;
   href?: string;
   active?: boolean;
+  /** A Badge; it overlaps the top end of the icon. */
   badge?: ReactNode;
   onClick?: (e: MouseEvent<HTMLElement>) => void;
 }

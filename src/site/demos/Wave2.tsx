@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { NavigationBar, NavigationBarItem } from '../../lib/components/navigation-bar/NavigationBar';
 import { Tabs, TabPanel } from '../../lib/components/tabs/Tabs';
 import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
@@ -18,31 +18,64 @@ import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
 
 const sizes: ButtonSize[] = ['xs', 's', 'm', 'l', 'xl'];
 const sizeNames: Record<ButtonSize, string> = { xs: 'Extra small', s: 'Small', m: 'Medium', l: 'Large', xl: 'Extra large' };
-const dests = [
+const filler = (n: number) =>
+  Array.from({ length: n }, (_, i) => (
+    <p key={i} style={{ margin: '0 0 16px' }}>
+      Line {i + 1}. Scroll down to send the bar away, and up a little to bring it back.
+    </p>
+  ));
+
+const dests: [string, string, ReactNode?][] = [
   ['home', 'Home'],
   ['explore', 'Explore'],
-  ['bookmarks', 'Saved'],
+  ['bookmarks', 'Saved', <Badge key="b" value={4} label="4 new saved items" />],
+  ['chat', 'Chat', <Badge key="d" label="Unread chats" />],
   ['person', 'Profile'],
 ];
 
-export function NavigationBarDemo() {
+function NavStage({ count, horizontal }: { count: number; horizontal?: boolean }) {
   const [active, setActive] = useState('Home');
   return (
+    <div className="stage" style={{ padding: 0, overflow: 'hidden', maxWidth: horizontal ? undefined : 420 }}>
+      <div style={{ height: 96, display: 'grid', placeItems: 'center' }} className="ydw-type-body-large">{active}</div>
+      <NavigationBar aria-label={`Main, ${count} destinations`} horizontal={horizontal}>
+        {dests.slice(0, count).map(([icon, label, badge]) => (
+          <NavigationBarItem key={label} icon={<Icon name={icon} />} label={label} active={active === label} onClick={() => setActive(label)} badge={badge} />
+        ))}
+      </NavigationBar>
+    </div>
+  );
+}
+
+export function NavigationBarDemo() {
+  const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
+  return (
     <>
-      <p className="lead">Three to five destinations along the bottom of compact windows. On medium windows the label moves beside the icon.</p>
-      {[false, true].map((horizontal) => (
-        <section key={String(horizontal)}>
-          <h2>{horizontal ? 'Horizontal items' : 'Vertical items'}</h2>
-          <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
-            <div style={{ height: 120, display: 'grid', placeItems: 'center' }} className="ydw-type-body-large">{active}</div>
-            <NavigationBar aria-label="Main" horizontal={horizontal}>
-              {dests.map(([icon, label]) => (
-                <NavigationBarItem key={label} icon={<Icon name={icon} />} label={label} active={active === label} onClick={() => setActive(label)} badge={label === 'Saved' ? <Badge value={4} label="4 new" /> : undefined} />
-              ))}
-            </NavigationBar>
-          </div>
-        </section>
+      <p className="lead">The flexible navigation bar holds three to five top-level destinations. Compact windows stack the label under the icon; medium windows put it beside the icon and centre the items.</p>
+      <h2>Vertical items</h2>
+      {[3, 4, 5].map((n) => (
+        <div key={n}>
+          <span className="stage-label">{n} destinations</span>
+          <NavStage count={n} />
+        </div>
       ))}
+      <h2>Horizontal items</h2>
+      <NavStage count={4} horizontal />
+      <h2>Badges</h2>
+      <p>Saved carries a large badge with a count; Chat carries a small dot. Both overlap the icon's top corner, in either item layout.</p>
+      <h2>Hide on scroll</h2>
+      <div className="stage" style={{ padding: 0, overflow: 'hidden', position: 'relative', maxWidth: 420 }}>
+        <div ref={setScroller} style={{ height: 280, overflowY: 'auto', padding: '16px 16px 80px' }} className="ydw-type-body-large">
+          {filler(20)}
+        </div>
+        <div style={{ position: 'absolute', insetInline: 0, bottom: 0 }}>
+          <NavigationBar aria-label="Main, hides on scroll" hideOnScroll scrollTarget={scroller}>
+            {dests.slice(0, 4).map(([icon, label]) => (
+              <NavigationBarItem key={label} icon={<Icon name={icon} />} label={label} active={label === 'Home'} />
+            ))}
+          </NavigationBar>
+        </div>
+      </div>
     </>
   );
 }
