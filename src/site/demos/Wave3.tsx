@@ -1,36 +1,107 @@
 import { useState } from 'react';
-import { RangeSlider, Slider } from '../../lib/components/slider/Slider';
+import { RangeSlider, Slider, type SliderSize } from '../../lib/components/slider/Slider';
 import { DatePicker, DatePickerDialog, DateRangePicker, type DateRange } from '../../lib/components/date-picker/DatePicker';
 import { TimePicker, type Time } from '../../lib/components/time-picker/TimePicker';
 import { Carousel } from '../../lib/components/carousel/Carousel';
 import { Button } from '../../lib/components/button/Button';
 import { Icon } from '../../lib/components/icon/Icon';
 import { materialShapes, polygonToSvgPath, type MaterialShapeName } from '../../lib/shapes';
+import { TextField } from '../../lib/components/text-field/TextField';
+
+const sizes: SliderSize[] = ['xs', 's', 'm', 'l', 'xl'];
 
 export function SlidersDemo() {
   const [volume, setVolume] = useState(40);
   const [stops, setStops] = useState(3);
+  const [exposure, setExposure] = useState(20);
   const [price, setPrice] = useState<[number, number]>([20, 70]);
+  const [sized, setSized] = useState(55);
+  const [vertical, setVertical] = useState(60);
+  const [balance, setBalance] = useState(-30);
+  const [speed, setSpeed] = useState(1.5);
+  const volumeIcon = (v: number) => <Icon name={v === 0 ? 'volume_off' : v < 50 ? 'volume_down' : 'volume_up'} />;
   return (
     <>
-      <p className="lead">The Expressive slider: a 16px track split by a thin bar handle. Drag it, tap the track, or use the arrow, Page and Home/End keys.</p>
+      <p className="lead">
+        Sliders pick a value along a track and apply it straight away. Drag the handle or tap the track; with the keyboard, arrows move one step,
+        Shift or Page Up and Down move a tenth, and Home and End jump to the ends.
+      </p>
+
+      <h2>Variants</h2>
       <div className="stage stage-col" style={{ gap: 40, paddingTop: 56 }}>
         <div>
-          <span className="stage-label">Continuous, {volume}%</span>
+          <span className="stage-label">Standard, {volume}%</span>
           <Slider aria-label="Volume" value={volume} onChange={setVolume} valueLabel format={(v) => `${v}%`} />
         </div>
         <div>
-          <span className="stage-label">Discrete with stops, {stops} of 5</span>
-          <Slider aria-label="Rating" value={stops} onChange={setStops} min={0} max={5} step={1} stops valueLabel />
+          <span className="stage-label">Centred, exposure {exposure > 0 ? '+' : ''}{exposure}</span>
+          <Slider aria-label="Exposure" value={exposure} onChange={setExposure} min={-100} max={100} centered valueLabel />
         </div>
         <div>
           <span className="stage-label">Range, £{price[0]} to £{price[1]}</span>
-          <RangeSlider aria-label={['Minimum price', 'Maximum price']} value={price} onChange={setPrice} valueLabel format={(v) => `£${v}`} />
+          <RangeSlider aria-label={['Lowest price', 'Highest price']} value={price} onChange={setPrice} valueLabel format={(v) => `£${v}`} />
+        </div>
+      </div>
+
+      <h2>Stops and value indicator</h2>
+      <div className="stage stage-col" style={{ gap: 40, paddingTop: 56 }}>
+        <div>
+          <span className="stage-label">Stops, {stops} of 5: the handle snaps to each dot</span>
+          <Slider aria-label="Rating" value={stops} onChange={setStops} min={0} max={5} stops valueLabel />
         </div>
         <div>
-          <span className="stage-label">Disabled</span>
-          <Slider aria-label="Brightness" value={60} onChange={() => {}} disabled />
+          <span className="stage-label">Range with stops</span>
+          <RangeSlider aria-label={['Earliest hour', 'Latest hour']} value={[2, 6]} onChange={() => {}} min={0} max={10} stops valueLabel />
         </div>
+        <div>
+          <span className="stage-label">Value in a text field instead of the indicator; Tab moves from the handle to the field</span>
+          <div className="stage-row" style={{ flexWrap: 'nowrap' }}>
+            <Icon name="slow_motion_video" />
+            <Slider aria-label="Playback speed" value={speed} onChange={setSpeed} min={0.5} max={3} step={0.25} format={(v) => `${v}×`} />
+            <Icon name="speed" />
+            <TextField
+              label="Speed"
+              type="number"
+              value={speed}
+              min={0.5}
+              max={3}
+              step={0.25}
+              style={{ width: 96 }}
+              onChange={(e) => {
+                const n = Number((e.target as HTMLInputElement).value);
+                if (n >= 0.5 && n <= 3) setSpeed(n);
+              }}
+            />
+          </div>
+        </div>
+      </div>
+
+      <h2>Sizes and inset icon</h2>
+      <p>Track thickness grows from 16 to 96px. Medium and larger standard sliders can carry an icon in the track; it moves to the inactive side when the active side gets too short, and turns into a mute icon at zero.</p>
+      <div className="stage stage-col" style={{ gap: 24, paddingTop: 56 }}>
+        {sizes.map((s) => (
+          <div key={s}>
+            <span className="stage-label">{s.toUpperCase()}{s === 'm' || s === 'l' || s === 'xl' ? ', inset icon' : ''}</span>
+            <Slider aria-label={`Media volume, size ${s.toUpperCase()}`} size={s} value={sized} onChange={setSized} icon={volumeIcon(sized)} valueLabel />
+          </div>
+        ))}
+      </div>
+
+      <h2>Vertical</h2>
+      <p>Values grow upwards. Keep range sliders horizontal: two handles stacked vertically are harder to read.</p>
+      <div className="stage stage-row" style={{ alignItems: 'stretch', height: 260, gap: 48, paddingLeft: 88 }}>
+        <Slider aria-label="Brightness" orientation="vertical" value={vertical} onChange={setVertical} valueLabel />
+        <Slider aria-label="Brightness, size M" orientation="vertical" size="m" value={vertical} onChange={setVertical} icon={<Icon name="light_mode" />} />
+        <Slider aria-label="Brightness, size XL" orientation="vertical" size="xl" value={vertical} onChange={setVertical} icon={<Icon name="light_mode" />} />
+        <Slider aria-label="Balance" orientation="vertical" centered min={-50} max={50} value={balance} onChange={setBalance} valueLabel />
+        <Slider aria-label="Steps" orientation="vertical" size="s" min={0} max={6} stops value={3} onChange={() => {}} />
+      </div>
+
+      <h2>Disabled</h2>
+      <div className="stage stage-col" style={{ gap: 24 }}>
+        <Slider aria-label="Locked level" value={60} onChange={() => {}} disabled />
+        <Slider aria-label="Locked steps" value={2} min={0} max={5} stops onChange={() => {}} disabled />
+        <Slider aria-label="Locked volume" size="l" value={60} onChange={() => {}} icon={<Icon name="volume_up" />} disabled />
       </div>
     </>
   );
