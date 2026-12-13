@@ -1,0 +1,103 @@
+/* Values from Compose Material 3 ChipsTokens and FilterChipTokens. */
+.ydw-chip {
+  --radius: var(--md-sys-shape-corner-small);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  white-space: nowrap;
+  cursor: pointer;
+  --ydw-icon-size: 18px;
+  transition:
+    border-radius var(--ydw-fast-spatial),
+    background-color var(--ydw-default-effects),
+    color var(--ydw-default-effects),
+    box-shadow var(--ydw-default-effects);
+}
+.ydw-chip:active:not(:disabled) {
+  border-radius: calc(var(--radius) / 2);
+}
+.ydw-chip-has-icon {
+  padding-inline-start: 8px;
+}
+.ydw-chip-icon {
+  display: inline-flex;
+  color: var(--md-sys-color-primary);
+}
+.ydw-chip-filter .ydw-chip-icon,
+.ydw-chip-input .ydw-chip-icon {
+  color: inherit;
+}
+.ydw-chip-input {
+  padding: 0 12px;
+}
+.ydw-chip-elevated {
+  box-shadow: var(--md-sys-elevation-level1);
+  background: var(--md-sys-color-surface-container-low);
+}
+.ydw-chip[data-selected] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  box-shadow: none;
+}
+.ydw-chip-elevated[data-selected] {
+  box-shadow: var(--md-sys-elevation-level1);
+}
+.ydw-chip:disabled {
+  cursor: default;
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+  box-shadow: inset 0 0 0 1px rgb(from var(--md-sys-color-on-surface) r g b / 0.12);
+}
+.ydw-chip:disabled .ydw-chip-icon {
+  color: inherit;
+}
+.ydw-chip[data-selected]:disabled,
+.ydw-chip-elevated:disabled {
+  background: rgb(from var(--md-sys-color-on-surface) r g b / 0.12);
+  box-shadow: none;
+}
+
+.ydw-chip-group {
+  display: inline-flex;
+  position: relative;
+  border-radius: var(--md-sys-shape-corner-small);
+}
+.ydw-chip-group .ydw-chip {
+  padding-inline-end: 36px;
+}
+.ydw-chip-remove {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  --ydw-icon-size: 18px;
+}
+.ydw-chip-group[data-selected] .ydw-chip-remove {
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.ydw-chip-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
