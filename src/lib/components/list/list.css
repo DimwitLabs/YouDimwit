@@ -144,7 +144,7 @@ summary.ydw-list-item,
   height: 40px;
   overflow: hidden;
   object-fit: cover;
-  border-radius: var(--md-sys-shape-corner-full);
+  border-radius: 20px;
   background: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
   font-family: var(--md-sys-typescale-title-medium-font);
@@ -189,7 +189,7 @@ summary.ydw-list-item,
   width: 32px;
   height: 32px;
   justify-content: center;
-  border-radius: var(--md-sys-shape-corner-full);
+  border-radius: 16px;
   background: var(--md-sys-color-surface);
   color: var(--md-sys-color-on-surface);
   transition: background-color var(--ydw-default-effects);

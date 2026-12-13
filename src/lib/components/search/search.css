@@ -20,7 +20,7 @@
   height: 56px;
   margin-inline: 12px;
   padding-inline: 4px;
-  border-radius: var(--md-sys-shape-corner-full);
+  border-radius: 28px;
   background: var(--md-sys-color-surface-container-high);
   color: var(--md-sys-color-on-surface);
   cursor: text;

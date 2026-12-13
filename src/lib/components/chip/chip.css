@@ -59,7 +59,7 @@
 }
 .ydw-chip-expressive[data-selected],
 .ydw-chip-has-avatar {
-  --radius: var(--md-sys-shape-corner-full);
+  --radius: 16px; /* half the 32px height: a 9999px full corner makes the morph jump */
 }
 .ydw-chip-expressive:active:not(:disabled) {
   border-radius: var(--md-sys-shape-corner-small);
