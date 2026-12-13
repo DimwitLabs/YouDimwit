@@ -62,14 +62,28 @@ export function RadioDemo() {
 export function SwitchDemo() {
   return (
     <>
-      <p className="lead">The handle grows when on and grows further while pressed, on a fast spatial spring.</p>
+      <p className="lead">For a single setting that applies at once. The handle grows when on and grows further while pressed, on a fast spatial spring.</p>
+      <h2>Without icons</h2>
       <div className="stage stage-col" style={{ maxWidth: 360 }}>
         <Switch label="Wi-Fi" defaultChecked />
         <Switch label="Bluetooth" />
+      </div>
+      <h2>Icon when on</h2>
+      <div className="stage stage-col" style={{ maxWidth: 360 }}>
+        <Switch label="Auto-rotate" icons="selected" defaultChecked />
+        <Switch label="Dark theme" icons="selected" />
+      </div>
+      <h2>Icons when on and off</h2>
+      <div className="stage stage-col" style={{ maxWidth: 360 }}>
         <Switch label="Airplane mode" icons />
         <Switch label="Battery saver" icons defaultChecked />
+      </div>
+      <h2>Disabled</h2>
+      <div className="stage stage-col" style={{ maxWidth: 360 }}>
         <Switch label="Location (managed)" disabled defaultChecked />
         <Switch label="Hotspot (unavailable)" disabled />
+        <Switch label="Backup (managed)" icons disabled defaultChecked />
+        <Switch label="Sync (unavailable)" icons disabled />
       </div>
     </>
   );

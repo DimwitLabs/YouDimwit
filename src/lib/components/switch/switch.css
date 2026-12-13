@@ -66,15 +66,18 @@
   opacity: 0;
 }
 @media (hover: hover) {
-  .ydw-switch:hover .ydw-switch-handle::before {
+  .ydw-switch:not(:has(:disabled)):hover .ydw-switch-handle::before {
     opacity: var(--md-sys-state-hover-state-layer-opacity);
   }
-  .ydw-switch:hover .ydw-switch-input:not(:checked) + .ydw-switch-track .ydw-switch-handle {
+  .ydw-switch:hover .ydw-switch-input:not(:checked, :disabled) + .ydw-switch-track .ydw-switch-handle {
     background: var(--md-sys-color-on-surface-variant);
   }
 }
 .ydw-switch:has(:focus-visible) .ydw-switch-handle::before {
   opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+.ydw-switch-input:not(:checked, :disabled):is(:focus-visible, :active) + .ydw-switch-track .ydw-switch-handle {
+  background: var(--md-sys-color-on-surface-variant);
 }
 .ydw-switch-icons .ydw-switch-handle {
   --size: 24px;
@@ -101,6 +104,16 @@
 }
 .ydw-switch-input:checked + .ydw-switch-track .ydw-switch-handle::before {
   background: var(--md-sys-color-primary);
+}
+.ydw-switch-input:checked:not(:disabled):is(:focus-visible, :active) + .ydw-switch-track .ydw-switch-handle {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-primary);
+}
+@media (hover: hover) {
+  .ydw-switch:hover .ydw-switch-input:checked:not(:disabled) + .ydw-switch-track .ydw-switch-handle {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-primary);
+  }
 }
 .ydw-switch-input:checked + .ydw-switch-track .ydw-switch-on {
   opacity: 1;
