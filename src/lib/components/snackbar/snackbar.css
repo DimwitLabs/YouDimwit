@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 SnackbarTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-snackbar-region {
   position: fixed;
   inset-inline: 0;
@@ -74,4 +76,5 @@
   background: none;
   color: inherit;
   cursor: pointer;
+}
 }

@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 LoadingIndicatorTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-loading {
   display: inline-grid;
   place-items: center;
@@ -24,4 +26,5 @@
 .ydw-loading-contained svg {
   width: 30px;
   height: 30px;
+}
 }

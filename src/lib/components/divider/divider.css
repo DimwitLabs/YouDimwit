@@ -1,3 +1,5 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-divider {
   margin: 0;
   border: 0;
@@ -13,4 +15,5 @@
   border-top: 0;
   border-inline-start: 1px solid var(--md-sys-color-outline-variant);
   align-self: stretch;
+}
 }

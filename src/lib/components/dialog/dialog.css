@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 DialogTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-dialog {
   min-width: 280px;
   max-width: min(560px, calc(100vw - 48px));
@@ -93,4 +95,5 @@
       opacity: 0;
     }
   }
+}
 }

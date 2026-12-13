@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 {Linear,Circular}ProgressIndicatorTokens and ProgressIndicatorTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-linear {
   --p: 0;
   position: relative;
@@ -144,4 +146,5 @@
   0% { stroke-dasharray: 2 200; stroke-dashoffset: 0; }
   50% { stroke-dasharray: 80 200; stroke-dashoffset: -20; }
   100% { stroke-dasharray: 2 200; stroke-dashoffset: -112; }
+}
 }

@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 {Filled,Elevated,Outlined}CardTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-card {
   display: flex;
   flex-direction: column;
@@ -34,4 +36,5 @@
       inset 0 0 0 1px var(--md-sys-color-outline-variant),
       var(--md-sys-elevation-level1);
   }
+}
 }

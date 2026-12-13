@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 ChipsTokens and FilterChipTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-chip {
   --radius: var(--md-sys-shape-corner-small);
   display: inline-flex;
@@ -100,4 +102,5 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
 }

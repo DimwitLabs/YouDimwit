@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 PlainTooltipTokens and RichTooltipTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-tooltip-plain {
   min-width: 40px;
   max-width: 320px;
@@ -40,4 +42,5 @@
   display: flex;
   gap: 8px;
   margin: 8px -12px 0;
+}
 }

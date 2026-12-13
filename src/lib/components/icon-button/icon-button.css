@@ -1,4 +1,6 @@
 /* Sizes, spaces and shapes from Compose Material 3 IconButton{XSmall..XLarge}Tokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-icon-button {
   --h: 40px;
   --icon: 24px;
@@ -109,4 +111,5 @@
 .ydw-icon-button-filled:disabled,
 .ydw-icon-button-tonal:disabled {
   background: rgb(from var(--md-sys-color-on-surface) r g b / 0.1);
+}
 }

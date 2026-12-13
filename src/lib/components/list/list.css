@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 ListTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-list {
   list-style: none;
   margin: 0;
@@ -121,4 +123,5 @@ button.ydw-list-item {
 }
 .ydw-list-segmented .ydw-list-item:active:not(:disabled) {
   border-radius: var(--md-sys-shape-corner-large);
+}
 }

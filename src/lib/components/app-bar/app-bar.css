@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 AppBar{Tokens,SmallTokens,MediumFlexibleTokens,LargeFlexibleTokens}. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-top-app-bar {
   --expanded: 64px;
   --collapse: 0;
@@ -103,4 +105,5 @@
   .ydw-top-app-bar-large .ydw-top-app-bar-title {
     font-variation-settings: normal;
   }
+}
 }

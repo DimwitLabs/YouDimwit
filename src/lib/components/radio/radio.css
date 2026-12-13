@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 RadioButtonTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-radio {
   position: relative;
   display: inline-grid;
@@ -84,4 +86,5 @@
 .ydw-radio-label:has(:disabled) {
   cursor: default;
   color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+}
 }

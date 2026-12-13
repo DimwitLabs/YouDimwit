@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 CheckboxTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-checkbox {
   position: relative;
   display: inline-grid;
@@ -110,4 +112,5 @@
 .ydw-checkbox-label:has(:disabled) {
   cursor: default;
   color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+}
 }

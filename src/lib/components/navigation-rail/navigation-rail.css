@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 NavigationRail{Collapsed,Expanded,Color,*Item}Tokens and NavigationDrawerTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-rail {
   display: flex;
   flex-direction: column;
@@ -204,4 +206,5 @@
 }
 .ydw-rail-modal:not([open]) {
   display: none;
+}
 }

@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 Fab{Baseline,Medium,Large}Tokens, ExtendedFab{Small,Medium,Large}Tokens and Fab*ColorTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-fab {
   --h: 56px;
   --icon: 24px;
@@ -114,4 +116,5 @@
   box-shadow: none;
   background: rgb(from var(--md-sys-color-on-surface) r g b / 0.1);
   color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+}
 }

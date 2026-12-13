@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 StandardMenuTokens, VibrantMenuTokens and SegmentedMenuTokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-menu {
   min-width: 112px;
   max-width: 280px;
@@ -135,4 +137,5 @@
       opacity: 0;
     }
   }
+}
 }

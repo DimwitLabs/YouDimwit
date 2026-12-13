@@ -1,3 +1,5 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-side-sheet {
   position: fixed;
   inset: 0 0 0 auto;
@@ -80,4 +82,5 @@
       opacity: 0;
     }
   }
+}
 }

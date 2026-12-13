@@ -1,4 +1,6 @@
 /* Values from Compose Material 3 SwitchTokens; the 28px pressed handle is from the M3 spec. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
 .ydw-switch {
   position: relative;
   display: inline-flex;
@@ -150,4 +152,5 @@
 .ydw-switch-label:has(:disabled) {
   cursor: default;
   color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+}
 }
