@@ -310,28 +310,56 @@ function MotionPage({ theme }: { theme: SiteTheme }) {
 }
 
 function InteractionPage() {
-  const ripple = useRipple<HTMLButtonElement>();
+  const press = useRipple<HTMLButtonElement>();
+  const [drag, setDrag] = useState<{ x: number; y: number } | null>(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const start = useRef({ x: 0, y: 0 });
   return (
     <>
-      <p className="lead">State layers overlay the content colour at a fixed opacity. Focus rings show only for keyboard focus. Every target is at least 48px.</p>
-      <div className="states">
-        {Object.entries(stateLayer).map(([state, opacity]) => (
-          <div key={state} className="state-sample">
-            <div style={{ ['--o' as string]: opacity }} />
-            {state} <code>{opacity * 100}%</code>
-          </div>
-        ))}
-      </div>
-      <h2>Try it</h2>
-      <div className="stage stage-row">
-        <button className="state-try ydw-state ydw-focus" {...ripple.handlers}>
-          {ripple.ripples}
-          Hover, focus, press
+      <p className="lead">A state layer tints a control with its own content colour at a fixed opacity, so feedback works on any colour. Focus rings appear only for the keyboard, and every target is at least 48px.</p>
+      <div className="states-grid">
+        <div className="state-tile ydw-state" tabIndex={-1}>
+          <span className="state-pct">{stateLayer.hover * 100}%</span>
+          <span className="state-name">Hover</span>
+          <span className="state-hint">Point at this tile</span>
+        </div>
+        <button type="button" className="state-tile ydw-state ydw-focus">
+          <span className="state-pct">{stateLayer.focus * 100}%</span>
+          <span className="state-name">Focus</span>
+          <span className="state-hint">Tab to this tile</span>
         </button>
+        <button type="button" className="state-tile ydw-state ydw-focus" onPointerDown={press.handlers.onPointerDown}>
+          {press.ripples}
+          <span className="state-pct">{stateLayer.pressed * 100}%</span>
+          <span className="state-name">Pressed</span>
+          <span className="state-hint">Press this tile</span>
+        </button>
+        <div className="state-tile state-drag-area">
+          <span className="state-pct">{stateLayer.dragged * 100}%</span>
+          <span className="state-name">Dragged</span>
+          <span
+            className="drag-chip ydw-state"
+            data-dragging={drag ? '' : undefined}
+            style={{ translate: `${pos.x}px ${pos.y}px` }}
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              start.current = { x: e.clientX - pos.x, y: e.clientY - pos.y };
+              setDrag(pos);
+            }}
+            onPointerMove={(e) => drag && setPos({ x: e.clientX - start.current.x, y: e.clientY - start.current.y })}
+            onPointerUp={() => {
+              setDrag(null);
+              setPos({ x: 0, y: 0 });
+            }}
+          >
+            Drag me
+          </span>
+        </div>
       </div>
     </>
   );
 }
+
 
 function useWidth() {
   const [w, setW] = useState(() => innerWidth);
