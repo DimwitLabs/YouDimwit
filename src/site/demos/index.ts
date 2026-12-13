@@ -13,7 +13,7 @@ import { ProgressDemo } from './Progress';
 import { ListsDemo } from './Lists';
 import { TextFieldsDemo } from './TextFields';
 import { LoadingDemo } from './Loading';
-import { ButtonGroupsDemo, NavigationBarDemo, TabsDemo } from './Wave2';
+import { ButtonGroupsDemo, NavigationBarDemo, SplitButtonDemo, TabsDemo } from './Wave2';
 import { DialogsDemo, MenusDemo, SnackbarDemo, TooltipsDemo } from './Overlays';
 
 export const demos: Record<string, ComponentType> = {
@@ -42,4 +42,5 @@ export const demos: Record<string, ComponentType> = {
   'navigation-bar': NavigationBarDemo,
   tabs: TabsDemo,
   'button-groups': ButtonGroupsDemo,
+  'split-button': SplitButtonDemo,
 };

@@ -4,8 +4,11 @@ import { Tabs, TabPanel } from '../../lib/components/tabs/Tabs';
 import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
 import { Button } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
+import { SplitButton } from '../../lib/components/split-button/SplitButton';
+import { MenuItem } from '../../lib/components/menu/Menu';
 import { Badge } from '../../lib/components/badge/Badge';
 import { Icon } from '../../lib/components/icon/Icon';
+import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
 
 const dests = [
   ['home', 'Home'],
@@ -103,6 +106,35 @@ export function ButtonGroupsDemo() {
             <Button key={r} variant="tonal" selected={range === r} onClick={() => setRange(r)}>{r}</Button>
           ))}
         </ButtonGroup>
+      </div>
+    </>
+  );
+}
+
+export function SplitButtonDemo() {
+  const show = useSnackbar();
+  return (
+    <>
+      <p className="lead">A primary action beside a menu of related ones. While the menu is open the trailing half turns round and its chevron flips.</p>
+      <div className="stage stage-row">
+        {(['filled', 'tonal', 'elevated', 'outlined'] as const).map((v) => (
+          <SplitButton
+            key={v}
+            variant={v}
+            label="Send"
+            icon={<Icon name="send" />}
+            onClick={() => show('Sent')}
+            menu={
+              <>
+                <MenuItem label="Schedule send" icon={<Icon name="schedule_send" />} onSelect={() => show('Scheduled for tomorrow, 09:00')} />
+                <MenuItem label="Save draft" icon={<Icon name="drafts" />} onSelect={() => show('Draft saved')} />
+              </>
+            }
+          />
+        ))}
+      </div>
+      <div className="stage stage-row">
+        <SplitButton size="m" label="Export" icon={<Icon name="download" />} menu={<><MenuItem label="As PDF" /><MenuItem label="As image" /></>} />
       </div>
     </>
   );

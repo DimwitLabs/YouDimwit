@@ -1,0 +1,36 @@
+/* Values from Compose Material 3 SplitButton{Small,Medium,...}Tokens. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.composites {
+.ydw-split {
+  display: inline-flex;
+  gap: 2px;
+}
+.ydw-split > .ydw-button {
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+.ydw-split > .ydw-split-leading {
+  border-start-start-radius: calc(var(--h) / 2);
+  border-end-start-radius: calc(var(--h) / 2);
+}
+.ydw-split > .ydw-split-trailing {
+  border-start-end-radius: calc(var(--h) / 2);
+  border-end-end-radius: calc(var(--h) / 2);
+  padding-inline: 13px;
+  min-width: 0;
+}
+.ydw-split-m > .ydw-split-trailing {
+  padding-inline: 15px;
+}
+.ydw-split > .ydw-split-trailing[aria-expanded='true'] {
+  border-radius: calc(var(--h) / 2);
+}
+.ydw-split > .ydw-button:active:not(:disabled) {
+  border-radius: var(--md-sys-shape-corner-small);
+}
+.ydw-split-chevron {
+  transition: rotate var(--ydw-fast-spatial);
+}
+.ydw-split-trailing[aria-expanded='true'] .ydw-split-chevron {
+  rotate: 180deg;
+}
+}
