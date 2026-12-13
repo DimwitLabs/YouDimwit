@@ -156,9 +156,14 @@
   border-radius: var(--md-sys-shape-corner-extra-large);
   background: var(--md-sys-color-surface-container-low);
 }
-.scaffold-stage .ydw-button-group {
-  flex-wrap: wrap;
-  justify-content: center;
+.scaffold-picker {
+  width: min(100%, 560px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.scaffold-picker .ydw-button-group > .ydw-button {
+  flex: 1 1 0;
+  min-width: max-content;
 }
 .scaffold {
   --s: 6px;

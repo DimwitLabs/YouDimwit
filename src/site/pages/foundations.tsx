@@ -387,13 +387,15 @@ function ScaffoldPreview({ current }: { current: Breakpoint }) {
   const shape = scaffoldShape[shown];
   return (
     <div className="scaffold-stage">
-      <ButtonGroup connected aria-label="Breakpoint">
-        {names.map((n) => (
-          <Button key={n} size="xs" variant="tonal" selected={shown === n} onClick={() => setShown(n)}>
-            {roleLabel(n)}
-          </Button>
-        ))}
-      </ButtonGroup>
+      <div className="scaffold-picker">
+        <ButtonGroup connected aria-label="Breakpoint">
+          {names.map((n) => (
+            <Button key={n} variant="tonal" selected={shown === n} onClick={() => setShown(n)}>
+              {n === 'extraLarge' ? 'Extra-large' : n[0].toUpperCase() + n.slice(1)}
+            </Button>
+          ))}
+        </ButtonGroup>
+      </div>
       <div className={`scaffold scaffold-is-${shape.rail}`} style={{ aspectRatio: shape.aspect }} role="img" aria-label={`${roleLabel(shown)} layout: ${shape.rail === 'bar' ? 'navigation bar' : `${shape.rail} navigation rail`} and ${shape.panes} pane${shape.panes > 1 ? 's' : ''}`}>
         {shape.rail !== 'bar' && (
           <div className="scaffold-rail" aria-hidden="true">
