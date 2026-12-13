@@ -1,0 +1,91 @@
+import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
+import { cx } from '../../internal/interaction';
+import './text-field.css';
+
+type Shared = {
+  label: string;
+  variant?: 'filled' | 'outlined';
+  leading?: ReactNode;
+  trailing?: ReactNode;
+  prefix?: string;
+  suffix?: string;
+  supporting?: ReactNode;
+  /** Replaces the supporting text, turns the field red and sets aria-invalid. */
+  error?: string;
+  className?: string;
+};
+
+export type TextFieldProps = Shared &
+  (
+    | ({ multiline?: false } & Omit<InputHTMLAttributes<HTMLInputElement>, 'prefix'>)
+    | ({ multiline: true } & TextareaHTMLAttributes<HTMLTextAreaElement>)
+  );
+
+export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, TextFieldProps>(function TextField(props, ref) {
+  const { label, variant = 'filled', leading, trailing, prefix, suffix, supporting, error, className, multiline, ...rest } = props;
+  const id = useId();
+  const inputId = rest.id ?? id;
+  const helpId = `${inputId}-help`;
+  const [length, setLength] = useState(String(rest.value ?? rest.defaultValue ?? '').length);
+  const max = rest.maxLength;
+  const help = error ?? supporting;
+
+  const common = {
+    id: inputId,
+    className: 'ydw-field-input',
+    placeholder: rest.placeholder ?? ' ',
+    'aria-invalid': error ? true : undefined,
+    'aria-describedby': help || max ? helpId : undefined,
+  };
+
+  return (
+    <div className={cx('ydw-field', `ydw-field-${variant}`, error && 'ydw-field-error', rest.disabled && 'ydw-field-disabled', leading && 'ydw-field-has-leading', multiline && 'ydw-field-multiline', className)}>
+      <div className="ydw-field-box">
+        {leading && <span className="ydw-field-leading">{leading}</span>}
+        <div className="ydw-field-main">
+          {prefix && <span className="ydw-field-affix">{prefix}</span>}
+          {multiline ? (
+            <textarea
+              ref={ref as React.Ref<HTMLTextAreaElement>}
+              {...(rest as TextareaHTMLAttributes<HTMLTextAreaElement>)}
+              {...common}
+              onChange={(e) => {
+                setLength(e.target.value.length);
+                (rest as TextareaHTMLAttributes<HTMLTextAreaElement>).onChange?.(e);
+              }}
+            />
+          ) : (
+            <input
+              ref={ref as React.Ref<HTMLInputElement>}
+              {...(rest as InputHTMLAttributes<HTMLInputElement>)}
+              {...common}
+              onChange={(e) => {
+                setLength(e.target.value.length);
+                (rest as InputHTMLAttributes<HTMLInputElement>).onChange?.(e);
+              }}
+            />
+          )}
+          {suffix && <span className="ydw-field-affix">{suffix}</span>}
+          <label htmlFor={inputId} className="ydw-field-label">
+            {label}
+            {rest.required && <span aria-hidden="true">*</span>}
+          </label>
+        </div>
+        {trailing && <span className="ydw-field-trailing">{trailing}</span>}
+        {variant === 'outlined' && (
+          <fieldset className="ydw-field-outline" aria-hidden="true">
+            <legend>
+              <span>{label}{rest.required && '*'}</span>
+            </legend>
+          </fieldset>
+        )}
+      </div>
+      {(help || max) && (
+        <div className="ydw-field-support" id={helpId}>
+          <span>{help}</span>
+          {max != null && <span className="ydw-field-count">{length}/{max}</span>}
+        </div>
+      )}
+    </div>
+  );
+});

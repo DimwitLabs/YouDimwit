@@ -10,6 +10,7 @@ import { CheckboxDemo, RadioDemo, SwitchDemo } from './Selection';
 import { BadgeDemo, DividerDemo } from './Small';
 import { ProgressDemo } from './Progress';
 import { ListsDemo } from './Lists';
+import { TextFieldsDemo } from './TextFields';
 
 export const demos: Record<string, ComponentType> = {
   buttons: ButtonsDemo,
@@ -26,4 +27,5 @@ export const demos: Record<string, ComponentType> = {
   badges: BadgeDemo,
   'progress-indicators': ProgressDemo,
   lists: ListsDemo,
+  'text-fields': TextFieldsDemo,
 };
