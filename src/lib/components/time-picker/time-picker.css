@@ -30,7 +30,9 @@
 .ydw-time-row {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+}
+.ydw-time-row > .ydw-time-period {
+  margin-inline-start: 12px;
 }
 .ydw-time-scroll ~ .ydw-time-colon,
 .ydw-time-scroll ~ .ydw-time-period {

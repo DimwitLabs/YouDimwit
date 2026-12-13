@@ -21,8 +21,10 @@ export interface TimePickerProps {
   variant?: 'dial' | 'scroll';
   /** Starts in keyboard input mode. */
   input?: boolean;
-  /** Dial layout: fields above the dial, or beside it for wide, short windows. */
-  /** Auto puts the dial beside the selectors from the expanded breakpoint (840px), as M3 advises for larger windows. */
+  /**
+   * Dial layout: fields above the dial, or beside it for wide, short windows. Horizontal stacks anyway in compact
+   * windows, where it cannot fit; auto goes beside from the expanded breakpoint (840px), as M3 advises.
+   */
   orientation?: 'vertical' | 'horizontal' | 'auto';
   /** Shown at the end of the bottom row, beside the input toggle. */
   actions?: ReactNode;
@@ -45,7 +47,8 @@ export function TimePicker({ value, onChange, hour24, variant = 'dial', input: s
   const setMinutes = (m: number) => onChange({ ...value, minutes: wrap(m, 60) });
   const mode = inputMode ? 'input' : variant;
   const bp = useBreakpoint();
-  const horizontal = mode === 'dial' && (orientation === 'horizontal' || (orientation === 'auto' && atLeast(bp, 'expanded')));
+  // Side by side needs about 600px; a compact window always stacks.
+  const horizontal = mode === 'dial' && atLeast(bp, orientation === 'auto' ? 'expanded' : 'medium') && orientation !== 'vertical';
 
   const period = !hour24 && (
     <div className={cx('ydw-time-period', horizontal && 'ydw-time-period-row')} role="radiogroup" aria-label="AM or PM">
