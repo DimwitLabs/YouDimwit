@@ -73,6 +73,9 @@
   color: var(--md-sys-color-on-secondary-container);
   --ydw-icon-fill: 1;
 }
+.ydw-rail-icon {
+  display: flex;
+}
 .ydw-rail-label {
   font-family: var(--md-sys-typescale-label-medium-font);
   font-size: var(--md-sys-typescale-label-medium-size);
