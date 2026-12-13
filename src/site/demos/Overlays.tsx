@@ -3,9 +3,10 @@ import { Dialog } from '../../lib/components/dialog/Dialog';
 import { Button } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { Icon } from '../../lib/components/icon/Icon';
-import { Menu, MenuGroup, MenuItem } from '../../lib/components/menu/Menu';
+import { Menu, MenuGroup, MenuItem, ContextMenu, MenuDivider, SubMenu } from '../../lib/components/menu/Menu';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
 import { Tooltip } from '../../lib/components/tooltip/Tooltip';
+import { Badge } from '../../lib/components/badge/Badge';
 
 export function DialogsDemo() {
   const [basic, setBasic] = useState(false);
@@ -50,30 +51,107 @@ export function DialogsDemo() {
 
 export function MenusDemo() {
   const [view, setView] = useState('Grid');
+  const [cols, setCols] = useState<string[]>(['Name', 'Size']);
+  const [last, setLast] = useState('Nothing yet');
+  const toggle = (c: string) => setCols((cs) => (cs.includes(c) ? cs.filter((x) => x !== c) : [...cs, c]));
+  const pick = (what: string) => () => setLast(what);
   return (
     <>
-      <p className="lead">Menus are popovers anchored to their button. Arrow keys, Home, End and typing a letter move between items; Esc and clicking outside close.</p>
+      <p className="lead">
+        Vertical menus are popovers anchored to what opened them. Arrow keys, Home, End and typing a letter move between items; the right arrow opens a submenu and the left arrow leaves it; Esc and clicking outside close.
+      </p>
+      <p className="ydw-type-body-medium">Last chosen: {last}</p>
+      <h2>Standard and vibrant</h2>
       <div className="stage stage-row">
-        <Menu aria-label="More options" trigger={(p) => <IconButton {...p} icon={<Icon name="more_vert" />} aria-label="More options" />}>
-          <MenuItem label="Rename" icon={<Icon name="edit" />} />
-          <MenuItem label="Duplicate" icon={<Icon name="content_copy" />} trailingText="Ctrl D" />
-          <MenuItem label="Move to folder" icon={<Icon name="drive_file_move" />} />
-          <MenuItem label="Delete" icon={<Icon name="delete" />} disabled />
+        <Menu aria-label="File actions" trigger={(p) => <IconButton {...p} icon={<Icon name="more_vert" />} aria-label="File actions" />}>
+          <MenuItem label="Rename" icon={<Icon name="edit" />} onSelect={pick('Rename')} />
+          <MenuItem label="Duplicate" icon={<Icon name="content_copy" />} trailingText="Ctrl D" onSelect={pick('Duplicate')} />
+          <MenuItem label="Comments" icon={<Icon name="chat_bubble" />} badge={<Badge value={3} />} onSelect={pick('Comments')} />
+          <MenuItem label="Open in" icon={<Icon name="open_in_new" />} trailingIcon={<Icon name="north_east" />} onSelect={pick('Open in')} />
+          <MenuItem label="Redo" icon={<Icon name="redo" />} disabled />
         </Menu>
-        <Menu aria-label="View" trigger={(p) => <Button {...p} variant="outlined" icon={<Icon name="expand_more" />} trailingIcon>View: {view}</Button>}>
+        <Menu aria-label="Share" vibrant trigger={(p) => <Button {...p} variant="tonal" icon={<Icon name="share" />}>Vibrant</Button>}>
+          <MenuItem label="Copy link" icon={<Icon name="link" />} onSelect={pick('Copy link')} />
+          <MenuItem label="Email" icon={<Icon name="mail" />} supporting="Opens your mail app" onSelect={pick('Email')} />
+          <MenuItem label="Only me" icon={<Icon name="lock" />} selected single onSelect={pick('Only me')} />
+        </Menu>
+      </div>
+      <h2>Groups, dividers and selection</h2>
+      <div className="stage stage-row">
+        <Menu aria-label="View options" trigger={(p) => <Button {...p} variant="outlined" icon={<Icon name="expand_more" />} trailingIcon>Grouped: {view}</Button>}>
           <MenuGroup label="Layout">
             {['Grid', 'List', 'Columns'].map((v) => (
-              <MenuItem key={v} label={v} selected={view === v} onSelect={() => setView(v)} />
+              <MenuItem key={v} label={v} single selected={view === v} onSelect={() => setView(v)} />
             ))}
           </MenuGroup>
-          <MenuGroup label="More">
-            <MenuItem label="Sort by date" supporting="Newest first" icon={<Icon name="sort" />} />
+          <MenuGroup label="Columns shown">
+            {['Name', 'Size', 'Modified'].map((c) => (
+              <MenuItem key={c} label={c} selected={cols.includes(c)} onSelect={() => toggle(c)} />
+            ))}
           </MenuGroup>
         </Menu>
-        <Menu aria-label="Share" vibrant trigger={(p) => <Button {...p} variant="tonal" icon={<Icon name="share" />}>Share</Button>}>
-          <MenuItem label="Copy link" icon={<Icon name="link" />} />
-          <MenuItem label="Email" icon={<Icon name="mail" />} />
+        <Menu aria-label="Edit" trigger={(p) => <Button {...p} variant="outlined" icon={<Icon name="expand_more" />} trailingIcon>With dividers</Button>}>
+          <MenuItem label="Cut" icon={<Icon name="content_cut" />} trailingText="Ctrl X" onSelect={pick('Cut')} />
+          <MenuItem label="Copy" icon={<Icon name="content_copy" />} trailingText="Ctrl C" onSelect={pick('Copy')} />
+          <MenuItem label="Paste" icon={<Icon name="content_paste" />} trailingText="Ctrl V" onSelect={pick('Paste')} />
+          <MenuDivider />
+          <MenuItem label="Select all" icon={<Icon name="select_all" />} trailingText="Ctrl A" onSelect={pick('Select all')} />
         </Menu>
+        <Menu aria-label="Vibrant grouped" vibrant trigger={(p) => <Button {...p} variant="outlined" icon={<Icon name="expand_more" />} trailingIcon>Vibrant groups</Button>}>
+          <MenuGroup>
+            {['Grid', 'List'].map((v) => (
+              <MenuItem key={v} label={v} single selected={view === v} onSelect={() => setView(v)} />
+            ))}
+          </MenuGroup>
+          <MenuGroup>
+            <MenuItem label="Show hidden files" selected={cols.includes('Hidden')} onSelect={() => toggle('Hidden')} />
+          </MenuGroup>
+        </Menu>
+      </div>
+      <h2>Submenus</h2>
+      <div className="stage stage-row">
+        <Menu aria-label="Format" trigger={(p) => <Button {...p} variant="outlined" icon={<Icon name="expand_more" />} trailingIcon>Format</Button>}>
+          <MenuItem label="Bold" icon={<Icon name="format_bold" />} trailingText="Ctrl B" onSelect={pick('Bold')} />
+          <SubMenu label="Text size" aria-label="Text size" icon={<Icon name="format_size" />}>
+            {['Small', 'Normal', 'Large', 'Huge'].map((s) => (
+              <MenuItem key={s} label={s} onSelect={pick(`Text size ${s}`)} />
+            ))}
+          </SubMenu>
+          <SubMenu label="Align" aria-label="Align" icon={<Icon name="format_align_left" />}>
+            <MenuItem label="Left" icon={<Icon name="format_align_left" />} onSelect={pick('Align left')} />
+            <MenuItem label="Centre" icon={<Icon name="format_align_center" />} onSelect={pick('Align centre')} />
+            <SubMenu label="More" aria-label="More alignment">
+              <MenuItem label="Justify" onSelect={pick('Justify')} />
+              <MenuItem label="Right" onSelect={pick('Align right')} />
+            </SubMenu>
+          </SubMenu>
+          <MenuItem label="Clear formatting" icon={<Icon name="format_clear" />} onSelect={pick('Clear formatting')} />
+        </Menu>
+        <span className="ydw-type-body-medium">The open submenu takes the rounder, active shape; its parent turns squarer.</span>
+      </div>
+      <h2>Context menu</h2>
+      <ContextMenu
+        aria-label="Photo actions"
+        target={
+          <div className="stage" tabIndex={0} style={{ display: 'grid', placeItems: 'center', minHeight: 120 }}>
+            <span className="ydw-type-body-medium">Right-click, long-press or press Shift+F10 here</span>
+          </div>
+        }
+      >
+        <MenuItem label="Open" icon={<Icon name="open_in_full" />} onSelect={pick('Open')} />
+        <MenuItem label="Set as wallpaper" icon={<Icon name="wallpaper" />} onSelect={pick('Set as wallpaper')} />
+        <MenuDivider />
+        <MenuItem label="Delete" icon={<Icon name="delete" />} onSelect={pick('Delete')} />
+      </ContextMenu>
+      <h2>Baseline</h2>
+      <div className="stage stage-row">
+        <Menu aria-label="Sort" baseline trigger={(p) => <Button {...p} variant="text" icon={<Icon name="sort" />}>Sort (baseline)</Button>}>
+          <MenuItem label="Name" icon={<Icon name="sort_by_alpha" />} onSelect={pick('Sort by name')} />
+          <MenuItem label="Date" icon={<Icon name="event" />} onSelect={pick('Sort by date')} />
+          <MenuDivider />
+          <MenuItem label="Reverse order" icon={<Icon name="swap_vert" />} onSelect={pick('Reverse order')} />
+        </Menu>
+        <span className="ydw-type-body-medium">The pre-Expressive look, kept for existing products.</span>
       </div>
     </>
   );
