@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './menus.css';
 import { Dialog } from '../../lib/components/dialog/Dialog';
 import { Button } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
@@ -7,6 +8,60 @@ import { Badge } from '../../lib/components/badge/Badge';
 import { Radio } from '../../lib/components/radio/Radio';
 import { TextField } from '../../lib/components/text-field/TextField';
 import { ContextMenu, Menu, MenuDivider, MenuGroup, MenuItem, SubMenu } from '../../lib/components/menu/Menu';
+import { Select, type SelectOption } from '../../lib/components/menu/Select';
+
+const countries: SelectOption[] = [
+  { value: 'gb', label: 'United Kingdom', group: 'Europe' },
+  { value: 'ie', label: 'Ireland', group: 'Europe' },
+  { value: 'fr', label: 'France', group: 'Europe' },
+  { value: 'de', label: 'Germany', group: 'Europe' },
+  { value: 'nl', label: 'Netherlands', group: 'Europe' },
+  { value: 'ch', label: 'Switzerland', group: 'Europe', supporting: 'Paused while customs rules change', disabled: true },
+  { value: 'ca', label: 'Canada', group: 'North America' },
+  { value: 'us', label: 'United States', group: 'North America' },
+  { value: 'au', label: 'Australia', group: 'Asia Pacific' },
+  { value: 'jp', label: 'Japan', group: 'Asia Pacific' },
+  { value: 'nz', label: 'New Zealand', group: 'Asia Pacific' },
+];
+
+const speeds: SelectOption[] = [
+  { value: 'standard', label: 'Standard', supporting: '3 to 5 working days, free', icon: <Icon name="local_shipping" /> },
+  { value: 'express', label: 'Express', supporting: 'Next working day, £6.50', icon: <Icon name="rocket_launch" /> },
+  { value: 'collect', label: 'Collect in store', supporting: 'Ready in 2 hours, free', icon: <Icon name="storefront" /> },
+];
+
+const wraps: SelectOption[] = ['No wrapping', 'Brown paper and string', 'Linen bag', 'Gift box'].map((w) => ({ value: w, label: w }));
+
+function CheckoutForm() {
+  const [country, setCountry] = useState<string | null>('gb');
+  const [speed, setSpeed] = useState<string | null>(null);
+  const [wrap, setWrap] = useState<string | null>('No wrapping');
+  return (
+    <div className="w2-window menus-checkout">
+      <div className="menus-checkout-head">
+        <span className="menus-checkout-title">Delivery</span>
+        <span className="menus-checkout-step">Step 2 of 3</span>
+      </div>
+      <div className="menus-checkout-body">
+        <TextField label="Full name" defaultValue="Priya Natarajan" />
+        <Select label="Country or region" options={countries} value={country} onChange={setCountry} supporting="We ship to these for now" />
+        <Select
+          label="Delivery speed"
+          options={speeds}
+          value={speed}
+          onChange={setSpeed}
+          supporting={speed ? undefined : 'Choose one to see the total'}
+        />
+        <Select label="Gift wrap" variant="outlined" options={wraps} value={wrap} onChange={setWrap} />
+        <Select label="Currency" variant="outlined" options={[{ value: 'gbp', label: 'Pounds sterling (£)' }]} value="gbp" onChange={() => undefined} disabled supporting="Follows the country" />
+      </div>
+      <div className="menus-checkout-foot">
+        <Button variant="text">Back</Button>
+        <Button disabled={!speed}>Continue to payment</Button>
+      </div>
+    </div>
+  );
+}
 
 const ringtones = ['Chime', 'Marimba', 'Pebble', 'Ripple', 'Skylark', 'Tidepool', 'Woodblock', 'Zephyr'];
 
@@ -161,6 +216,13 @@ export function MenusDemo() {
         Vertical menus are popovers anchored to what opened them. Arrow keys, Home, End and typing a letter move between items; the right arrow opens a submenu and the left arrow leaves it; Esc and clicking outside close.
       </p>
       <p className="ydw-type-body-medium">Last chosen: {last}</p>
+      <h2>Select: a text field that opens a menu</h2>
+      <p>
+        M3's text field dropdown menu, built as a select-only combobox: focus stays on the field while arrow keys, Home and End move through the options, typing jumps
+        to a match, Enter or Space picks and Esc closes. Options can carry an icon and supporting text, and group under headings split by dividers rather than gaps,
+        as M3 asks for menus under text fields.
+      </p>
+      <CheckoutForm />
       <h2>Standard and vibrant</h2>
       <div className="stage stage-row">
         <Menu aria-label="File actions" trigger={(p) => <IconButton {...p} icon={<Icon name="more_vert" />} aria-label="File actions" />}>
