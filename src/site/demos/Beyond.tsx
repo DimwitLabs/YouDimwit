@@ -17,8 +17,10 @@ import { DropZone } from '../../lib/components/drop-zone/DropZone';
 import { ColourPicker } from '../../lib/components/colour-picker/ColourPicker';
 import { Chat, ChatMessage, ChatSuggestions, ChatTyping } from '../../lib/components/chat/Chat';
 import { MiddleTruncate } from '../../lib/components/middle-truncate/MiddleTruncate';
+import { DotGrid } from '../../lib/components/dot-grid/DotGrid';
 import { PhoneStatus } from './PhoneStatus';
 import { href } from '../router';
+import { useParcourse } from '../brand';
 import './beyond.css';
 
 function Phone({ label, children }: { label: string; children: ReactNode }) {
@@ -474,6 +476,53 @@ export function MiddleTruncateDemo() {
           </div>
         </Phone>
       </div>
+    </>
+  );
+}
+
+const notes = [
+  { title: 'Open late on Fridays', line: 'Till 9 from January', icon: 'schedule', x: 8, y: 12 },
+  { title: 'New rye starter', line: 'Feed it twice a day', icon: 'bakery_dining', x: 52, y: 8 },
+  { title: 'Fix the awning', line: 'Three quotes by the 20th', icon: 'construction', x: 30, y: 52 },
+];
+
+export function DotGridDemo() {
+  const parcourse = useParcourse();
+  return (
+    <>
+      <p className="lead">
+        A dot grid, like squared paper, for canvases and boards. The dots come from the outline variant role, so they follow the theme and dark mode. It is still by
+        default and scrolls with the content.
+      </p>
+      <Window label="A planning board" title="Shop plans" trailing={<IconButton icon={<Icon name="add" />} variant="tonal" aria-label="Add a note" />}>
+        <DotGrid className="by-board" spotlight>
+          {notes.map((n) => (
+            <Card key={n.title} variant="outlined" offset onClick={() => undefined} className="by-note" style={{ insetInlineStart: `${n.x}%`, top: `${n.y * 4}px` }}>
+              <Icon name={n.icon} />
+              <span className="by-note-title">{n.title}</span>
+              <span className="by-muted">{n.line}</span>
+            </Card>
+          ))}
+        </DotGrid>
+      </Window>
+      <p>
+        The board turns on <code>spotlight</code>, a brand option from Parcourse: stronger dots in a circle round a mouse pointer. It is the one pointer-following
+        effect here, off on touch screens and when reduced motion is asked for, so keep it to brand surfaces.
+      </p>
+      <h2>Tones</h2>
+      <p>Faint behind text, default for a canvas, strong where the grid is something to line things up against.</p>
+      <div className="by-tones">
+        {(['faint', 'default', 'strong'] as const).map((t) => (
+          <figure key={t} className="by-figure">
+            <figcaption className="stage-label">{t}</figcaption>
+            <DotGrid tone={t} spotlight={parcourse} className="by-tone" />
+          </figure>
+        ))}
+      </div>
+      <p>
+        The <a href={href('toolbars')}>toolbars demo</a> draws its canvases on it, and the <a href={href('example-brand-themes')}>brand themes example</a> uses it as the
+        Parcourse paper.
+      </p>
     </>
   );
 }

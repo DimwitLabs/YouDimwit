@@ -93,6 +93,7 @@ export const extras: { id: string; name: string; icon: string; note: string }[] 
   { id: 'colour-picker', icon: 'palette', name: 'Colour picker', note: 'Swatches and a custom colour as one radio group' },
   { id: 'chat', icon: 'forum', name: 'Chat', note: 'Grouped bubbles, typing and suggested replies' },
   { id: 'middle-truncate', icon: 'short_text', name: 'Middle truncate', note: 'Long names cut in the middle, both ends readable' },
+  { id: 'dot-grid', icon: 'grid_4x4', name: 'Dot grid', note: 'A squared-paper texture for canvases and boards' },
 ];
 
 export const allEntries = [...foundations, ...components];
