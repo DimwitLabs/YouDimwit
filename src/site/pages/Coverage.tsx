@@ -1,6 +1,6 @@
 import { Icon } from '../../lib/components/icon/Icon';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
-import { allEntries, components, m3CheckedOn, m3Url, type Status } from '../registry';
+import { allEntries, components, extras, m3CheckedOn, m3Url, type Status } from '../registry';
 import { href } from '../router';
 import { demos } from '../demos';
 import { foundationPages } from './foundations';
@@ -31,6 +31,11 @@ export function Coverage() {
           <Icon name="swap_horiz" />
           <span className="coverage-stat-value">{replaced}</span>
           <span>Replaced in Expressive, kept for older designs</span>
+        </div>
+        <div className="coverage-stat coverage-stat-extra">
+          <Icon name="add_circle" />
+          <span className="coverage-stat-value">{extras.filter((x) => hasPage(x.id)).length}</span>
+          <span>Beyond M3, components M3 does not publish</span>
         </div>
         <div className="coverage-stat coverage-stat-missing">
           <Icon name={missing.length ? 'pending' : 'done_all'} />
@@ -82,6 +87,42 @@ export function Coverage() {
                   <td>
                     <IconButton icon={<Icon name="open_in_new" />} size="xs" aria-label={`${e.name} on m3.material.io`} href={m3Url(e)} target="_blank" rel="noreferrer" />
                   </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <h2 className="coverage-heading">Beyond M3</h2>
+      <p>
+        Components M3 has no equivalent for, adapted from DimwitLabs apps. <a href={href('beyond')}>What was ported, and what maps to a standard component instead.</a>
+      </p>
+      <div className="coverage-card">
+        <table className="coverage-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Status</th>
+              <th className="coverage-note">What it is</th>
+            </tr>
+          </thead>
+          <tbody>
+            {extras.map((x) => {
+              const built = hasPage(x.id);
+              return (
+                <tr key={x.id}>
+                  <td>
+                    <a className="coverage-name" href={href(x.id)}>
+                      <Icon name={x.icon} size={20} />
+                      {x.name}
+                    </a>
+                  </td>
+                  <td>
+                    <span className="coverage-status" data-status={built ? 'built' : 'missing'}>
+                      {built ? 'Built' : 'Missing'}
+                    </span>
+                  </td>
+                  <td className="coverage-note">{x.note}</td>
                 </tr>
               );
             })}
