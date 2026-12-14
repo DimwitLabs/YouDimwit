@@ -1,0 +1,51 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-choice-card.ydw-card {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--md-sys-measurement-space200);
+  padding: var(--md-sys-measurement-space200) var(--md-sys-measurement-space300) var(--md-sys-measurement-space200) var(--md-sys-measurement-space200);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+  transition:
+    border-radius var(--ydw-default-spatial),
+    background-color var(--ydw-default-effects),
+    box-shadow var(--ydw-default-effects);
+}
+.ydw-choice-card.ydw-card[data-selected] {
+  --outline: var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-large-increased);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.ydw-choice-card-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+.ydw-choice-card-title {
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  font-weight: var(--md-sys-typescale-title-large-weight-emphasized);
+}
+.ydw-choice-card-note {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+}
+[data-selected] .ydw-choice-card-note {
+  color: inherit;
+  opacity: 0.85;
+}
+.ydw-choice-card-trailing {
+  color: var(--md-sys-color-on-surface-variant);
+}
+[data-selected] > .ydw-choice-card-trailing {
+  color: var(--md-sys-color-primary);
+}
+}
