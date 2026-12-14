@@ -5,6 +5,10 @@ import { Icon } from '../../lib/components/icon/Icon';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { List, ListItem } from '../../lib/components/list/List';
 import { Tooltip } from '../../lib/components/tooltip/Tooltip';
+import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
+import { NavigationBar, NavigationBarItem } from '../../lib/components/navigation-bar/NavigationBar';
+import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
+import { Frame, useWidth } from '../examples/Frame';
 import './fabs.css';
 
 const colors: FabColor[] = ['primary-container', 'secondary-container', 'tertiary-container', 'primary', 'secondary', 'tertiary'];
@@ -33,11 +37,73 @@ const inbox = [
   ['Studio', 'New booking confirmed', 'Thu'],
 ];
 
+const boardNotes = [
+  ['Groceries', 'Oat milk, lemons, basil, sourdough, two tins of chickpeas'],
+  ['Trip ideas', 'Lofoten in June? Check the ferry times from Bodø'],
+  ['Book club', 'Chapter 7 by Thursday'],
+  ['Gift list', 'Scarf for Mum, a puzzle for Leo, seeds for the allotment'],
+  ['Running plan', 'Tue 5k easy, Thu intervals, Sun long run'],
+  ['Flat viewing', 'Saturday at 11, top floor, ask about heating'],
+  ['Recipes to try', 'Shakshuka, miso aubergine, lemon drizzle'],
+  ['Plants', 'Water the fern on Thursdays'],
+  ['Birthday', 'Book the table at Taberna for the 16th'],
+  ['Bike', 'Rear brake pads, pump the tyres'],
+  ['Podcasts', 'The one about lighthouses, episode 12'],
+  ['Weekend', 'Market on Saturday, swim on Sunday'],
+];
+const noteSections: [string, string][] = [['lightbulb', 'Notes'], ['notifications', 'Reminders'], ['archive', 'Archive'], ['delete', 'Bin']];
+
+function NotesWindow() {
+  const [at, setAt] = useState('Notes');
+  return (
+    <Frame title="Notes: the FAB moves with the window" edge>
+      <div className="ex-window">
+        <NavigationRail
+          aria-label="Notes"
+          className="ex-window-rail"
+          header={
+            <>
+              <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
+              <Fab className="fab-in-rail" icon={<Icon name="add" />} aria-label="New note" lowered color="tertiary-container" />
+            </>
+          }
+        >
+          {noteSections.map(([icon, label]) => (
+            <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
+          ))}
+        </NavigationRail>
+        <div className="ex-window-pane">
+          <TopAppBar variant="small" title={at} trailing={<IconButton icon={<Icon name="search" />} aria-label="Search notes" />} />
+          <div className="ex-window-scroll">
+            <div className="fab-notes">
+              {boardNotes.map(([title, body]) => (
+                <article key={title} className="fab-note">
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+          <Fab className="fab-corner fab-corner-l" size="l" icon={<Icon name="add" />} aria-label="New note" color="tertiary-container" />
+          <Fab className="fab-corner fab-corner-m" size="m" icon={<Icon name="add" />} aria-label="New note" color="tertiary-container" />
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
 export function FabDemo() {
   const [shown, setShown] = useState(true);
   return (
     <>
       <p className="lead">The single most important action on a screen, floating above the content. Three sizes and six colour sets; hover one for its tooltip.</p>
+
+      <h2>On wider windows</h2>
+      <p>
+        On a wide window the FAB moves to the top of the navigation rail, among the first things people see. At tablet widths it goes back to the bottom corner as a
+        large FAB, and on a phone it is a medium FAB there, within reach of a thumb. Switch the preview between fill, tablet and phone.
+      </p>
+      <NotesWindow />
 
       <h2>Sizes</h2>
       <div className="stage fab-cells">
@@ -108,6 +174,51 @@ export function FabDemo() {
   );
 }
 
+const mailbox: [string, string][] = [['inbox', 'Inbox'], ['send', 'Sent'], ['star', 'Starred'], ['draft', 'Drafts']];
+
+function MailWindow() {
+  const [ref, width] = useWidth();
+  const [at, setAt] = useState('Inbox');
+  const wide = width >= 840;
+  return (
+    <Frame title="Mail: in the expanded rail, or at the bottom corner" edge>
+      <div ref={ref} className="ex-window">
+        <NavigationRail
+          aria-label="Mail"
+          className="ex-window-rail"
+          expanded={wide}
+          header={
+            <>
+              <IconButton icon={<Icon name={wide ? 'menu_open' : 'menu'} />} aria-label="Menu" />
+              {wide && <Fab icon={<Icon name="edit" />} label="Compose" lowered color="tertiary-container" />}
+            </>
+          }
+        >
+          {mailbox.map(([icon, label]) => (
+            <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
+          ))}
+        </NavigationRail>
+        <div className="ex-window-pane">
+          <TopAppBar variant="small" title={at} trailing={<IconButton icon={<Icon name="search" />} aria-label="Search mail" />} />
+          <div className="ex-window-scroll fab-mail">
+            <List aria-label={at}>
+              {inbox.map(([h, s, t]) => <ListItem key={h} headline={h} supporting={s} leading={avatar(h[0])} trailingText={t} />)}
+            </List>
+          </div>
+          {!wide && <Fab className="fab-corner" size="m" icon={<Icon name="edit" />} label="Compose" color="tertiary-container" />}
+          {width > 0 && width < 600 && (
+            <NavigationBar aria-label="Mail">
+              {mailbox.map(([icon, label]) => (
+                <NavigationBarItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
+              ))}
+            </NavigationBar>
+          )}
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
 export function ExtendedFabDemo() {
   const [expanded, setExpanded] = useState(true);
   const [scrolledOpen, setScrolledOpen] = useState(true);
@@ -115,6 +226,13 @@ export function ExtendedFabDemo() {
   return (
     <>
       <p className="lead">A FAB with a label, for when the icon alone would leave people guessing. Three sizes, each with its own type style.</p>
+
+      <h2>On wider windows</h2>
+      <p>
+        On wide windows the extended FAB sits at the top of the expanded navigation rail, or at the bottom right of the window. Below that, on tablets and phones, it
+        belongs at the bottom, at the trailing corner or centred, as a medium extended FAB; on a phone it clears the navigation bar. Switch the preview to watch it move.
+      </p>
+      <MailWindow />
 
       <h2>Sizes</h2>
       <div className="stage stage-col" style={{ gap: 24 }}>

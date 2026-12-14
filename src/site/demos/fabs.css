@@ -67,3 +67,70 @@
   justify-items: start;
   grid-template-columns: repeat(auto-fill, minmax(max(30%, 220px), 1fr));
 }
+
+.fab-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  align-items: start;
+  gap: 12px;
+  padding: 8px 16px 16px;
+}
+.fab-note {
+  padding: 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+}
+.fab-note h3 {
+  margin: 0 0 4px;
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+}
+.fab-note p {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+}
+.fab-corner {
+  position: absolute;
+  inset-inline-end: 16px;
+  bottom: 16px;
+}
+.ex-window-pane:has(.ydw-nav-bar) .fab-corner {
+  bottom: 96px;
+}
+/* Expanded and up: the FAB leads the rail. Medium: a large FAB in the corner. Compact: a medium one. */
+@container (width >= 840px) {
+  .fab-corner-l,
+  .fab-corner-m {
+    display: none;
+  }
+}
+@container (width < 840px) {
+  .fab-notes {
+    padding-bottom: 128px;
+  }
+  .fab-mail {
+    padding-bottom: 112px;
+  }
+}
+@container (width < 600px) {
+  .fab-notes {
+    grid-template-columns: 1fr 1fr;
+    padding-bottom: 112px;
+  }
+}
+@container (600px <= width < 840px) {
+  .fab-in-rail,
+  .fab-corner-m {
+    display: none;
+  }
+}
+@container (width < 600px) {
+  .fab-corner-l {
+    display: none;
+  }
+}
