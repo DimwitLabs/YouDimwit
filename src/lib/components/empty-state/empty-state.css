@@ -1,0 +1,75 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  text-align: center;
+}
+.ydw-empty-badge {
+  --fill: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  margin-bottom: 20px;
+}
+.ydw-empty > .ydw-empty-title {
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  letter-spacing: var(--md-sys-typescale-title-large-tracking);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+  text-wrap: balance;
+}
+.ydw-empty > .ydw-empty-line {
+  max-width: 36ch;
+  margin: 8px 0 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  text-wrap: pretty;
+}
+.ydw-empty-action {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.ydw-empty-inline {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 16px;
+  min-height: 56px;
+  padding: 8px 8px 8px 16px;
+  text-align: start;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.ydw-empty-inline > .ydw-icon {
+  flex: none;
+}
+.ydw-empty-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ydw-empty-inline .ydw-empty-title {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+}
+.ydw-empty-inline .ydw-empty-line {
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+}
