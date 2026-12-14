@@ -3,6 +3,7 @@ import { ScopedColourPage } from './patterns/ScopedColour';
 import { ShapeBadgesPage } from './patterns/ShapeBadges';
 import { DisplayHeaderPage } from './patterns/DisplayHeaders';
 import { ChoiceCardsPage } from './patterns/ChoiceCards';
+import { AgendaPage } from './patterns/Agenda';
 import './examples.css';
 
 export interface Example {
@@ -19,4 +20,5 @@ export const examples: Example[] = [
   { id: 'example-shape-badges', name: 'Shape badges', icon: 'interests', summary: 'Icons and monograms set on Expressive shapes.', Page: ShapeBadgesPage },
   { id: 'example-display-header', name: 'Display header', icon: 'title', summary: 'Overline, display title and fact chips to open a screen.', Page: DisplayHeaderPage },
   { id: 'example-choice-cards', name: 'Choice cards', icon: 'checklist_rtl', summary: 'Whole-card options with monograms, as toggles or links.', Page: ChoiceCardsPage },
+  { id: 'example-agenda', name: 'Agenda', icon: 'calendar_month', summary: 'Days anchored by date numerals, entries on tinted cards.', Page: AgendaPage },
 ];
