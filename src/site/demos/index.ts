@@ -17,8 +17,8 @@ import { BottomAppBarDemo, NavigationDrawerDemo, SegmentedButtonsDemo } from './
 import { CarouselDemo, DatePickersDemo, SlidersDemo, TimePickersDemo } from './Wave3';
 import { BottomSheetDemo, ButtonGroupsDemo, FabMenuDemo, NavigationBarDemo, SearchDemo, SplitButtonDemo, TabsDemo, ToolbarsDemo } from './Wave2';
 import { TablesDemo } from './Tables';
-import { DialogsDemo, MenusDemo, TooltipsDemo } from './Overlays';
-import { SnackbarDemo } from './Feedback';
+import { DialogsDemo, MenusDemo } from './Overlays';
+import { SnackbarDemo, TooltipsDemo } from './Feedback';
 
 export const demos: Record<string, ComponentType> = {
   tables: TablesDemo,

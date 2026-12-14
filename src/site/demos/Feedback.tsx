@@ -1,10 +1,13 @@
 import { useState, type ReactNode } from 'react';
+import { Button } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { Icon } from '../../lib/components/icon/Icon';
 import { List, ListItem } from '../../lib/components/list/List';
+import { Chip, ChipSet } from '../../lib/components/chip/Chip';
 import { Fab } from '../../lib/components/fab/Fab';
 import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
 import { SnackbarHost, useSnackbar } from '../../lib/components/snackbar/Snackbar';
+import { Tooltip } from '../../lib/components/tooltip/Tooltip';
 import './feedback.css';
 
 function Phone({ label, children }: { label: string; children: ReactNode }) {
@@ -156,6 +159,126 @@ export function SnackbarDemo() {
         <Phone label="Replace an outdated message, stay while offline">
           <Chat />
         </Phone>
+      </div>
+    </>
+  );
+}
+
+const format = [
+  ['format_bold', 'Bold', 'Ctrl B'],
+  ['format_italic', 'Italic', 'Ctrl I'],
+  ['format_underlined', 'Underline', 'Ctrl U'],
+  ['link', 'Insert link', 'Ctrl K'],
+] as const;
+
+export function TooltipsDemo() {
+  const [style, setStyle] = useState<Record<string, boolean>>({ Bold: true });
+  const [filters, setFilters] = useState<Record<string, boolean>>({});
+  return (
+    <>
+      <p className="lead">
+        Plain tooltips label icon-only controls on hover, keyboard focus or long press. Rich tooltips add a subhead and up to two text buttons and stay open while you use them. Both leave 1.5 seconds after the pointer does, and only one shows at a time.
+      </p>
+
+      <h2>Plain, on an editor</h2>
+      <p>Hover or tab through the controls. Tooltips in the top bar open below it; the rest open above.</p>
+      <div className="w2-window fb-editor">
+        <div className="fb-editor-bar">
+          <Tooltip text="Back to documents" placement="below">
+            <IconButton icon={<Icon name="arrow_back" />} aria-label="Back" />
+          </Tooltip>
+          <span className="fb-doc-title">Quarterly letter</span>
+          <Tooltip text="Version history" placement="below">
+            <IconButton icon={<Icon name="history" />} aria-label="Version history" />
+          </Tooltip>
+          <Tooltip text="Comments" placement="below">
+            <IconButton icon={<Icon name="comment" />} aria-label="Comments" />
+          </Tooltip>
+          <Button variant="tonal" icon={<Icon name="share" />}>Share</Button>
+        </div>
+        <div className="fb-page">
+          <p className="fb-page-title">Dear readers,</p>
+          <p>
+            Three months in, the new press is running every weekday. We printed more pages in October than in the whole of last spring, and the queue for
+            proofs is down to a day.
+          </p>
+          <p className="fb-muted">Next we want to bring the binding in-house…</p>
+        </div>
+        <div className="fb-format" role="toolbar" aria-label="Formatting">
+          {format.map(([icon, label, keys]) => (
+            <Tooltip key={label} text={`${label} (${keys})`}>
+              <IconButton
+                icon={<Icon name={icon} />}
+                aria-label={label}
+                variant="standard"
+                selected={label === 'Insert link' ? undefined : !!style[label]}
+                onClick={() => label !== 'Insert link' && setStyle((s) => ({ ...s, [label]: !s[label] }))}
+              />
+            </Tooltip>
+          ))}
+          <span className="fb-format-gap" />
+          <Tooltip text="Undo (Ctrl Z)">
+            <IconButton icon={<Icon name="undo" />} aria-label="Undo" />
+          </Tooltip>
+          <Tooltip text="Redo (Ctrl Y)">
+            <IconButton icon={<Icon name="redo" />} aria-label="Redo" />
+          </Tooltip>
+        </div>
+      </div>
+
+      <h2>Rich, explaining what a control means</h2>
+      <div className="fb-cards">
+        <section className="fb-card">
+          <div className="fb-card-head">
+            <span className="fb-card-label">Active readers</span>
+            <Tooltip subhead="Who counts as active" supporting="Anyone who opened a letter in the last 28 days, counted once however many devices they use.">
+              <IconButton icon={<Icon name="info" />} aria-label="About active readers" size="xs" />
+            </Tooltip>
+          </div>
+          <span className="fb-metric">12,480</span>
+          <span className="fb-delta">
+            <Icon name="trending_up" size={18} />8% on last month
+          </span>
+        </section>
+        <section className="fb-card">
+          <div className="fb-card-head">
+            <span className="fb-card-label">Storage</span>
+            <Tooltip
+              subhead="Shared drives"
+              supporting="Files here belong to the team, so they stay put when someone leaves."
+              actions={
+                <>
+                  <Button variant="text">Learn more</Button>
+                  <Button variant="text">Create one</Button>
+                </>
+              }
+            >
+              <IconButton icon={<Icon name="help" />} aria-label="About shared drives" size="xs" />
+            </Tooltip>
+          </div>
+          <span className="fb-metric">68 GB</span>
+          <span className="fb-delta fb-muted">of 100 GB, 41 GB in shared drives</span>
+        </section>
+        <section className="fb-card fb-card-wide">
+          <div className="fb-card-head">
+            <span className="fb-card-label">Letters</span>
+            <Tooltip
+              persistent
+              subhead="New: quick filters"
+              supporting="Pick a filter to narrow the list. This stays until you click elsewhere."
+              actions={<Button variant="text">Got it</Button>}
+            >
+              <Button variant="tonal" size="xs" icon={<Icon name="auto_awesome" />}>What's new</Button>
+            </Tooltip>
+          </div>
+          <ChipSet label="Filters">
+            {['Drafts', 'Scheduled', 'Sent', 'Mine'].map((f) => (
+              <Chip key={f} variant="filter" selected={!!filters[f]} onClick={() => setFilters((s) => ({ ...s, [f]: !s[f] }))}>
+                {f}
+              </Chip>
+            ))}
+          </ChipSet>
+        </section>
       </div>
     </>
   );
