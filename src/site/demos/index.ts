@@ -19,12 +19,13 @@ import { BottomSheetDemo, ButtonGroupsDemo, FabMenuDemo, NavigationBarDemo, Sear
 import { TablesDemo } from './Tables';
 import { DialogsDemo, MenusDemo } from './Overlays';
 import { SnackbarDemo, TooltipsDemo } from './Feedback';
-import { EmptyStateDemo, StatsDemo } from './Beyond';
+import { BannerDemo, EmptyStateDemo, StatsDemo } from './Beyond';
 
 export const demos: Record<string, ComponentType> = {
   tables: TablesDemo,
   'empty-state': EmptyStateDemo,
   stats: StatsDemo,
+  banner: BannerDemo,
   buttons: ButtonsDemo,
   'icon-buttons': IconButtonsDemo,
   chips: ChipsDemo,

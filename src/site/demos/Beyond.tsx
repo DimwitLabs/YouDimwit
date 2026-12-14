@@ -5,10 +5,12 @@ import { Icon } from '../../lib/components/icon/Icon';
 import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
 import { Chip, ChipSet } from '../../lib/components/chip/Chip';
 import { List, ListItem } from '../../lib/components/list/List';
+import { TextField } from '../../lib/components/text-field/TextField';
 import { Card } from '../../lib/components/card/Card';
 import { ShapeBadge } from '../../lib/components/shape-badge/ShapeBadge';
 import { EmptyState } from '../../lib/components/empty-state/EmptyState';
 import { Stat, StatGroup } from '../../lib/components/stat/Stat';
+import { Banner } from '../../lib/components/banner/Banner';
 import { PhoneStatus } from './PhoneStatus';
 import './beyond.css';
 
@@ -163,6 +165,54 @@ export function StatsDemo() {
           </Card>
         </div>
       </Window>
+    </>
+  );
+}
+
+export function BannerDemo() {
+  const [offline, setOffline] = useState(true);
+  return (
+    <>
+      <p className="lead">
+        A tinted strip inside a form, card or section: an icon, a bold line, a sentence and at most one action. Tones come from container roles: neutral for context,
+        info on the secondary container, and error for warnings and errors. Use a snackbar for passing news instead; a banner stays until its cause goes.
+      </p>
+      <Window label="Billing settings" title="Billing" leading={<IconButton icon={<Icon name="arrow_back" />} aria-label="Back" />}>
+        <div className="by-form">
+          <Banner tone="error" icon="credit_card_off" title="Your card expires this month" action={<Button variant="text">Update card</Button>}>
+            Update it before 31 December so the plan keeps renewing.
+          </Banner>
+          <div className="by-form-row">
+            <TextField label="Billing email" defaultValue="accounts@hearth.shop" />
+            <TextField label="VAT number" defaultValue="GB 123 4567 89" />
+          </div>
+          <Banner tone="info" icon="receipt_long" title="Invoices now come as PDF" action={<Button variant="text">See one</Button>}>
+            They go to the billing email on the first of each month.
+          </Banner>
+          {offline && (
+            <Banner tone="neutral" icon="cloud_off" title="You're offline" action={<Button variant="text" onClick={() => setOffline(false)}>Retry</Button>}>
+              Changes save on this device and sync when you reconnect.
+            </Banner>
+          )}
+        </div>
+      </Window>
+      <h2>Narrow: the action drops under the text</h2>
+      <p>A container query, not the window width, decides, so a banner in a narrow column wraps on a wide screen too.</p>
+      <div className="w2-phones">
+        <Phone label="Error, in a phone's settings">
+          <div className="phone-scroll">
+            <TopAppBar title="Billing" leading={<IconButton icon={<Icon name="arrow_back" />} aria-label="Back" />} />
+            <div className="by-form">
+              <Banner tone="error" icon="credit_card_off" title="Your card expires this month" action={<Button variant="text">Update card</Button>}>
+                Update it before 31 December so the plan keeps renewing.
+              </Banner>
+              <Banner tone="info" icon="receipt_long" title="Invoices now come as PDF">
+                They go to the billing email on the first of each month.
+              </Banner>
+            </div>
+          </div>
+        </Phone>
+      </div>
     </>
   );
 }
