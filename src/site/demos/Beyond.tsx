@@ -17,10 +17,10 @@ import { DropZone } from '../../lib/components/drop-zone/DropZone';
 import { ColourPicker } from '../../lib/components/colour-picker/ColourPicker';
 import { Chat, ChatMessage, ChatSuggestions, ChatTyping } from '../../lib/components/chat/Chat';
 import { MiddleTruncate } from '../../lib/components/middle-truncate/MiddleTruncate';
+import { Switch } from '../../lib/components/switch/Switch';
 import { DotGrid } from '../../lib/components/dot-grid/DotGrid';
 import { PhoneStatus } from './PhoneStatus';
 import { href } from '../router';
-import { useParcourse } from '../brand';
 import './beyond.css';
 
 function Phone({ label, children }: { label: string; children: ReactNode }) {
@@ -487,7 +487,7 @@ const notes = [
 ];
 
 export function DotGridDemo() {
-  const parcourse = useParcourse();
+  const [spotlight, setSpotlight] = useState(false);
   return (
     <>
       <p className="lead">
@@ -495,7 +495,7 @@ export function DotGridDemo() {
         default and scrolls with the content.
       </p>
       <Window label="A planning board" title="Shop plans" trailing={<IconButton icon={<Icon name="add" />} variant="tonal" aria-label="Add a note" />}>
-        <DotGrid className="by-board" spotlight>
+        <DotGrid className="by-board" spotlight={spotlight}>
           {notes.map((n) => (
             <Card key={n.title} variant="outlined" offset onClick={() => undefined} className="by-note" style={{ insetInlineStart: `${n.x}%`, top: `${n.y * 4}px` }}>
               <Icon name={n.icon} />
@@ -505,9 +505,12 @@ export function DotGridDemo() {
           ))}
         </DotGrid>
       </Window>
+      <div className="stage stage-row">
+        <Switch label="Spotlight" checked={spotlight} onChange={(e) => setSpotlight(e.target.checked)} />
+      </div>
       <p>
-        The board turns on <code>spotlight</code>, a brand option from Parcourse: stronger dots in a circle round a mouse pointer. It is the one pointer-following
-        effect here, off on touch screens and when reduced motion is asked for, so keep it to brand surfaces.
+        <code>spotlight</code>, from Parcourse, shows stronger dots in a circle round a mouse pointer. It is off unless you ask for it, the one pointer-following
+        effect in the library, and it stays off on touch screens and when reduced motion is set.
       </p>
       <h2>Tones</h2>
       <p>Faint behind text, default for a canvas, strong where the grid is something to line things up against.</p>
@@ -515,13 +518,12 @@ export function DotGridDemo() {
         {(['faint', 'default', 'strong'] as const).map((t) => (
           <figure key={t} className="by-figure">
             <figcaption className="stage-label">{t}</figcaption>
-            <DotGrid tone={t} spotlight={parcourse} className="by-tone" />
+            <DotGrid tone={t} className="by-tone" />
           </figure>
         ))}
       </div>
       <p>
-        The <a href={href('toolbars')}>toolbars demo</a> draws its canvases on it, and the <a href={href('example-brand-themes')}>brand themes example</a> uses it as the
-        Parcourse paper.
+        The <a href={href('toolbars')}>toolbars demo</a> draws its canvases on it.
       </p>
     </>
   );
