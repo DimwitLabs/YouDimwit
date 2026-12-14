@@ -87,6 +87,7 @@ export const components: Entry[] = [
 export const extras: { id: string; name: string; icon: string; note: string }[] = [
   { id: 'tables', icon: 'table', name: 'Tables', note: 'Sortable, selectable rows from system tokens' },
   { id: 'empty-state', icon: 'inbox', name: 'Empty state', note: 'Why a space is empty and the one thing that fills it' },
+  { id: 'stats', icon: 'monitoring', name: 'Stats', note: 'Figures as a hero, tiles or an inline row' },
 ];
 
 export const allEntries = [...foundations, ...components];

@@ -5,8 +5,10 @@ import { Icon } from '../../lib/components/icon/Icon';
 import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
 import { Chip, ChipSet } from '../../lib/components/chip/Chip';
 import { List, ListItem } from '../../lib/components/list/List';
+import { Card } from '../../lib/components/card/Card';
 import { ShapeBadge } from '../../lib/components/shape-badge/ShapeBadge';
 import { EmptyState } from '../../lib/components/empty-state/EmptyState';
+import { Stat, StatGroup } from '../../lib/components/stat/Stat';
 import { PhoneStatus } from './PhoneStatus';
 import './beyond.css';
 
@@ -113,6 +115,52 @@ export function EmptyStateDemo() {
             <h3 className="by-section-title">Comments</h3>
             <EmptyState inline icon="chat_bubble" title="No comments yet" action={<Button variant="text">Comment</Button>} />
           </section>
+        </div>
+      </Window>
+    </>
+  );
+}
+
+export function StatsDemo() {
+  return (
+    <>
+      <p className="lead">
+        A label, a figure and an optional line under it, in a list screen readers announce as terms and values. Three looks, each for a place figures really sit.
+      </p>
+      <Window label="A shop's dashboard" title="Hearth & Loaf" trailing={<IconButton icon={<Icon name="calendar_month" />} aria-label="Change period" />}>
+        <div className="by-dash">
+          <h2 className="by-h">Hero: the one number the screen is about</h2>
+          <div className="by-hero">
+            <StatGroup look="hero" label="This month">
+              <Stat label="Sales this month" value="£18,240" />
+              <Stat label="Orders" value="412" sub="+12% on November" tone="positive" />
+              <Stat label="Average basket" value="£44.27" sub="£1.10 less" tone="negative" />
+            </StatGroup>
+          </div>
+          <h2 className="by-h">Tiles: a row of measures to scan</h2>
+          <StatGroup look="tiles" label="Traffic">
+            <Stat icon="group" label="Visitors" value="9,812" sub="+4% on November" tone="positive" />
+            <Stat icon="shopping_cart_checkout" label="Conversion" value="4.2%" sub="−0.3 points" tone="negative" />
+            <Stat icon="assignment_return" label="Returns" value="9" sub="2.2% of orders" />
+            <Stat icon="person_add" label="New customers" value="138" sub="since 1 December" />
+          </StatGroup>
+          <h2 className="by-h">Inline: facts inside a card</h2>
+          <Card variant="outlined" className="by-order">
+            <div className="by-order-head">
+              <ShapeBadge shape="pill" icon="countertops" size={40} />
+              <span className="by-order-name">
+                Walnut cutting board
+                <span className="by-muted">Order A-1046 · Mia D.</span>
+              </span>
+              <Button variant="tonal" size="s">Refund</Button>
+            </div>
+            <StatGroup look="inline" label="Order A-1046">
+              <Stat label="Placed" value="8 Dec" />
+              <Stat label="Items" value="1" />
+              <Stat label="Total" value="£89.00" />
+              <Stat label="Paid by" value="Card" />
+            </StatGroup>
+          </Card>
         </div>
       </Window>
     </>
