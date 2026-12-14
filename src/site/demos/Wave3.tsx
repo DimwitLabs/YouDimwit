@@ -8,6 +8,7 @@ import { Icon } from '../../lib/components/icon/Icon';
 import { TextField } from '../../lib/components/text-field/TextField';
 import { materialShapes, polygonToSvgPath, type MaterialShapeName } from '../../lib/shapes';
 import './wave3.css';
+import { List, ListItem } from '../../lib/components/list/List';
 
 const sizes: SliderSize[] = ['xs', 's', 'm', 'l', 'xl'];
 // Quiet hours run from 20:00, one step an hour.
@@ -170,7 +171,7 @@ export function DatePickersDemo() {
   const fmt = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
   const today = new Date();
   const inMonth = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
-  const show = (d: Date | null) => (d ? fmt.format(d) : 'none yet');
+  const show = (d: Date | null) => (d ? fmt.format(d) : 'None yet');
   return (
     <>
       <p className="lead">
@@ -180,50 +181,60 @@ export function DatePickersDemo() {
 
       <h2>Docked</h2>
       <p>A text field with a calendar that drops below it, for wider windows. Type the date, or open the calendar and use the month and year menus.</p>
-      <div className="stage stage-row" style={{ alignItems: 'flex-start', gap: 32 }}>
-        <div>
-          <span className="stage-label">Chosen: {show(docked)}</span>
-          <DockedDatePicker label="Delivery date" value={docked} onChange={setDocked} />
-        </div>
-        <div>
-          <span className="stage-label">Limited to the next 30 days: {show(soon)}</span>
-          <DockedDatePicker label="Appointment" value={soon} onChange={setSoon} min={today} max={inMonth} />
-        </div>
+      <div className="stage w3-docked">
+        <DockedDatePicker label="Delivery date" value={docked} onChange={setDocked} />
+        <DockedDatePicker label="Appointment, next 30 days" value={soon} onChange={setSoon} min={today} max={inMonth} />
       </div>
 
       <h2>Modal</h2>
-      <p>A dialog for phones. The pencil switches to typing the date; the calendar icon switches back.</p>
-      <div className="stage stage-row">
-        <Button variant="tonal" icon={<Icon name="calendar_month" />} onClick={() => setOpen('picker')}>Event: {show(date)}</Button>
+      <p>
+        Dialogs for phones. The calendar dialog's pencil switches to typing the date, and back. The input dialog starts on the text field, for dates far from
+        today such as a birthday. The range picker fills a phone screen, with months that scroll vertically, and sits in a dialog on wider windows; Close
+        discards and Save keeps.
+      </p>
+      <div className="stage">
+        <List segmented className="w3-flush" aria-label="Trip details">
+          <ListItem
+            leading={<Icon name="calendar_month" />}
+            headline="Event"
+            supporting={`${show(date)} · calendar dialog`}
+            trailing={<Icon name="edit" />}
+            onClick={() => setOpen('picker')}
+          />
+          <ListItem
+            leading={<Icon name="cake" />}
+            headline="Birthday"
+            supporting={`${show(birthday)} · input dialog`}
+            trailing={<Icon name="edit" />}
+            onClick={() => setOpen('input')}
+          />
+          <ListItem
+            leading={<Icon name="date_range" />}
+            headline="Trip"
+            supporting={`${trip[0] ? `${fmt.format(trip[0])} – ${trip[1] ? fmt.format(trip[1]) : '…'}` : 'None yet'} · full-screen range`}
+            trailing={<Icon name="edit" />}
+            onClick={() => setOpen('range')}
+          />
+        </List>
       </div>
       <DatePickerDialog open={open === 'picker'} value={date} onClose={() => setOpen(null)} onConfirm={(d) => { setDate(d); setOpen(null); }} />
-
-      <h2>Modal input</h2>
-      <p>Starts on the text field, for dates far from today such as a birthday, where paging through months would be slow.</p>
-      <div className="stage stage-row">
-        <Button variant="tonal" icon={<Icon name="cake" />} onClick={() => setOpen('input')}>Birthday: {show(birthday)}</Button>
-      </div>
       <DatePickerDialog open={open === 'input'} input value={birthday} max={today} onClose={() => setOpen(null)} onConfirm={(d) => { setBirthday(d); setOpen(null); }} />
-
-      <h2>Range, full-screen</h2>
-      <p>Months scroll vertically; tap a start and an end. It fills a phone screen and sits in a dialog on wider windows. Close discards, Save keeps.</p>
-      <div className="stage stage-row">
-        <Button variant="tonal" icon={<Icon name="date_range" />} onClick={() => setOpen('range')}>
-          Trip: {trip[0] ? `${fmt.format(trip[0])} – ${trip[1] ? fmt.format(trip[1]) : '…'}` : 'none yet'}
-        </Button>
-      </div>
       <DateRangePickerDialog open={open === 'range'} value={trip} min={today} onClose={() => setOpen(null)} onConfirm={(r) => { setTrip(r); setOpen(null); }} />
 
       <h2>Calendar on its own</h2>
       <p>The modal calendar without its dialog, for placing on a surface of your own.</p>
-      <div className="stage stage-row" style={{ alignItems: 'flex-start', gap: 32 }}>
-        <div>
+      <div className="stage w3-cards">
+        <div className="w3-card">
           <span className="stage-label">Single: {show(inline)}</span>
-          <DatePicker value={inline} onChange={setInline} />
+          <div className="w3-calendar">
+            <DatePicker value={inline} onChange={setInline} />
+          </div>
         </div>
-        <div>
-          <span className="stage-label">Range: {inlineRange[0] ? fmt.format(inlineRange[0]) : '…'} to {inlineRange[1] ? fmt.format(inlineRange[1]) : '…'}</span>
-          <DateRangePicker value={inlineRange} onChange={setInlineRange} />
+        <div className="w3-card">
+          <span className="stage-label">Range: {inlineRange[0] ? fmt.format(inlineRange[0]) : 'pick a start'}{inlineRange[0] ? ` – ${inlineRange[1] ? fmt.format(inlineRange[1]) : 'pick an end'}` : ''}</span>
+          <div className="w3-calendar">
+            <DateRangePicker value={inlineRange} onChange={setInlineRange} />
+          </div>
         </div>
       </div>
     </>
