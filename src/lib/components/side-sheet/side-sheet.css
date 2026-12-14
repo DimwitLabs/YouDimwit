@@ -63,11 +63,11 @@
   align-items: center;
   gap: 12px;
   padding-block: 12px 4px;
-  padding-inline: 24px 12px;
+  padding-inline: 24px 16px; /* the close glyph lines up 24px in, like the title */
   min-height: 72px;
 }
 .ydw-side-sheet-head-back {
-  padding-inline-start: 8px;
+  padding-inline-start: 16px;
 }
 .ydw-side-sheet-head h2 {
   flex: 1;

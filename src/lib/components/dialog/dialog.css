@@ -77,7 +77,7 @@
   align-items: center;
   gap: 8px;
   min-height: 56px;
-  padding-inline: 4px 12px;
+  padding-inline: 8px 16px; /* 8px in, the 40px close button is concentric with the 28px corner */
   color: var(--md-sys-color-on-surface);
 }
 .ydw-dialog-fullscreen .ydw-dialog-headline {
@@ -119,9 +119,6 @@
 @media (min-width: 600px) {
   .ydw-dialog-fullscreen {
     width: 560px;
-  }
-  .ydw-dialog-fullscreen .ydw-dialog-header {
-    padding: 12px 16px 0 12px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
