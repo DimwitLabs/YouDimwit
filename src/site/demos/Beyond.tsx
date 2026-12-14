@@ -8,10 +8,12 @@ import { List, ListItem } from '../../lib/components/list/List';
 import { TextField } from '../../lib/components/text-field/TextField';
 import { Card } from '../../lib/components/card/Card';
 import { ShapeBadge } from '../../lib/components/shape-badge/ShapeBadge';
+import { ThemeProvider, useTheme } from '../../lib/theme/ThemeProvider';
 import { EmptyState } from '../../lib/components/empty-state/EmptyState';
 import { Stat, StatGroup } from '../../lib/components/stat/Stat';
 import { Banner } from '../../lib/components/banner/Banner';
 import { DropZone } from '../../lib/components/drop-zone/DropZone';
+import { ColourPicker } from '../../lib/components/colour-picker/ColourPicker';
 import { MiddleTruncate } from '../../lib/components/middle-truncate/MiddleTruncate';
 import { PhoneStatus } from './PhoneStatus';
 import './beyond.css';
@@ -263,6 +265,72 @@ export function DropZoneDemo() {
           </List>
         </div>
       </Window>
+    </>
+  );
+}
+
+const labelColours = [
+  { value: '#b3261e', name: 'Tomato' },
+  { value: '#8b5000', name: 'Amber' },
+  { value: '#386a20', name: 'Basil' },
+  { value: '#006a6a', name: 'Teal' },
+  { value: '#0061a4', name: 'Blueberry' },
+  { value: '#6750a4', name: 'Grape' },
+  { value: '#7d5260', name: 'Mauve' },
+  { value: '#5b5f71', name: 'Graphite' },
+];
+
+const calendarColours = labelColours.slice(1, 7);
+
+function LabelPreview({ seed, name }: { seed: string; name: string }) {
+  const site = useTheme();
+  return (
+    <ThemeProvider {...site} seed={seed} className="by-label-preview">
+      <span className="by-label-chip">
+        <Icon name="label" size={18} />
+        {name || 'Untitled'}
+      </span>
+      <span className="by-muted">How it shows on a message</span>
+    </ThemeProvider>
+  );
+}
+
+export function ColourPickerDemo() {
+  const [colour, setColour] = useState('#006a6a');
+  const [name, setName] = useState('Suppliers');
+  const [calendar, setCalendar] = useState('#0061a4');
+  return (
+    <>
+      <p className="lead">
+        Swatches as one radio group: Tab reaches the chosen swatch, arrow keys move the choice, and the custom swatch opens the system colour chooser. The chosen
+        swatch squares its corners on a spring. The site's theme sheet uses this same picker for its seed colours.
+      </p>
+      <div className="by-split">
+        <Window label="Labels in a mail app, with a custom colour" title="New label" trailing={<Button variant="text">Save</Button>}>
+          <div className="by-form">
+            <TextField label="Name" value={name} onChange={(e) => setName(e.target.value)} />
+            <div>
+              <span className="by-field-label">Colour</span>
+              <ColourPicker label="Label colour" colours={labelColours} custom value={colour} onChange={setColour} />
+            </div>
+            <LabelPreview seed={colour} name={name} />
+          </div>
+        </Window>
+        <Phone label="A fixed set, for a calendar">
+          <div className="phone-scroll">
+            <TopAppBar title="Work calendar" leading={<IconButton icon={<Icon name="close" />} aria-label="Close" />} />
+            <div className="by-form">
+              <span className="by-field-label">Colour</span>
+              <ColourPicker label="Calendar colour" colours={calendarColours} value={calendar} onChange={setCalendar} />
+              <ThemeProvider {...useTheme()} seed={calendar} className="by-event">
+                <span className="by-event-time">09:30</span>
+                <span>Stand-up with the bakery team</span>
+              </ThemeProvider>
+            </div>
+          </div>
+        </Phone>
+      </div>
+      <p>The site's theme sheet, behind the paint icon in the top bar, uses the same picker for seed colours, with the custom swatch.</p>
     </>
   );
 }
