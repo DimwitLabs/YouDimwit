@@ -18,8 +18,8 @@ import { Switch } from '../../lib/components/switch/Switch';
 import { atLeast, useBreakpoint } from '../../lib/internal/breakpoint';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
 import { TopAppBar, type TopAppBarProps } from '../../lib/components/app-bar/TopAppBar';
-import './wave2.css';
 import { Chip, ChipSet } from '../../lib/components/chip/Chip';
+import './wave2.css';
 
 const sizes: ButtonSize[] = ['xs', 's', 'm', 'l', 'xl'];
 const sizeNames: Record<ButtonSize, string> = { xs: 'Extra small', s: 'Small', m: 'Medium', l: 'Large', xl: 'Extra large' };
@@ -727,12 +727,11 @@ function Avatar() {
   );
 }
 
-function CitySearch(props: { variant?: 'contained' | 'divided'; layout?: 'auto' | 'docked' | 'full-screen'; trailing?: ReactNode; leading?: ReactNode; placeholder?: string }) {
+function CitySearch({ logo, ...props }: { variant?: 'contained' | 'divided'; layout?: 'auto' | 'docked' | 'full-screen'; trailing?: ReactNode; leading?: ReactNode; placeholder?: string; logo?: ReactNode }) {
   const [q, setQ] = useState('');
   const [picked, setPicked] = useState('');
   const results = useMemo(() => (q ? places.filter((p) => p.label.toLowerCase().startsWith(q.toLowerCase())) : [...recent, ...suggested]), [q]);
-  return (
-    <>
+  const search = (
       <Search
         {...props}
         placeholder={props.placeholder ?? 'Search cities'}
@@ -745,7 +744,39 @@ function CitySearch(props: { variant?: 'contained' | 'divided'; layout?: 'auto' 
         }}
         onSubmit={(v) => setPicked(v)}
       />
-      {picked && <p className="ydw-type-body-large" style={{ margin: '16px 12px 0' }}>Searching for {picked}</p>}
+  );
+  return (
+    <>
+      {logo ? (
+        <div className="w2-appbar-row">
+          {logo}
+          <div className="w2-appbar-search">{search}</div>
+          <Avatar />
+        </div>
+      ) : (
+        search
+      )}
+      <TripList picked={picked} />
+    </>
+  );
+}
+
+const trips: [string, string, string][] = [
+  ['flight', 'Lisbon', '14 to 18 May, 2 travellers'],
+  ['hotel', 'Kyoto', '19 to 26 May, ryokan booked'],
+  ['train', 'Osaka', 'Day trip, 22 May'],
+  ['flight', 'Hanoi', '26 May to 7 June'],
+];
+
+function TripList({ picked }: { picked: string }) {
+  return (
+    <>
+      <p className="stage-label w2-list-label">{picked ? `Trips to ${picked}` : 'Upcoming trips'}</p>
+      <List aria-label={picked ? `Trips to ${picked}` : 'Upcoming trips'}>
+        {(picked ? [['travel_explore', `Plan a trip to ${picked}`, 'Flights, stays and things to do'] as [string, string, string]] : trips).map(([icon, city, when]) => (
+          <ListItem key={city} headline={city} supporting={when} leading={<Icon name={icon} />} />
+        ))}
+      </List>
     </>
   );
 }
@@ -757,35 +788,40 @@ export function SearchDemo() {
       <p className="lead">A search bar that opens into focused search: suggestions before typing, results as you type. It is a combobox: arrow keys move through results, Enter picks one or searches, Esc clears and then closes, and the back arrow lets go of focus.</p>
       <h2>Contained, docked</h2>
       <p>The Expressive style. The bar stays a filled pill and grows wider when focused; results open in their own container just below, over a scrim. Groups are set apart by a gap and a label.</p>
-      <div className="stage" style={{ minHeight: 420, padding: '24px 12px' }}>
+      <div className="w2-window w2-search-window">
         <CitySearch layout="docked" trailing={<>{mic}<Avatar /></>} />
       </div>
       <h2>Contained, full screen</h2>
       <p>The default in compact windows: focused search takes over the screen. Focus the bar to try it.</p>
-      <div className="stage" style={{ padding: '24px 12px' }}>
-        <CitySearch layout="full-screen" leading={<IconButton icon={<Icon name="menu" />} aria-label="Open menu" />} trailing={mic} />
+      <div className="w2-phones">
+        <Phone label="Menu button in place of the search icon" height={480}>
+          <div className="phone-scroll w2-search-phone">
+            <CitySearch layout="full-screen" leading={<IconButton icon={<Icon name="menu" />} aria-label="Open menu" />} trailing={mic} />
+          </div>
+        </Phone>
+        <Phone label="Divided, the baseline full-screen style" height={480}>
+          <div className="phone-scroll w2-search-phone">
+            <CitySearch variant="divided" layout="full-screen" trailing={mic} />
+          </div>
+        </Phone>
       </div>
       <h2>Divided</h2>
       <p>The baseline style, no longer recommended: bar and results share one container split by a divider.</p>
-      <div className="stage" style={{ minHeight: 420, padding: '24px 12px' }}>
+      <div className="w2-window w2-search-window">
         <CitySearch variant="divided" layout="docked" trailing={mic} />
-      </div>
-      <div className="stage" style={{ padding: '24px 12px' }}>
-        <span className="stage-label" style={{ marginInline: 12 }}>Full screen</span>
-        <CitySearch variant="divided" layout="full-screen" trailing={mic} />
       </div>
       <h2>In an app bar</h2>
       <p>Where search is the main way in, the bar takes the app bar's title slot, between a logo and an avatar.</p>
-      <div className="stage" style={{ minHeight: 420, padding: '8px 4px', background: 'var(--md-sys-color-surface)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-          <span style={{ width: 48, display: 'grid', placeItems: 'center', color: 'var(--md-sys-color-primary)' }}>
-            <Icon name="travel_explore" />
-          </span>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <CitySearch layout="docked" placeholder="Search trips" />
-          </div>
-          <Avatar />
-        </div>
+      <div className="w2-window w2-search-window w2-search-appbar">
+        <CitySearch
+          layout="docked"
+          placeholder="Search trips"
+          logo={
+            <span className="w2-logo" aria-hidden="true">
+              <Icon name="travel_explore" />
+            </span>
+          }
+        />
       </div>
     </>
   );
