@@ -49,3 +49,15 @@
   color: var(--md-sys-color-primary);
 }
 }
+@layer ydw.components {
+.ydw-choice-card-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+label.ydw-choice-card {
+  cursor: pointer;
+}
+}

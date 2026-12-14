@@ -19,15 +19,16 @@ export function ChoiceCardsDemo() {
   return (
     <>
       <h3 className="ex-question">Choose a plan</h3>
-      <div className="ex-choices" role="group" aria-label="Plan">
+      <div className="ex-choices" role="radiogroup" aria-label="Plan">
         {plans.map((p) => (
           <ChoiceCard
             key={p.id}
             leading={<ShapeBadge shape={p.shape} monogram={p.monogram} size={56} />}
             title={p.title}
             note={p.note}
+            name="plan"
             selected={plan === p.id}
-            onClick={() => setPlan(p.id)}
+            onSelect={() => setPlan(p.id)}
           />
         ))}
       </div>
@@ -46,7 +47,7 @@ export function ChoiceCardsPage() {
       intro="A few large options, each a whole card you can press. They work as a single choice, or, with an arrow, as a set of next steps."
       steps={[
         <><code>ChoiceCard</code> is an outlined <a href={href('cards')}>Card</a> laid out as a row: a <code>leading</code> slot, a title and a note, and a trailing icon.</>,
-        <>Pass <code>selected</code> to make it a toggle: the card fills, its corners tighten on a spring and a check replaces the empty circle. Leave it out and give an <code>href</code> for a link with an arrow.</>,
+        <>Give it a <code>name</code> and it becomes a real radio button: cards sharing the name form one group, arrow keys move the choice, and the chosen card fills, tightens its corners on a spring and shows a check. Leave the name out and give an <code>href</code> for a link with an arrow.</>,
         <>Put a monogram <a href={href('example-shape-badges')}>ShapeBadge</a> in <code>leading</code>, and finish with a <a href={href('buttons')}>Button</a> that acts on the choice.</>,
       ]}
       code={`
@@ -57,8 +58,9 @@ import { ShapeBadge } from './lib/components/shape-badge/ShapeBadge';
   leading={<ShapeBadge shape="flower" monogram="F" size={56} />}
   title="Family"
   note="Up to six people, 2 TB shared"
+  name="plan"
   selected={plan === 'family'}
-  onClick={() => setPlan('family')}
+  onSelect={() => setPlan('family')}
 />
 `}
     >
