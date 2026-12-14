@@ -116,3 +116,109 @@
     display: none;
   }
 }
+
+.dep-note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  padding: 8px 104px 24px 16px;
+}
+.dep-note {
+  padding: 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+}
+.dep-note h3 {
+  margin: 0 0 4px;
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+}
+.dep-note p {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+}
+/* M3: at least 24px from the edge, centred on the side opposite the rail. */
+.dep-side-tools {
+  position: absolute;
+  inset-inline-end: 24px;
+  inset-block: 0;
+  height: fit-content;
+  margin-block: auto;
+}
+.dep-docked-tools {
+  display: none;
+}
+@container (width < 600px) {
+  .dep-note-grid {
+    grid-template-columns: 1fr;
+    padding-inline-end: 16px;
+  }
+  .dep-side-tools {
+    display: none;
+  }
+  .dep-docked-tools {
+    display: flex;
+  }
+}
+
+.dep-doc {
+  padding: 8px 24px 24px;
+}
+.dep-doc > * {
+  max-width: 640px;
+  margin-inline: auto;
+}
+.dep-doc h3 {
+  margin-block: 16px;
+  font-family: var(--md-sys-typescale-headline-small-font);
+  font-size: var(--md-sys-typescale-headline-small-size);
+  line-height: var(--md-sys-typescale-headline-small-line-height);
+  font-weight: var(--md-sys-typescale-headline-small-weight);
+}
+.dep-doc p {
+  margin-block: 0 16px;
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+}
+.dep-editor {
+  margin: 0;
+  border-radius: 0;
+}
+/* The bar's icons sit in the window's 20px corner, so they need more inset than the bar's own 4px. */
+.dep-editor .ydw-top-app-bar-row {
+  padding-inline: 12px;
+}
+.dep-tool-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dep-tool-group > .ydw-divider {
+  height: 24px;
+  margin-inline: 8px;
+}
+/* Rounded and inset on wide windows, with its groups kept together rather than spread. */
+@container (width >= 600px) {
+  .dep-round-tools {
+    justify-content: center;
+    gap: 0;
+    margin: 0 auto 16px;
+    padding-inline: 12px;
+    border-radius: var(--md-sys-shape-corner-large);
+  }
+}
+@container (width < 600px) {
+  .dep-round-tools .dep-tool-group {
+    display: contents;
+  }
+  .dep-round-tools .ydw-divider,
+  .dep-round-tools .dep-tool-group:is(:first-child, :last-child) {
+    display: none;
+  }
+}
