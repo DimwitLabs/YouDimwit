@@ -38,21 +38,8 @@
   display: flex;
   flex-direction: column;
 }
-.fb-bubbles {
+.fb-thread {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: flex-end;
-  gap: 4px;
-  padding: 16px;
-}
-.fb-bubble {
-  margin: 0;
-  padding: 10px 16px;
-  border-radius: 20px 20px 4px 20px;
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
 }
 .fb-compose {
   display: flex;

@@ -9,6 +9,7 @@ import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
 import { SnackbarHost, useSnackbar } from '../../lib/components/snackbar/Snackbar';
 import { Tooltip } from '../../lib/components/tooltip/Tooltip';
 import { PhoneStatus } from './PhoneStatus';
+import { Chat as ChatThread, ChatMessage } from '../../lib/components/chat/Chat';
 import './feedback.css';
 
 function Phone({ label, children }: { label: string; children: ReactNode }) {
@@ -123,11 +124,12 @@ function Chat() {
           />
         }
       />
-      <div className="fb-bubbles">
+      <ChatThread label="Messages with Sam" className="fb-thread">
+        <ChatMessage from="theirs" avatar={<span className="ydw-list-avatar">S</span>}>Are you still coming at ten?</ChatMessage>
         {messages.map((m, i) => (
-          <p key={i} className="fb-bubble">{m}</p>
+          <ChatMessage key={i} from="mine">{m}</ChatMessage>
         ))}
-      </div>
+      </ChatThread>
       <div className="fb-compose">
         <span className="fb-field">On my way now</span>
         <IconButton variant="filled" icon={<Icon name="send" />} aria-label="Send" onClick={send} />
