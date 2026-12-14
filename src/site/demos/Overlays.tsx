@@ -9,6 +9,12 @@ import { Radio } from '../../lib/components/radio/Radio';
 import { TextField } from '../../lib/components/text-field/TextField';
 import { ContextMenu, Menu, MenuDivider, MenuGroup, MenuItem, SubMenu } from '../../lib/components/menu/Menu';
 import { Select, type SelectOption } from '../../lib/components/menu/Select';
+import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
+import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
+import { List, ListItem } from '../../lib/components/list/List';
+import { Fab } from '../../lib/components/fab/Fab';
+import { Frame } from '../examples/Frame';
+import './dialogs.css';
 
 const countries: SelectOption[] = [
   { value: 'gb', label: 'United Kingdom', group: 'Europe' },
@@ -63,6 +69,91 @@ function CheckoutForm() {
   );
 }
 
+const week: [string, [string, string, string][]][] = [
+  ['Monday 13', [['groups', 'Design review', '10:30 to 11:30, Room 4B'], ['restaurant', 'Lunch with Sam', '12:45, Café Lumen']]],
+  ['Tuesday 14', [['flight_takeoff', 'Flight to Lisbon', '07:10, terminal 1'], ['hotel', 'Check in', 'From 15:00, Rua das Flores']]],
+  ['Wednesday 15', [['directions_walk', 'Walking tour of Alfama', '09:00, meet at the cathedral'], ['call', 'Call with Mira', '18:00']]],
+  ['Thursday 16', [['directions_run', 'Run by the river', '07:30, 5 km'], ['cake', 'Ana’s birthday dinner', '20:00, Taberna da Rua']]],
+];
+
+function CalendarWindow() {
+  const [at, setAt] = useState('Schedule');
+  const [creating, setCreating] = useState(false);
+  const [removing, setRemoving] = useState<string | null>(null);
+  const newEvent = () => setCreating(true);
+  return (
+    <Frame title="Calendar: full-screen dialog on a phone, floating above it" edge>
+      <div className="ex-window">
+        <NavigationRail
+          aria-label="Calendar"
+          className="ex-window-rail"
+          header={
+            <>
+              <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
+              <Fab icon={<Icon name="add" />} aria-label="New event" lowered color="tertiary-container" onClick={newEvent} />
+            </>
+          }
+        >
+          {[['view_agenda', 'Schedule'], ['calendar_view_month', 'Month'], ['task_alt', 'Tasks']].map(([icon, label]) => (
+            <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
+          ))}
+        </NavigationRail>
+        <div className="ex-window-pane">
+          <TopAppBar variant="small" title="May" subtitle="Week 20" trailing={<IconButton icon={<Icon name="today" />} aria-label="Today" />} />
+          <div className="ex-window-scroll dlg-scroll">
+            {week.map(([day, events]) => (
+              <section key={day} aria-label={day}>
+                <h3 className="dlg-day">{day}</h3>
+                <List>
+                  {events.map(([icon, title, when]) => (
+                    <ListItem
+                      key={title}
+                      headline={title}
+                      supporting={when}
+                      leading={<Icon name={icon} />}
+                      trailing={<IconButton icon={<Icon name="delete" />} aria-label={`Delete ${title}`} onClick={() => setRemoving(title)} />}
+                    />
+                  ))}
+                </List>
+              </section>
+            ))}
+          </div>
+          <Fab className="dlg-compact-fab" icon={<Icon name="add" />} aria-label="New event" color="tertiary-container" onClick={newEvent} />
+        </div>
+        <Dialog
+          contained
+          fullScreen
+          open={creating}
+          onClose={() => setCreating(false)}
+          headline="New event"
+          actions={<Button variant="text" onClick={() => setCreating(false)}>Save</Button>}
+        >
+          <div className="dlg-form">
+            <TextField label="Title" defaultValue="Coffee with Jonas" />
+            <TextField label="Place" defaultValue="Roastery on Quay Street" />
+            <TextField label="Notes" multiline rows={3} />
+          </div>
+        </Dialog>
+        <Dialog
+          contained
+          open={removing !== null}
+          onClose={() => setRemoving(null)}
+          icon={<Icon name="delete" />}
+          headline="Delete this event?"
+          actions={
+            <>
+              <Button variant="text" autoFocus onClick={() => setRemoving(null)}>Cancel</Button>
+              <Button variant="text" onClick={() => setRemoving(null)}>Delete</Button>
+            </>
+          }
+        >
+          <p>{removing} is removed for everyone invited.</p>
+        </Dialog>
+      </div>
+    </Frame>
+  );
+}
+
 const ringtones = ['Chime', 'Marimba', 'Pebble', 'Ripple', 'Skylark', 'Tidepool', 'Woodblock', 'Zephyr'];
 
 export function DialogsDemo() {
@@ -77,6 +168,13 @@ export function DialogsDemo() {
       <p className="lead">
         Native modal dialogs: focus moves in and returns, Esc and the back gesture close them, and the page behind is inert. Basic dialogs float over a scrim; full-screen ones take the whole window on phones.
       </p>
+      <h2>On wider windows</h2>
+      <p>
+        Full-screen dialogs are for compact windows only. From medium up the same dialog floats over a scrim, centred in the window, so the page stays in view behind it.
+        Press the FAB in the rail for a new event, or delete one for a basic dialog. Switch the preview to phone and the new-event dialog fills the window, and the FAB
+        moves to the bottom corner.
+      </p>
+      <CalendarWindow />
       <h2>Basic</h2>
       <div className="stage stage-row">
         <Button onClick={() => setWhich('basic')}>Two actions</Button>

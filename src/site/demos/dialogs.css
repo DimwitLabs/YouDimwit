@@ -1,0 +1,29 @@
+.dlg-day {
+  margin: 8px 16px 0;
+  color: var(--md-sys-color-primary);
+  font-family: var(--md-sys-typescale-title-small-font);
+  font-size: var(--md-sys-typescale-title-small-size);
+  line-height: var(--md-sys-typescale-title-small-line-height);
+  font-weight: var(--md-sys-typescale-title-small-weight);
+}
+.dlg-form {
+  display: grid;
+  gap: 16px;
+  padding-top: 8px;
+}
+/* The rail carries the FAB from 600px; below that it moves to the pane's bottom corner, as on a phone. */
+.dlg-compact-fab {
+  position: absolute;
+  inset-inline-end: 16px;
+  bottom: 16px;
+}
+@container (width >= 600px) {
+  .dlg-compact-fab {
+    display: none;
+  }
+}
+@container (width < 600px) {
+  .dlg-scroll {
+    padding-bottom: 88px;
+  }
+}
