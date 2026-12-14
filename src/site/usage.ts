@@ -717,6 +717,11 @@ function Travel() {
       code: `<Tabs idBase="flight" variant="secondary" aria-label="Flight details" tabs={details} value={detail} onChange={setDetail} />
 <Tabs idBase="cities" scrollable aria-label="Cities" tabs={cities} value={city} onChange={setCity} />`,
     },
+    {
+      title: 'Fixed tabs on wide windows',
+      code: `<Tabs idBase="account" align="center" aria-label="Account" tabs={details} value={detail} onChange={setDetail} />
+<Tabs idBase="trip" align="start" aria-label="Trip" tabs={details} value={detail} onChange={setDetail} />`,
+    },
   ],
 
   'button-groups': [

@@ -19,6 +19,11 @@ export interface TabsProps {
   variant?: 'primary' | 'secondary';
   /** Scrollable tabs size to their labels and scroll sideways; fixed tabs share the width equally. */
   scrollable?: boolean;
+  /**
+   * Fixed tabs only. Stretch (default) shares the full width equally. On wide windows use center or start:
+   * every tab takes the widest tab's width and the group sits in the middle or at the leading edge.
+   */
+  align?: 'stretch' | 'center' | 'start';
   /** Shows only the icons; use globally recognised ones. */
   iconOnly?: boolean;
   'aria-label': string;
@@ -29,7 +34,7 @@ export interface TabsProps {
 
 const MIN_INDICATOR = 24;
 
-export function Tabs({ tabs, value, onChange, variant = 'primary', scrollable, iconOnly, idBase, className, ...rest }: TabsProps) {
+export function Tabs({ tabs, value, onChange, variant = 'primary', scrollable, align = 'stretch', iconOnly, idBase, className, ...rest }: TabsProps) {
   const list = useRef<HTMLDivElement>(null);
   const [indicator, setIndicator] = useState({ left: 0, width: 0 });
 
@@ -67,12 +72,14 @@ export function Tabs({ tabs, value, onChange, variant = 'primary', scrollable, i
       ref={list}
       role="tablist"
       aria-label={rest['aria-label']}
-      className={cx('ydw-tabs', `ydw-tabs-${variant}`, scrollable ? 'ydw-tabs-scrollable' : 'ydw-tabs-fixed', iconOnly && 'ydw-tabs-icon-only', className)}
+      className={cx('ydw-tabs', `ydw-tabs-${variant}`, scrollable ? 'ydw-tabs-scrollable' : 'ydw-tabs-fixed', !scrollable && align !== 'stretch' && `ydw-tabs-${align}`, iconOnly && 'ydw-tabs-icon-only', className)}
       onKeyDown={onKey}
     >
-      {tabs.map((t) => (
-        <Tab key={t.id} tab={t} idBase={idBase} stacked={variant === 'primary' && !!t.icon && !iconOnly} iconOnly={!!iconOnly && !!t.icon} selected={t.id === value} onSelect={() => onChange(t.id)} />
-      ))}
+      <div className="ydw-tabs-row">
+        {tabs.map((t) => (
+          <Tab key={t.id} tab={t} idBase={idBase} stacked={variant === 'primary' && !!t.icon && !iconOnly} iconOnly={!!iconOnly && !!t.icon} selected={t.id === value} onSelect={() => onChange(t.id)} />
+        ))}
+      </div>
       <span className="ydw-tabs-indicator" style={{ translate: `${indicator.left}px 0`, width: indicator.width }} />
     </div>
   );

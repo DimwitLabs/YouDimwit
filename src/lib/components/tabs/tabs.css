@@ -13,6 +13,25 @@
   padding-inline-start: 52px;
   scroll-padding-inline: 52px;
 }
+.ydw-tabs-row {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.ydw-tabs-scrollable .ydw-tabs-row {
+  flex: 1 0 auto;
+}
+.ydw-tabs-center {
+  justify-content: safe center;
+}
+/* An auto-sized grid resolves 1fr to the widest tab's max-content, so every tab takes that width. */
+.ydw-tabs-center .ydw-tabs-row,
+.ydw-tabs-start .ydw-tabs-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  flex: 0 1 auto;
+}
 .ydw-tab {
   flex: 1 1 0;
   min-width: 0;
