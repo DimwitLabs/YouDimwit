@@ -65,7 +65,7 @@ function destinationOf(route: string): string {
 }
 
 const THEME_KEY = 'ydw-site-theme';
-const defaultTheme: SiteTheme = { seed: '#6750a4', mode: 'system', variant: 'tonal-spot', contrast: 'standard', motion: 'expressive' };
+export const defaultTheme: SiteTheme = { seed: '#6750a4', mode: 'system', variant: 'tonal-spot', contrast: 'standard', motion: 'expressive' };
 
 /** Restores the viewer's last theme; storage can be missing or blocked in a sandboxed frame, so any failure falls back to the default. */
 function loadTheme(): SiteTheme {
