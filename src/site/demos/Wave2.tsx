@@ -434,99 +434,155 @@ export function ToolbarsDemo() {
   const [hideScroller, setHideScroller] = useState<HTMLDivElement | null>(null);
   const [expanded, setExpanded] = useState(true);
   const [lastY, setLastY] = useState(0);
+  const more = (
+    <Menu aria-label="More drawing options" trigger={(p) => <IconButton {...p} icon={<Icon name="more_vert" />} aria-label="More" />}>
+      <MenuItem label="Ruler" icon={<Icon name="straighten" />} />
+      <MenuItem label="Lasso" icon={<Icon name="gesture_select" />} />
+    </Menu>
+  );
   return (
     <>
       <p className="lead">Floating toolbars hold actions for the page and sit over its content. Docked toolbars span the bottom edge in place of the bottom app bar. Each is one tab stop: arrow keys move between its controls.</p>
       <h2>Floating, standard and vibrant</h2>
-      <div className="stage stage-col" style={{ alignItems: 'center' }}>
-        <Toolbar aria-label="Drawing tools">
-          <DrawingTools mode={mode} setMode={setMode} />
-          <Menu aria-label="More drawing options" trigger={(p) => <IconButton {...p} icon={<Icon name="more_vert" />} aria-label="More" />}>
-            <MenuItem label="Ruler" icon={<Icon name="straighten" />} />
-            <MenuItem label="Lasso" icon={<Icon name="gesture_select" />} />
-          </Menu>
-        </Toolbar>
-        <Toolbar aria-label="Editing tools" vibrant>
-          <DrawingTools mode={mode} setMode={setMode} />
-          <IconButton variant="filled" icon={<Icon name="check" />} aria-label="Done" />
-        </Toolbar>
+      <div className="w2-canvas-grid">
+        <figure className="w2-figure">
+          <figcaption className="stage-label">Standard</figcaption>
+          <div className="w2-canvas">
+            <Sketch />
+            <Toolbar aria-label="Drawing tools">
+              <DrawingTools mode={mode} setMode={setMode} />
+              {more}
+            </Toolbar>
+          </div>
+        </figure>
+        <figure className="w2-figure">
+          <figcaption className="stage-label">Vibrant</figcaption>
+          <div className="w2-canvas">
+            <Sketch />
+            <Toolbar aria-label="Editing tools" vibrant>
+              <DrawingTools mode={mode} setMode={setMode} />
+              <IconButton variant="filled" icon={<Icon name="check" />} aria-label="Done" />
+            </Toolbar>
+          </div>
+        </figure>
       </div>
       <h2>Floating with FAB</h2>
-      <div className="stage stage-col" style={{ alignItems: 'center' }}>
-        <Toolbar aria-label="Drawing tools, with page FAB" fab={<Fab toolbar color="secondary-container" icon={<Icon name="add" />} aria-label="New page" />}>
-          <DrawingTools mode={mode} setMode={setMode} />
-        </Toolbar>
-        <Toolbar vibrant aria-label="Drawing tools, vibrant, with page FAB" fab={<Fab toolbar color="tertiary-container" icon={<Icon name="add" />} aria-label="New page" />}>
-          <DrawingTools mode={mode} setMode={setMode} />
-        </Toolbar>
+      <div className="w2-canvas-grid">
+        <figure className="w2-figure">
+          <figcaption className="stage-label">Standard, secondary FAB</figcaption>
+          <div className="w2-canvas">
+            <Sketch />
+            <Toolbar aria-label="Drawing tools, with page FAB" fab={<Fab toolbar color="secondary-container" icon={<Icon name="add" />} aria-label="New page" />}>
+              <DrawingTools mode={mode} setMode={setMode} />
+            </Toolbar>
+          </div>
+        </figure>
+        <figure className="w2-figure">
+          <figcaption className="stage-label">Vibrant, tertiary FAB</figcaption>
+          <div className="w2-canvas">
+            <Sketch />
+            <Toolbar vibrant aria-label="Drawing tools, vibrant, with page FAB" fab={<Fab toolbar color="tertiary-container" icon={<Icon name="add" />} aria-label="New page" />}>
+              <DrawingTools mode={mode} setMode={setMode} />
+            </Toolbar>
+          </div>
+        </figure>
       </div>
       <h2>Vertical</h2>
       <p>For medium windows and up, at least 24px from the edge, and opposite a navigation rail.</p>
-      <div className="stage stage-row" style={{ alignItems: 'flex-start', gap: 48 }}>
-        <Toolbar vertical aria-label="Drawing tools, vertical">
-          <DrawingTools vertical mode={mode} setMode={setMode} />
-        </Toolbar>
-        <Toolbar vertical vibrant aria-label="Drawing tools, vertical, with FAB" fab={<Fab toolbar color="tertiary-container" icon={<Icon name="add" />} aria-label="New page" />}>
-          <DrawingTools vertical mode={mode} setMode={setMode} />
-        </Toolbar>
+      <div className="w2-canvas-grid">
+        <figure className="w2-figure">
+          <figcaption className="stage-label">Standard</figcaption>
+          <div className="w2-canvas w2-canvas-tall">
+            <Sketch />
+            <Toolbar vertical aria-label="Drawing tools, vertical">
+              <DrawingTools vertical mode={mode} setMode={setMode} />
+            </Toolbar>
+          </div>
+        </figure>
+        <figure className="w2-figure">
+          <figcaption className="stage-label">Vibrant, with FAB</figcaption>
+          <div className="w2-canvas w2-canvas-tall">
+            <Sketch />
+            <Toolbar vertical vibrant aria-label="Drawing tools, vertical, with FAB" fab={<Fab toolbar color="tertiary-container" icon={<Icon name="add" />} aria-label="New page" />}>
+              <DrawingTools vertical mode={mode} setMode={setMode} />
+            </Toolbar>
+          </div>
+        </figure>
       </div>
       <h2>Docked</h2>
-      <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
-        <span className="stage-label" style={{ padding: '16px 16px 48px' }}>Evenly spaced, standard</span>
-        <Toolbar type="docked" aria-label="Message actions">
-          {[['archive', 'Archive'], ['delete', 'Delete'], ['mark_email_unread', 'Mark unread'], ['snooze', 'Snooze'], ['more_vert', 'More']].map(([icon, label]) => (
-            <IconButton key={icon} icon={<Icon name={icon} />} aria-label={label} />
-          ))}
-        </Toolbar>
-      </div>
-      <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
-        <span className="stage-label" style={{ padding: '16px 16px 48px' }}>Key action in the middle, vibrant</span>
-        <Toolbar type="docked" vibrant aria-label="Camera controls">
-          <IconButton icon={<Icon name="photo_library" />} aria-label="Gallery" />
-          <IconButton icon={<Icon name="flash_off" />} aria-label="Flash" />
-          <IconButton variant="filled" width="wide" icon={<Icon name="photo_camera" />} aria-label="Take photo" />
-          <IconButton icon={<Icon name="timer" />} aria-label="Timer" />
-          <IconButton icon={<Icon name="cameraswitch" />} aria-label="Switch camera" />
-        </Toolbar>
+      <div className="w2-phones">
+        <Phone label="Evenly spaced, standard" height={480}>
+          <PhoneBar title="Inbox" leading={<IconButton icon={<Icon name="arrow_back" />} aria-label="Back" />} />
+          <div className="phone-scroll w2-article">
+            <h3 className="ydw-type-title-large">Flat viewing on Saturday</h3>
+            <p className="w2-meta">Mira Chen, 08:14</p>
+            <p className="w2-para">Hi! The agent can show us round at 11. It is the top floor, so lots of light, and the balcony faces the park.</p>
+            <p className="w2-para">Shall we meet at the café on the corner at 10:30 and walk over together?</p>
+          </div>
+          <Toolbar type="docked" aria-label="Message actions">
+            {[['archive', 'Archive'], ['delete', 'Delete'], ['mark_email_unread', 'Mark unread'], ['snooze', 'Snooze'], ['more_vert', 'More']].map(([icon, label]) => (
+              <IconButton key={icon} icon={<Icon name={icon} />} aria-label={label} />
+            ))}
+          </Toolbar>
+        </Phone>
+        <Phone label="Key action in the middle, vibrant" height={480}>
+          <div className="w2-viewfinder" aria-hidden="true">
+            <Icon name="landscape" size={64} />
+          </div>
+          <Toolbar type="docked" vibrant aria-label="Camera controls">
+            <IconButton icon={<Icon name="photo_library" />} aria-label="Gallery" />
+            <IconButton icon={<Icon name="flash_off" />} aria-label="Flash" />
+            <IconButton variant="filled" width="wide" icon={<Icon name="photo_camera" />} aria-label="Take photo" />
+            <IconButton icon={<Icon name="timer" />} aria-label="Timer" />
+            <IconButton icon={<Icon name="cameraswitch" />} aria-label="Switch camera" />
+          </Toolbar>
+        </Phone>
       </div>
       <h2>On scroll</h2>
-      <div className="stage-grid">
-        <div>
-          <span className="stage-label">Docked, slides away</span>
-          <div className="stage" style={{ padding: 0, overflow: 'hidden', position: 'relative', margin: 0 }}>
-            <div ref={setHideScroller} style={{ height: 300, overflowY: 'auto', padding: '16px 16px 80px' }}>{filler(20)}</div>
-            <div style={{ position: 'absolute', insetInline: 0, bottom: 0 }}>
-              <Toolbar type="docked" hideOnScroll scrollTarget={hideScroller} aria-label="Reader actions">
-                {[['bookmark', 'Bookmark'], ['text_fields', 'Text size'], ['share', 'Share'], ['more_vert', 'More']].map(([icon, label]) => (
-                  <IconButton key={icon} icon={<Icon name={icon} />} aria-label={label} />
-                ))}
-              </Toolbar>
-            </div>
+      <div className="w2-phones">
+        <Phone label="Docked, slides away" height={480}>
+          <div ref={setHideScroller} className="phone-scroll w2-article w2-article-docked">
+            <h3 className="ydw-type-headline-small">A day on the island</h3>
+            {filler(16)}
           </div>
-        </div>
-        <div>
-          <span className="stage-label">Floating, collapses to its FAB</span>
-          <div className="stage" style={{ padding: 0, overflow: 'hidden', position: 'relative', margin: 0 }}>
-            <div
-              style={{ height: 300, overflowY: 'auto', padding: '16px 16px 96px' }}
-              onScroll={(e) => {
-                const y = e.currentTarget.scrollTop;
-                if (Math.abs(y - lastY) < 4) return;
-                setExpanded(y < lastY || y <= 0);
-                setLastY(y);
-              }}
-            >
-              {filler(20)}
-            </div>
-            <div style={{ position: 'absolute', insetInlineEnd: 16, bottom: 16 }}>
-              <Toolbar expanded={expanded} aria-label="Drawing tools, collapsing" fab={<Fab toolbar color="secondary-container" icon={<Icon name="edit" />} aria-label="Draw" onClick={() => setExpanded(true)} />}>
-                <DrawingTools vertical mode={mode} setMode={setMode} />
-              </Toolbar>
-            </div>
+          <div className="w2-dock">
+            <Toolbar type="docked" hideOnScroll scrollTarget={hideScroller} aria-label="Reader actions">
+              {[['bookmark', 'Bookmark'], ['text_fields', 'Text size'], ['share', 'Share'], ['more_vert', 'More']].map(([icon, label]) => (
+                <IconButton key={icon} icon={<Icon name={icon} />} aria-label={label} />
+              ))}
+            </Toolbar>
           </div>
-        </div>
+        </Phone>
+        <Phone label="Floating, collapses to its FAB" height={480}>
+          <div
+            className="phone-scroll w2-article w2-article-floating"
+            onScroll={(e) => {
+              const y = e.currentTarget.scrollTop;
+              if (Math.abs(y - lastY) < 4) return;
+              setExpanded(y < lastY || y <= 0);
+              setLastY(y);
+            }}
+          >
+            <h3 className="ydw-type-headline-small">A day on the island</h3>
+            {filler(16)}
+          </div>
+          <div className="w2-float-end">
+            <Toolbar expanded={expanded} aria-label="Drawing tools, collapsing" fab={<Fab toolbar color="secondary-container" icon={<Icon name="edit" />} aria-label="Draw" onClick={() => setExpanded(true)} />}>
+              <DrawingTools vertical mode={mode} setMode={setMode} />
+            </Toolbar>
+          </div>
+        </Phone>
       </div>
     </>
+  );
+}
+
+function Sketch() {
+  return (
+    <svg className="w2-sketch" viewBox="0 0 240 120" aria-hidden="true">
+      <path d="M20 90 C 50 20, 90 20, 110 70 S 170 120, 210 40" />
+      <circle cx="190" cy="80" r="18" />
+    </svg>
   );
 }
 
