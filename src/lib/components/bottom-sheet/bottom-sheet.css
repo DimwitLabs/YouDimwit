@@ -25,6 +25,10 @@
   .ydw-bottom-sheet {
     max-height: calc(100dvh - 56px);
   }
+  /* Past 640px the spec gives window sheets 56px side margins; a sheet kept in a region sizes to that region instead. */
+  dialog.ydw-bottom-sheet {
+    width: calc(100% - 112px);
+  }
 }
 .ydw-bottom-sheet:is(dialog):not([open]) {
   display: none;

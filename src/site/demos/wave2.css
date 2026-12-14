@@ -200,3 +200,32 @@
   gap: 24px;
   margin: 12px 0 24px;
 }
+.w2-desk {
+  height: 520px;
+}
+.w2-map {
+  position: relative;
+  flex: 1;
+  background:
+    radial-gradient(circle at 30% 40%, var(--md-sys-color-tertiary-container) 0 12%, transparent 13%),
+    radial-gradient(circle at 75% 65%, var(--md-sys-color-secondary-container) 0 18%, transparent 19%),
+    repeating-linear-gradient(35deg, transparent 0 46px, var(--md-sys-color-outline-variant) 46px 48px),
+    repeating-linear-gradient(-55deg, transparent 0 70px, var(--md-sys-color-outline-variant) 70px 72px),
+    var(--md-sys-color-surface-container);
+}
+.w2-pin {
+  position: absolute;
+  translate: -50% -100%;
+  color: var(--md-sys-color-primary);
+  --ydw-icon-size: 36px;
+}
+.w2-trip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px 12px;
+}
+.w2-muted {
+  color: var(--md-sys-color-on-surface-variant);
+}

@@ -19,6 +19,8 @@ import { atLeast, useBreakpoint } from '../../lib/internal/breakpoint';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
 import { TopAppBar, type TopAppBarProps } from '../../lib/components/app-bar/TopAppBar';
 import { Chip, ChipSet } from '../../lib/components/chip/Chip';
+import { PhoneStatus } from './PhoneStatus';
+import { href } from '../router';
 import './wave2.css';
 
 const sizes: ButtonSize[] = ['xs', 's', 'm', 'l', 'xl'];
@@ -45,14 +47,7 @@ function Phone({ label, height, children }: { label?: string; height?: number; c
     <figure className="phone">
       {label && <figcaption className="stage-label">{label}</figcaption>}
       <div className="phone-screen w2-screen" style={height ? { height } : undefined}>
-        <div className="phone-status" aria-hidden="true">
-          <span>9:41</span>
-          <span className="phone-status-icons">
-            <Icon name="signal_cellular_alt" size={16} />
-            <Icon name="wifi" size={16} />
-            <Icon name="battery_full" size={16} />
-          </span>
-        </div>
+        <PhoneStatus />
         {children}
       </div>
     </figure>
@@ -708,6 +703,35 @@ export function BottomSheetDemo() {
             </List>
           </BottomSheet>
         </Phone>
+      </div>
+      <h2>Standard, on desktop</h2>
+      <p>
+        On a wide window the sheet stops growing at 640px and centres itself, leaving the page usable on both sides. When the content works as well
+        beside the page, a <a href={href('side-sheets')}>side sheet</a> is the better fit at this size.
+      </p>
+      <div className="w2-window w2-desk">
+        <PhoneBar title="Lisbon, three days" trailing={<IconButton icon={<Icon name="layers" />} aria-label="Map layers" />} />
+        <div className="w2-map" aria-hidden="true">
+          {[[18, 30], [46, 52], [70, 26], [58, 70]].map(([x, y], i) => (
+            <span key={i} className="w2-pin" style={{ left: `${x}%`, top: `${y}%` }}>
+              <Icon name="location_on" filled />
+            </span>
+          ))}
+        </div>
+        <BottomSheet variant="standard" open peekHeight={104} aria-label="Itinerary" style={{ position: 'absolute' }}>
+          <div className="w2-trip-head">
+            <div>
+              <div className="ydw-type-title-large">Itinerary</div>
+              <div className="ydw-type-body-medium w2-muted">4 stops · 6.2 km on foot</div>
+            </div>
+            <Button variant="tonal" icon={<Icon name="directions_walk" />}>Start</Button>
+          </div>
+          <List aria-label="Stops">
+            {[['Miradouro da Graça', 'Viewpoint, 9:00'], ['Alfama', 'Old quarter, 10:30'], ['Time Out Market', 'Lunch, 13:00'], ['Belém Tower', 'By tram, 15:30']].map(([t, s]) => (
+              <ListItem key={t} headline={t} supporting={s} leading={<Icon name="place" />} />
+            ))}
+          </List>
+        </BottomSheet>
       </div>
     </>
   );
