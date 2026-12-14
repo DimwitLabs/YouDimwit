@@ -1,0 +1,111 @@
+.ss-window {
+  display: flex;
+  height: 460px;
+  margin: 12px 0 24px;
+  overflow: hidden;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface);
+  box-shadow:
+    0 0 0 1px var(--md-sys-color-outline-variant),
+    var(--md-sys-elevation-level1);
+}
+.ss-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.ss-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 4px 24px;
+  min-height: 64px;
+}
+.ss-bar h3 {
+  margin: 0;
+}
+.ss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 16px 12px;
+  padding: 8px 24px 24px;
+}
+.ss-photo {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--md-sys-color-on-surface);
+  text-align: start;
+  cursor: pointer;
+  border-radius: var(--md-sys-shape-corner-large);
+}
+.ss-photo .ss-art {
+  aspect-ratio: 4 / 3;
+  transition: border-radius var(--ydw-fast-spatial);
+}
+.ss-photo[aria-pressed='true'] .ss-art {
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+.ss-art {
+  display: block;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: linear-gradient(150deg, var(--a), var(--b));
+}
+.ss-art-primary {
+  --a: var(--md-sys-color-primary-container);
+  --b: var(--md-sys-color-primary);
+}
+.ss-art-secondary {
+  --a: var(--md-sys-color-secondary-container);
+  --b: var(--md-sys-color-secondary);
+}
+.ss-art-tertiary {
+  --a: var(--md-sys-color-tertiary-container);
+  --b: var(--md-sys-color-tertiary);
+}
+.ss-preview {
+  aspect-ratio: 16 / 10;
+}
+.ss-name {
+  margin: 16px 0 0;
+}
+.ss-meta {
+  margin-inline: -24px;
+}
+.ss-section {
+  margin: 8px 0 12px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-title-small-font);
+  font-size: var(--md-sys-typescale-title-small-size);
+  line-height: var(--md-sys-typescale-title-small-line-height);
+  font-weight: var(--md-sys-typescale-title-small-weight);
+}
+.ss-section + * {
+  margin-bottom: 16px;
+}
+.ss-more {
+  margin: 8px -24px 0;
+}
+.ss-switches {
+  display: grid;
+  gap: 16px;
+  padding-top: 8px;
+}
+@media (max-width: 599px) {
+  .ss-window {
+    height: 520px;
+  }
+  .ss-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding-inline: 16px;
+  }
+}
+.ss-meta .ydw-list-item,
+.ss-more .ydw-list-item {
+  padding-inline: 24px;
+}
