@@ -38,7 +38,10 @@ export interface DialogProps {
   className?: string;
 }
 
-/** An M3 dialog on a native modal <dialog>: focus, Esc, inertness and stacking come from the browser. */
+/**
+ * An M3 dialog on a native modal <dialog>: focus, Esc, inertness and stacking come from the browser.
+ * Unless `contained`: then Esc comes from a document listener and inertness from `useDialog`.
+ */
 export function Dialog({ open, onClose, headline, icon, children, actions, stackedActions, fullScreen, persistent, contained, className }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
