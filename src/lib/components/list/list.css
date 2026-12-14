@@ -58,6 +58,13 @@ summary.ydw-list-item,
   background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
 }
+/* Controls assume a surface; on the selected fill, mid-tone at higher contrast, they take its ink. */
+.ydw-list-item:is([data-selected], :has(input:checked:not([role='switch']))) :is(.ydw-checkbox, .ydw-radio) {
+  --md-sys-color-primary: var(--md-sys-color-on-secondary-container);
+  --md-sys-color-on-primary: var(--md-sys-color-secondary-container);
+  --md-sys-color-on-surface: var(--md-sys-color-on-secondary-container);
+  --md-sys-color-on-surface-variant: var(--md-sys-color-on-secondary-container);
+}
 
 .ydw-list-multi {
   padding-block: 0;

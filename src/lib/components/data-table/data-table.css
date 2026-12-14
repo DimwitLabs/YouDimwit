@@ -213,6 +213,20 @@
   --ydw-table-cell-bg: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
 }
+/* Controls assume a surface; on the selected fill, mid-tone at higher contrast, they take its ink. */
+.ydw-table tbody tr[data-selected] :is(.ydw-checkbox, .ydw-radio) {
+  --md-sys-color-primary: var(--md-sys-color-on-secondary-container);
+  --md-sys-color-on-primary: var(--md-sys-color-secondary-container);
+  --md-sys-color-on-surface: var(--md-sys-color-on-secondary-container);
+  --md-sys-color-on-surface-variant: var(--md-sys-color-on-secondary-container);
+}
+.ydw-table tbody tr[data-selected] :is(.ydw-linear, .ydw-circular) {
+  --md-sys-color-primary: var(--md-sys-color-on-secondary-container);
+  --md-sys-color-secondary-container: rgb(from var(--md-sys-color-on-secondary-container) r g b / 0.16);
+}
+.ydw-table-head[data-selecting] .ydw-icon-button-standard {
+  color: inherit;
+}
 .ydw-table tbody tr[data-clickable] {
   cursor: pointer;
 }

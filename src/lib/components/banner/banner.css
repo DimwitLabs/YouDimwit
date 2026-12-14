@@ -51,9 +51,9 @@
   display: flex;
   gap: 8px;
 }
-/* Primary would clash on the error container, so text buttons there take the banner's ink. */
-.ydw-banner-error .ydw-banner-action .ydw-button-text {
-  color: var(--md-sys-color-on-error-container);
+/* Primary clashes on a tinted container, mid-tone at higher contrast, so text buttons there take the banner's ink. */
+.ydw-banner:is(.ydw-banner-info, .ydw-banner-error) .ydw-banner-action .ydw-button-text {
+  color: inherit;
 }
 @container (width < 480px) {
   .ydw-banner-inner {

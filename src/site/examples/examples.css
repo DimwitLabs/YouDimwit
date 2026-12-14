@@ -165,6 +165,7 @@
 }
 .ex-notebook-top .ydw-icon-button {
   margin: -4px -8px 0 0;
+  color: inherit;
 }
 .ex-notebook-name {
   margin: 0;

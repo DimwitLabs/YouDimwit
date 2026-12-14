@@ -46,6 +46,11 @@
   color: var(--md-sys-color-on-surface-variant);
 }
 [data-selected] > .ydw-choice-card-trailing {
+  color: inherit;
+}
+/* A container-tone badge melts into the selected fill at higher contrast; the surface tone reads on any tint. */
+.ydw-choice-card[data-selected] > .ydw-shape-badge:not(.ydw-shape-badge-strong) {
+  --fill: var(--md-sys-color-surface-container-lowest);
   color: var(--md-sys-color-primary);
 }
 }
