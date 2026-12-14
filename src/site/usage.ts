@@ -504,4 +504,142 @@ import { Icon } ${from('icon/Icon')}
     },
   ],
 
+  badges: [
+    {
+      code: `import { Badge, BadgedIcon } ${from('badge/Badge')}
+import { Icon } ${from('icon/Icon')}
+
+<BadgedIcon icon={<Icon name="mail" />} badge={<Badge value={3} label="3 unread" />} />`,
+    },
+    {
+      title: 'Small dot, and a cap',
+      code: `<BadgedIcon icon={<Icon name="notifications" />} badge={<Badge label="New alerts" />} />
+<Badge value={1200} max={999} label="1200 unread" />`,
+    },
+  ],
+
+  divider: [
+    {
+      code: `import { Divider } ${from('divider/Divider')}
+
+<Divider />
+<Divider inset="start" />
+<Divider vertical />`,
+    },
+  ],
+
+  'progress-indicators': [
+    {
+      code: `import { CircularProgress, LinearProgress } ${from('progress/Progress')}
+
+<LinearProgress value={0.4} aria-label="Uploading photos" />
+<CircularProgress aria-label="Loading" />`,
+    },
+    {
+      title: 'Wavy and thick',
+      code: `<LinearProgress wavy value={0.7} aria-label="Downloading" />
+<LinearProgress thick aria-label="Syncing" />
+<CircularProgress wavy value={0.25} size={48} aria-label="Exporting" />`,
+    },
+    {
+      title: 'Inside a button',
+      code: `import { Button } ${from('button/Button')}
+
+<Button disabled icon={<CircularProgress size={18} thickness={2} track={false} aria-label="Saving" />}>Saving</Button>`,
+    },
+  ],
+
+  'loading-indicator': [
+    {
+      code: `import { LoadingIndicator } ${from('loading-indicator/LoadingIndicator')}
+
+<LoadingIndicator aria-label="Loading messages" />
+<LoadingIndicator contained size={64} aria-label="Refreshing" />`,
+    },
+  ],
+
+  'navigation-bar': [
+    {
+      code: `import { NavigationBar, NavigationBarItem } ${from('navigation-bar/NavigationBar')}
+import { Icon } ${from('icon/Icon')}
+import { Badge } ${from('badge/Badge')}
+
+<NavigationBar aria-label="Main">
+  <NavigationBarItem icon={<Icon name="home" />} label="Home" href="/" active />
+  <NavigationBarItem icon={<Icon name="mail" />} label="Inbox" href="/inbox" badge={<Badge value={4} label="4 unread" />} />
+  <NavigationBarItem icon={<Icon name="person" />} label="Profile" href="/me" />
+</NavigationBar>`,
+    },
+    {
+      title: 'Horizontal items, hidden on scroll',
+      code: `<NavigationBar aria-label="Main" horizontal hideOnScroll>
+  <NavigationBarItem icon={<Icon name="home" />} label="Home" href="/" active />
+  <NavigationBarItem icon={<Icon name="search" />} label="Search" href="/search" />
+</NavigationBar>`,
+    },
+  ],
+
+  'navigation-rail': [
+    {
+      code: `import { useState } from 'react';
+import { NavigationRail, NavigationRailItem } ${from('navigation-rail/NavigationRail')}
+import { IconButton } ${from('icon-button/IconButton')}
+import { Icon } ${from('icon/Icon')}
+
+function Rail() {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <NavigationRail
+      aria-label="Main"
+      expanded={expanded}
+      header={<IconButton icon={<Icon name={expanded ? 'menu_open' : 'menu'} />} aria-label="Menu" onClick={() => setExpanded(!expanded)} />}
+    >
+      <NavigationRailItem icon={<Icon name="inbox" />} label="Inbox" href="/inbox" active />
+      <NavigationRailItem icon={<Icon name="send" />} label="Sent" href="/sent" />
+    </NavigationRail>
+  );
+}`,
+    },
+    {
+      title: 'Sections, when expanded',
+      code: `import { NavigationRailSection } ${from('navigation-rail/NavigationRail')}
+
+<NavigationRail aria-label="Main" expanded>
+  <NavigationRailItem icon={<Icon name="inbox" />} label="Inbox" href="/inbox" active />
+  <NavigationRailSection label="Labels">
+    <NavigationRailItem icon={<Icon name="label" />} label="Family" href="/labels/family" />
+  </NavigationRailSection>
+</NavigationRail>`,
+    },
+    {
+      title: 'Modal, on compact windows',
+      code: `<NavigationRail aria-label="Main" modal open={open} onClose={() => setOpen(false)}>
+  <NavigationRailItem icon={<Icon name="inbox" />} label="Inbox" href="/inbox" />
+</NavigationRail>`,
+    },
+  ],
+
+  'app-bars': [
+    {
+      code: `import { TopAppBar } ${from('app-bar/TopAppBar')}
+import { IconButton } ${from('icon-button/IconButton')}
+import { Icon } ${from('icon/Icon')}
+
+<TopAppBar
+  title="Photos"
+  leading={<IconButton icon={<Icon name="arrow_back" />} aria-label="Back" onClick={goBack} />}
+  trailing={<IconButton icon={<Icon name="more_vert" />} aria-label="More options" />}
+/>`,
+    },
+    {
+      title: 'Medium and large, collapsing on scroll',
+      code: `<TopAppBar variant="medium" title="Settings" subtitle="Account" />
+<TopAppBar variant="large" title="Library" scrollTarget={scroller} />`,
+    },
+    {
+      title: 'Search app bar',
+      code: `<TopAppBar variant="search" title="Search photos" onSearch={openSearch} searchTrailing={<Icon name="mic" />} />`,
+    },
+  ],
+
 };
