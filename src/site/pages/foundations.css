@@ -134,6 +134,10 @@
   gap: var(--md-sys-measurement-space50) var(--md-sys-measurement-space150);
   margin-bottom: var(--md-sys-measurement-space200);
 }
+.spring-head .spring-run {
+  align-self: center;
+  margin-inline-start: auto;
+}
 .spring-head code {
   padding: 0;
   background: none;

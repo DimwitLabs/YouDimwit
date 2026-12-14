@@ -367,23 +367,37 @@ function SpringPlot({ token, scheme }: { token: SpringToken; scheme: 'standard' 
 }
 
 function MotionPage({ theme }: { theme: SiteTheme }) {
-  const [on, setOn] = useState(false);
+  const [running, setRunning] = useState<Partial<Record<SpringToken, boolean>>>({});
+  const all = springTokens.every((t) => running[t]);
+  const runAll = () => setRunning(Object.fromEntries(springTokens.map((t) => [t, !all])));
   return (
     <>
       <p className="lead">
         Motion follows interaction. Springs move what the user pressed, dragged or changed; hover only lightens a state layer. Each spring is exported as a CSS <code>linear()</code> easing with its duration, and as a JS spring for gestures.
       </p>
       <div className="motion-bar">
-        <Button size="m" icon={<Icon name={on ? 'replay' : 'play_arrow'} />} onClick={() => setOn((o) => !o)} aria-pressed={on}>
-          {on ? 'Send them back' : 'Run every spring'}
+        <Button size="m" icon={<Icon name={all ? 'replay' : 'play_arrow'} />} onClick={runAll} aria-pressed={all}>
+          {all ? 'Send them back' : 'Run every spring'}
         </Button>
         <span className="motion-bar-note">Plots show the first second. The outlined column is the scheme the site uses now.</span>
       </div>
-      {springTokens.map((token) => (
+      {springTokens.map((token) => {
+        const on = !!running[token];
+        return (
         <section key={token} className="spring" aria-label={roleLabel(token)}>
           <div className="spring-head">
             <span className="spring-name">{roleLabel(token)}</span>
             <code>{springVarBase(token)}</code>
+            <Button
+              variant="tonal"
+              size="s"
+              className="spring-run"
+              icon={<Icon name={on ? 'replay' : 'play_arrow'} />}
+              aria-pressed={on}
+              onClick={() => setRunning((r) => ({ ...r, [token]: !on }))}
+            >
+              {on ? 'Back' : 'Run'}
+            </Button>
           </div>
           <div className="spring-row">
             {(['standard', 'expressive'] as const).map((scheme) => {
@@ -408,7 +422,8 @@ function MotionPage({ theme }: { theme: SiteTheme }) {
             })}
           </div>
         </section>
-      ))}
+        );
+      })}
     </>
   );
 }
