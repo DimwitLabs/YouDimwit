@@ -122,7 +122,7 @@ export function TopAppBar({
         ['--expanded' as string]: `${expanded}px`,
         ['--collapse' as string]: collapse,
         ['--lead' as string]: leading ? '48px' : '0px',
-        ['--trail' as string]: hasTrailing ? `${Math.max(96, trailingCount * 48)}px` : '0px',
+        ['--trail' as string]: hasTrailing ? `${Math.max(96, (trailingCount + (trailing ? 1 : 0)) * 48)}px` : '0px',
       }}
     >
       <div className="ydw-top-app-bar-row">
