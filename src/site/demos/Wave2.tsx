@@ -17,15 +17,56 @@ import { Icon } from '../../lib/components/icon/Icon';
 import { Switch } from '../../lib/components/switch/Switch';
 import { atLeast, useBreakpoint } from '../../lib/internal/breakpoint';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
+import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
+import './wave2.css';
 
 const sizes: ButtonSize[] = ['xs', 's', 'm', 'l', 'xl'];
 const sizeNames: Record<ButtonSize, string> = { xs: 'Extra small', s: 'Small', m: 'Medium', l: 'Large', xl: 'Extra large' };
+const article = [
+  'The ferry leaves the harbour at first light, when the water is still flat and the gulls have the quay to themselves.',
+  'Most passengers stay below with coffee, but the best seats are on the upper deck, facing back towards the old town as it wakes up.',
+  'Twenty minutes out, the island appears: first the lighthouse, then the white houses stacked up the hill behind the port.',
+  'There is one road around the island and one bus that follows it, every hour, stopping wherever someone waves.',
+  'Walk instead. The coastal path takes about four hours, with a long lunch at the fish restaurant on the far side.',
+  'By late afternoon the light turns gold and the last ferry back fills up quickly, so be at the pier early.',
+  'On the way home, the town is lit up along the waterfront, and the crossing feels shorter than it did that morning.',
+  'Next time, stay the night. The island is quieter after the day visitors leave, and the sunrise is worth the early alarm.',
+];
 const filler = (n: number) =>
   Array.from({ length: n }, (_, i) => (
-    <p key={i} style={{ margin: '0 0 16px' }}>
-      Line {i + 1}. Scroll down to send the bar away, and up a little to bring it back.
+    <p key={i} className="w2-para">
+      {article[i % article.length]}
     </p>
   ));
+
+function Phone({ label, height, children }: { label?: string; height?: number; children: ReactNode }) {
+  return (
+    <figure className="phone">
+      {label && <figcaption className="stage-label">{label}</figcaption>}
+      <div className="phone-screen w2-screen" style={height ? { height } : undefined}>
+        <div className="phone-status" aria-hidden="true">
+          <span>9:41</span>
+          <span className="phone-status-icons">
+            <Icon name="signal_cellular_alt" size={16} />
+            <Icon name="wifi" size={16} />
+            <Icon name="battery_full" size={16} />
+          </span>
+        </div>
+        {children}
+      </div>
+    </figure>
+  );
+}
+
+function Rows({ rows }: { rows: [string, string, string?][] }) {
+  return (
+    <List>
+      {rows.map(([icon, headline, supporting]) => (
+        <ListItem key={headline} headline={headline} supporting={supporting} leading={<Icon name={icon} />} />
+      ))}
+    </List>
+  );
+}
 
 const dests: [string, string, ReactNode?][] = [
   ['home', 'Home'],
@@ -35,48 +76,108 @@ const dests: [string, string, ReactNode?][] = [
   ['person', 'Profile'],
 ];
 
-function NavStage({ count, horizontal }: { count: number; horizontal?: boolean }) {
+const feeds: Record<string, [string, string, string?][]> = {
+  Home: [
+    ['wb_sunny', 'Good morning', 'Sunny and 18°, three things on today'],
+    ['event', 'Design review', '10:30, Room 4B'],
+    ['restaurant', 'Lunch with Sam', '12:45, Café Lumen'],
+    ['directions_run', 'Evening run', '18:00, 5 km along the river'],
+    ['shopping_basket', 'Groceries', 'Six items left on the list'],
+    ['local_florist', 'Water the plants', 'Every Thursday'],
+  ],
+  Explore: [
+    ['park', 'Botanical gardens', '1.2 km, open until 19:00'],
+    ['museum', 'City museum', '2.4 km, free on Sundays'],
+    ['local_cafe', 'Roastery on Quay Street', '600 m, 4.7 stars'],
+    ['hiking', 'Ridge trail', '8 km loop, moderate'],
+    ['theaters', 'Open-air cinema', 'Tonight at 21:00'],
+    ['kayaking', 'Harbour kayaks', 'Hire by the hour'],
+  ],
+  Saved: [
+    ['photo_library', 'Weekend in Porto', '12 places'],
+    ['umbrella', 'Rainy-day ideas', '8 places'],
+    ['coffee', 'Coffee', '23 places'],
+    ['cake', 'Birthday dinner', '4 places'],
+    ['forest', 'Day hikes', '9 places'],
+    ['menu_book', 'Bookshops', '6 places'],
+  ],
+  Chat: [
+    ['person', 'Ana Silva', 'Sounds good, see you at 7'],
+    ['group', 'Climbing crew', 'Leo: who has the rope?'],
+    ['person', 'Sam Okafor', 'Sent a photo'],
+    ['person', 'Mira Chen', 'Thanks for yesterday!'],
+    ['group', 'Flat 3', 'Bins go out tonight'],
+    ['person', 'Jonas Berg', 'Call you after work'],
+  ],
+  Profile: [
+    ['manage_accounts', 'Account', 'ana@example.com'],
+    ['notifications', 'Notifications', 'Mentions and reminders'],
+    ['lock', 'Privacy', 'Location shared with 2 people'],
+    ['palette', 'Appearance', 'Follows the system'],
+    ['language', 'Language', 'English (UK)'],
+    ['help', 'Help and feedback'],
+  ],
+};
+
+function NavPhone({ count, label }: { count: number; label: string }) {
   const [active, setActive] = useState('Home');
+  const [el, setEl] = useState<HTMLDivElement | null>(null);
   return (
-    <div className="stage" style={{ padding: 0, overflow: 'hidden', maxWidth: horizontal ? undefined : 420 }}>
-      <div style={{ height: 96, display: 'grid', placeItems: 'center' }} className="ydw-type-body-large">{active}</div>
-      <NavigationBar aria-label={`Main, ${count} destinations`} horizontal={horizontal}>
+    <Phone label={label} height={520}>
+      <div ref={setEl} className="phone-scroll">
+        <TopAppBar variant="small" title={active} scrollTarget={el} trailing={<IconButton icon={<Icon name="search" />} aria-label="Search" />} />
+        <Rows rows={feeds[active]} />
+      </div>
+      <NavigationBar aria-label={`Main, ${count} destinations`}>
         {dests.slice(0, count).map(([icon, label, badge]) => (
           <NavigationBarItem key={label} icon={<Icon name={icon} />} label={label} active={active === label} onClick={() => setActive(label)} badge={badge} />
         ))}
       </NavigationBar>
-    </div>
+    </Phone>
   );
 }
 
 export function NavigationBarDemo() {
+  const [active, setActive] = useState('Home');
+  const [wide, setWide] = useState<HTMLDivElement | null>(null);
   const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
   return (
     <>
       <p className="lead">The flexible navigation bar holds three to five top-level destinations. Compact windows stack the label under the icon; medium windows put it beside the icon and centre the items.</p>
       <h2>Vertical items</h2>
-      {[3, 4, 5].map((n) => (
-        <div key={n}>
-          <span className="stage-label">{n} destinations</span>
-          <NavStage count={n} />
-        </div>
-      ))}
-      <h2>Horizontal items</h2>
-      <NavStage count={4} horizontal />
-      <h2>Badges</h2>
       <p>Saved carries a large badge with a count; Chat carries a small dot. Both overlap the icon's top corner, in either item layout.</p>
+      <div className="w2-phones">
+        <NavPhone count={3} label="3 destinations" />
+        <NavPhone count={4} label="4 destinations" />
+        <NavPhone count={5} label="5 destinations" />
+      </div>
+      <h2>Horizontal items</h2>
+      <div className="w2-window" style={{ height: 380 }}>
+        <div ref={setWide} className="phone-scroll">
+          <TopAppBar variant="small" title={active} scrollTarget={wide} trailing={<IconButton icon={<Icon name="search" />} aria-label="Search" />} />
+          <Rows rows={feeds[active]} />
+        </div>
+        <NavigationBar aria-label="Main, horizontal items" horizontal>
+          {dests.slice(0, 4).map(([icon, label, badge]) => (
+            <NavigationBarItem key={label} icon={<Icon name={icon} />} label={label} active={active === label} onClick={() => setActive(label)} badge={badge} />
+          ))}
+        </NavigationBar>
+      </div>
       <h2>Hide on scroll</h2>
-      <div className="stage" style={{ padding: 0, overflow: 'hidden', position: 'relative', maxWidth: 420 }}>
-        <div ref={setScroller} style={{ height: 280, overflowY: 'auto', padding: '16px 16px 80px' }} className="ydw-type-body-large">
-          {filler(20)}
-        </div>
-        <div style={{ position: 'absolute', insetInline: 0, bottom: 0 }}>
-          <NavigationBar aria-label="Main, hides on scroll" hideOnScroll scrollTarget={scroller}>
-            {dests.slice(0, 4).map(([icon, label]) => (
-              <NavigationBarItem key={label} icon={<Icon name={icon} />} label={label} active={label === 'Home'} />
-            ))}
-          </NavigationBar>
-        </div>
+      <div className="w2-phones">
+        <Phone label="Scroll down to send the bar away, up to bring it back" height={520}>
+          <div ref={setScroller} className="phone-scroll w2-article">
+            <h3 className="ydw-type-headline-small">A day on the island</h3>
+            {filler(16)}
+          </div>
+          <div className="w2-dock">
+            <NavigationBar aria-label="Main, hides on scroll" hideOnScroll scrollTarget={scroller}>
+              {dests.slice(0, 4).map(([icon, label]) => (
+                <NavigationBarItem key={label} icon={<Icon name={icon} />} label={label} active={label === 'Explore'} />
+              ))}
+            </NavigationBar>
+          </div>
+        </Phone>
       </div>
     </>
   );
@@ -87,20 +188,6 @@ const tabSet: TabItem[] = [
   { id: 'trips', label: 'Trips', icon: <Icon name="luggage" />, badge: <Badge value={2} label="2 trip updates" /> },
   { id: 'explore', label: 'Explore', icon: <Icon name="explore" /> },
 ];
-
-function TabsStage({ idBase, tabs, label, ...props }: { idBase: string; tabs: TabItem[]; label: string; variant?: 'primary' | 'secondary'; scrollable?: boolean; iconOnly?: boolean }) {
-  const [value, setValue] = useState(tabs[0].id);
-  return (
-    <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
-      <Tabs idBase={idBase} aria-label={label} tabs={tabs} value={value} onChange={setValue} {...props} />
-      {tabs.map((t) => (
-        <TabPanel key={t.id} idBase={idBase} id={t.id} active={value === t.id}>
-          <p style={{ padding: 24, margin: 0 }}>{t.label} goes here.</p>
-        </TabPanel>
-      ))}
-    </div>
-  );
-}
 
 const cities = ['Lisbon', 'Kyoto', 'Montréal', 'Cape Town', 'Reykjavík', 'Buenos Aires', 'Hanoi', 'Tbilisi'];
 
@@ -557,5 +644,18 @@ export function SearchDemo() {
         </div>
       </div>
     </>
+  );
+}
+function TabsStage({ idBase, tabs, label, ...props }: { idBase: string; tabs: TabItem[]; label: string; variant?: 'primary' | 'secondary'; scrollable?: boolean; iconOnly?: boolean }) {
+  const [value, setValue] = useState(tabs[0].id);
+  return (
+    <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
+      <Tabs idBase={idBase} aria-label={label} tabs={tabs} value={value} onChange={setValue} {...props} />
+      {tabs.map((t) => (
+        <TabPanel key={t.id} idBase={idBase} id={t.id} active={value === t.id}>
+          <p style={{ padding: 24, margin: 0 }}>{t.label} goes here.</p>
+        </TabPanel>
+      ))}
+    </div>
   );
 }
