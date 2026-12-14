@@ -699,7 +699,11 @@ a.coverage-name:focus-visible {
   gap: var(--md-sys-measurement-space100);
   margin-bottom: var(--md-sys-measurement-space300);
 }
+.page-facts-id {
+  display: contents;
+}
 .page-facts-badge,
+.page-facts-name,
 .page-facts-key {
   display: none;
 }
@@ -740,8 +744,101 @@ a.coverage-name:focus-visible {
 .page-facts .action-row .ydw-icon {
   --ydw-icon-size: 18px;
 }
+.page-facts .page-facts-theme {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
 
-
+/* On wide windows the facts are a card floated beside the title and intro, so the previews under it keep the full width. */
+.site[data-window='expanded'] .page-header {
+  padding-inline-end: 328px;
+}
+.site[data-window='expanded'] .page-facts {
+  float: inline-end;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: var(--md-sys-measurement-space200);
+  width: 296px;
+  /* shortcut: -116px lifts the card to the overline of a one-line title; move the card into the header if titles start to wrap. */
+  margin: -116px 0 var(--md-sys-measurement-space300) var(--md-sys-measurement-space400);
+  padding: var(--md-sys-measurement-space250);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-low);
+}
+.site[data-window='expanded'] .page-facts-id {
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-measurement-space200);
+}
+.site[data-window='expanded'] .page-facts-badge {
+  display: grid;
+  flex: none;
+}
+.site[data-window='expanded'] .page-facts-name {
+  display: block;
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+  text-wrap: balance;
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+}
+.site[data-window='expanded'] .page-facts-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-measurement-space150);
+  margin: 0;
+  padding: 0;
+}
+.site[data-window='expanded'] .page-facts-list li {
+  gap: var(--md-sys-measurement-space150);
+  min-height: 40px;
+  padding: 0;
+  box-shadow: none;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  font-weight: var(--md-sys-typescale-body-medium-weight);
+}
+.site[data-window='expanded'] .page-facts-list .ydw-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  --ydw-icon-size: 20px;
+}
+.site[data-window='expanded'] .page-facts-key {
+  display: block;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+}
+.site[data-window='expanded'] .page-facts-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-measurement-space100);
+}
+.site[data-window='expanded'] .page-facts .action-row {
+  width: 100%;
+  min-height: 48px;
+  padding-block: var(--md-sys-measurement-space150);
+  border-radius: var(--md-sys-shape-corner-large);
+}
+/* A stage beside the card narrows to fit; a preview frame needs the full width, so it waits for the card to end. */
+.site[data-window='expanded'] .page-content > :is(.stage, .spring) {
+  display: flow-root;
+}
+.site[data-window='expanded'] .page-content > .ex-frame {
+  clear: inline-end;
+}
 
 .neighbours {
   display: grid;
@@ -787,12 +884,10 @@ a.coverage-name:focus-visible {
   font-weight: var(--md-sys-typescale-label-medium-weight-emphasized);
   letter-spacing: 0.1em;
 }
-@media (max-width: 1439px) {
-  /* The overline already names the category, and the app bar already opens the theme. */
-  .page-facts-list li:first-child,
-  .page-facts-theme {
-    display: none;
-  }
+/* As chips: the overline already names the category, and the app bar already opens the theme. */
+.site:not([data-window='expanded']) .page-facts-list li:first-child,
+.site:not([data-window='expanded']) .page-facts-theme {
+  display: none;
 }
 @media (max-width: 600px) {
   .neighbour {

@@ -214,7 +214,10 @@ function PageFacts({ entry, onTheme }: { entry: Entry; onTheme(): void }) {
   const replacement = entry.replacedBy && components.find((c) => c.id === entry.replacedBy);
   return (
     <aside className="page-facts" aria-label="About this page">
-      <ShapeBadge shape={group.shape} icon={entry.icon} size={64} tone="strong" className="page-facts-badge" />
+      <div className="page-facts-id">
+        <ShapeBadge shape={group.shape} icon={entry.icon} size={56} tone="strong" className="page-facts-badge" />
+        <p className="page-facts-name">{entry.name}</p>
+      </div>
       <ul className="page-facts-list">
         <li>
           <Icon name={group.icon} />
