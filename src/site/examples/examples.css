@@ -73,6 +73,68 @@
   }
 }
 
+/* App windows fill the screen: the viewport takes the body's corner so the pane inside can sit 8px in and stay concentric. */
+.ex-frame-edge {
+  transition: padding var(--ydw-default-spatial);
+}
+.ex-frame-edge:has(> [data-width='fill']) {
+  padding: 0;
+}
+.ex-frame-edge .ex-frame-viewport {
+  overflow: hidden;
+  border-radius: inherit;
+}
+.ex-frame-edge .ex-frame-screen {
+  padding: 0;
+  gap: 0;
+}
+
+/* A rail on the window colour and a rounded pane beside it, as on the site's own shell. */
+.ex-window {
+  display: flex;
+  height: 528px;
+  background: var(--md-sys-color-surface-container);
+}
+/* 16px, not the rail's 44, so the menu button lines up with the pane's 64px app bar row 8px below the window's top. */
+.ex-window-rail {
+  flex: none;
+  padding-top: 16px;
+  background: transparent;
+}
+.ex-window-pane {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin: 8px 8px 8px 0;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface);
+}
+.ex-window-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* The window behind the pane is surface-container, so a scrolled bar in that colour would erase the pane's top corners. */
+.ex-window-pane .ydw-top-app-bar[data-scrolled] {
+  background: var(--md-sys-color-surface-container-low);
+}
+@container (width < 600px) {
+  .ex-window {
+    background: var(--md-sys-color-surface);
+  }
+  .ex-window-rail {
+    display: none;
+  }
+  .ex-window-pane {
+    margin: 0;
+    border-radius: 0;
+  }
+}
+
 .ex-steps {
   counter-reset: step;
   list-style: none;

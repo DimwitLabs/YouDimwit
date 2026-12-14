@@ -13,8 +13,11 @@ const widths = [
 
 const prefersDark = () => typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
 
-/** A live preview with its own width and light or dark mode; everything else follows the site's theme. */
-export function Frame({ title, seed, children }: { title: string; seed?: string; children: ReactNode }) {
+/**
+ * A live preview with its own width and light or dark mode; everything else follows the site's theme.
+ * `edge` drops the screen's padding for app windows that fill it, such as a rail beside a pane (`.ex-window`).
+ */
+export function Frame({ title, seed, edge, children }: { title: string; seed?: string; edge?: boolean; children: ReactNode }) {
   const site = useTheme();
   const [width, setWidth] = useState<(typeof widths)[number]['id']>('fill');
   const [mode, setMode] = useState<ThemeMode | null>(null);
@@ -41,7 +44,7 @@ export function Frame({ title, seed, children }: { title: string; seed?: string;
           onClick={() => setMode(dark ? 'light' : 'dark')}
         />
       </div>
-      <ThemeProvider {...site} seed={seed ?? site.seed} mode={effective} className="ex-frame-body">
+      <ThemeProvider {...site} seed={seed ?? site.seed} mode={effective} className={edge ? 'ex-frame-body ex-frame-edge' : 'ex-frame-body'}>
         <div className="ex-frame-viewport" data-width={width} style={{ maxWidth: widths.find((w) => w.id === width)!.max }}>
           <div className="ex-frame-screen">{children}</div>
         </div>
