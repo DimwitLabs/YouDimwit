@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { Button } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { Icon } from '../../lib/components/icon/Icon';
@@ -11,6 +11,8 @@ import { ShapeBadge } from '../../lib/components/shape-badge/ShapeBadge';
 import { EmptyState } from '../../lib/components/empty-state/EmptyState';
 import { Stat, StatGroup } from '../../lib/components/stat/Stat';
 import { Banner } from '../../lib/components/banner/Banner';
+import { DropZone } from '../../lib/components/drop-zone/DropZone';
+import { MiddleTruncate } from '../../lib/components/middle-truncate/MiddleTruncate';
 import { PhoneStatus } from './PhoneStatus';
 import './beyond.css';
 
@@ -213,6 +215,54 @@ export function BannerDemo() {
           </div>
         </Phone>
       </div>
+    </>
+  );
+}
+
+interface Imported {
+  name: string;
+  rows: number;
+}
+
+export function DropZoneDemo() {
+  const [busy, setBusy] = useState(false);
+  const [files, setFiles] = useState<Imported[]>([{ name: 'statement-current-account-2026-11.csv', rows: 214 }]);
+  const timer = useRef(0);
+  const take = (list: File[]) => {
+    setBusy(true);
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      setBusy(false);
+      setFiles((f) => [...list.map((x) => ({ name: x.name, rows: 40 + (x.size % 300) })), ...f]);
+    }, 1600);
+  };
+  return (
+    <>
+      <p className="lead">
+        A dashed area that takes a dropped file, or opens the chooser: it is a real file input, so Tab reaches it and Enter or Space opens it. Dragging a file over
+        it is a state change, so the border firms up and the corners tighten on a spring. While a file is read, a loading indicator takes the icon's place.
+      </p>
+      <Window label="Importing bank statements" title="Import transactions">
+        <div className="by-form">
+          <DropZone
+            title="Drop a statement here, or choose one"
+            hint="CSV or OFX from your bank, up to 10 MB"
+            accept=".csv,.ofx"
+            multiple
+            busy={busy}
+            busyLabel="Reading the statement"
+            onFiles={take}
+          />
+          <Button variant="outlined" icon={<Icon name="science" />} disabled={busy} onClick={() => take([new File(['x'.repeat(180)], 'sample-joint-account-export-december-2026.csv')])}>
+            Try with a sample file
+          </Button>
+          <List aria-label="Imported">
+            {files.map((f, i) => (
+              <ListItem key={i} headline={<MiddleTruncate text={f.name} tail={10} />} supporting={`${f.rows} transactions`} leading={<Icon name="description" />} />
+            ))}
+          </List>
+        </div>
+      </Window>
     </>
   );
 }
