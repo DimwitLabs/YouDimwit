@@ -1169,4 +1169,85 @@ function PagedOrders({ page }: { page: number }) {
     },
   ],
 
+  'empty-state': [
+    {
+      code: `import { EmptyState } ${from('empty-state/EmptyState')}
+import { Button } ${from('button/Button')}
+
+<EmptyState
+  icon="inbox"
+  title="No messages yet"
+  line="When someone writes to you, it shows up here."
+  action={<Button onClick={compose}>Write a message</Button>}
+/>`,
+    },
+    {
+      title: 'Another shape, or inline',
+      code: `<EmptyState icon="search_off" shape="sunny" title="Nothing matches" line="Try fewer filters." />
+<EmptyState inline icon="event_busy" title="No events today" />`,
+    },
+  ],
+
+  stats: [
+    {
+      code: `import { Stat, StatGroup } ${from('stat/Stat')}
+
+<StatGroup label="This month">
+  <Stat icon="payments" label="Revenue" value="£12,400" sub="12% on last month" tone="positive" />
+  <Stat icon="shopping_cart" label="Orders" value="318" />
+  <Stat icon="undo" label="Returns" value="9" sub="3 more than usual" tone="negative" />
+</StatGroup>`,
+    },
+    {
+      title: 'Hero and inline',
+      code: `<StatGroup look="hero" label="Balance">
+  <Stat label="Available" value="£2,140.50" sub="After pending payments" />
+  <Stat label="Pending" value="£86.00" />
+</StatGroup>
+
+<StatGroup look="inline" label="Trip">
+  <Stat label="Distance" value="412 km" />
+  <Stat label="Time" value="4 h 50" />
+</StatGroup>`,
+    },
+  ],
+
+  banner: [
+    {
+      code: `import { Banner } ${from('banner/Banner')}
+import { Button } ${from('button/Button')}
+
+<Banner icon="info" title="Your plan renews on 1 March" action={<Button variant="text" onClick={manage}>Manage</Button>}>
+  We will charge the card ending 4242.
+</Banner>`,
+    },
+    {
+      title: 'Tones',
+      code: `<Banner icon="lightbulb" tone="info" title="Tip">Drag rows to reorder them.</Banner>
+<Banner icon="error" tone="error" title="Payment failed">Check your card details and try again.</Banner>`,
+    },
+  ],
+
+  'drop-zone': [
+    {
+      code: `import { DropZone } ${from('drop-zone/DropZone')}
+
+<DropZone title="Drop a statement or choose a file" hint="CSV or OFX, up to 10 MB" accept=".csv,.ofx" onFiles={(files) => upload(files[0])} />`,
+    },
+    {
+      title: 'Busy while reading',
+      code: `import { useState } from 'react';
+
+function Statement() {
+  const [busy, setBusy] = useState(false);
+  const read = async (files: File[]) => {
+    setBusy(true);
+    await upload(files[0]);
+    setBusy(false);
+  };
+  return <DropZone title="Drop a statement" multiple busy={busy} busyLabel="Reading statement" onFiles={read} />;
+}`,
+    },
+  ],
+
 };
