@@ -324,4 +324,184 @@ function DarkMode() {
     },
   ],
 
+  dialogs: [
+    {
+      code: `import { useState } from 'react';
+import { Dialog } ${from('dialog/Dialog')}
+import { Button } ${from('button/Button')}
+
+function DiscardDraft() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="outlined" onClick={() => setOpen(true)}>Discard</Button>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        headline="Discard draft?"
+        actions={
+          <>
+            <Button variant="text" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="text" onClick={() => { discard(); setOpen(false); }}>Discard</Button>
+          </>
+        }
+      >
+        Your changes will be lost.
+      </Dialog>
+    </>
+  );
+}`,
+    },
+    {
+      title: 'Icon, safe default, stacked actions',
+      code: `import { Icon } ${from('icon/Icon')}
+
+<Dialog
+  open={open}
+  onClose={close}
+  icon={<Icon name="delete" />}
+  headline="Delete 3 photos?"
+  stackedActions
+  persistent
+  actions={
+    <>
+      <Button variant="text" onClick={remove}>Delete from all devices</Button>
+      <Button variant="text" onClick={close} autoFocus>Keep them</Button>
+    </>
+  }
+>
+  They are removed from every device signed in to this account.
+</Dialog>`,
+    },
+    {
+      title: 'Full screen on phones',
+      code: `<Dialog fullScreen open={open} onClose={close} headline="New event" actions={<Button variant="text" onClick={save}>Save</Button>}>
+  <EventForm />
+</Dialog>`,
+    },
+  ],
+
+  menus: [
+    {
+      code: `import { Menu, MenuItem } ${from('menu/Menu')}
+import { IconButton } ${from('icon-button/IconButton')}
+import { Icon } ${from('icon/Icon')}
+
+<Menu aria-label="File actions" trigger={(p) => <IconButton {...p} icon={<Icon name="more_vert" />} aria-label="File actions" />}>
+  <MenuItem label="Rename" icon={<Icon name="edit" />} onSelect={rename} />
+  <MenuItem label="Duplicate" icon={<Icon name="content_copy" />} trailingText="Ctrl D" onSelect={duplicate} />
+</Menu>`,
+    },
+    {
+      title: 'Selectable items in groups',
+      code: `import { useState } from 'react';
+import { MenuGroup } ${from('menu/Menu')}
+import { Button } ${from('button/Button')}
+
+function ViewMenu() {
+  const [view, setView] = useState('Grid');
+  const [hidden, setHidden] = useState(false);
+  return (
+    <Menu aria-label="View" trigger={(p) => <Button {...p} variant="outlined" icon={<Icon name="expand_more" />} trailingIcon>View</Button>}>
+      <MenuGroup label="Layout">
+        {['Grid', 'List'].map((v) => (
+          <MenuItem key={v} label={v} single selected={view === v} onSelect={() => setView(v)} />
+        ))}
+      </MenuGroup>
+      <MenuGroup>
+        <MenuItem label="Show hidden files" selected={hidden} onSelect={() => setHidden(!hidden)} />
+      </MenuGroup>
+    </Menu>
+  );
+}`,
+    },
+    {
+      title: 'Submenus and context menus',
+      code: `import { ContextMenu, MenuDivider, SubMenu } ${from('menu/Menu')}
+
+<ContextMenu aria-label="Photo" target={<img src="/photo.jpg" alt="Harbour at dusk" />}>
+  <MenuItem label="Copy" icon={<Icon name="content_copy" />} onSelect={copy} />
+  <MenuDivider />
+  <SubMenu label="Rotate" aria-label="Rotate" icon={<Icon name="rotate_right" />}>
+    <MenuItem label="Left" onSelect={rotateLeft} />
+    <MenuItem label="Right" onSelect={rotateRight} />
+  </SubMenu>
+</ContextMenu>`,
+    },
+    {
+      title: 'Select, with grouped options',
+      code: `import { Select, type SelectOption } ${from('menu/Select')}
+
+const countries: SelectOption[] = [
+  { value: 'gb', label: 'United Kingdom', group: 'Europe' },
+  { value: 'fr', label: 'France', group: 'Europe' },
+  { value: 'jp', label: 'Japan', group: 'Asia' },
+];
+
+function Country() {
+  const [country, setCountry] = useState<string | null>(null);
+  return <Select label="Country" options={countries} value={country} onChange={setCountry} supporting="Where we deliver" />;
+}`,
+    },
+  ],
+
+  snackbar: [
+    {
+      code: `import { SnackbarHost, useSnackbar } ${from('snackbar/Snackbar')}
+import { Button } ${from('button/Button')}
+
+<SnackbarHost>
+  <App />
+</SnackbarHost>
+
+function ArchiveButton() {
+  const show = useSnackbar();
+  return <Button onClick={() => show('Conversation archived')}>Archive</Button>;
+}`,
+    },
+    {
+      title: 'With an action',
+      code: `function DeleteButton() {
+  const show = useSnackbar();
+  const remove = () => show('Photo deleted', { action: 'Undo', onAction: restore });
+  return <Button onClick={remove}>Delete</Button>;
+}`,
+    },
+    {
+      title: 'Long action, until dismissed',
+      code: `show('Couldn’t connect. Your changes are saved on this device.', { action: 'Try again', onAction: retry, actionOnNewLine: true, duration: 0 });`,
+    },
+  ],
+
+  tooltips: [
+    {
+      code: `import { Tooltip } ${from('tooltip/Tooltip')}
+import { IconButton } ${from('icon-button/IconButton')}
+import { Icon } ${from('icon/Icon')}
+
+<Tooltip text="Version history">
+  <IconButton icon={<Icon name="history" />} aria-label="Version history" />
+</Tooltip>`,
+    },
+    {
+      title: 'Below, for a top app bar',
+      code: `<Tooltip text="Search" placement="below">
+  <IconButton icon={<Icon name="search" />} aria-label="Search" />
+</Tooltip>`,
+    },
+    {
+      title: 'Rich',
+      code: `import { Button } ${from('button/Button')}
+
+<Tooltip
+  subhead="Shared drives"
+  supporting="Files here belong to your team, not to you."
+  actions={<Button variant="text" onClick={learnMore}>Learn more</Button>}
+  persistent
+>
+  <Button variant="text" icon={<Icon name="info" />}>About</Button>
+</Tooltip>`,
+    },
+  ],
+
 };
