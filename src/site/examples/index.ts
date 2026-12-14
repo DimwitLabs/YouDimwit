@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import { ScopedColourPage } from './patterns/ScopedColour';
 import { ShapeBadgesPage } from './patterns/ShapeBadges';
+import { DisplayHeaderPage } from './patterns/DisplayHeaders';
 import './examples.css';
 
 export interface Example {
@@ -15,4 +16,5 @@ export interface Example {
 export const examples: Example[] = [
   { id: 'example-scoped-colour', name: 'Scoped colour', icon: 'format_color_fill', summary: 'Each item grows its own scheme from its own seed.', Page: ScopedColourPage },
   { id: 'example-shape-badges', name: 'Shape badges', icon: 'interests', summary: 'Icons and monograms set on Expressive shapes.', Page: ShapeBadgesPage },
+  { id: 'example-display-header', name: 'Display header', icon: 'title', summary: 'Overline, display title and fact chips to open a screen.', Page: DisplayHeaderPage },
 ];

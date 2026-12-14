@@ -1,0 +1,76 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-overline {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  font-weight: var(--md-sys-typescale-label-medium-weight-emphasized);
+}
+
+.ydw-fact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 8px;
+  border-radius: var(--md-sys-shape-corner-small);
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  white-space: nowrap;
+}
+.ydw-fact-chip .ydw-icon {
+  color: var(--md-sys-color-primary);
+}
+
+.ydw-display-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-measurement-space150);
+  color: var(--md-sys-color-on-surface);
+}
+.ydw-display-header-title {
+  margin: 0;
+  color: var(--md-sys-color-primary);
+  font-family: var(--md-sys-typescale-display-medium-font);
+  /* Scales with the nearest size container, or the viewport when there is none. */
+  font-size: clamp(36px, 7cqi, var(--md-sys-typescale-display-large-size));
+  line-height: 1.08;
+  font-weight: var(--md-sys-typescale-display-large-weight);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.ydw-display-header-subtitle {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  text-wrap: pretty;
+}
+.ydw-display-header-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-sys-measurement-space100);
+  margin-top: var(--md-sys-measurement-space50);
+}
+.ydw-display-header-center {
+  align-items: center;
+  text-align: center;
+}
+.ydw-display-header-center .ydw-overline {
+  align-self: center;
+}
+.ydw-display-header-center .ydw-display-header-facts {
+  justify-content: center;
+}
+}
