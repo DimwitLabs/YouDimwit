@@ -32,6 +32,16 @@
   border-radius: var(--md-sys-shape-corner-large);
 }
 
+.ydw-side-sheet-contained {
+  position: absolute;
+  z-index: 40; /* over its .ydw-scrim */
+  height: auto;
+  width: min(400px, calc(100% - 56px));
+}
+.ydw-side-sheet-detached.ydw-side-sheet-contained {
+  width: min(400px, calc(100% - 72px));
+}
+
 .ydw-side-sheet-standard {
   flex: none;
   align-self: stretch;
