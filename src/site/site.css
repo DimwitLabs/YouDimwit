@@ -174,44 +174,6 @@ code {
   letter-spacing: var(--md-sys-typescale-title-small-tracking);
   font-weight: var(--md-sys-typescale-title-small-weight);
 }
-.theme-seeds {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.theme-seed {
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--seed);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: border-radius var(--ydw-fast-spatial);
-}
-.theme-seed[aria-checked='true'] {
-  border-radius: var(--md-sys-shape-corner-large);
-}
-.theme-seed:active {
-  border-radius: var(--md-sys-shape-corner-medium);
-}
-.theme-seed-custom {
-  position: relative;
-  background: var(--md-sys-color-surface-container-highest);
-  color: var(--md-sys-color-on-surface-variant);
-}
-.theme-seed-custom input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-
 .stage {
   background: var(--md-sys-color-surface-container-low);
   border-radius: var(--md-sys-shape-corner-extra-large);
