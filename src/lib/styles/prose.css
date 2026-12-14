@@ -1,4 +1,5 @@
-/* Opt-in element styles: put .ydw-prose on any container of plain HTML text. M3 maps roles, not tags; headlines mark primary passages and titles secondary ones, so headings step down from display small. */
+/* Opt-in element styles: put .ydw-prose on any container of plain HTML text. M3 maps roles, not tags; headlines mark primary passages and titles secondary ones, so headings step down from display small.
+   Only classless elements under classless parents are styled, so components and other styled markup inside a prose container keep their own look. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.base {
 .ydw-prose {
@@ -10,18 +11,18 @@
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
   font-weight: var(--md-sys-typescale-body-large-weight);
 }
-.ydw-prose > :first-child {
+.ydw-prose > :first-child:not([class], .ydw-prose [class] *) {
   margin-top: 0;
 }
-.ydw-prose > :last-child {
+.ydw-prose > :last-child:not([class], .ydw-prose [class] *) {
   margin-bottom: 0;
 }
-.ydw-prose :is(h1, h2, h3, h4, h5, h6) {
+.ydw-prose :is(h1, h2, h3, h4, h5, h6):not([class], .ydw-prose [class] *) {
   margin: 1.5em 0 0.5em;
   color: var(--md-sys-color-on-surface);
   text-wrap: balance;
 }
-.ydw-prose h1 {
+.ydw-prose h1:not([class], .ydw-prose [class] *) {
   font-family: var(--md-sys-typescale-display-small-font);
   font-size: var(--md-sys-typescale-display-small-size);
   line-height: var(--md-sys-typescale-display-small-line-height);
@@ -29,35 +30,35 @@
   font-weight: var(--md-sys-typescale-display-small-weight);
   margin-top: 0;
 }
-.ydw-prose h2 {
+.ydw-prose h2:not([class], .ydw-prose [class] *) {
   font-family: var(--md-sys-typescale-headline-medium-font);
   font-size: var(--md-sys-typescale-headline-medium-size);
   line-height: var(--md-sys-typescale-headline-medium-line-height);
   letter-spacing: var(--md-sys-typescale-headline-medium-tracking);
   font-weight: var(--md-sys-typescale-headline-medium-weight);
 }
-.ydw-prose h3 {
+.ydw-prose h3:not([class], .ydw-prose [class] *) {
   font-family: var(--md-sys-typescale-headline-small-font);
   font-size: var(--md-sys-typescale-headline-small-size);
   line-height: var(--md-sys-typescale-headline-small-line-height);
   letter-spacing: var(--md-sys-typescale-headline-small-tracking);
   font-weight: var(--md-sys-typescale-headline-small-weight);
 }
-.ydw-prose h4 {
+.ydw-prose h4:not([class], .ydw-prose [class] *) {
   font-family: var(--md-sys-typescale-title-large-font);
   font-size: var(--md-sys-typescale-title-large-size);
   line-height: var(--md-sys-typescale-title-large-line-height);
   letter-spacing: var(--md-sys-typescale-title-large-tracking);
   font-weight: var(--md-sys-typescale-title-large-weight);
 }
-.ydw-prose h5 {
+.ydw-prose h5:not([class], .ydw-prose [class] *) {
   font-family: var(--md-sys-typescale-title-medium-font);
   font-size: var(--md-sys-typescale-title-medium-size);
   line-height: var(--md-sys-typescale-title-medium-line-height);
   letter-spacing: var(--md-sys-typescale-title-medium-tracking);
   font-weight: var(--md-sys-typescale-title-medium-weight);
 }
-.ydw-prose h6 {
+.ydw-prose h6:not([class], .ydw-prose [class] *) {
   font-family: var(--md-sys-typescale-title-small-font);
   font-size: var(--md-sys-typescale-title-small-size);
   line-height: var(--md-sys-typescale-title-small-line-height);
@@ -65,10 +66,10 @@
   font-weight: var(--md-sys-typescale-title-small-weight);
   color: var(--md-sys-color-on-surface-variant);
 }
-.ydw-prose :is(p, ul, ol, dl, blockquote, pre, figure, table, details) {
+.ydw-prose :is(p, ul, ol, dl, blockquote, pre, figure, table, details):not([class], .ydw-prose [class] *) {
   margin: 0 0 1em;
 }
-.ydw-prose :is(small, figcaption, cite) {
+.ydw-prose :is(small, figcaption, cite):not([class], .ydw-prose [class] *) {
   font-family: var(--md-sys-typescale-body-small-font);
   font-size: var(--md-sys-typescale-body-small-size);
   line-height: var(--md-sys-typescale-body-small-line-height);
@@ -76,57 +77,57 @@
   color: var(--md-sys-color-on-surface-variant);
   font-style: normal;
 }
-.ydw-prose :is(strong, b) {
+.ydw-prose :is(strong, b):not([class], .ydw-prose [class] *) {
   font-weight: var(--md-sys-typescale-body-large-weight-emphasized);
 }
-.ydw-prose :is(h1, h2, h3, h4) :is(strong, b) {
+.ydw-prose :is(h1, h2, h3, h4) :is(strong, b):not([class], .ydw-prose [class] *) {
   font-weight: var(--md-sys-typescale-headline-small-weight-emphasized);
 }
-.ydw-prose a {
+.ydw-prose a:not([class], .ydw-prose [class] *) {
   color: var(--md-sys-color-primary);
   text-decoration: underline 1px;
   text-underline-offset: 0.2em;
   text-decoration-color: rgb(from currentColor r g b / 0.5);
   border-radius: var(--md-sys-shape-corner-extra-small);
 }
-.ydw-prose a:focus-visible {
+.ydw-prose a:focus-visible:not([class], .ydw-prose [class] *) {
   outline: 3px solid var(--md-sys-color-secondary);
   outline-offset: 2px;
 }
-.ydw-prose :is(ul, ol) {
+.ydw-prose :is(ul, ol):not([class], .ydw-prose [class] *) {
   padding-inline-start: 1.5em;
 }
-.ydw-prose li {
+.ydw-prose li:not([class], .ydw-prose [class] *) {
   margin-block: 0.25em;
   padding-inline-start: 0.25em;
 }
-.ydw-prose li::marker {
+.ydw-prose li:not([class], .ydw-prose [class] *)::marker {
   color: var(--md-sys-color-primary);
 }
-.ydw-prose ol > li::marker {
+.ydw-prose ol > li:not([class], .ydw-prose [class] *)::marker {
   font-weight: var(--md-sys-typescale-label-large-weight);
 }
-.ydw-prose blockquote {
+.ydw-prose blockquote:not([class], .ydw-prose [class] *) {
   padding: 0.25em 0 0.25em 1em;
   border-inline-start: 4px solid var(--md-sys-color-primary);
   font-family: var(--md-sys-typescale-title-large-font);
   font-size: var(--md-sys-typescale-title-large-size);
   line-height: var(--md-sys-typescale-title-large-line-height);
 }
-.ydw-prose blockquote p {
+.ydw-prose blockquote p:not([class], .ydw-prose [class] *) {
   margin-bottom: 0.25em;
 }
-.ydw-prose :is(code, kbd, samp) {
+.ydw-prose :is(code, kbd, samp):not([class], .ydw-prose [class] *) {
   padding: 0.1em 0.35em;
   border-radius: var(--md-sys-shape-corner-extra-small);
   background: var(--md-sys-color-surface-container-high);
   font-family: var(--ydw-prose-mono);
   font-size: 0.875em;
 }
-.ydw-prose kbd {
+.ydw-prose kbd:not([class], .ydw-prose [class] *) {
   box-shadow: inset 0 -1px 0 var(--md-sys-color-outline-variant);
 }
-.ydw-prose pre {
+.ydw-prose pre:not([class], .ydw-prose [class] *) {
   overflow-x: auto;
   padding: var(--md-sys-measurement-space200);
   border-radius: var(--md-sys-shape-corner-medium);
@@ -135,62 +136,62 @@
   font-size: var(--md-sys-typescale-body-medium-size);
   line-height: var(--md-sys-typescale-body-medium-line-height);
 }
-.ydw-prose pre code {
+.ydw-prose pre code:not([class], .ydw-prose [class] *) {
   padding: 0;
   background: none;
   font-size: inherit;
 }
-.ydw-prose mark {
+.ydw-prose mark:not([class], .ydw-prose [class] *) {
   padding: 0 0.15em;
   border-radius: var(--md-sys-shape-corner-extra-small);
   background: var(--md-sys-color-tertiary-container);
   color: var(--md-sys-color-on-tertiary-container);
 }
-.ydw-prose abbr[title] {
+.ydw-prose abbr[title]:not([class], .ydw-prose [class] *) {
   text-decoration: underline dotted;
   text-underline-offset: 0.2em;
   cursor: help;
 }
-.ydw-prose :is(sub, sup) {
+.ydw-prose :is(sub, sup):not([class], .ydw-prose [class] *) {
   line-height: 0;
 }
-.ydw-prose hr {
+.ydw-prose hr:not([class], .ydw-prose [class] *) {
   margin: 2em 0;
   border: 0;
   border-top: 1px solid var(--md-sys-color-outline-variant);
 }
-.ydw-prose dt {
+.ydw-prose dt:not([class], .ydw-prose [class] *) {
   font-family: var(--md-sys-typescale-title-small-font);
   font-size: var(--md-sys-typescale-title-small-size);
   line-height: var(--md-sys-typescale-title-small-line-height);
   font-weight: var(--md-sys-typescale-title-small-weight);
 }
-.ydw-prose dd {
+.ydw-prose dd:not([class], .ydw-prose [class] *) {
   margin: 0.125em 0 0.75em;
   color: var(--md-sys-color-on-surface-variant);
 }
-.ydw-prose table {
+.ydw-prose table:not([class], .ydw-prose [class] *) {
   border-collapse: collapse;
   font-size: var(--md-sys-typescale-body-medium-size);
   line-height: var(--md-sys-typescale-body-medium-line-height);
 }
-.ydw-prose :is(th, td) {
+.ydw-prose :is(th, td):not([class], .ydw-prose [class] *) {
   padding: 0.5em 1em 0.5em 0;
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
   text-align: start;
 }
-.ydw-prose th {
+.ydw-prose th:not([class], .ydw-prose [class] *) {
   font-family: var(--md-sys-typescale-title-small-font);
   font-weight: var(--md-sys-typescale-title-small-weight);
   color: var(--md-sys-color-on-surface-variant);
 }
-.ydw-prose summary {
+.ydw-prose summary:not([class], .ydw-prose [class] *) {
   cursor: pointer;
   font-family: var(--md-sys-typescale-title-medium-font);
   font-size: var(--md-sys-typescale-title-medium-size);
   font-weight: var(--md-sys-typescale-title-medium-weight);
 }
-.ydw-prose :is(img, video) {
+.ydw-prose :is(img, video):not([class], .ydw-prose [class] *) {
   max-width: 100%;
   border-radius: var(--md-sys-shape-corner-large);
 }
