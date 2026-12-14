@@ -12,7 +12,7 @@ import { demos } from './demos';
 import { foundationPages } from './pages/foundations';
 import { Coverage } from './pages/Coverage';
 import { Home } from './pages/Home';
-import { EntryIndex } from './pages/EntryIndex';
+import { ComponentIndex, EntryIndex, groupOf, ShapeBadge } from './pages/EntryIndex';
 import { ThemeSheet } from './ThemeSheet';
 import { SiteSearch } from './SiteSearch';
 import { breakpointFor } from '../lib/tokens/static';
@@ -101,6 +101,14 @@ export function App() {
 
   const page = resolve(route);
   const current = destinationOf(route);
+  const [header, setHeader] = useState<HTMLElement | null>(null);
+  const [titleInBar, setTitleInBar] = useState(false);
+  useEffect(() => {
+    if (!header) return;
+    const io = new IntersectionObserver(([e]) => setTitleInBar(!e.isIntersecting), { root: scroller, rootMargin: '-64px 0px 0px 0px' });
+    io.observe(header);
+    return () => io.disconnect();
+  }, [header, scroller]);
   const standardExpanded = windowClass === 'expanded' && railExpanded;
 
   const fullList = (
@@ -147,21 +155,28 @@ export function App() {
         </NavigationRail>
         <div className="site-body" ref={setPane}>
           <TopAppBar
-            variant="large"
+            className={titleInBar ? 'site-bar site-bar-titled' : 'site-bar'}
             title={page.title}
             scrollTarget={scroller}
             leading={windowClass === 'compact' ? menuButton(false, () => setModalOpen(true)) : undefined}
             trailing={
               <>
                 <SiteSearch compact={windowClass === 'compact'} />
-                {page.entry && (
-                  <IconButton icon={<Icon name="open_in_new" />} aria-label={`${page.entry.name} on m3.material.io`} title="M3 spec" href={m3Url(page.entry)} target="_blank" rel="noreferrer" />
-                )}
                 <IconButton icon={<Icon name="format_paint" />} aria-label="Theme" title="Theme" onClick={() => setThemeOpen(true)} />
               </>
             }
           />
-          <main className="site-main">{page.render(theme)}</main>
+          <main className="site-main" data-has-facts={page.entry ? '' : undefined}>
+            <header className="page-header" ref={setHeader}>
+              <span className="page-overline">{page.overline}</span>
+              <p className="page-title" aria-hidden="true">
+                {page.title}
+              </p>
+            </header>
+            {page.entry && <PageFacts entry={page.entry} onTheme={() => setThemeOpen(true)} />}
+            <div className="page-content">{page.render(theme)}</div>
+            {page.entry && <Neighbours entry={page.entry} />}
+          </main>
         </div>
         <ThemeSheet open={themeOpen} onClose={() => setThemeOpen(false)} theme={theme} onChange={setTheme} />
       </div>
@@ -170,29 +185,138 @@ export function App() {
   );
 }
 
+function PageFacts({ entry, onTheme }: { entry: Entry; onTheme(): void }) {
+  const foundation = foundations.includes(entry);
+  const group = groupOf(entry.id);
+  const replacement = entry.replacedBy && components.find((c) => c.id === entry.replacedBy);
+  return (
+    <aside className="page-facts" aria-label="About this page">
+      <ShapeBadge shape={group.shape} icon={entry.icon} size={64} className="page-facts-badge shape-badge-strong" />
+      <ul className="page-facts-list">
+        <li>
+          <Icon name={group.icon} />
+          <span>
+            <span className="page-facts-key">{foundation ? 'Kind' : 'Category'}</span>
+            {foundation ? 'Foundation' : group.name}
+          </span>
+        </li>
+        <li>
+          <Icon name={replacement ? 'swap_horiz' : 'check_circle'} />
+          <span>
+            <span className="page-facts-key">Status</span>
+            {replacement ? (
+              <>
+                Replaced by <a href={href(replacement.id)}>{replacement.name}</a>
+              </>
+            ) : foundation ? (
+              'Built'
+            ) : (
+              'Built, every variant'
+            )}
+          </span>
+        </li>
+        {!foundation && (
+          <li>
+            <Icon name="data_object" />
+            <span>
+              <span className="page-facts-key">Values from</span>
+              Compose Material 3 tokens
+            </span>
+          </li>
+        )}
+      </ul>
+      <div className="page-facts-actions">
+        <a className="action-row ydw-state ydw-focus" href={m3Url(entry)} target="_blank" rel="noreferrer">
+          <Icon name="menu_book" />
+          <span>Spec on m3.material.io</span>
+          <Icon name="open_in_new" />
+        </a>
+        <button type="button" className="action-row page-facts-theme ydw-state ydw-focus" onClick={onTheme}>
+          <Icon name="format_paint" />
+          <span>Try another theme</span>
+          <Icon name="arrow_forward" />
+        </button>
+      </div>
+    </aside>
+  );
+}
+
+function Neighbours({ entry }: { entry: Entry }) {
+  const list = foundations.includes(entry) ? foundations : builtComponents;
+  const i = list.indexOf(entry);
+  const prev = list[i - 1];
+  const next = list[i + 1];
+  return (
+    <nav className="neighbours" aria-label="Neighbouring pages">
+      {prev && (
+        <a className="neighbour ydw-state ydw-focus" href={href(prev.id)}>
+          <Icon name="arrow_back" />
+          <span>
+            <span className="neighbour-label">Previous</span>
+            {prev.name}
+          </span>
+        </a>
+      )}
+      {next && (
+        <a className="neighbour neighbour-next ydw-state ydw-focus" href={href(next.id)}>
+          <span>
+            <span className="neighbour-label">Next</span>
+            {next.name}
+          </span>
+          <Icon name="arrow_forward" />
+        </a>
+      )}
+    </nav>
+  );
+}
+
 interface ResolvedPage {
   title: string;
+  overline: string;
   entry?: Entry;
   render: (theme: SiteTheme) => ReactNode;
 }
 
 function resolve(route: string): ResolvedPage {
-  if (route === 'home') return { title: 'YouDimwit', render: () => <Home /> };
-  if (route === 'coverage') return { title: 'Coverage', render: () => <Coverage /> };
-  if (route === 'foundations') return { title: 'Foundations', render: () => <EntryIndex entries={foundations} /> };
-  if (route === 'components') return { title: 'Components', render: () => <EntryIndex entries={builtComponents} /> };
+  if (route === 'home') return { title: 'YouDimwit', overline: 'Material 3 Expressive in React', render: () => <Home /> };
+  if (route === 'coverage') return { title: 'Coverage', overline: 'Against the spec', render: () => <Coverage /> };
+  if (route === 'foundations') {
+    return {
+      title: 'Foundations',
+      overline: `${foundations.length} foundations`,
+      render: () => (
+        <>
+          <p className="lead">The system under every component: colour roles, type, shape, elevation, motion springs, layout and interaction states.</p>
+          <EntryIndex entries={foundations} shape="cookie12Sided" />
+        </>
+      ),
+    };
+  }
+  if (route === 'components') {
+    return {
+      title: 'Components',
+      overline: `${builtComponents.length} components`,
+      render: () => (
+        <>
+          <p className="lead">Grouped as m3.material.io groups them. Each category grows its own scheme from your seed, turned round the colour wheel.</p>
+          <ComponentIndex entries={builtComponents} />
+        </>
+      ),
+    };
+  }
   const foundation = foundations.find((f) => f.id === route);
   if (foundation) {
     const F = foundationPages[foundation.id];
-    return { title: foundation.name, entry: foundation, render: (theme) => <F theme={theme} /> };
+    return { title: foundation.name, overline: 'Foundation', entry: foundation, render: (theme) => <F theme={theme} /> };
   }
   const entry = components.find((c) => c.id === route);
   if (entry && demos[entry.id]) {
     const D = demos[entry.id];
-    return { title: entry.name, entry, render: () => <D /> };
+    return { title: entry.name, overline: groupOf(entry.id).name, entry, render: () => <D /> };
   }
   return {
     title: 'Not found',
+    overline: 'Error',
     render: () => (
       <p>
         No page called <code>{route}</code>. <a href={href('coverage')}>See everything that exists.</a>
