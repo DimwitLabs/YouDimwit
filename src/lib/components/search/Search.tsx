@@ -60,6 +60,11 @@ export function Search({ placeholder, value, onChange, results, onSelect, onSubm
   const compact = useCompact();
   const fullScreen = layout === 'full-screen' || (layout === 'auto' && compact);
   const showResults = open && results.length > 0;
+  const view = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (showResults && !fullScreen) view.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [showResults, fullScreen]);
 
   const close = () => {
     setOpen(false);
@@ -161,7 +166,7 @@ export function Search({ placeholder, value, onChange, results, onSelect, onSubm
             {trailing}
           </span>
         </div>
-        <div className="ydw-search-view" hidden={!showResults}>
+        <div ref={view} className="ydw-search-view" hidden={!showResults}>
           <div id={`${id}-list`} role="listbox" aria-label={placeholder} className="ydw-search-results">
             {groups.map((g, gi) => (
               <div key={gi} role="group" aria-labelledby={g.label ? `${id}-g${gi}` : undefined} className="ydw-search-group">
