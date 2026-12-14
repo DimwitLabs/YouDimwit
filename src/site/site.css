@@ -296,6 +296,12 @@ code {
 .site-search .ydw-search {
   min-width: 0;
 }
+/* 48px, not the bar's usual 56, so it sits 8px clear of the 64px app bar's edges like the icon buttons beside it. */
+.site-search .ydw-search,
+.site-search .ydw-search-bar {
+  height: 48px;
+  border-radius: 24px;
+}
 
 .phone-grid {
   display: grid;
