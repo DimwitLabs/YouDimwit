@@ -640,6 +640,17 @@ import { Icon } ${from('icon/Icon')}
       title: 'Search app bar',
       code: `<TopAppBar variant="search" title="Search photos" onSearch={openSearch} searchTrailing={<Icon name="mic" />} />`,
     },
+    {
+      title: 'Actions that fold into a More menu',
+      code: `<TopAppBar
+  title="Recipes"
+  actions={[
+    { icon: <Icon name="notifications" />, label: 'Notifications', onClick: openInbox },
+    { icon: <Icon name="shopping_cart" />, label: 'Shopping list', onClick: openList },
+    { icon: <Icon name="settings" />, label: 'Settings', onClick: openSettings },
+  ]}
+/>`,
+    },
   ],
 
   toolbars: [

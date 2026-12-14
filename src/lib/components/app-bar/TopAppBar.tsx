@@ -1,6 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
+import { IconButton } from '../icon-button/IconButton';
+import { Icon } from '../icon/Icon';
+import { Menu, MenuItem } from '../menu/Menu';
 import './app-bar.css';
+
+export interface AppBarAction {
+  icon: ReactNode;
+  /** Names the icon button, and labels the item once it moves into the overflow menu. */
+  label: string;
+  onClick?: () => void;
+}
 
 export interface TopAppBarProps {
   /** The headline; in the search app bar, the hint text, which should include the word Search. */
@@ -18,6 +28,11 @@ export interface TopAppBarProps {
   leading?: ReactNode;
   /** Up to two icon buttons, or one filled or tonal one; on search app bars, actions or an avatar outside the bar. */
   trailing?: ReactNode;
+  /**
+   * Trailing icon actions, most used first. As many fit as M3 allows for the bar's width, two below 600px and four from there,
+   * and the rest collapse into an overflow menu. Shown before `trailing`.
+   */
+  actions?: AppBarAction[];
   /** Search app bars: opens the search view. */
   onSearch?: () => void;
   /** Search app bars: an icon or avatar inside the search bar, at its end. */
@@ -53,9 +68,24 @@ const heights = {
 };
 
 export function TopAppBar({
-  title, subtitle, variant = 'small', centered, leading, trailing, onSearch, searchTrailing, hideOnScroll, scrollTarget, className,
+  title, subtitle, variant = 'small', centered, leading, trailing, actions, onSearch, searchTrailing, hideOnScroll, scrollTarget, className,
 }: TopAppBarProps) {
   const { y, down } = useScroll(scrollTarget);
+  const barRef = useRef<HTMLElement>(null);
+  const [wide, setWide] = useState(false);
+  useLayoutEffect(() => {
+    const el = barRef.current;
+    if (!el || !actions?.length) return;
+    const ro = new ResizeObserver(() => setWide(el.offsetWidth >= 600));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [!!actions?.length]);
+  const room = wide ? 4 : 2;
+  const fits = !actions || actions.length <= room;
+  const shown = actions ? (fits ? actions : actions.slice(0, room - 1)) : [];
+  const overflow = actions && !fits ? actions.slice(room - 1) : [];
+  const trailingCount = shown.length + (overflow.length ? 1 : 0);
+  const hasTrailing = !!trailing || trailingCount > 0;
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [extraLines, setExtraLines] = useState(0);
   const flexible = variant === 'medium' || variant === 'large';
@@ -83,6 +113,7 @@ export function TopAppBar({
 
   return (
     <header
+      ref={barRef}
       className={cx('ydw-top-app-bar', `ydw-top-app-bar-${variant}`, centered && 'ydw-top-app-bar-centered', className)}
       data-scrolled={y > 0 || undefined}
       data-collapsed={collapse >= 1 || undefined}
@@ -91,7 +122,7 @@ export function TopAppBar({
         ['--expanded' as string]: `${expanded}px`,
         ['--collapse' as string]: collapse,
         ['--lead' as string]: leading ? '48px' : '0px',
-        ['--trail' as string]: trailing ? '96px' : '0px',
+        ['--trail' as string]: hasTrailing ? `${Math.max(96, trailingCount * 48)}px` : '0px',
       }}
     >
       <div className="ydw-top-app-bar-row">
@@ -109,7 +140,21 @@ export function TopAppBar({
             {subtitle && <p className="ydw-top-app-bar-subtitle">{subtitle}</p>}
           </div>
         )}
-        {trailing && <div className="ydw-top-app-bar-trailing">{trailing}</div>}
+        {hasTrailing && (
+          <div className="ydw-top-app-bar-trailing">
+            {shown.map((a) => (
+              <IconButton key={a.label} icon={a.icon} aria-label={a.label} title={a.label} onClick={a.onClick} />
+            ))}
+            {overflow.length > 0 && (
+              <Menu aria-label="More actions" trigger={(p) => <IconButton {...p} icon={<Icon name="more_vert" />} aria-label="More actions" />}>
+                {overflow.map((a) => (
+                  <MenuItem key={a.label} label={a.label} icon={a.icon} onSelect={a.onClick} />
+                ))}
+              </Menu>
+            )}
+            {trailing}
+          </div>
+        )}
       </div>
     </header>
   );
