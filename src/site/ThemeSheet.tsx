@@ -9,18 +9,18 @@ import { colorScheme, schemeVariants, type SchemeVariant } from '../lib/tokens/c
 import { defaultTheme, type SiteTheme } from './App';
 
 const seeds = [
+  { value: '#2456b8', name: 'Navy' },
   { value: '#6750a4', name: 'Baseline purple' },
   { value: '#b3261e', name: 'Red' },
   { value: '#006a6a', name: 'Teal' },
   { value: '#386a20', name: 'Green' },
   { value: '#7d5260', name: 'Mauve' },
-  { value: '#0061a4', name: 'Blue' },
   { value: '#8b5000', name: 'Amber' },
   { value: '#5b5f71', name: 'Slate' },
 ];
 
 const variantNotes: Record<SchemeVariant, string> = {
-  'tonal-spot': 'The default: calm colour led by the seed',
+  'tonal-spot': 'Material\'s default: calm colour led by the seed',
   neutral: 'Nearly grey, with a hint of the seed',
   vibrant: 'Saturated, pushed past the seed',
   expressive: 'Hues turned away from the seed',

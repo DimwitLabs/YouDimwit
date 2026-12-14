@@ -67,7 +67,8 @@ function destinationOf(route: string): string {
 }
 
 const THEME_KEY = 'ydw-site-theme';
-export const defaultTheme: SiteTheme = { seed: '#6750a4', mode: 'system', variant: 'tonal-spot', contrast: 'standard', motion: 'expressive' };
+// A step brighter than Dimwit's navy ink; fidelity keeps it as the primary container, where tonal spot would grey it to slate.
+export const defaultTheme: SiteTheme = { seed: '#2456b8', mode: 'system', variant: 'fidelity', contrast: 'standard', motion: 'expressive' };
 
 /** Restores the viewer's last theme; storage can be missing or blocked in a sandboxed frame, so any failure falls back to the default. */
 function loadTheme(): SiteTheme {
