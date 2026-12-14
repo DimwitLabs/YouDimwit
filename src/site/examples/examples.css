@@ -2,6 +2,8 @@
   container: ex-frame / inline-size;
   display: flex;
   flex-direction: column;
+  /* Vertical margins collapse with the prose around a frame, so two frames in a row sit 32px apart. */
+  margin: var(--md-sys-measurement-space200) 0 var(--md-sys-measurement-space400);
   border-radius: var(--md-sys-shape-corner-extra-large);
   background: var(--md-sys-color-surface-container-low);
   overflow: hidden;
