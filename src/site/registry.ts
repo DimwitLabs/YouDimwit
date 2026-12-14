@@ -94,6 +94,7 @@ export const extras: { id: string; name: string; icon: string; note: string }[] 
   { id: 'chat', icon: 'forum', name: 'Chat', note: 'Grouped bubbles, typing and suggested replies' },
   { id: 'middle-truncate', icon: 'short_text', name: 'Middle truncate', note: 'Long names cut in the middle, both ends readable' },
   { id: 'dot-grid', icon: 'grid_4x4', name: 'Dot grid', note: 'A squared-paper texture for canvases and boards' },
+  { id: 'sentence-filter', icon: 'tune', name: 'Sentence filter', note: 'Filters written as a sentence whose words open their own editors' },
 ];
 
 export const allEntries = [...foundations, ...components];

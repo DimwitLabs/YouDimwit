@@ -17,12 +17,14 @@ import { BottomAppBarDemo, NavigationDrawerDemo, SegmentedButtonsDemo } from './
 import { CarouselDemo, DatePickersDemo, SlidersDemo, TimePickersDemo } from './Wave3';
 import { BottomSheetDemo, ButtonGroupsDemo, FabMenuDemo, NavigationBarDemo, SearchDemo, SplitButtonDemo, TabsDemo, ToolbarsDemo } from './Wave2';
 import { TablesDemo } from './Tables';
+import { SentenceFilterDemo } from './SentenceFilter';
 import { DialogsDemo, MenusDemo } from './Overlays';
 import { SnackbarDemo, TooltipsDemo } from './Feedback';
 import { BannerDemo, ChatDemo, ColourPickerDemo, DotGridDemo, DropZoneDemo, EmptyStateDemo, MiddleTruncateDemo, StatsDemo } from './Beyond';
 
 export const demos: Record<string, ComponentType> = {
   tables: TablesDemo,
+  'sentence-filter': SentenceFilterDemo,
   'empty-state': EmptyStateDemo,
   stats: StatsDemo,
   banner: BannerDemo,
