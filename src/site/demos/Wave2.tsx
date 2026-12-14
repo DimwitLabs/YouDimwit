@@ -17,7 +17,7 @@ import { Icon } from '../../lib/components/icon/Icon';
 import { Switch } from '../../lib/components/switch/Switch';
 import { atLeast, useBreakpoint } from '../../lib/internal/breakpoint';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
-import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
+import { TopAppBar, type TopAppBarProps } from '../../lib/components/app-bar/TopAppBar';
 import './wave2.css';
 
 const sizes: ButtonSize[] = ['xs', 's', 'm', 'l', 'xl'];
@@ -55,6 +55,16 @@ function Phone({ label, height, children }: { label?: string; height?: number; c
         {children}
       </div>
     </figure>
+  );
+}
+
+function PhoneBar(props: Omit<TopAppBarProps, 'scrollTarget' | 'variant'>) {
+  const [el, setEl] = useState<HTMLElement | null>(null);
+  return (
+    <>
+      <span hidden ref={(n) => setEl(n?.closest('.w2-screen')?.querySelector<HTMLElement>('.phone-scroll') ?? null)} />
+      <TopAppBar variant="small" {...props} scrollTarget={el} />
+    </>
   );
 }
 
@@ -189,6 +199,41 @@ const tabSet: TabItem[] = [
   { id: 'explore', label: 'Explore', icon: <Icon name="explore" /> },
 ];
 
+const tabRows: Record<string, [string, string, string?][]> = {
+  flights: [['flight_takeoff', 'Lisbon to Kyoto', 'Tue 14 May, 1 stop, 17 h 40'], ['flight_takeoff', 'Kyoto to Hanoi', 'Sun 26 May, direct, 5 h 10'], ['flight_land', 'Hanoi to Lisbon', 'Fri 7 Jun, 1 stop, 16 h 05']],
+  trips: [['update', 'Gate change', 'Your Kyoto flight now leaves from gate 12'], ['luggage', 'Japan and Vietnam', '14 May to 7 Jun, 3 flights'], ['ac_unit', 'Iceland in winter', 'Planning, 2 ideas saved']],
+  explore: [['local_florist', 'Cherry blossom forecast', 'Kyoto peaks in early April'], ['hotel', 'Ryokan stays', 'Traditional inns from ¥18,000'], ['ramen_dining', 'Food tours', 'Nishiki market at dawn']],
+  all: [['mail', 'Ana Silva', 'Dinner on Friday?'], ['mail', 'Harbour Bank', 'Your statement is ready'], ['mail', 'Climbing crew', 'New route on the north wall']],
+  unread: [['mark_email_unread', 'Ana Silva', 'Dinner on Friday?'], ['mark_email_unread', 'Sam Okafor', 'Photos from the weekend'], ['mark_email_unread', 'Library', 'Your hold is ready']],
+  starred: [['star', 'Mira Chen', 'Flat viewing on Saturday'], ['star', 'Airline', 'Your booking is confirmed']],
+  music: [['album', 'Low Tide', 'The Harbour Lights'], ['album', 'Signal Fires', 'The Harbour Lights'], ['album', 'Paper Moons', 'Ada Reyes']],
+  video: [['movie', 'Making the album', '12 min, new'], ['movie', 'Live at the Pier', '48 min'], ['movie', 'Tour diary', '9 min']],
+  radio: [['radio', 'Harbour FM', 'Live now: the morning show'], ['radio', 'Late-night jazz', 'From 22:00'], ['radio', 'Coastal weather', 'Every hour']],
+  overview: [['schedule', 'Departs 09:40', 'Terminal 1, boarding from 09:00'], ['airline_seat_recline_normal', 'Seat 14A', 'Window, extra legroom'], ['luggage', '1 checked bag', 'Up to 23 kg']],
+  seats: [['event_seat', '14A', 'Window, extra legroom, €24'], ['event_seat', '22C', 'Aisle, €12'], ['event_seat', '31F', 'Window, included']],
+  bags: [['work', 'Cabin bag', 'Included, up to 8 kg'], ['luggage', 'Checked bag', '1 included, up to 23 kg'], ['add_circle', 'Add a bag', '€35 each way']],
+  prices: [['payments', 'Economy', '€612 return'], ['payments', 'Premium economy', '€1,140 return'], ['payments', 'Business', '€2,980 return']],
+  rules: [['sync_alt', 'Changes', 'Free up to 24 hours before'], ['money_off', 'Refunds', 'As travel credit'], ['how_to_reg', 'Check-in', 'Opens 30 hours before']],
+};
+const cityRows = (city: string): [string, string, string?][] => [['attractions', `Things to do in ${city}`, '24 ideas'], ['hotel', 'Where to stay', 'Neighbourhood guide'], ['directions_transit', 'Getting around', 'Passes and routes']];
+
+function TabsPhone({ idBase, tabs, label, title, ...props }: { idBase: string; tabs: TabItem[]; label: string; title: string; variant?: 'primary' | 'secondary'; scrollable?: boolean; iconOnly?: boolean }) {
+  const [value, setValue] = useState(tabs[0].id);
+  return (
+    <Phone label={label} height={400}>
+      <PhoneBar title={title} leading={<IconButton icon={<Icon name="arrow_back" />} aria-label="Back" />} />
+      <Tabs idBase={idBase} aria-label={title} tabs={tabs} value={value} onChange={setValue} {...props} />
+      <div className="phone-scroll">
+        {tabs.map((t) => (
+          <TabPanel key={t.id} idBase={idBase} id={t.id} active={value === t.id}>
+            <Rows rows={tabRows[t.id] ?? cityRows(t.label)} />
+          </TabPanel>
+        ))}
+      </div>
+    </Phone>
+  );
+}
+
 const cities = ['Lisbon', 'Kyoto', 'Montréal', 'Cape Town', 'Reykjavík', 'Buenos Aires', 'Hanoi', 'Tbilisi'];
 
 export function TabsDemo() {
@@ -197,31 +242,37 @@ export function TabsDemo() {
   return (
     <>
       <p className="lead">Primary tabs switch between the main views under an app bar; secondary tabs split one view further. The indicator slides on a spatial spring. Arrow keys, Home and End move between tabs.</p>
-      <h2>Primary, icon and label</h2>
-      <TabsStage idBase="tabs-p-icon" label="Travel" tabs={tabSet} />
-      <h2>Primary, label only</h2>
-      <TabsStage idBase="tabs-p-label" label="Inbox" tabs={[{ id: 'all', label: 'All' }, { id: 'unread', label: 'Unread', badge: <Badge value={12} label="12 unread" /> }, { id: 'starred', label: 'Starred' }]} />
-      <h2>Primary, icon only</h2>
-      <TabsStage idBase="tabs-p-icons" label="Player" iconOnly tabs={[{ id: 'music', label: 'Music', icon: <Icon name="music_note" /> }, { id: 'video', label: 'Video', icon: <Icon name="movie" />, badge: <Badge label="New videos" /> }, { id: 'radio', label: 'Radio', icon: <Icon name="radio" /> }]} />
+      <h2>Primary</h2>
+      <div className="w2-phones">
+        <TabsPhone idBase="tabs-p-icon" label="Icon and label" title="Travel" tabs={tabSet} />
+        <TabsPhone idBase="tabs-p-label" label="Label only" title="Inbox" tabs={[{ id: 'all', label: 'All' }, { id: 'unread', label: 'Unread', badge: <Badge value={12} label="12 unread" /> }, { id: 'starred', label: 'Starred' }]} />
+        <TabsPhone idBase="tabs-p-icons" label="Icon only" title="Player" iconOnly tabs={[{ id: 'music', label: 'Music', icon: <Icon name="music_note" /> }, { id: 'video', label: 'Video', icon: <Icon name="movie" />, badge: <Badge label="New videos" /> }, { id: 'radio', label: 'Radio', icon: <Icon name="radio" /> }]} />
+      </div>
       <h2>Secondary</h2>
-      <TabsStage idBase="tabs-s" variant="secondary" label="Flight details" tabs={[{ id: 'overview', label: 'Overview' }, { id: 'seats', label: 'Seats', badge: <Badge value={3} label="3 seats left" /> }, { id: 'bags', label: 'Bags' }]} />
-      <TabsStage idBase="tabs-s-icon" variant="secondary" label="Flight details with icons" tabs={[{ id: 'overview', label: 'Overview', icon: <Icon name="info" /> }, { id: 'seats', label: 'Seats', icon: <Icon name="airline_seat_recline_normal" /> }, { id: 'bags', label: 'Bags', icon: <Icon name="luggage" /> }]} />
-      <h2>Scrollable</h2>
-      <p>When the set does not fit, tabs size to their labels and scroll sideways. The first tab starts 52px in, hinting there is more.</p>
-      <TabsStage idBase="tabs-scroll" scrollable label="Cities" tabs={cities.map((c) => ({ id: c, label: c }))} />
-      <h2>Primary with secondary</h2>
-      <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
-        <Tabs idBase="tabs-n-p" aria-label="Travel" tabs={tabSet} value={primary} onChange={setPrimary} />
-        {tabSet.map((t) => (
-          <TabPanel key={t.id} idBase="tabs-n-p" id={t.id} active={primary === t.id}>
-            <Tabs idBase={`tabs-n-s-${t.id}`} variant="secondary" aria-label={`${t.label} sections`} tabs={[{ id: 'overview', label: 'Overview' }, { id: 'prices', label: 'Prices' }, { id: 'rules', label: 'Rules' }]} value={secondary} onChange={setSecondary} />
-            {['overview', 'prices', 'rules'].map((id) => (
-              <TabPanel key={id} idBase={`tabs-n-s-${t.id}`} id={id} active={secondary === id}>
-                <p style={{ padding: 24, margin: 0 }}>{t.label}: {id}.</p>
-              </TabPanel>
-            ))}
-          </TabPanel>
-        ))}
+      <div className="w2-phones">
+        <TabsPhone idBase="tabs-s" variant="secondary" label="Label only" title="Flight details" tabs={[{ id: 'overview', label: 'Overview' }, { id: 'seats', label: 'Seats', badge: <Badge value={3} label="3 seats left" /> }, { id: 'bags', label: 'Bags' }]} />
+        <TabsPhone idBase="tabs-s-icon" variant="secondary" label="Icon and label" title="Flight details" tabs={[{ id: 'overview', label: 'Info', icon: <Icon name="info" /> }, { id: 'seats', label: 'Seats', icon: <Icon name="airline_seat_recline_normal" /> }, { id: 'bags', label: 'Bags', icon: <Icon name="luggage" /> }]} />
+      </div>
+      <h2>Scrollable and nested</h2>
+      <p>When the set does not fit, tabs size to their labels and scroll sideways; the first tab starts 52px in, hinting there is more. Secondary tabs can sit under primary ones.</p>
+      <div className="w2-phones">
+        <TabsPhone idBase="tabs-scroll" scrollable label="Scrollable" title="Cities" tabs={cities.map((c) => ({ id: c, label: c }))} />
+        <Phone label="Primary with secondary" height={400}>
+          <PhoneBar title="Travel" leading={<IconButton icon={<Icon name="arrow_back" />} aria-label="Back" />} />
+          <Tabs idBase="tabs-n-p" aria-label="Travel" tabs={tabSet} value={primary} onChange={setPrimary} />
+          {tabSet.map((t) => (
+            <TabPanel key={t.id} idBase="tabs-n-p" id={t.id} active={primary === t.id} className="w2-panel">
+              <Tabs idBase={`tabs-n-s-${t.id}`} variant="secondary" aria-label={`${t.label} sections`} tabs={[{ id: 'overview', label: 'Overview' }, { id: 'prices', label: 'Prices' }, { id: 'rules', label: 'Rules' }]} value={secondary} onChange={setSecondary} />
+              <div className="phone-scroll">
+                {['overview', 'prices', 'rules'].map((id) => (
+                  <TabPanel key={id} idBase={`tabs-n-s-${t.id}`} id={id} active={secondary === id}>
+                    <Rows rows={tabRows[id]} />
+                  </TabPanel>
+                ))}
+              </div>
+            </TabPanel>
+          ))}
+        </Phone>
       </div>
     </>
   );
@@ -644,18 +695,5 @@ export function SearchDemo() {
         </div>
       </div>
     </>
-  );
-}
-function TabsStage({ idBase, tabs, label, ...props }: { idBase: string; tabs: TabItem[]; label: string; variant?: 'primary' | 'secondary'; scrollable?: boolean; iconOnly?: boolean }) {
-  const [value, setValue] = useState(tabs[0].id);
-  return (
-    <div className="stage" style={{ padding: 0, overflow: 'hidden' }}>
-      <Tabs idBase={idBase} aria-label={label} tabs={tabs} value={value} onChange={setValue} {...props} />
-      {tabs.map((t) => (
-        <TabPanel key={t.id} idBase={idBase} id={t.id} active={value === t.id}>
-          <p style={{ padding: 24, margin: 0 }}>{t.label} goes here.</p>
-        </TabPanel>
-      ))}
-    </div>
   );
 }
