@@ -1,0 +1,151 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-chat {
+  --ydw-chat-corner: 20px;
+  --ydw-chat-joined: var(--md-sys-shape-corner-extra-small);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+}
+/* Pushes a short thread to the bottom, where the newest message sits. */
+.ydw-chat > :first-child {
+  margin-top: auto;
+}
+.ydw-chat-message {
+  display: grid;
+  grid-template-columns: auto minmax(0, auto);
+  align-items: end;
+  column-gap: 8px;
+  max-width: min(85%, 560px);
+}
+.ydw-chat-mine {
+  align-self: flex-end;
+  grid-template-columns: minmax(0, auto);
+  justify-items: end;
+}
+.ydw-chat-theirs {
+  align-self: flex-start;
+}
+.ydw-chat-theirs .ydw-chat-meta {
+  grid-column: 2;
+}
+/* A gap between runs, none inside one. */
+.ydw-chat-mine + .ydw-chat-theirs,
+.ydw-chat-theirs + .ydw-chat-mine,
+.ydw-chat-message + .ydw-chat-suggestions {
+  margin-top: 12px;
+}
+.ydw-chat-bubble {
+  padding: 10px 16px;
+  border-radius: var(--ydw-chat-corner);
+  overflow-wrap: anywhere;
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+}
+.ydw-chat-bubble > :is(p, ul, ol) {
+  margin: 0;
+}
+.ydw-chat-bubble > * + * {
+  margin-top: 8px;
+}
+.ydw-chat-mine .ydw-chat-bubble {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+.ydw-chat-theirs .ydw-chat-bubble {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+.ydw-chat-mine:has(+ .ydw-chat-mine) .ydw-chat-bubble {
+  border-end-end-radius: var(--ydw-chat-joined);
+}
+.ydw-chat-mine + .ydw-chat-mine .ydw-chat-bubble {
+  border-start-end-radius: var(--ydw-chat-joined);
+}
+.ydw-chat-theirs:has(+ .ydw-chat-theirs) .ydw-chat-bubble {
+  border-end-start-radius: var(--ydw-chat-joined);
+}
+.ydw-chat-theirs + .ydw-chat-theirs .ydw-chat-bubble {
+  border-start-start-radius: var(--ydw-chat-joined);
+}
+/* The last bubble of a run points at its sender. */
+.ydw-chat-mine:not(:has(+ .ydw-chat-mine)) .ydw-chat-bubble {
+  border-end-end-radius: var(--ydw-chat-joined);
+}
+.ydw-chat-theirs:not(:has(+ .ydw-chat-theirs)) .ydw-chat-bubble {
+  border-end-start-radius: var(--ydw-chat-joined);
+}
+.ydw-chat-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+/* Fits whatever is passed, such as a 40px list avatar, to the 32px slot so a monogram stays centred. */
+.ydw-chat .ydw-chat-avatar > * {
+  width: 32px;
+  height: 32px;
+}
+.ydw-chat-avatar:empty,
+.ydw-chat-theirs:has(+ .ydw-chat-theirs) .ydw-chat-avatar {
+  visibility: hidden;
+}
+.ydw-chat:not(:has(.ydw-chat-avatar:not(:empty))) .ydw-chat-avatar {
+  display: none;
+}
+.ydw-chat:not(:has(.ydw-chat-avatar:not(:empty))) .ydw-chat-theirs {
+  grid-template-columns: minmax(0, auto);
+}
+.ydw-chat:not(:has(.ydw-chat-avatar:not(:empty))) .ydw-chat-theirs .ydw-chat-meta {
+  grid-column: 1;
+}
+.ydw-chat-meta {
+  padding: 4px 12px 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-label-small-font);
+  font-size: var(--md-sys-typescale-label-small-size);
+  line-height: var(--md-sys-typescale-label-small-line-height);
+  letter-spacing: var(--md-sys-typescale-label-small-tracking);
+}
+.ydw-chat-typing .ydw-chat-bubble {
+  display: grid;
+  place-items: center;
+  padding: 4px 12px;
+}
+.ydw-chat-suggestions {
+  align-self: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 100%;
+}
+.ydw-chat-suggestions .ydw-chip {
+  max-width: 100%;
+}
+.ydw-chat-suggestions .ydw-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ydw-chat-message {
+    transition:
+      opacity var(--ydw-fast-effects),
+      translate var(--ydw-fast-spatial);
+    @starting-style {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+}
+}
