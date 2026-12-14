@@ -1,5 +1,8 @@
 import { useState, type ReactNode } from 'react';
-import { TopAppBar, type TopAppBarProps } from '../../lib/components/app-bar/TopAppBar';
+import { TopAppBar, type AppBarAction, type TopAppBarProps } from '../../lib/components/app-bar/TopAppBar';
+import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
+import { Frame } from '../examples/Frame';
+import './appbars.css';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { Icon } from '../../lib/components/icon/Icon';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
@@ -114,6 +117,81 @@ export function AppBarsDemo() {
       <Scroller label="With subtitle" variant="large" title="Ingredients" subtitle="12 items, 3 missing" leading={back} trailing={actions} />
       <Scroller label="Centred" variant="large" centered title="Weekend" subtitle="Two recipes saved" leading={back} trailing={actions} />
       </div>
+      <h2>On wider windows</h2>
+      <p>
+        App bars always span the window or their pane. On wider windows a search bar grows to 312dp, then takes half the space left, and the bar fits up to
+        four actions; as the window narrows, actions past the second fold into a More menu. Pass them as <code>actions</code> and the bar does the counting.
+        Switch the preview between phone, tablet and full width to watch.
+      </p>
+      <DesktopSearch />
+      <DesktopPane />
     </>
+  );
+}
+
+function deskActions(show: (m: string) => void): AppBarAction[] {
+  return [
+    ['notifications', 'Notifications'],
+    ['shopping_cart', 'Shopping list'],
+    ['calendar_month', 'Meal plan'],
+    ['settings', 'Settings'],
+    ['help', 'Help'],
+  ].map(([icon, label]) => ({ icon: <Icon name={icon} />, label, onClick: () => show(label) }));
+}
+
+function DesktopSearch() {
+  const show = useSnackbar();
+  return (
+    <Frame title="Search app bar">
+      <div className="ab-desk">
+        <TopAppBar
+          variant="search"
+          title="Search recipes"
+          onSearch={() => show('This would open the search view')}
+          leading={<IconButton icon={<Icon name="restaurant" filled />} aria-label="Home" />}
+          searchTrailing={avatar}
+          actions={deskActions(show)}
+        />
+        <div className="ab-tiles" aria-hidden="true">
+          {['Weeknight', 'Baking', 'Soups', 'Salads', 'Breakfast', 'Desserts'].map((t, i) => (
+            <span key={t} className={`ab-tile ab-tile-${i % 3}`}>
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+const sections = [
+  ['home', 'Home'],
+  ['menu_book', 'Recipes'],
+  ['bookmark', 'Saved'],
+  ['person', 'Profile'],
+] as const;
+
+function DesktopPane() {
+  const show = useSnackbar();
+  const [pane, setPane] = useState<HTMLDivElement | null>(null);
+  const [at, setAt] = useState('Recipes');
+  return (
+    <Frame title="Medium flexible app bar beside a rail">
+      <div className="ab-desk ab-desk-rail">
+        <NavigationRail aria-label="Sections" className="ab-rail">
+          {sections.map(([icon, label]) => (
+            <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
+          ))}
+        </NavigationRail>
+        <div ref={setPane} className="ab-pane">
+          <TopAppBar variant="medium" title={at} subtitle="12 ingredients" scrollTarget={pane} actions={deskActions(show)} />
+          <List aria-label="Ingredients">
+            {rows.map(([name, amount]) => (
+              <ListItem key={name} headline={name} supporting={amount} leading={<Icon name="nutrition" />} />
+            ))}
+          </List>
+        </div>
+      </div>
+    </Frame>
   );
 }
