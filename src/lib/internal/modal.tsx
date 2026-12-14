@@ -1,11 +1,13 @@
-import { useEffect, type KeyboardEvent, type RefObject } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 
 /**
  * Opens and closes a <dialog> with `open`: as a modal over the window, or, when `contained`, in place over its nearest positioned ancestor.
- * A contained dialog is not modal, so the caller draws a `Scrim` and passes `onKeyDown` for Esc; its siblings other than the scrim are inert while it is open.
+ * A contained dialog is not modal, so the caller draws a `Scrim`; while it is open its siblings other than the scrim are inert and Esc closes it.
  */
 export function useDialog(ref: RefObject<HTMLElement | null>, open: boolean, contained: boolean | undefined, onClose: (() => void) | undefined) {
+  const close = useRef(onClose);
   useEffect(() => {
+    close.current = onClose;
     const d = ref.current;
     if (!(d instanceof HTMLDialogElement)) return;
     if (open && !d.open) {
@@ -19,15 +21,17 @@ export function useDialog(ref: RefObject<HTMLElement | null>, open: boolean, con
     if (!open || !contained || !d?.parentElement) return;
     const covered = [...d.parentElement.children].filter((el) => el !== d && !el.classList.contains('ydw-scrim') && !el.hasAttribute('inert'));
     for (const el of covered) el.setAttribute('inert', '');
+    // show() gives no cancel event on Esc, and a click on the scrim or on plain text moves focus to the body, so listen on the document.
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || d.querySelector(':popover-open')) return;
+      if (e.target === document.body || d.contains(e.target as Node)) close.current?.();
+    };
+    document.addEventListener('keydown', onKeyDown);
     return () => {
       for (const el of covered) el.removeAttribute('inert');
+      document.removeEventListener('keydown', onKeyDown);
     };
   }, [ref, open, contained]);
-  // A dialog opened with show() gets no cancel event from Esc.
-  return (e: KeyboardEvent) => {
-    if (!contained || e.key !== 'Escape' || e.currentTarget.querySelector(':popover-open')) return;
-    onClose?.();
-  };
 }
 
 export function Scrim({ open, onClick }: { open: boolean; onClick?: () => void }) {

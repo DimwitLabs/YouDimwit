@@ -36,6 +36,12 @@ test('Esc closes a contained dialog', () => {
   expect(dialog().open).toBe(false);
 });
 
+test('Esc still closes it after focus falls to the body', () => {
+  render(<App persistent />);
+  fireEvent.keyDown(document.body, { key: 'Escape' });
+  expect(dialog().open).toBe(false);
+});
+
 test('a scrim click closes it unless persistent', () => {
   render(<App persistent />);
   fireEvent.click(scrim());

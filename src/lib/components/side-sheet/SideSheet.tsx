@@ -41,7 +41,7 @@ export function SideSheet({ open, onClose, title, children, actions, modal: moda
   const modal = auto ? !wide : modalProp;
   const titleId = useId();
 
-  const onKeyDown = useDialog(ref, open && modal, contained, onClose);
+  useDialog(ref, open && modal, contained, onClose);
 
   const content = (
     <>
@@ -75,7 +75,6 @@ export function SideSheet({ open, onClose, title, children, actions, modal: moda
         aria-labelledby={titleId}
         onClose={onClose}
         onClick={onBackdrop}
-        onKeyDown={onKeyDown}
       >
         {content}
       </dialog>

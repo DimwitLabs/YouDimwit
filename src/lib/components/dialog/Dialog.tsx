@@ -45,7 +45,7 @@ export function Dialog({ open, onClose, headline, icon, children, actions, stack
   const [scrolls, setScrolls] = useState(false);
   const titleId = useId();
   const bodyId = useId();
-  const onKeyDown = useDialog(ref, open, contained, onClose);
+  useDialog(ref, open, contained, onClose);
 
   const narrow = !useWidthAtLeast(ref, breakpoints.medium, { parent: true });
 
@@ -81,7 +81,6 @@ export function Dialog({ open, onClose, headline, icon, children, actions, stack
         onClick={(e) => {
           if (!persistent && !contained && e.target === e.currentTarget) onClose();
         }}
-        onKeyDown={onKeyDown}
       >
         {fullScreen ? (
           <div className="ydw-dialog-header">

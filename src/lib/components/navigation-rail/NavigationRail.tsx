@@ -30,7 +30,7 @@ export interface NavigationRailProps {
 
 export function NavigationRail({ expanded, modal, open, onClose, contained, header, align = 'top', hideWhenCollapsed, divider, children, className, ...rest }: NavigationRailProps) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const onKeyDown = useDialog(dialog, !!(modal && open), contained, onClose);
+  useDialog(dialog, !!(modal && open), contained, onClose);
 
   const body = (
     <>
@@ -53,7 +53,6 @@ export function NavigationRail({ expanded, modal, open, onClose, contained, head
           className={cx('ydw-rail ydw-rail-expanded ydw-rail-modal', contained && 'ydw-rail-contained', className)}
           onClose={onClose}
           onClick={onBackdrop}
-          onKeyDown={onKeyDown}
           aria-label={rest['aria-label']}
         >
           {body}
