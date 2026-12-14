@@ -186,7 +186,7 @@ export function App() {
               </>
             }
           />
-          <main className="site-main" data-has-facts={page.entry ? '' : undefined}>
+          <main className="site-main">
             <header className="page-header" ref={setHeader}>
               <span className="page-overline">{page.overline}</span>
               <p className="page-title" aria-hidden="true">
