@@ -1,0 +1,136 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-stats {
+  margin: 0;
+  container-type: inline-size;
+}
+.ydw-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ydw-stat > dd {
+  margin: 0;
+}
+.ydw-stat-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  --ydw-icon-size: 20px;
+}
+.ydw-stat-value {
+  color: var(--md-sys-color-on-surface);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ydw-stat-sub {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  --ydw-icon-size: 18px;
+}
+.ydw-stat-positive .ydw-stat-sub {
+  color: var(--md-sys-color-primary);
+}
+.ydw-stat-negative .ydw-stat-sub {
+  color: var(--md-sys-color-error);
+}
+
+.ydw-stats-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+}
+.ydw-stats-hero > .ydw-stat:first-child {
+  flex-basis: 100%;
+}
+.ydw-stats-hero > .ydw-stat:first-child .ydw-stat-value {
+  margin-top: 4px;
+  font-family: var(--md-sys-typescale-display-medium-font);
+  font-size: var(--md-sys-typescale-display-medium-size);
+  line-height: var(--md-sys-typescale-display-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-display-medium-tracking);
+  font-weight: var(--md-sys-typescale-display-medium-weight-emphasized);
+}
+.ydw-stats-hero > .ydw-stat:not(:first-child) .ydw-stat-value,
+.ydw-stats-tiles .ydw-stat-value {
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+}
+/* Hero figures usually sit on a tinted card: they take its content colour. */
+.ydw-stats-hero :is(.ydw-stat-label, .ydw-stat-value) {
+  color: inherit;
+}
+.ydw-stats-hero .ydw-stat-label {
+  opacity: 0.8;
+}
+
+.ydw-stats-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr));
+  gap: 8px;
+}
+.ydw-stats-tiles .ydw-stat {
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-high);
+}
+.ydw-stats-tiles .ydw-stat-value {
+  margin-top: 12px;
+  font-family: var(--md-sys-typescale-headline-medium-font);
+  font-size: var(--md-sys-typescale-headline-medium-size);
+  line-height: var(--md-sys-typescale-headline-medium-line-height);
+  font-weight: var(--md-sys-typescale-headline-medium-weight);
+}
+
+.ydw-stats-inline {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+.ydw-stats-inline .ydw-stat {
+  flex: 1 1 96px;
+  gap: 2px;
+  padding-inline: 16px;
+  border-inline-start: 1px solid var(--md-sys-color-outline-variant);
+}
+.ydw-stats-inline .ydw-stat:first-child {
+  padding-inline-start: 0;
+  border: 0;
+}
+.ydw-stats-inline .ydw-stat-label {
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+}
+.ydw-stats-inline .ydw-stat-value {
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+}
+@container (width < 400px) {
+  .ydw-stats-inline .ydw-stat {
+    flex-basis: calc(50% - 1px);
+  }
+  .ydw-stats-inline .ydw-stat:nth-child(odd) {
+    padding-inline-start: 0;
+    border: 0;
+  }
+}
+}
