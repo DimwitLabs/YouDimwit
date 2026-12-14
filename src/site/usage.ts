@@ -185,4 +185,143 @@ function Distance() {
     },
   ],
 
+  cards: [
+    {
+      code: `import { Card } ${from('card/Card')}
+
+<Card variant="elevated">
+  <h3>Lisbon</h3>
+  <p>Five days, two people</p>
+</Card>`,
+    },
+    {
+      title: 'The whole card as one target',
+      code: `<Card variant="outlined" href="/trips/lisbon">Lisbon</Card>
+<Card variant="filled" onClick={openTrip}>Porto</Card>`,
+    },
+    {
+      title: 'Offset, a brand option outside M3',
+      code: `<Card offset href="/trips/lisbon">Lisbon</Card>`,
+    },
+  ],
+
+  lists: [
+    {
+      code: `import { List, ListItem } ${from('list/List')}
+import { Icon } ${from('icon/Icon')}
+
+<List aria-label="Contacts">
+  <ListItem headline="Ada Lovelace" supporting="Mathematician" leading={<Icon name="person" />} href="/people/ada" />
+  <ListItem headline="Alan Turing" supporting="Computer scientist" leading={<Icon name="person" />} trailingText="2h" onClick={openAlan} />
+</List>`,
+    },
+    {
+      title: 'Selection controls',
+      code: `import { useState } from 'react';
+import { Switch } ${from('switch/Switch')}
+
+function WifiRow() {
+  const [on, setOn] = useState(true);
+  return (
+    <List aria-label="Connections">
+      <ListItem control headline="Wi-Fi" leading={<Icon name="wifi" />} trailing={<Switch checked={on} onChange={(e) => setOn(e.target.checked)} />} />
+    </List>
+  );
+}`,
+    },
+    {
+      title: 'Expanding groups, segmented',
+      code: `import { ListGroup } ${from('list/List')}
+
+<List segmented aria-label="Settings">
+  <ListGroup headline="Notifications" leading={<Icon name="notifications" />}>
+    <ListItem headline="Email" href="/settings/email" />
+    <ListItem headline="Push" href="/settings/push" />
+  </ListGroup>
+</List>`,
+    },
+  ],
+
+  'text-fields': [
+    {
+      code: `import { useState } from 'react';
+import { TextField } ${from('text-field/TextField')}
+
+function Name() {
+  const [name, setName] = useState('');
+  return <TextField label="Name" value={name} onChange={(e) => setName(e.target.value)} />;
+}`,
+    },
+    {
+      title: 'Outlined, icons and help',
+      code: `import { Icon } ${from('icon/Icon')}
+
+<TextField variant="outlined" label="Email" type="email" leading={<Icon name="mail" />} supporting="We never share it" />
+<TextField label="Password" type="password" error="At least 8 characters" />`,
+    },
+    {
+      title: 'Prefix, suffix, length',
+      code: `<TextField label="Price" prefix="£" inputMode="decimal" />
+<TextField label="Weight" suffix="kg" />
+<TextField label="Username" maxLength={20} />`,
+    },
+    {
+      title: 'Multiline',
+      code: `<TextField multiline label="Message" />
+<TextField multiline textArea rows={6} label="Feedback" variant="outlined" />`,
+    },
+  ],
+
+  checkbox: [
+    {
+      code: `import { useState } from 'react';
+import { Checkbox } ${from('checkbox/Checkbox')}
+
+function Terms() {
+  const [agreed, setAgreed] = useState(false);
+  return <Checkbox label="I agree to the terms" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />;
+}`,
+    },
+    {
+      title: 'Indeterminate and error',
+      code: `<Checkbox label="Select all" checked={false} indeterminate onChange={selectAll} />
+<Checkbox label="Required" error />`,
+    },
+  ],
+
+  'radio-button': [
+    {
+      code: `import { useState } from 'react';
+import { Radio } ${from('radio/Radio')}
+
+function Delivery() {
+  const [speed, setSpeed] = useState('Standard');
+  return (
+    <div role="radiogroup" aria-label="Delivery">
+      {['Standard', 'Express', 'Next day'].map((s) => (
+        <Radio key={s} name="delivery" value={s} label={s} checked={speed === s} onChange={() => setSpeed(s)} />
+      ))}
+    </div>
+  );
+}`,
+    },
+  ],
+
+  switch: [
+    {
+      code: `import { useState } from 'react';
+import { Switch } ${from('switch/Switch')}
+
+function DarkMode() {
+  const [dark, setDark] = useState(false);
+  return <Switch label="Dark theme" checked={dark} onChange={(e) => setDark(e.target.checked)} />;
+}`,
+    },
+    {
+      title: 'Icons on the handle',
+      code: `<Switch label="Notifications" icons defaultChecked />
+<Switch label="Wi-Fi" icons="selected" />`,
+    },
+  ],
+
 };
