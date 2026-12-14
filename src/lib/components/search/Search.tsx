@@ -63,7 +63,7 @@ export function Search({ placeholder, value, onChange, results, onSelect, onSubm
   const view = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (showResults && !fullScreen) view.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (showResults && !fullScreen) view.current?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }, [showResults, fullScreen]);
 
   const close = () => {
