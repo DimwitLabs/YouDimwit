@@ -1,16 +1,18 @@
 import { useState } from 'react';
 import { RangeSlider, Slider, type SliderSize } from '../../lib/components/slider/Slider';
-import {
-  DatePicker, DatePickerDialog, DateRangePicker, DateRangePickerDialog, DockedDatePicker, type DateRange,
-} from '../../lib/components/date-picker/DatePicker';
+import { DatePicker, DatePickerDialog, DateRangePicker, DateRangePickerDialog, DockedDatePicker, type DateRange } from '../../lib/components/date-picker/DatePicker';
 import { TimePicker, TimePickerDialog, type Time } from '../../lib/components/time-picker/TimePicker';
 import { Carousel, type CarouselItem } from '../../lib/components/carousel/Carousel';
 import { Button } from '../../lib/components/button/Button';
 import { Icon } from '../../lib/components/icon/Icon';
 import { TextField } from '../../lib/components/text-field/TextField';
 import { materialShapes, polygonToSvgPath, type MaterialShapeName } from '../../lib/shapes';
+import './wave3.css';
 
 const sizes: SliderSize[] = ['xs', 's', 'm', 'l', 'xl'];
+// Quiet hours run from 20:00, one step an hour.
+const clock = (v: number) => `${String((v + 20) % 24).padStart(2, '0')}:00`;
+const trackPx: Record<SliderSize, number> = { xs: 16, s: 24, m: 40, l: 56, xl: 96 };
 
 export function SlidersDemo() {
   const [volume, setVolume] = useState(40);
@@ -21,6 +23,8 @@ export function SlidersDemo() {
   const [vertical, setVertical] = useState(60);
   const [balance, setBalance] = useState(-30);
   const [speed, setSpeed] = useState(1.5);
+  const [hours, setHours] = useState<[number, number]>([2, 6]);
+  const [steps, setSteps] = useState(3);
   const volumeIcon = (v: number) => <Icon name={v === 0 ? 'volume_off' : v < 50 ? 'volume_down' : 'volume_up'} />;
   return (
     <>
@@ -30,34 +34,52 @@ export function SlidersDemo() {
       </p>
 
       <h2>Variants</h2>
-      <div className="stage stage-col" style={{ gap: 40, paddingTop: 56 }}>
-        <div>
-          <span className="stage-label">Standard, {volume}%</span>
+      <div className="stage w3-fields">
+        <div className="w3-field">
+          <div className="w3-field-head">
+            <span>Volume <small>Standard</small></span>
+            <span className="w3-field-value">{volume}%</span>
+          </div>
           <Slider aria-label="Volume" value={volume} onChange={setVolume} valueLabel format={(v) => `${v}%`} />
         </div>
-        <div>
-          <span className="stage-label">Centred, exposure {exposure > 0 ? '+' : ''}{exposure}</span>
+        <div className="w3-field">
+          <div className="w3-field-head">
+            <span>Exposure <small>Centred</small></span>
+            <span className="w3-field-value">{exposure > 0 ? '+' : ''}{exposure}</span>
+          </div>
           <Slider aria-label="Exposure" value={exposure} onChange={setExposure} min={-100} max={100} centered valueLabel />
         </div>
-        <div>
-          <span className="stage-label">Range, £{price[0]} to £{price[1]}</span>
+        <div className="w3-field">
+          <div className="w3-field-head">
+            <span>Price <small>Range</small></span>
+            <span className="w3-field-value">£{price[0]} – £{price[1]}</span>
+          </div>
           <RangeSlider aria-label={['Lowest price', 'Highest price']} value={price} onChange={setPrice} valueLabel format={(v) => `£${v}`} />
         </div>
       </div>
 
       <h2>Stops and value indicator</h2>
-      <div className="stage stage-col" style={{ gap: 40, paddingTop: 56 }}>
-        <div>
-          <span className="stage-label">Stops, {stops} of 5: the handle snaps to each dot</span>
+      <p>Drag a handle or focus it to see the value above it. With stops, the handle snaps to each dot.</p>
+      <div className="stage w3-fields">
+        <div className="w3-field">
+          <div className="w3-field-head">
+            <span>Rating <small>Stops</small></span>
+            <span className="w3-field-value">{stops} of 5</span>
+          </div>
           <Slider aria-label="Rating" value={stops} onChange={setStops} min={0} max={5} stops valueLabel />
         </div>
-        <div>
-          <span className="stage-label">Range with stops</span>
-          <RangeSlider aria-label={['Earliest hour', 'Latest hour']} value={[2, 6]} onChange={() => {}} min={0} max={10} stops valueLabel />
+        <div className="w3-field">
+          <div className="w3-field-head">
+            <span>Quiet hours <small>Range with stops</small></span>
+            <span className="w3-field-value">{clock(hours[0])} – {clock(hours[1])}</span>
+          </div>
+          <RangeSlider aria-label={['Quiet hours start', 'Quiet hours end']} value={hours} onChange={setHours} min={0} max={10} stops valueLabel format={clock} />
         </div>
-        <div>
-          <span className="stage-label">Value in a text field instead of the indicator; Tab moves from the handle to the field</span>
-          <div className="stage-row" style={{ flexWrap: 'nowrap' }}>
+        <div className="w3-field">
+          <div className="w3-field-head">
+            <span>Playback speed <small>Value in a text field; Tab moves from the handle to the field</small></span>
+          </div>
+          <div className="w3-inline">
             <Icon name="slow_motion_video" />
             <Slider aria-label="Playback speed" value={speed} onChange={setSpeed} min={0.5} max={3} step={0.25} format={(v) => `${v}×`} />
             <Icon name="speed" />
@@ -68,7 +90,7 @@ export function SlidersDemo() {
               min={0.5}
               max={3}
               step={0.25}
-              style={{ width: 96 }}
+              className="w3-speed"
               onChange={(e) => {
                 const n = Number((e.target as HTMLInputElement).value);
                 if (n >= 0.5 && n <= 3) setSpeed(n);
@@ -80,10 +102,13 @@ export function SlidersDemo() {
 
       <h2>Sizes and inset icon</h2>
       <p>Track thickness grows from 16 to 96px. Medium and larger standard sliders can carry an icon in the track; it moves to the inactive side when the active side gets too short, and turns into a mute icon at zero.</p>
-      <div className="stage stage-col" style={{ gap: 24, paddingTop: 56 }}>
+      <div className="stage w3-fields">
         {sizes.map((s) => (
-          <div key={s}>
-            <span className="stage-label">{s.toUpperCase()}{s === 'm' || s === 'l' || s === 'xl' ? ', inset icon' : ''}</span>
+          <div key={s} className="w3-field">
+            <div className="w3-field-head">
+              <span>{s.toUpperCase()} <small>{trackPx[s]}px track{s === 'm' || s === 'l' || s === 'xl' ? ', inset icon' : ''}</small></span>
+              <span className="w3-field-value">{sized}%</span>
+            </div>
             <Slider aria-label={`Media volume, size ${s.toUpperCase()}`} size={s} value={sized} onChange={setSized} icon={volumeIcon(sized)} valueLabel />
           </div>
         ))}
@@ -91,19 +116,43 @@ export function SlidersDemo() {
 
       <h2>Vertical</h2>
       <p>Values grow upwards. Keep range sliders horizontal: two handles stacked vertically are harder to read.</p>
-      <div className="stage stage-row" style={{ alignItems: 'stretch', height: 260, gap: 48, paddingLeft: 88 }}>
-        <Slider aria-label="Brightness" orientation="vertical" value={vertical} onChange={setVertical} valueLabel />
-        <Slider aria-label="Brightness, size M" orientation="vertical" size="m" value={vertical} onChange={setVertical} icon={<Icon name="light_mode" />} />
-        <Slider aria-label="Brightness, size XL" orientation="vertical" size="xl" value={vertical} onChange={setVertical} icon={<Icon name="light_mode" />} />
-        <Slider aria-label="Balance" orientation="vertical" centered min={-50} max={50} value={balance} onChange={setBalance} valueLabel />
-        <Slider aria-label="Steps" orientation="vertical" size="s" min={0} max={6} stops value={3} onChange={() => {}} />
+      <div className="stage w3-verticals">
+        <div className="w3-vertical">
+          <Slider aria-label="Brightness" orientation="vertical" value={vertical} onChange={setVertical} valueLabel />
+          <span className="w3-caption">XS</span>
+        </div>
+        <div className="w3-vertical">
+          <Slider aria-label="Brightness, size M" orientation="vertical" size="m" value={vertical} onChange={setVertical} icon={<Icon name="light_mode" />} />
+          <span className="w3-caption">M, icon</span>
+        </div>
+        <div className="w3-vertical">
+          <Slider aria-label="Brightness, size XL" orientation="vertical" size="xl" value={vertical} onChange={setVertical} icon={<Icon name="light_mode" />} />
+          <span className="w3-caption">XL, icon</span>
+        </div>
+        <div className="w3-vertical">
+          <Slider aria-label="Balance" orientation="vertical" centered min={-50} max={50} value={balance} onChange={setBalance} valueLabel />
+          <span className="w3-caption">Centred</span>
+        </div>
+        <div className="w3-vertical">
+          <Slider aria-label="Steps" orientation="vertical" size="s" min={0} max={6} stops value={steps} onChange={setSteps} />
+          <span className="w3-caption">S, stops</span>
+        </div>
       </div>
 
       <h2>Disabled</h2>
-      <div className="stage stage-col" style={{ gap: 24 }}>
-        <Slider aria-label="Locked level" value={60} onChange={() => {}} disabled />
-        <Slider aria-label="Locked steps" value={2} min={0} max={5} stops onChange={() => {}} disabled />
-        <Slider aria-label="Locked volume" size="l" value={60} onChange={() => {}} icon={<Icon name="volume_up" />} disabled />
+      <div className="stage w3-fields">
+        <div className="w3-field">
+          <div className="w3-field-head"><span>Level <small>Standard</small></span></div>
+          <Slider aria-label="Locked level" value={60} onChange={() => {}} disabled />
+        </div>
+        <div className="w3-field">
+          <div className="w3-field-head"><span>Steps <small>Stops</small></span></div>
+          <Slider aria-label="Locked steps" value={2} min={0} max={5} stops onChange={() => {}} disabled />
+        </div>
+        <div className="w3-field">
+          <div className="w3-field-head"><span>Volume <small>L, inset icon</small></span></div>
+          <Slider aria-label="Locked volume" size="l" value={60} onChange={() => {}} icon={<Icon name="volume_up" />} disabled />
+        </div>
       </div>
     </>
   );
