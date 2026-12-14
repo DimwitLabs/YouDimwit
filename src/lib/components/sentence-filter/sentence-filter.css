@@ -1,0 +1,73 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: var(--md-sys-measurement-space200);
+  padding: var(--md-sys-measurement-space300) var(--md-sys-measurement-space300) var(--md-sys-measurement-space300) var(--md-sys-measurement-space400);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+}
+.ydw-sentence-text {
+  /* Below about 320px of text the actions wrap under the sentence instead of squeezing it. */
+  flex: 1 1 320px;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--md-sys-typescale-headline-small-font);
+  font-size: var(--md-sys-typescale-headline-small-size);
+  font-weight: var(--md-sys-typescale-headline-small-weight);
+  /* Taller than the role's line height, so tokens on wrapped lines keep their state layers apart. */
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.ydw-sentence-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-measurement-space100);
+}
+.ydw-sentence-token {
+  display: inline;
+  margin: 0 -2px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-small);
+  background: transparent;
+  color: var(--md-sys-color-primary);
+  font: inherit;
+  font-weight: var(--md-sys-typescale-headline-small-weight-emphasized);
+  text-decoration: underline 2px;
+  text-decoration-color: rgb(from currentColor r g b / 0.4);
+  text-underline-offset: 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  cursor: pointer;
+  transition:
+    background-color var(--ydw-default-effects),
+    color var(--ydw-default-effects),
+    text-decoration-color var(--ydw-default-effects);
+}
+.ydw-sentence-token[data-empty] {
+  color: var(--md-sys-color-on-surface-variant);
+  text-decoration-style: dashed;
+}
+.ydw-sentence-token[aria-expanded='true'] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  text-decoration-color: transparent;
+}
+.ydw-sentence-editor {
+  min-width: 240px;
+  max-width: min(360px, calc(100vw - 16px));
+  max-height: min(480px, calc(100dvh - 16px));
+  overflow: auto;
+  padding: var(--md-sys-measurement-space200);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: var(--md-sys-elevation-level2);
+}
+}
