@@ -11,7 +11,7 @@ export interface SelectOption {
   label: string;
   icon?: ReactNode;
   supporting?: string;
-  /** Options with the same group sit together under it as a heading, in the order groups first appear. */
+  /** Consecutive options with the same group sit under it as a heading; options keep the order given. */
   group?: string;
   disabled?: boolean;
 }
@@ -51,8 +51,8 @@ export function Select({ label, options, value, onChange, variant = 'filled', su
 
   const groups: { name?: string; items: number[] }[] = [];
   options.forEach((o, i) => {
-    const g = groups.find((x) => x.name === o.group);
-    if (g) g.items.push(i);
+    const last = groups[groups.length - 1];
+    if (last && last.name === o.group) last.items.push(i);
     else groups.push({ name: o.group, items: [i] });
   });
 
