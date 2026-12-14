@@ -23,6 +23,8 @@ import { Chip, ChipSet } from '../../lib/components/chip/Chip';
 import { PhoneStatus } from './PhoneStatus';
 import { href } from '../router';
 import './wave2.css';
+import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
+import { Frame } from '../examples/Frame';
 
 const sizes: ButtonSize[] = ['xs', 's', 'm', 'l', 'xl'];
 const sizeNames: Record<ButtonSize, string> = { xs: 'Extra small', s: 'Small', m: 'Medium', l: 'Large', xl: 'Extra large' };
@@ -144,13 +146,65 @@ function NavPhone({ count, label }: { count: number; label: string }) {
   );
 }
 
+function DeskRail({ items, active, onPick, fab, className }: { items: [string, string, ReactNode?][]; active: string; onPick: (label: string) => void; fab: ReactNode; className?: string }) {
+  return (
+    <NavigationRail
+      aria-label="Main"
+      className={className ? `ex-window-rail ${className}` : 'ex-window-rail'}
+      header={
+        <>
+          <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
+          {fab}
+        </>
+      }
+    >
+      {items.map(([icon, label, badge]) => (
+        <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} badge={badge} active={active === label} onClick={() => onPick(label)} />
+      ))}
+    </NavigationRail>
+  );
+}
+
+function AdaptiveNav() {
+  const [active, setActive] = useState('Home');
+  const [el, setEl] = useState<HTMLDivElement | null>(null);
+  return (
+    <Frame title="Bar, then rail, as the window grows" edge>
+      <div className="ex-window nb-window">
+        <DeskRail className="nb-rail" items={dests} active={active} onPick={setActive} fab={<Fab icon={<Icon name="edit" />} aria-label="New post" lowered color="tertiary-container" />} />
+        <div className="ex-window-pane">
+          <div ref={setEl} className="ex-window-scroll">
+            <TopAppBar variant="small" title={active} scrollTarget={el} trailing={<IconButton icon={<Icon name="search" />} aria-label="Search" />} />
+            <Rows rows={feeds[active]} />
+          </div>
+          <NavigationBar aria-label="Main, adapts to its width" horizontal="auto" className="nb-bar">
+            {dests.map(([icon, label, badge]) => (
+              <NavigationBarItem key={label} icon={<Icon name={icon} />} label={label} active={active === label} onClick={() => setActive(label)} badge={badge} />
+            ))}
+          </NavigationBar>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
 export function NavigationBarDemo() {
   const [active, setActive] = useState('Home');
   const [wide, setWide] = useState<HTMLDivElement | null>(null);
   const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
   return (
     <>
-      <p className="lead">The flexible navigation bar holds three to five top-level destinations. Compact windows stack the label under the icon; medium windows put it beside the icon and centre the items.</p>
+      <p className="lead">
+        The flexible navigation bar holds three to five top-level destinations along the bottom of compact and medium windows. From the expanded size up, a navigation rail
+        takes over.
+      </p>
+      <h2>Across window sizes</h2>
+      <p>
+        Below 600px the bar stacks each label under its icon. From 600px it puts the label beside the icon and centres the items; a rail works here too.
+        From 840px, use a <a href={href('navigation-rail')}>navigation rail</a> instead. Set <code>horizontal="auto"</code> and the bar picks its item layout from its own width,
+        so it also adapts inside a pane. Switch the preview between phone, tablet and full width.
+      </p>
+      <AdaptiveNav />
       <h2>Vertical items</h2>
       <p>Saved carries a large badge with a count; Chat carries a small dot. Both overlap the icon's top corner, in either item layout.</p>
       <div className="w2-phones">

@@ -198,9 +198,6 @@
   gap: 24px;
   margin: 12px 0 24px;
 }
-.w2-desk {
-  height: 520px;
-}
 .w2-map {
   position: relative;
   flex: 1;
@@ -222,8 +219,35 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 24px 12px;
+  padding: 0 16px 12px;
 }
 .w2-muted {
   color: var(--md-sys-color-on-surface-variant);
+}
+
+.tb-body {
+  padding-block: 8px;
+}
+.tb-body-center {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+/* M3: a bar below the expanded size (840px), a rail from it. */
+@container (width < 840px) {
+  .nb-window {
+    background: var(--md-sys-color-surface);
+  }
+  .nb-rail {
+    display: none;
+  }
+  .nb-window .ex-window-pane {
+    margin: 0;
+    border-radius: 0;
+  }
+}
+@container (width >= 840px) {
+  .nb-bar {
+    display: none;
+  }
 }
