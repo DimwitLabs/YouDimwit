@@ -1,0 +1,22 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-middle {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: bottom;
+}
+.ydw-middle-start,
+.ydw-middle-end {
+  white-space: pre;
+}
+.ydw-middle-start {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ydw-middle-end {
+  flex: none;
+}
+}
