@@ -383,8 +383,7 @@ code:not(pre code) {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
+  scrollbar-width: thin;
 }
 .phone-note {
   margin: 0;

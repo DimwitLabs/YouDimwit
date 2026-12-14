@@ -18,8 +18,11 @@
   color: var(--md-sys-color-on-surface);
   box-shadow: var(--md-sys-elevation-level1);
   overflow: clip;
-  overscroll-behavior: contain;
   translate: 0 100%;
+}
+/* Only a modal sheet holds the wheel; a standard one lets it reach the page. */
+dialog.ydw-bottom-sheet {
+  overscroll-behavior: contain;
 }
 @media (min-width: 641px) {
   .ydw-bottom-sheet {

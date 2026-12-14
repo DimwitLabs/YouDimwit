@@ -8,7 +8,6 @@
   gap: 2px;
   min-height: 0;
   overflow-y: auto;
-  overscroll-behavior: contain;
   padding: 16px;
 }
 /* Pushes a short thread to the bottom, where the newest message sits. */
