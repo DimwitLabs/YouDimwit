@@ -83,6 +83,10 @@ export function ThemeProvider({ children, global, className, style, ...options }
     [options.seed, options.mode, options.variant, options.contrast, options.motion],
   );
   const vars = useMemo(() => themeVars(value), [value]);
+  const inline = useMemo(() => {
+    const { 'color-scheme': colorScheme, ...rest } = vars;
+    return { ...rest, colorScheme } as CSSProperties;
+  }, [vars]);
 
   useLayoutEffect(() => {
     if (!global) return;
@@ -100,7 +104,7 @@ export function ThemeProvider({ children, global, className, style, ...options }
       {global ? (
         children
       ) : (
-        <div className={['ydw-theme', className].filter(Boolean).join(' ')} style={{ ...(vars as CSSProperties), ...style }}>
+        <div className={['ydw-theme', className].filter(Boolean).join(' ')} style={{ ...inline, ...style }}>
           {children}
         </div>
       )}
