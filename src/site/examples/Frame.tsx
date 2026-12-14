@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useLayoutEffect, useState, type ReactNode } from 'react';
 import { ThemeProvider, useTheme, type ThemeMode } from '../../lib/theme/ThemeProvider';
 import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
 import { Button } from '../../lib/components/button/Button';
@@ -17,9 +17,9 @@ const prefersDark = () => typeof matchMedia === 'function' && matchMedia('(prefe
  * A live preview with its own width and light or dark mode; everything else follows the site's theme.
  * `edge` drops the screen's padding for app windows that fill it, such as a rail beside a pane (`.ex-window`).
  */
-export function Frame({ title, seed, edge, children }: { title: string; seed?: string; edge?: boolean; children: ReactNode }) {
+export function Frame({ title, seed, edge, startWidth = 'fill', children }: { title: string; seed?: string; edge?: boolean; startWidth?: (typeof widths)[number]['id']; children: ReactNode }) {
   const site = useTheme();
-  const [width, setWidth] = useState<(typeof widths)[number]['id']>('fill');
+  const [width, setWidth] = useState(startWidth);
   const [mode, setMode] = useState<ThemeMode | null>(null);
   const effective = mode ?? site.mode;
   const dark = effective === 'system' ? prefersDark() : effective === 'dark';
@@ -51,6 +51,19 @@ export function Frame({ title, seed, edge, children }: { title: string; seed?: s
       </ThemeProvider>
     </section>
   );
+}
+
+/** An element's width, for previews that change behaviour, not only layout, with the Frame's width. Pass `ref` to the element. */
+export function useWidth() {
+  const [el, setEl] = useState<HTMLElement | null>(null);
+  const [width, setWidth] = useState(0);
+  useLayoutEffect(() => {
+    if (!el) return;
+    const ro = new ResizeObserver(() => setWidth(el.clientWidth));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [el]);
+  return [setEl, width] as const;
 }
 
 export interface ExamplePageProps {
