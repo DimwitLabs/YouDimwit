@@ -9,7 +9,6 @@ export interface AgendaDayProps {
   day: number;
   weekday: string;
   month: string;
-  /** AgendaItems. */
   children: ReactNode;
   className?: string;
 }

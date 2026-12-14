@@ -24,7 +24,6 @@ export interface DisplayHeaderProps {
   subtitle?: ReactNode;
   /** FactChips, wrapped under the subtitle. */
   facts?: ReactNode;
-  /** Heading level of the title. */
   level?: 1 | 2 | 3;
   align?: 'start' | 'center';
   className?: string;
