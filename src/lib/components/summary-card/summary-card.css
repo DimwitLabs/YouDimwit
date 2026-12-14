@@ -1,0 +1,63 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-measurement-space200);
+  padding: var(--md-sys-measurement-space300);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+.ydw-summary-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--md-sys-measurement-space200);
+}
+.ydw-summary-card-head > .ydw-shape-badge {
+  margin: calc(-1 * var(--md-sys-measurement-space100)) calc(-1 * var(--md-sys-measurement-space100)) 0 auto;
+}
+.ydw-summary-card-title {
+  margin: 0;
+  font-family: var(--md-sys-typescale-headline-small-font);
+  font-size: var(--md-sys-typescale-headline-small-size);
+  line-height: var(--md-sys-typescale-headline-small-line-height);
+  font-weight: var(--md-sys-typescale-headline-small-weight);
+  text-wrap: balance;
+}
+.ydw-summary-card-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-measurement-space150);
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+}
+.ydw-summary-card-facts li {
+  display: flex;
+  gap: var(--md-sys-measurement-space150);
+  align-items: flex-start;
+}
+.ydw-summary-card-facts .ydw-icon {
+  color: var(--md-sys-color-primary);
+}
+.ydw-summary-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-measurement-space100);
+  margin-top: var(--md-sys-measurement-space50);
+}
+}
+@layer ydw.components {
+/* Without a title the badge has the head to itself, so it overlaps the first fact instead of leaving a gap. */
+.ydw-summary-card-head:not(:has(.ydw-summary-card-title)) {
+  margin-bottom: calc(-1 * var(--md-sys-measurement-space600));
+}
+.ydw-summary-card-head:not(:has(.ydw-summary-card-title)) + .ydw-summary-card-facts > li:first-child {
+  padding-inline-end: calc(var(--ydw-badge-size, 48px) + var(--md-sys-measurement-space100));
+}
+}
