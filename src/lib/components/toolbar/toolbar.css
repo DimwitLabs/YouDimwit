@@ -37,7 +37,7 @@
   height: calc(64px + env(safe-area-inset-bottom));
   padding: 0 16px env(safe-area-inset-bottom);
   justify-content: space-between;
-  gap: clamp(4px, 2vw, 32px);
+  gap: 4px; /* space-between spreads the items; a viewport-based gap overflowed narrow containers */
   transition: translate var(--ydw-default-spatial);
 }
 .ydw-toolbar-floating {
