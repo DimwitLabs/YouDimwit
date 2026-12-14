@@ -1,0 +1,42 @@
+.rail-controls {
+  margin: 12px 0 0;
+}
+.rail-window {
+  display: flex;
+  height: 540px;
+  margin: 12px 0 24px;
+  overflow: hidden;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface);
+  box-shadow:
+    0 0 0 1px var(--md-sys-color-outline-variant),
+    var(--md-sys-elevation-level1);
+}
+.rail-menu {
+  padding: 44px 4px 0 12px;
+}
+.rail-pane {
+  flex: 1;
+  min-width: 0;
+  margin: 16px 16px 16px 0;
+  padding: 24px 0 8px;
+  overflow-y: auto;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-low);
+  scrollbar-width: thin;
+}
+.rail-pane h3 {
+  margin: 0 16px 8px;
+}
+.rail-note {
+  margin: 0 16px 8px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+}
+@media (max-width: 599px) {
+  .rail-pane {
+    margin: 8px 8px 8px 0;
+  }
+}
