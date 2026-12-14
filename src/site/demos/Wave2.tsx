@@ -678,25 +678,36 @@ export function BottomSheetDemo() {
       </BottomSheet>
       <h2>Standard</h2>
       <p>Sits beside the page, which stays usable. It rests at a peek height and expands from there instead of closing.</p>
-      <div className="stage" style={{ padding: 0, position: 'relative', overflow: 'hidden', height: 440 }}>
-        <div style={{ padding: 24 }}>
-          <Button variant="outlined" onClick={() => setStandard((s) => !s)}>{standard ? 'Hide player' : 'Show player'}</Button>
-        </div>
-        <BottomSheet variant="standard" open={standard} peekHeight={112} aria-label="Now playing" style={{ position: 'absolute' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16, paddingBottom: 16 }}>
-            <div aria-hidden="true" style={{ width: 56, height: 56, flex: 'none', borderRadius: 12, background: 'linear-gradient(135deg, var(--md-sys-color-tertiary-container), var(--md-sys-color-primary))' }} />
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div className="ydw-type-title-medium">Night Ferry</div>
-              <div className="ydw-type-body-medium" style={{ color: 'var(--md-sys-color-on-surface-variant)' }}>The Harbour Lights</div>
-            </div>
-            <IconButton variant="filled" icon={<Icon name="pause" />} aria-label="Pause" />
+      <div className="w2-phones">
+        <Phone label="Now playing, peeking over the library" height={560}>
+          <PhoneBar
+            title="Library"
+            trailing={<IconButton icon={<Icon name="queue_music" />} aria-label={standard ? 'Hide player' : 'Show player'} selected={standard} onClick={() => setStandard((s) => !s)} />}
+          />
+          <div className="phone-scroll w2-under-sheet">
+            <List aria-label="Albums">
+              {[['Low Tide', 'The Harbour Lights, 2024'], ['Paper Moons', 'Ada Reyes, 2023'], ['North Wall', 'Glass Animals of Leith, 2022'], ['Second Crossing', 'The Harbour Lights, 2021'], ['Quiet Hours', 'Ines Mar, 2020'], ['Lantern Street', 'The Harbour Lights, 2019']].map(([t, s]) => (
+                <ListItem key={t} headline={t} supporting={s} leading={<span className="ydw-list-avatar w2-cover" aria-hidden="true" />} />
+              ))}
+            </List>
           </div>
-          <List aria-label="Up next">
-            {['Low Tide', 'Signal Fires', 'Lantern Street', 'Second Crossing'].map((t) => (
-              <ListItem key={t} headline={t} supporting="The Harbour Lights" leading={<Icon name="music_note" />} />
-            ))}
-          </List>
-        </BottomSheet>
+          <BottomSheet variant="standard" open={standard} peekHeight={112} aria-label="Now playing" style={{ position: 'absolute' }}>
+            <div className="w2-player">
+              <div className="w2-cover w2-cover-large" aria-hidden="true" />
+              <div className="w2-player-text">
+                <div className="ydw-type-title-medium">Night Ferry</div>
+                <div className="ydw-type-body-medium">The Harbour Lights</div>
+              </div>
+              <IconButton variant="filled" icon={<Icon name="pause" filled />} aria-label="Pause" />
+            </div>
+            <p className="stage-label w2-up-next">Up next</p>
+            <List aria-label="Up next">
+              {['Low Tide', 'Signal Fires', 'Lantern Street', 'Second Crossing'].map((t) => (
+                <ListItem key={t} headline={t} supporting="The Harbour Lights" leading={<Icon name="music_note" />} />
+              ))}
+            </List>
+          </BottomSheet>
+        </Phone>
       </div>
     </>
   );
