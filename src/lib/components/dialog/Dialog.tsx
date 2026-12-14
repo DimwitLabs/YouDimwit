@@ -84,7 +84,7 @@ export function Dialog({ open, onClose, headline, icon, children, actions, stack
         data-scrolls={scrolls || undefined}
         onClose={onClose}
         onClick={(e) => {
-          if (!persistent && e.target === e.currentTarget) onClose();
+          if (!persistent && !contained && e.target === e.currentTarget) onClose();
         }}
         onKeyDown={onKeyDown}
       >
