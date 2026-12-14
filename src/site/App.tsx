@@ -4,7 +4,7 @@ import { schemeVariants, type ContrastLevel, type SchemeVariant } from '../lib/t
 import type { MotionSchemeName } from '../lib/motion/tokens';
 import { Icon } from '../lib/components/icon/Icon';
 import { IconButton } from '../lib/components/icon-button/IconButton';
-import { NavigationRail, NavigationRailItem, NavigationRailSection } from '../lib/components/navigation-rail/NavigationRail';
+import { NavigationRail, NavigationRailItem } from '../lib/components/navigation-rail/NavigationRail';
 import { TopAppBar } from '../lib/components/app-bar/TopAppBar';
 import { components, extras, foundations, m3Url, type Entry } from './registry';
 import { href, useRoute } from './router';
@@ -120,31 +120,42 @@ export function App() {
   }, [header, scroller]);
   const standardExpanded = windowClass === 'expanded' && railExpanded;
 
+  const sections = [
+    { label: 'Foundations', items: foundations },
+    { label: 'Components', items: builtComponents },
+    { label: 'Beyond M3', items: [{ id: 'beyond', icon: 'explore', name: 'What and why' }, ...extras] },
+    { label: 'Examples', items: examples },
+  ];
+  const routeSection = sections.find((sec) => sec.items.some((e) => e.id === route))?.label;
+  // One group open at a time; it follows the page, and stays where the reader left it on pages outside every group.
+  const [openSection, setOpenSection] = useState(routeSection);
+  useEffect(() => {
+    if (routeSection) setOpenSection(routeSection);
+  }, [routeSection]);
+
   const fullList = (
     <>
       <NavigationRailItem href={href('home')} icon={<Icon name="home" />} label="Overview" active={route === 'home'} />
       <NavigationRailItem href={href('coverage')} icon={<Icon name="checklist" />} label="Coverage" active={route === 'coverage'} />
-      <NavigationRailSection label="Foundations">
-        {foundations.map((e) => (
-          <NavigationRailItem key={e.id} href={href(e.id)} icon={<Icon name={e.icon} />} label={e.name} active={route === e.id} />
-        ))}
-      </NavigationRailSection>
-      <NavigationRailSection label="Components">
-        {builtComponents.map((e) => (
-          <NavigationRailItem key={e.id} href={href(e.id)} icon={<Icon name={e.icon} />} label={e.name} active={route === e.id} />
-        ))}
-      </NavigationRailSection>
-      <NavigationRailSection label="Beyond M3">
-        <NavigationRailItem href={href('beyond')} icon={<Icon name="explore" />} label="What and why" active={route === 'beyond'} />
-        {extras.map((x) => (
-          <NavigationRailItem key={x.id} href={href(x.id)} icon={<Icon name={x.icon} />} label={x.name} active={route === x.id} />
-        ))}
-      </NavigationRailSection>
-      <NavigationRailSection label="Examples">
-        {examples.map((x) => (
-          <NavigationRailItem key={x.id} href={href(x.id)} icon={<Icon name={x.icon} />} label={x.name} active={route === x.id} />
-        ))}
-      </NavigationRailSection>
+      {sections.map((sec) => (
+        <details
+          key={sec.label}
+          className="site-rail-group"
+          open={openSection === sec.label}
+          onToggle={(e) => {
+            const open = e.currentTarget.open;
+            setOpenSection((cur) => (open ? sec.label : cur === sec.label ? undefined : cur));
+          }}
+        >
+          <summary className="ydw-rail-section-label site-rail-summary ydw-state ydw-focus" data-current={sec.label === routeSection || undefined}>
+            {sec.label}
+            <Icon name="expand_more" />
+          </summary>
+          {sec.items.map((e) => (
+            <NavigationRailItem key={e.id} href={href(e.id)} icon={<Icon name={e.icon} />} label={e.name} active={route === e.id} />
+          ))}
+        </details>
+      ))}
     </>
   );
 
