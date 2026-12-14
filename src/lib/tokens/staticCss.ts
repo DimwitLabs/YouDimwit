@@ -1,7 +1,7 @@
 import { elevationLevels, emphasizedWeight, shapeScale, spacingScale, stateLayer, typeScale } from './static';
 import { easingTokens } from '../motion/tokens';
+import { kebab } from './color';
 
-export const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
 
 export function elevationShadow(dp: number): string {
   if (dp === 0) return 'none';

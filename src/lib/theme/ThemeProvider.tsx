@@ -1,12 +1,12 @@
 import { createContext, useContext, useLayoutEffect, useMemo, type CSSProperties, type ReactNode } from 'react';
 import {
-  colorRoles, colorScheme, cssVarName, defaultSeed,
+  colorRoles, colorScheme, cssVarName, defaultSeed, kebab,
   type ContrastLevel, type SchemeVariant,
 } from '../tokens/color';
 import { motionSchemes, springTokens, springVarBase, type MotionSchemeName } from '../motion/tokens';
 import { springToCss } from '../motion/spring';
 import { typeScale } from '../tokens/static';
-import { kebab, typefaceOf } from '../tokens/staticCss';
+import { typefaceOf } from '../tokens/staticCss';
 import '../styles/tokens.css';
 import '../styles/base.css';
 
