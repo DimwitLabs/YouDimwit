@@ -6,7 +6,7 @@ import {
 import { motionSchemes, springTokens, springVarBase, type MotionSchemeName } from '../motion/tokens';
 import { springToCss } from '../motion/spring';
 import { typeScale } from '../tokens/static';
-import { typefaceOf } from '../tokens/staticCss';
+import { kebab, typefaceOf } from '../tokens/staticCss';
 import '../styles/tokens.css';
 import '../styles/base.css';
 
@@ -24,7 +24,6 @@ export interface ThemeOptions {
 
 type ResolvedTheme = Required<Omit<ThemeOptions, 'typeface'>> & Pick<ThemeOptions, 'typeface'>;
 
-const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
 
 const ThemeContext = createContext<ResolvedTheme>({
   seed: defaultSeed,
