@@ -1,18 +1,42 @@
 import { useState } from 'react';
 import { SideSheet } from '../../lib/components/side-sheet/SideSheet';
 import { Button } from '../../lib/components/button/Button';
+import { IconButton } from '../../lib/components/icon-button/IconButton';
+import { Icon } from '../../lib/components/icon/Icon';
 import { Chip, ChipSet } from '../../lib/components/chip/Chip';
 import { Switch } from '../../lib/components/switch/Switch';
+import { List, ListItem } from '../../lib/components/list/List';
+import './side-sheets.css';
 
-const photos = ['Harbour at dawn', 'Market stalls', 'Old bridge', 'Rain on glass', 'Night bus', 'Allotment'];
+const photos: [string, string, string, string][] = [
+  ['Harbour at dawn', 'Tue 14 May, 06:12', 'Harbour', 'primary'],
+  ['Market stalls', 'Sat 18 May, 10:40', 'Markets', 'tertiary'],
+  ['Old bridge', 'Sun 19 May, 17:05', 'Walks', 'secondary'],
+  ['Rain on glass', 'Mon 20 May, 21:30', 'Home', 'primary'],
+  ['Night bus', 'Mon 20 May, 23:58', 'Walks', 'tertiary'],
+  ['Allotment', 'Wed 22 May, 08:15', 'Home', 'secondary'],
+];
 
-function Filters({ sort, setSort }: { sort: string; setSort: (s: string) => void }) {
+function Art({ tone, className }: { tone: string; className?: string }) {
+  return <span aria-hidden="true" className={`ss-art ss-art-${tone} ${className ?? ''}`} />;
+}
+
+function Filters({ sort, setSort, when, setWhen }: { sort: string; setSort: (s: string) => void; when: string; setWhen: (s: string) => void }) {
   return (
-    <ChipSet label="Sort">
-      {['Newest', 'Oldest', 'Popular'].map((s) => (
-        <Chip key={s} variant="filter" selected={sort === s} onClick={() => setSort(s)}>{s}</Chip>
-      ))}
-    </ChipSet>
+    <>
+      <h3 className="ss-section">Sort by</h3>
+      <ChipSet label="Sort by">
+        {['Newest', 'Oldest', 'Popular'].map((s) => (
+          <Chip key={s} variant="filter" selected={sort === s} onClick={() => setSort(s)}>{s}</Chip>
+        ))}
+      </ChipSet>
+      <h3 className="ss-section">Taken</h3>
+      <ChipSet label="Taken">
+        {['Any time', 'This week', 'This month'].map((s) => (
+          <Chip key={s} variant="filter" selected={when === s} onClick={() => setWhen(s)}>{s}</Chip>
+        ))}
+      </ChipSet>
+    </>
   );
 }
 
@@ -20,8 +44,9 @@ export function SideSheetsDemo() {
   const [modal, setModal] = useState(false);
   const [detached, setDetached] = useState(false);
   const [standard, setStandard] = useState(true);
-  const [details, setDetails] = useState<string | null>(null);
+  const [details, setDetails] = useState(photos[0]);
   const [sort, setSort] = useState('Newest');
+  const [when, setWhen] = useState('Any time');
   const [step, setStep] = useState<'main' | 'advanced'>('main');
 
   return (
@@ -30,44 +55,48 @@ export function SideSheetsDemo() {
         Side sheets hold secondary content on the trailing edge. A standard sheet sits beside the page, which stays usable and narrows to make room; a modal sheet is a native modal dialog over a scrim, for small windows. This site's theme panel is a modal one.
       </p>
       <h2>Standard</h2>
-      <div className="stage stage-row">
-        <Button variant="tonal" onClick={() => setStandard((o) => !o)}>{standard ? 'Hide details' : 'Show details'}</Button>
-      </div>
-      <div className="stage" style={{ padding: 0, display: 'flex', height: 360, overflow: 'hidden' }}>
-        <div style={{ flex: 1, minWidth: 0, padding: 16, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: 8, alignContent: 'start', overflowY: 'auto' }}>
-          {photos.map((p) => (
-            <button
-              key={p}
-              type="button"
-              className="ydw-type-label-large ydw-focus"
-              onClick={() => {
-                setDetails(p);
-                setStandard(true);
-              }}
-              style={{
-                height: 96,
-                border: 0,
-                borderRadius: 12,
-                cursor: 'pointer',
-                background: details === p ? 'var(--md-sys-color-secondary-container)' : 'var(--md-sys-color-surface-container-high)',
-                color: 'var(--md-sys-color-on-surface)',
-              }}
-            >
-              {p}
-            </button>
-          ))}
+      <p>Pick a photo and its details show in the sheet; the info button hides and shows it.</p>
+      <div className="ss-window">
+        <div className="ss-main">
+          <div className="ss-bar">
+            <h3 className="ydw-type-title-large">Photos</h3>
+            <IconButton icon={<Icon name="info" />} aria-label={standard ? 'Hide details' : 'Show details'} selected={standard} onClick={() => setStandard((o) => !o)} />
+          </div>
+          <div className="ss-grid">
+            {photos.map((p) => (
+              <button
+                key={p[0]}
+                type="button"
+                className="ss-photo ydw-focus"
+                aria-pressed={details === p}
+                onClick={() => {
+                  setDetails(p);
+                  setStandard(true);
+                }}
+              >
+                <Art tone={p[3]} />
+                <span className="ydw-type-label-large">{p[0]}</span>
+              </button>
+            ))}
+          </div>
         </div>
         <SideSheet modal={false} open={standard} onClose={() => setStandard(false)} title="Details">
-          <p className="ydw-type-body-medium">{details ?? 'Pick a photo to see its details here. The grid stays usable while this is open.'}</p>
-          {details && <p className="ydw-type-body-medium">Taken on a Tuesday, 24 megapixels, stored in Albums.</p>}
+          <Art tone={details[3]} className="ss-preview" />
+          <p className="ydw-type-title-medium ss-name">{details[0]}</p>
+          <List aria-label="Photo details" className="ss-meta">
+            <ListItem headline={details[1]} supporting="Taken" leading={<Icon name="calendar_today" />} />
+            <ListItem headline="f/1.7, 1/250 s, ISO 100" supporting="Camera" leading={<Icon name="photo_camera" />} />
+            <ListItem headline="24 MP, 6.1 MB" supporting="Size" leading={<Icon name="image" />} />
+            <ListItem headline={details[2]} supporting="Album" leading={<Icon name="photo_album" />} />
+          </List>
         </SideSheet>
       </div>
 
       <h2>Modal</h2>
       <div className="stage stage-row">
-        <Button onClick={() => setModal(true)}>Open modal sheet</Button>
+        <Button icon={<Icon name="filter_list" />} onClick={() => setModal(true)}>Open modal sheet</Button>
         <Button variant="outlined" onClick={() => setDetached(true)}>Open detached sheet</Button>
-        <span className="ydw-type-body-medium">Sort: {sort}</span>
+        <span className="ydw-type-body-medium">Sorted by {sort.toLowerCase()}, {when.toLowerCase()}</span>
       </div>
       <SideSheet
         open={modal}
@@ -85,19 +114,22 @@ export function SideSheetsDemo() {
         }
       >
         {step === 'main' ? (
-          <div style={{ display: 'grid', gap: 24, justifyItems: 'start' }}>
-            <Filters sort={sort} setSort={setSort} />
-            <Button variant="text" onClick={() => setStep('advanced')}>Advanced filters</Button>
-          </div>
+          <>
+            <Filters sort={sort} setSort={setSort} when={when} setWhen={setWhen} />
+            <List className="ss-more">
+              <ListItem headline="Advanced filters" supporting="Starred, archived" leading={<Icon name="tune" />} trailing={<Icon name="chevron_right" />} onClick={() => setStep('advanced')} />
+            </List>
+          </>
         ) : (
-          <div style={{ display: 'grid', gap: 16 }}>
+          <div className="ss-switches">
             <Switch label="Only starred" />
             <Switch label="Include archived" />
+            <Switch label="Hide screenshots" />
           </div>
         )}
       </SideSheet>
       <SideSheet open={detached} onClose={() => setDetached(false)} title="Filters" detached>
-        <Filters sort={sort} setSort={setSort} />
+        <Filters sort={sort} setSort={setSort} when={when} setWhen={setWhen} />
       </SideSheet>
     </>
   );
