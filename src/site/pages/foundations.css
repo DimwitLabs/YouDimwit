@@ -903,3 +903,19 @@
 .swatch:active {
   border-radius: var(--md-sys-shape-corner-extra-large);
 }
+
+.web-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--md-sys-measurement-space300);
+  margin-top: var(--md-sys-measurement-space200);
+}
+.web-text-sample {
+  padding: var(--md-sys-measurement-space400);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-low);
+}
+.web-text-map td:last-child {
+  white-space: normal;
+  color: var(--md-sys-color-on-surface-variant);
+}

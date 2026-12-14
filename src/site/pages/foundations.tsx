@@ -12,6 +12,7 @@ import { Button } from '../../lib/components/button/Button';
 import { Slider } from '../../lib/components/slider/Slider';
 import { Switch } from '../../lib/components/switch/Switch';
 import { Icon } from '../../lib/components/icon/Icon';
+import { DataTable, type Column } from '../../lib/components/data-table/DataTable';
 import { animateSpring, type SpringAnimation } from '../../lib/motion/animate';
 import './foundations.css';
 
@@ -113,6 +114,99 @@ const typeGroups: { name: string; sample: string; roles: string[] }[] = [
   { name: 'Label', sample: 'Save changes', roles: ['labelLarge', 'labelMedium', 'labelSmall'] },
 ];
 
+const webText: { element: string; role: string; note: string }[] = [
+  { element: 'h1', role: 'displaySmall', note: 'The page title; display is for short, important text' },
+  { element: 'h2', role: 'headlineMedium', note: 'Primary passages' },
+  { element: 'h3', role: 'headlineSmall', note: 'Sections within them' },
+  { element: 'h4', role: 'titleLarge', note: 'Secondary passages' },
+  { element: 'h5', role: 'titleMedium', note: '' },
+  { element: 'h6', role: 'titleSmall', note: 'In on surface variant' },
+  { element: 'p, li, dd', role: 'bodyLarge', note: 'Long reading' },
+  { element: 'blockquote', role: 'titleLarge', note: 'With a primary rule' },
+  { element: 'table', role: 'bodyMedium', note: 'th and dt in title small' },
+  { element: 'small, figcaption, cite', role: 'bodySmall', note: 'In on surface variant' },
+  { element: 'code, kbd, pre', role: 'bodyMedium', note: 'Roboto Mono on surface container high' },
+  { element: 'strong, b', role: 'bodyLarge', note: 'The role’s emphasized weight' },
+];
+
+const webColumns: Column<(typeof webText)[number]>[] = [
+  { key: 'element', header: 'Element', cell: (r) => <code>{r.element}</code> },
+  { key: 'role', header: 'Role', cell: (r) => roleLabel(r.role) },
+  {
+    key: 'size',
+    header: 'Size',
+    numeric: true,
+    cell: (r) => {
+      const t = typeScale[r.role as keyof typeof typeScale];
+      return `${t.size}/${t.line}`;
+    },
+  },
+  { key: 'note', header: 'Why' },
+];
+
+function WebText() {
+  return (
+    <>
+      <h2>Web text</h2>
+      <p>
+        M3 names roles, not HTML elements, so headings choose a role by what they introduce. Put <code>ydw-prose</code> on any container of plain HTML and every
+        element below takes its role, colour and spacing from the theme. Outside it, the <code>ydw-type-*</code> classes set any role on any element, so a
+        heading's level and its look stay independent.
+      </p>
+      <div className="web-text">
+        <article className="ydw-prose web-text-sample">
+          <h1>Bread at home</h1>
+          <p>
+            A loaf needs four things: flour, water, salt and <strong>time</strong>. Everything else, from the <a href="#typography">starter</a> to the oven,
+            is about controlling the last one.
+          </p>
+          <h2>The dough</h2>
+          <p>
+            Mix 500 g flour with 350 g water and leave it for <abbr title="thirty minutes">30 min</abbr> before adding salt. Bakers call this the{' '}
+            <em>autolyse</em>; it does half the kneading for you.
+          </p>
+          <h3>What you need</h3>
+          <ul>
+            <li>Strong white flour, or a mix with a little rye</li>
+            <li>A bowl, a scraper and a tea towel</li>
+            <li>A lidded pot that fits in your oven</li>
+          </ul>
+          <h4>Timing</h4>
+          <ol>
+            <li>Mix, rest, then add salt</li>
+            <li>Fold every half hour, four times</li>
+            <li>Shape, then prove overnight in the fridge</li>
+          </ol>
+          <blockquote>
+            <p>Watch the dough, not the clock.</p>
+            <cite>Every baker, eventually</cite>
+          </blockquote>
+          <h5>Oven</h5>
+          <p>
+            Preheat to <mark>250 °C</mark> with the pot inside. Press <kbd>Ctrl</kbd> + <kbd>T</kbd> to start a timer, or set <code>bake=45min</code> in
+            the app.
+          </p>
+          <pre>
+            <code>{'bake 20 min, lid on\nbake 25 min, lid off'}</code>
+          </pre>
+          <h6>Notes</h6>
+          <dl>
+            <dt>Hydration</dt>
+            <dd>Water as a share of flour: 70% here.</dd>
+            <dt>Crumb</dt>
+            <dd>The open structure inside the loaf.</dd>
+          </dl>
+          <hr />
+          <p>
+            <small>Yields one 900 g loaf. H<sub>2</sub>O at room temperature, about 22 °C.</small>
+          </p>
+        </article>
+        <DataTable className="web-text-map" label="HTML elements and their roles" variant="outlined" density="compact" rows={webText} columns={webColumns} rowKey={(r) => r.element} />
+      </div>
+    </>
+  );
+}
+
 function TypographyPage() {
   const [emphasized, setEmphasized] = useState(false);
   const [weight, setWeight] = useState(400);
@@ -157,6 +251,7 @@ function TypographyPage() {
           </section>
         ))}
       </div>
+      <WebText />
     </>
   );
 }

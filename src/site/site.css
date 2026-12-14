@@ -14,7 +14,7 @@ body {
 a:not([class]) {
   color: var(--md-sys-color-primary);
 }
-code {
+code:not(.ydw-prose code) {
   font-family: 'Roboto Mono', ui-monospace, monospace;
   font-size: 0.875em;
   letter-spacing: 0;
