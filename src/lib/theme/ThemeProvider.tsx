@@ -5,6 +5,8 @@ import {
 } from '../tokens/color';
 import { motionSchemes, springTokens, springVarBase, type MotionSchemeName } from '../motion/tokens';
 import { springToCss } from '../motion/spring';
+import { typeScale } from '../tokens/static';
+import { typefaceOf } from '../tokens/staticCss';
 import '../styles/tokens.css';
 import '../styles/base.css';
 
@@ -16,9 +18,15 @@ export interface ThemeOptions {
   variant?: SchemeVariant;
   contrast?: ContrastLevel;
   motion?: MotionSchemeName;
+  /** CSS font-family lists for M3's two reference typefaces; Roboto when unset. Load the fonts yourself. */
+  typeface?: { brand?: string; plain?: string };
 }
 
-const ThemeContext = createContext<Required<ThemeOptions>>({
+type ResolvedTheme = Required<Omit<ThemeOptions, 'typeface'>> & Pick<ThemeOptions, 'typeface'>;
+
+const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
+
+const ThemeContext = createContext<ResolvedTheme>({
   seed: defaultSeed,
   mode: 'system',
   variant: 'tonal-spot',
@@ -53,6 +61,7 @@ export function themeVars({
   variant = 'tonal-spot',
   contrast = 'standard',
   motion = 'expressive',
+  typeface,
 }: ThemeOptions): Record<string, string> {
   const light = colorScheme({ seed, variant, contrast, dark: false });
   const dark = colorScheme({ seed, variant, contrast, dark: true });
@@ -60,6 +69,14 @@ export function themeVars({
     'color-scheme': mode === 'system' ? 'light dark' : mode,
   };
   for (const role of colorRoles) vars[cssVarName(role)] = `light-dark(${light[role]}, ${dark[role]})`;
+  if (typeface) {
+    for (const face of ['brand', 'plain'] as const) if (typeface[face]) vars[`--md-ref-typeface-${face}`] = typeface[face];
+    // The role fonts are resolved where they are declared, so a nested theme has to declare them again.
+    for (const role of Object.keys(typeScale)) {
+      const family = typeface[typefaceOf(role)];
+      if (family) vars[`--md-sys-typescale-${kebab(role)}-font`] = family;
+    }
+  }
   return { ...vars, ...motionVars(motion) };
 }
 
@@ -79,8 +96,9 @@ export function ThemeProvider({ children, global, className, style, ...options }
       variant: options.variant ?? 'tonal-spot',
       contrast: options.contrast ?? 'standard',
       motion: options.motion ?? 'expressive',
+      typeface: options.typeface,
     }),
-    [options.seed, options.mode, options.variant, options.contrast, options.motion],
+    [options.seed, options.mode, options.variant, options.contrast, options.motion, options.typeface?.brand, options.typeface?.plain],
   );
   const vars = useMemo(() => themeVars(value), [value]);
   const inline = useMemo(() => {
