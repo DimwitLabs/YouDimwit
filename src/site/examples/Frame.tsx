@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { ThemeProvider, useTheme, type ThemeMode } from '../../lib/theme/ThemeProvider';
+import { ThemeProvider, useTheme, type ThemeMode, type ThemeOptions } from '../../lib/theme/ThemeProvider';
 import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
 import { Button } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
@@ -14,7 +14,7 @@ const widths = [
 const prefersDark = () => typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
 
 /** A live preview with its own width and light or dark mode; everything else follows the site's theme. */
-export function Frame({ title, seed, children }: { title: string; seed?: string; children: ReactNode }) {
+export function Frame({ title, seed, typeface, children }: { title: string; seed?: string; typeface?: ThemeOptions['typeface']; children: ReactNode }) {
   const site = useTheme();
   const [width, setWidth] = useState<(typeof widths)[number]['id']>('fill');
   const [mode, setMode] = useState<ThemeMode | null>(null);
@@ -41,7 +41,7 @@ export function Frame({ title, seed, children }: { title: string; seed?: string;
           onClick={() => setMode(dark ? 'light' : 'dark')}
         />
       </div>
-      <ThemeProvider {...site} seed={seed ?? site.seed} mode={effective} className="ex-frame-body">
+      <ThemeProvider {...site} seed={seed ?? site.seed} typeface={typeface ?? site.typeface} mode={effective} className="ex-frame-body">
         <div className="ex-frame-viewport" data-width={width} style={{ maxWidth: widths.find((w) => w.id === width)!.max }}>
           <div className="ex-frame-screen">{children}</div>
         </div>
@@ -53,6 +53,7 @@ export function Frame({ title, seed, children }: { title: string; seed?: string;
 export interface ExamplePageProps {
   title: string;
   seed?: string;
+  typeface?: ThemeOptions['typeface'];
   /** What the pattern is for, in a sentence or two. */
   intro: ReactNode;
   /** Two to four short steps, linking the library pieces. */
@@ -61,11 +62,11 @@ export interface ExamplePageProps {
   children: ReactNode;
 }
 
-export function ExamplePage({ title, seed, intro, steps, code, children }: ExamplePageProps) {
+export function ExamplePage({ title, seed, typeface, intro, steps, code, children }: ExamplePageProps) {
   return (
     <>
       <p className="lead">{intro}</p>
-      <Frame title={title} seed={seed}>
+      <Frame title={title} seed={seed} typeface={typeface}>
         {children}
       </Frame>
       <h2>How it's built</h2>
