@@ -8,7 +8,6 @@ import { TimelinePage } from './patterns/Timelines';
 import { SummaryCardPage } from './patterns/SummaryCards';
 import { SectionCardsPage } from './patterns/SectionCards';
 import { DetailScreenPage } from './patterns/DetailScreen';
-import { BrandThemesPage } from './patterns/BrandThemes';
 import './examples.css';
 
 export interface Example {
@@ -29,6 +28,5 @@ export const examples: Example[] = [
   { id: 'example-timeline', name: 'Timeline', icon: 'timeline', summary: 'Steps on a rail, plain or showing progress.', Page: TimelinePage },
   { id: 'example-summary-card', name: 'Summary card', icon: 'receipt_long', summary: 'Key facts and actions stacked by emphasis.', Page: SummaryCardPage },
   { id: 'example-section-cards', name: 'Section cards', icon: 'dashboard', summary: 'Icon headers, tinted tiles and tonal action rows.', Page: SectionCardsPage },
-  { id: 'example-brand-themes', name: 'Brand themes', icon: 'brush', summary: 'A seed, a typeface, a paper texture and offset cards.', Page: BrandThemesPage },
   { id: 'example-detail-screen', name: 'Put together', icon: 'auto_awesome_mosaic', summary: 'The patterns combined into one detail screen.', Page: DetailScreenPage },
 ];
