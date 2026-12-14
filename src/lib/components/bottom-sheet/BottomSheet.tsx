@@ -106,6 +106,22 @@ function BottomSheetBody({ open, onClose, variant = 'modal', peekHeight = 56, ch
     return () => anim.current?.stop();
   }, [open, mounted]);
 
+  const detentNow = useRef(detent);
+  detentNow.current = detent;
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || !mounted || !open) return;
+    let last = el.offsetHeight;
+    // Late fonts and images change the height, which moves every resting offset.
+    const ro = new ResizeObserver(() => {
+      if (drag.current || el.offsetHeight === last) return;
+      last = el.offsetHeight;
+      springTo(offsets()[detentNow.current]);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [open, mounted]);
+
   const goTo = (d: Detent, velocity = 0) => {
     setDetent(d);
     springTo(offsets()[d], velocity);
