@@ -534,6 +534,13 @@
   background: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
 }
+/* The sliders assume a surface; on a primary container they take its on-colour so they hold at every contrast level. */
+.specimen .ydw-slider {
+  --md-sys-color-primary: var(--md-sys-color-on-primary-container);
+  --md-sys-color-on-primary: var(--md-sys-color-primary-container);
+  --md-sys-color-secondary-container: rgb(from var(--md-sys-color-on-primary-container) r g b / 0.16);
+  --md-sys-color-on-secondary-container: var(--md-sys-color-on-primary-container);
+}
 .specimen-aa {
   font-family: var(--md-ref-typeface-brand);
   font-size: clamp(96px, 16vw, 200px);
