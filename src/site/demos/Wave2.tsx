@@ -19,6 +19,7 @@ import { atLeast, useBreakpoint } from '../../lib/internal/breakpoint';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
 import { TopAppBar, type TopAppBarProps } from '../../lib/components/app-bar/TopAppBar';
 import './wave2.css';
+import { Chip, ChipSet } from '../../lib/components/chip/Chip';
 
 const sizes: ButtonSize[] = ['xs', 's', 'm', 'l', 'xl'];
 const sizeNames: Record<ButtonSize, string> = { xs: 'Extra small', s: 'Small', m: 'Medium', l: 'Large', xl: 'Extra large' };
@@ -593,26 +594,51 @@ const createItems = (show: (m: string) => void) => [
   { icon: <Icon name="folder" />, label: 'Folder', onClick: () => show('New folder') },
 ];
 
+const files: [string, string, string][] = [
+  ['description', 'Trip itinerary', 'Edited 2 hours ago'],
+  ['table', 'Shared budget', 'Edited yesterday'],
+  ['slideshow', 'Quarterly review', 'Edited Monday'],
+  ['folder', 'Receipts', '48 files'],
+  ['description', 'Reading list', 'Edited last week'],
+  ['image', 'Harbour at dawn.jpg', '3.2 MB'],
+  ['folder', 'Recipes', '12 files'],
+];
+
 export function FabMenuDemo() {
   const show = useSnackbar();
   const items = createItems(show);
-  const colours: FabColor[] = ['primary-container', 'secondary-container', 'tertiary-container', 'primary', 'secondary', 'tertiary'];
+  const colours: [FabColor, string][] = [['primary-container', 'Primary container'], ['secondary-container', 'Secondary container'], ['tertiary-container', 'Tertiary container'], ['primary', 'Primary'], ['secondary', 'Secondary'], ['tertiary', 'Tertiary']];
+  const [colour, setColour] = useState<FabColor>('primary-container');
   const fabSizes: [FabSize, string][] = [['s', 'FAB'], ['m', 'Medium FAB'], ['l', 'Large FAB']];
   return (
     <>
       <p className="lead">A FAB that opens into two to six related actions. It turns into a round close button and the items spring out of its top corner. Arrow keys move through the items; Esc closes.</p>
       <h2>Colour sets</h2>
-      <p>The menu takes the primary, secondary or tertiary set that matches its FAB, whether that FAB is a container colour or the solid one.</p>
-      <div className="stage" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', alignItems: 'flex-end', gap: 24, paddingTop: 320 }}>
-        {colours.map((c) => (
-          <FabMenu key={c} color={c} icon={<Icon name="add" />} aria-label={`Create, ${c.replace('-', ' ')}`} items={items.slice(0, 3)} />
-        ))}
+      <p>The menu takes the primary, secondary or tertiary set that matches its FAB, whether that FAB is a container colour or the solid one. Pick one, then open any of the menus below.</p>
+      <div className="w2-chips">
+        <ChipSet label="FAB colour">
+          {colours.map(([c, name]) => (
+            <Chip key={c} variant="filter" selected={colour === c} onClick={() => setColour(c)}>{name}</Chip>
+          ))}
+        </ChipSet>
       </div>
       <h2>From any FAB size</h2>
       <p>The close button is always 56px and shares the FAB's top trailing corner.</p>
-      <div className="stage" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', gap: 24, paddingTop: 340 }}>
+      <div className="w2-phones">
         {fabSizes.map(([s, name]) => (
-          <FabMenu key={s} size={s} icon={<Icon name="edit" />} aria-label={`Compose, from ${name}`} items={items} />
+          <Phone key={s} label={name} height={560}>
+            <PhoneBar title="Files" trailing={<IconButton icon={<Icon name="search" />} aria-label="Search files" />} />
+            <div className="phone-scroll">
+              <List aria-label="Files">
+                {files.map(([icon, name, when]) => (
+                  <ListItem key={name} headline={name} supporting={when} leading={<Icon name={icon} />} />
+                ))}
+              </List>
+            </div>
+            <div className="w2-fab-corner">
+              <FabMenu size={s} color={colour} icon={<Icon name="add" />} aria-label={`Create, from ${name}`} items={items} />
+            </div>
+          </Phone>
         ))}
       </div>
     </>
