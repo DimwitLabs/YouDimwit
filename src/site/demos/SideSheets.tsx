@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SideSheet } from '../../lib/components/side-sheet/SideSheet';
 import { BottomSheet } from '../../lib/components/bottom-sheet/BottomSheet';
-import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
 import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
 import { Button } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
@@ -14,6 +13,7 @@ import { Frame, useWidth } from '../examples/Frame';
 import { PhoneStatus } from './PhoneStatus';
 import { href } from '../router';
 import './side-sheets.css';
+import { WindowRail } from '../examples/WindowRail';
 
 type Photo = [string, string, string, string];
 
@@ -139,22 +139,7 @@ const sections: [string, string][] = [
 
 function PhotosRail() {
   const [at, setAt] = useState('Photos');
-  return (
-    <NavigationRail
-      aria-label="Photos"
-      className="ex-window-rail"
-      header={
-        <>
-          <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
-          <Fab icon={<Icon name="add_photo_alternate" />} aria-label="Upload" lowered color="tertiary-container" />
-        </>
-      }
-    >
-      {sections.map(([icon, label]) => (
-        <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
-      ))}
-    </NavigationRail>
-  );
+  return <WindowRail label="Photos" items={sections} at={at} onPick={setAt} fab={<Fab icon={<Icon name="add_photo_alternate" />} aria-label="Upload" lowered color="tertiary-container" />} />;
 }
 
 function DetailsWindow() {

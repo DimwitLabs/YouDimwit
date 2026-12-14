@@ -5,7 +5,6 @@ import { NavigationDrawer, NavigationDrawerItem, NavigationDrawerSection } from 
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { Fab } from '../../lib/components/fab/Fab';
 import { Icon } from '../../lib/components/icon/Icon';
-import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
 import { Toolbar } from '../../lib/components/toolbar/Toolbar';
 import { Divider } from '../../lib/components/divider/Divider';
 import { Frame } from '../examples/Frame';
@@ -14,6 +13,7 @@ import { List, ListItem } from '../../lib/components/list/List';
 import { href } from '../router';
 import { PhoneStatus } from './PhoneStatus';
 import './deprecated.css';
+import { WindowRail } from '../examples/WindowRail';
 
 function Replaced({ by, name }: { by: string; name: string }) {
   return (
@@ -106,21 +106,14 @@ function NotesWindow() {
   return (
     <Frame title="Rail with a vertical toolbar opposite" edge>
       <div className="ex-window">
-        <NavigationRail
-          aria-label="Notes"
+        <WindowRail
+          label="Notes"
           align="center"
-          className="ex-window-rail"
-          header={
-            <>
-              <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
-              <Fab icon={<Icon name="add" />} aria-label="New note" lowered color="tertiary-container" />
-            </>
-          }
-        >
-          {[['lightbulb', 'Notes'], ['notifications', 'Reminders'], ['archive', 'Archive'], ['delete', 'Bin']].map(([icon, label]) => (
-            <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
-          ))}
-        </NavigationRail>
+          items={[['lightbulb', 'Notes'], ['notifications', 'Reminders'], ['archive', 'Archive'], ['delete', 'Bin']]}
+          at={at}
+          onPick={setAt}
+          fab={<Fab icon={<Icon name="add" />} aria-label="New note" lowered color="tertiary-container" />}
+        />
         <div className="ex-window-pane">
           <div className="ex-window-scroll">
             <p className="dep-screen-title">{at}</p>

@@ -9,10 +9,10 @@ import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
 import { SnackbarHost, useSnackbar } from '../../lib/components/snackbar/Snackbar';
 import { Tooltip } from '../../lib/components/tooltip/Tooltip';
 import { PhoneStatus } from './PhoneStatus';
-import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
 import { Frame } from '../examples/Frame';
 import { Chat as ChatThread, ChatMessage } from '../../lib/components/chat/Chat';
 import './feedback.css';
+import { WindowRail } from '../examples/WindowRail';
 
 function Phone({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -191,20 +191,13 @@ function DeskWindow() {
   return (
     <Frame title="Mail: archive a conversation, then undo" edge>
       <div className="ex-window">
-        <NavigationRail
-          aria-label="Mail"
-          className="ex-window-rail"
-          header={
-            <>
-              <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
-              <Fab icon={<Icon name="edit" />} aria-label="Compose" lowered color="tertiary-container" />
-            </>
-          }
-        >
-          {[['inbox', 'Inbox'], ['send', 'Sent'], ['star', 'Starred'], ['archive', 'Archive']].map(([icon, label]) => (
-            <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
-          ))}
-        </NavigationRail>
+        <WindowRail
+          label="Mail"
+          items={[['inbox', 'Inbox'], ['send', 'Sent'], ['star', 'Starred'], ['archive', 'Archive']]}
+          at={at}
+          onPick={setAt}
+          fab={<Fab icon={<Icon name="edit" />} aria-label="Compose" lowered color="tertiary-container" />}
+        />
         <div className="ex-window-pane fb-desk">
           <SnackbarHost>
             <DeskInbox />

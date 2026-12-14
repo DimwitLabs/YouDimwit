@@ -6,11 +6,11 @@ import { Checkbox } from '../../lib/components/checkbox/Checkbox';
 import { Radio } from '../../lib/components/radio/Radio';
 import { Switch } from '../../lib/components/switch/Switch';
 import { Divider } from '../../lib/components/divider/Divider';
-import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
 import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
 import { Fab } from '../../lib/components/fab/Fab';
 import { Frame, useWidth } from '../examples/Frame';
 import './lists.css';
+import { WindowRail } from '../examples/WindowRail';
 
 const avatar = (letter: string) => <span className="ydw-list-avatar" aria-hidden="true">{letter}</span>;
 const swatch = (hue: string, cls = 'ydw-list-image') => (
@@ -75,20 +75,13 @@ function ContactsWindow() {
   return (
     <Frame title="Contacts: list and detail side by side" edge>
       <div ref={ref} className="ex-window">
-        <NavigationRail
-          aria-label="People"
-          className="ex-window-rail"
-          header={
-            <>
-              <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
-              <Fab icon={<Icon name="person_add" />} aria-label="New contact" lowered color="tertiary-container" />
-            </>
-          }
-        >
-          {[['contacts', 'Contacts'], ['star', 'Favourites'], ['group', 'Groups']].map(([icon, label]) => (
-            <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
-          ))}
-        </NavigationRail>
+        <WindowRail
+          label="People"
+          items={[['contacts', 'Contacts'], ['star', 'Favourites'], ['group', 'Groups']]}
+          at={at}
+          onPick={setAt}
+          fab={<Fab icon={<Icon name="person_add" />} aria-label="New contact" lowered color="tertiary-container" />}
+        />
         {twoPane ? (
           <>
             {list}

@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from 'react';
 import { TopAppBar, type AppBarAction, type TopAppBarProps } from '../../lib/components/app-bar/TopAppBar';
-import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
 import { Frame } from '../examples/Frame';
 import './appbars.css';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
@@ -9,6 +8,7 @@ import { Icon } from '../../lib/components/icon/Icon';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
 import { List, ListItem } from '../../lib/components/list/List';
 import { PhoneStatus } from './PhoneStatus';
+import { WindowRail } from '../examples/WindowRail';
 
 const back = <IconButton icon={<Icon name="arrow_back" />} aria-label="Back" />;
 const actions = (
@@ -148,22 +148,7 @@ const sections = [
 ] as const;
 
 function DeskRail({ at, onPick }: { at: string; onPick: (s: string) => void }) {
-  return (
-    <NavigationRail
-      aria-label="Sections"
-      className="ex-window-rail"
-      header={
-        <>
-          <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
-          <Fab icon={<Icon name="edit" />} aria-label="New recipe" lowered color="tertiary-container" />
-        </>
-      }
-    >
-      {sections.map(([icon, label]) => (
-        <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => onPick(label)} />
-      ))}
-    </NavigationRail>
-  );
+  return <WindowRail label="Sections" items={sections} at={at} onPick={onPick} fab={<Fab icon={<Icon name="edit" />} aria-label="New recipe" lowered color="tertiary-container" />} />;
 }
 
 const collections: [string, string, string][] = [

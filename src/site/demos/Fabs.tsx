@@ -10,6 +10,7 @@ import { NavigationBar, NavigationBarItem } from '../../lib/components/navigatio
 import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
 import { Frame, useWidth } from '../examples/Frame';
 import './fabs.css';
+import { WindowRail } from '../examples/WindowRail';
 
 const colors: FabColor[] = ['primary-container', 'secondary-container', 'tertiary-container', 'primary', 'secondary', 'tertiary'];
 const sizes: FabSize[] = ['s', 'm', 'l'];
@@ -58,20 +59,13 @@ function NotesWindow() {
   return (
     <Frame title="Notes: the FAB moves with the window" edge>
       <div className="ex-window">
-        <NavigationRail
-          aria-label="Notes"
-          className="ex-window-rail"
-          header={
-            <>
-              <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
-              <Fab className="fab-in-rail" icon={<Icon name="add" />} aria-label="New note" lowered color="tertiary-container" />
-            </>
-          }
-        >
-          {noteSections.map(([icon, label]) => (
-            <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
-          ))}
-        </NavigationRail>
+        <WindowRail
+          label="Notes"
+          items={noteSections}
+          at={at}
+          onPick={setAt}
+          fab={<Fab className="fab-in-rail" icon={<Icon name="add" />} aria-label="New note" lowered color="tertiary-container" />}
+        />
         <div className="ex-window-pane">
           <TopAppBar variant="small" title={at} trailing={<IconButton icon={<Icon name="search" />} aria-label="Search notes" />} />
           <div className="ex-window-scroll">

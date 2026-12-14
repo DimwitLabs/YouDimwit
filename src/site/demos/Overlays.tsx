@@ -9,12 +9,12 @@ import { Radio } from '../../lib/components/radio/Radio';
 import { TextField } from '../../lib/components/text-field/TextField';
 import { ContextMenu, Menu, MenuDivider, MenuGroup, MenuItem, SubMenu } from '../../lib/components/menu/Menu';
 import { Select, type SelectOption } from '../../lib/components/menu/Select';
-import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
 import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
 import { List, ListItem } from '../../lib/components/list/List';
 import { Fab } from '../../lib/components/fab/Fab';
 import { Frame } from '../examples/Frame';
 import './dialogs.css';
+import { WindowRail } from '../examples/WindowRail';
 
 const countries: SelectOption[] = [
   { value: 'gb', label: 'United Kingdom', group: 'Europe' },
@@ -84,20 +84,13 @@ function CalendarWindow() {
   return (
     <Frame title="Calendar: full-screen dialog on a phone, floating above it" edge>
       <div className="ex-window">
-        <NavigationRail
-          aria-label="Calendar"
-          className="ex-window-rail"
-          header={
-            <>
-              <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
-              <Fab icon={<Icon name="add" />} aria-label="New event" lowered color="tertiary-container" onClick={newEvent} />
-            </>
-          }
-        >
-          {[['view_agenda', 'Schedule'], ['calendar_view_month', 'Month'], ['task_alt', 'Tasks']].map(([icon, label]) => (
-            <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
-          ))}
-        </NavigationRail>
+        <WindowRail
+          label="Calendar"
+          items={[['view_agenda', 'Schedule'], ['calendar_view_month', 'Month'], ['task_alt', 'Tasks']]}
+          at={at}
+          onPick={setAt}
+          fab={<Fab icon={<Icon name="add" />} aria-label="New event" lowered color="tertiary-container" onClick={newEvent} />}
+        />
         <div className="ex-window-pane">
           <TopAppBar variant="small" title="May" subtitle="Week 20" trailing={<IconButton icon={<Icon name="today" />} aria-label="Today" />} />
           <div className="ex-window-scroll dlg-scroll">

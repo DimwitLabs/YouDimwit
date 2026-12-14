@@ -1,8 +1,8 @@
 import { DotGrid } from '../../lib/components/dot-grid/DotGrid';
 import { useMemo, useState, type ReactNode } from 'react';
 import { NavigationBar, NavigationBarItem } from '../../lib/components/navigation-bar/NavigationBar';
-import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
 import { Frame } from '../examples/Frame';
+import { WindowRail } from '../examples/WindowRail';
 import { Tabs, TabPanel, type TabItem } from '../../lib/components/tabs/Tabs';
 import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
 import { Button, type ButtonSize } from '../../lib/components/button/Button';
@@ -146,32 +146,13 @@ function NavPhone({ count, label }: { count: number; label: string }) {
   );
 }
 
-function DeskRail({ items, active, onPick, fab, className }: { items: [string, string, ReactNode?][]; active: string; onPick: (label: string) => void; fab: ReactNode; className?: string }) {
-  return (
-    <NavigationRail
-      aria-label="Main"
-      className={className ? `ex-window-rail ${className}` : 'ex-window-rail'}
-      header={
-        <>
-          <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
-          {fab}
-        </>
-      }
-    >
-      {items.map(([icon, label, badge]) => (
-        <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} badge={badge} active={active === label} onClick={() => onPick(label)} />
-      ))}
-    </NavigationRail>
-  );
-}
-
 function AdaptiveNav() {
   const [active, setActive] = useState('Home');
   const [el, setEl] = useState<HTMLDivElement | null>(null);
   return (
     <Frame title="Bar, then rail, as the window grows" edge>
       <div className="ex-window nb-window">
-        <DeskRail className="nb-rail" items={dests} active={active} onPick={setActive} fab={<Fab icon={<Icon name="edit" />} aria-label="New post" lowered color="tertiary-container" />} />
+        <WindowRail label="Main" className="nb-rail" items={dests} at={active} onPick={setActive} fab={<Fab icon={<Icon name="edit" />} aria-label="New post" lowered color="tertiary-container" />} />
         <div className="ex-window-pane">
           <div ref={setEl} className="ex-window-scroll">
             <TopAppBar variant="small" title={active} scrollTarget={el} trailing={<IconButton icon={<Icon name="search" />} aria-label="Search" />} />
@@ -312,7 +293,7 @@ function TabsWindow({ title, idBase, rail, bar, tabs, ...props }: { title: strin
   return (
     <Frame title={title} edge>
       <div className="ex-window">
-        <DeskRail items={travelDests} active={active} onPick={setActive} fab={<Fab icon={<Icon name="add" />} aria-label="New trip" lowered color="tertiary-container" />} />
+        <WindowRail label="Main" items={travelDests} at={active} onPick={setActive} fab={<Fab icon={<Icon name="add" />} aria-label="New trip" lowered color="tertiary-container" />} />
         <div className="ex-window-pane">
           <TopAppBar variant="small" title={bar} trailing={<IconButton icon={<Icon name="more_vert" />} aria-label="More" />} />
           <Tabs idBase={idBase} aria-label={bar} tabs={tabs} value={value} onChange={setValue} {...props} />
@@ -768,7 +749,7 @@ function MapWindow() {
   return (
     <Frame title="Standard sheet over a map" edge>
       <div className="ex-window w2-map-window">
-        <DeskRail items={travelDests} active={active} onPick={setActive} fab={<Fab icon={<Icon name="add" />} aria-label="New trip" lowered color="tertiary-container" />} />
+        <WindowRail label="Main" items={travelDests} at={active} onPick={setActive} fab={<Fab icon={<Icon name="add" />} aria-label="New trip" lowered color="tertiary-container" />} />
         <div className="ex-window-pane">
           <TopAppBar variant="small" title="Lisbon, three days" trailing={<IconButton icon={<Icon name="layers" />} aria-label="Map layers" />} />
           <div className="w2-map" aria-hidden="true">
