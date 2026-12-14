@@ -1,0 +1,118 @@
+/* Page-specific layout for the segmented button, bottom app bar and navigation drawer demos. */
+
+.dep-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dep-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.dep-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dep-title {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+}
+.dep-meta {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+}
+.dep-flush {
+  padding: 0;
+}
+.dep-when {
+  min-width: 48px;
+  color: var(--md-sys-color-primary);
+  font-variant-numeric: tabular-nums;
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+}
+
+.phone.dep-phone {
+  max-width: 360px;
+  margin-inline: auto;
+}
+.dep-screen-title {
+  margin: 0;
+  padding: 16px 16px 8px;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-headline-small-font);
+  font-size: var(--md-sys-typescale-headline-small-size);
+  line-height: var(--md-sys-typescale-headline-small-line-height);
+}
+.dep-notes {
+  padding: 0 16px 16px;
+}
+.dep-notes .ydw-list-item {
+  background: var(--md-sys-color-surface-container);
+}
+
+.dep-app {
+  display: flex;
+  height: 560px;
+  overflow: hidden;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface);
+  box-shadow: 0 0 0 1px var(--md-sys-color-outline-variant);
+}
+.dep-app > .ydw-drawer {
+  flex: none;
+  border-inline-end: 1px solid var(--md-sys-color-outline-variant);
+}
+.dep-mail {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.dep-mail-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 64px;
+  padding: 8px 16px;
+  box-sizing: border-box;
+}
+.dep-mail-bar .ydw-icon-button {
+  margin-inline-start: -8px;
+}
+.dep-mail-title {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+}
+.dep-empty {
+  margin: 0;
+  padding: 16px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+/* A phone has no room beside a 360px drawer: show the drawer alone. */
+@media (width < 600px) {
+  .dep-app {
+    height: auto;
+  }
+  .dep-app > .ydw-drawer {
+    flex: 1;
+    border: 0;
+  }
+  .dep-app > .dep-mail {
+    display: none;
+  }
+}
