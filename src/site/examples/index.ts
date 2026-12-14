@@ -6,6 +6,7 @@ import { ChoiceCardsPage } from './patterns/ChoiceCards';
 import { AgendaPage } from './patterns/Agenda';
 import { TimelinePage } from './patterns/Timelines';
 import { SummaryCardPage } from './patterns/SummaryCards';
+import { SectionCardsPage } from './patterns/SectionCards';
 import './examples.css';
 
 export interface Example {
@@ -25,4 +26,5 @@ export const examples: Example[] = [
   { id: 'example-agenda', name: 'Agenda', icon: 'calendar_month', summary: 'Days anchored by date numerals, entries on tinted cards.', Page: AgendaPage },
   { id: 'example-timeline', name: 'Timeline', icon: 'timeline', summary: 'Steps on a rail, plain or showing progress.', Page: TimelinePage },
   { id: 'example-summary-card', name: 'Summary card', icon: 'receipt_long', summary: 'Key facts and actions stacked by emphasis.', Page: SummaryCardPage },
+  { id: 'example-section-cards', name: 'Section cards', icon: 'dashboard', summary: 'Icon headers, tinted tiles and tonal action rows.', Page: SectionCardsPage },
 ];
