@@ -39,7 +39,8 @@
   }
 }
 
-.ydw-button-group-connected {
+/* Doubled so it outranks the size gaps above, which match through :has(). */
+.ydw-button-group.ydw-button-group-connected {
   display: flex;
   gap: 2px;
 }
