@@ -20,6 +20,7 @@ import { breakpointFor } from '../lib/tokens/static';
 import { SnackbarHost } from '../lib/components/snackbar/Snackbar';
 import { Card } from '../lib/components/card/Card';
 import { examples } from './examples';
+import { BeyondIndex } from './pages/Beyond';
 
 export interface SiteTheme {
   seed: string;
@@ -59,7 +60,7 @@ function destinationOf(route: string): string {
   if (foundations.some((f) => f.id === route)) return 'foundations';
   if (components.some((c) => c.id === route)) return 'components';
   if (examples.some((x) => x.id === route)) return 'examples';
-  if (extras.some((x) => x.id === route)) return 'components';
+  if (route === 'beyond' || extras.some((x) => x.id === route)) return 'components';
   return route;
 }
 
@@ -132,6 +133,7 @@ export function App() {
         ))}
       </NavigationRailSection>
       <NavigationRailSection label="Beyond M3">
+        <NavigationRailItem href={href('beyond')} icon={<Icon name="explore" />} label="What and why" active={route === 'beyond'} />
         {extras.map((x) => (
           <NavigationRailItem key={x.id} href={href(x.id)} icon={<Icon name={x.icon} />} label={x.name} active={route === x.id} />
         ))}
@@ -316,6 +318,9 @@ function resolve(route: string): ResolvedPage {
         <>
           <p className="lead">Grouped as m3.material.io groups them. Each category grows its own scheme from your seed, turned round the colour wheel.</p>
           <ComponentIndex entries={builtComponents} />
+          <p>
+            Components M3 does not publish, adapted from two apps, are in <a href={href('beyond')}>Beyond M3</a>.
+          </p>
         </>
       ),
     };
@@ -340,6 +345,7 @@ function resolve(route: string): ResolvedPage {
       ),
     };
   }
+  if (route === 'beyond') return { title: 'Beyond M3', overline: `${extras.length} components`, render: () => <BeyondIndex /> };
   const extra = extras.find((x) => x.id === route);
   if (extra && demos[extra.id]) {
     const D = demos[extra.id];

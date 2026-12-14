@@ -18,6 +18,7 @@ const pages: SearchResult[] = [
       icon: <Icon name={e.icon} />,
       group: 'Components',
     })),
+  { id: 'beyond', label: 'Beyond M3', supporting: 'What was adapted, and what M3 covers instead', icon: <Icon name="explore" />, group: 'Beyond M3' },
   ...extras.map((x) => ({ id: x.id, label: x.name, supporting: 'Beyond M3', icon: <Icon name={x.icon} />, group: 'Beyond M3' })),
   ...examples.map((x) => ({ id: x.id, label: x.name, supporting: 'Example pattern', icon: <Icon name={x.icon} />, group: 'Examples' })),
 ];
