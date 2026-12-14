@@ -85,7 +85,8 @@ export const components: Entry[] = [
 
 /** Components M3 does not publish, built from its tokens. Not counted as coverage. */
 export const extras: { id: string; name: string; icon: string; note: string }[] = [
-  { id: 'tables', icon: 'table', name: 'Tables', note: 'M3 has no table; sortable, selectable rows from system tokens' },
+  { id: 'tables', icon: 'table', name: 'Tables', note: 'Sortable, selectable rows from system tokens' },
+  { id: 'empty-state', icon: 'inbox', name: 'Empty state', note: 'Why a space is empty and the one thing that fills it' },
 ];
 
 export const allEntries = [...foundations, ...components];
