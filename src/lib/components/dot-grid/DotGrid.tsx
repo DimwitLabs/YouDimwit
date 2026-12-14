@@ -8,8 +8,8 @@ export interface DotGridProps extends HTMLAttributes<HTMLDivElement> {
   /** `faint` behind text, `default` for a canvas, `strong` where the grid is something to snap to. */
   tone?: 'faint' | 'default' | 'strong';
   /**
-   * Brand option: stronger dots in a circle around a fine pointer. Off on touch and under reduced motion.
-   * The one pointer-following effect in the library, so keep it to brand surfaces.
+   * Opt-in: stronger dots in a circle around a fine pointer, from Parcourse's canvas. Off on touch and under reduced motion.
+   * The one pointer-following effect in the library.
    */
   spotlight?: boolean;
   children?: ReactNode;
@@ -22,7 +22,7 @@ const canSpotlight = () =>
 export function DotGrid({ spacing = 24, tone = 'default', spotlight, className, style, children, ...rest }: DotGridProps) {
   const ref = useRef<HTMLDivElement>(null);
 
-  // A deliberate brand exception to "hover only changes a state layer": Parcourse's canvas lights up under the pointer.
+  // The approved exception to "hover only changes a state layer".
   useEffect(() => {
     const el = ref.current;
     if (!spotlight || !el || !canSpotlight()) return;
