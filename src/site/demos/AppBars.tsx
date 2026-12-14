@@ -4,6 +4,7 @@ import { NavigationRail, NavigationRailItem } from '../../lib/components/navigat
 import { Frame } from '../examples/Frame';
 import './appbars.css';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
+import { Fab } from '../../lib/components/fab/Fab';
 import { Icon } from '../../lib/components/icon/Icon';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
 import { List, ListItem } from '../../lib/components/list/List';
@@ -68,8 +69,16 @@ export function AppBarsDemo() {
   return (
     <>
       <p className="lead">
-        Search, small, medium flexible and large flexible app bars, with optional subtitles and centred text. This page's own title bar is a large flexible one: scroll the page to see it collapse.
+        Search, small, medium flexible and large flexible app bars, with optional subtitles and centred text, shown first on a wide window and then on phones. This page's own title bar is a large flexible one: scroll the page to see it collapse.
       </p>
+      <h2>On wider windows</h2>
+      <p>
+        App bars always span the window or their pane. On wider windows a search bar grows to 312dp, then takes half the space left, and the bar fits up to
+        four actions; as the window narrows, actions past the second fold into a More menu. Pass them as <code>actions</code> and the bar does the counting.
+        Switch the preview between phone, tablet and full width to watch.
+      </p>
+      <DesktopSearch />
+      <DesktopPane />
       <h2>Search app bar</h2>
       <div className="phone-grid">
       <Scroller
@@ -117,14 +126,6 @@ export function AppBarsDemo() {
       <Scroller label="With subtitle" variant="large" title="Ingredients" subtitle="12 items, 3 missing" leading={back} trailing={actions} />
       <Scroller label="Centred" variant="large" centered title="Weekend" subtitle="Two recipes saved" leading={back} trailing={actions} />
       </div>
-      <h2>On wider windows</h2>
-      <p>
-        App bars always span the window or their pane. On wider windows a search bar grows to 312dp, then takes half the space left, and the bar fits up to
-        four actions; as the window narrows, actions past the second fold into a More menu. Pass them as <code>actions</code> and the bar does the counting.
-        Switch the preview between phone, tablet and full width to watch.
-      </p>
-      <DesktopSearch />
-      <DesktopPane />
     </>
   );
 }
@@ -139,31 +140,6 @@ function deskActions(show: (m: string) => void): AppBarAction[] {
   ].map(([icon, label]) => ({ icon: <Icon name={icon} />, label, onClick: () => show(label) }));
 }
 
-function DesktopSearch() {
-  const show = useSnackbar();
-  return (
-    <Frame title="Search app bar">
-      <div className="ab-desk">
-        <TopAppBar
-          variant="search"
-          title="Search recipes"
-          onSearch={() => show('This would open the search view')}
-          leading={<IconButton icon={<Icon name="restaurant" filled />} aria-label="Home" />}
-          searchTrailing={avatar}
-          actions={deskActions(show)}
-        />
-        <div className="ab-tiles" aria-hidden="true">
-          {['Weeknight', 'Baking', 'Soups', 'Salads', 'Breakfast', 'Desserts'].map((t, i) => (
-            <span key={t} className={`ab-tile ab-tile-${i % 3}`}>
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-    </Frame>
-  );
-}
-
 const sections = [
   ['home', 'Home'],
   ['menu_book', 'Recipes'],
@@ -171,25 +147,85 @@ const sections = [
   ['person', 'Profile'],
 ] as const;
 
+function DeskRail({ at, onPick }: { at: string; onPick: (s: string) => void }) {
+  return (
+    <NavigationRail
+      aria-label="Sections"
+      className="ex-window-rail"
+      header={
+        <>
+          <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
+          <Fab icon={<Icon name="edit" />} aria-label="New recipe" lowered color="tertiary-container" />
+        </>
+      }
+    >
+      {sections.map(([icon, label]) => (
+        <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => onPick(label)} />
+      ))}
+    </NavigationRail>
+  );
+}
+
+const collections: [string, string, string][] = [
+  ['Weeknight', '24 quick recipes', 'timer'],
+  ['Baking', '18 recipes', 'bakery_dining'],
+  ['Soups', '11 recipes', 'soup_kitchen'],
+  ['Salads', '15 recipes', 'eco'],
+  ['Breakfast', '9 recipes', 'egg_alt'],
+  ['Desserts', '21 recipes', 'icecream'],
+];
+
+function DesktopSearch() {
+  const show = useSnackbar();
+  const [at, setAt] = useState('Home');
+  const [pane, setPane] = useState<HTMLDivElement | null>(null);
+  return (
+    <Frame title="Search app bar beside a rail" edge>
+      <div className="ex-window">
+        <DeskRail at={at} onPick={setAt} />
+        <div className="ex-window-pane">
+          <div ref={setPane} className="ex-window-scroll">
+            <TopAppBar
+              variant="search"
+              title="Search recipes"
+              onSearch={() => show('This would open the search view')}
+              searchTrailing={avatar}
+              scrollTarget={pane}
+              actions={deskActions(show)}
+            />
+            <div className="ab-tiles">
+              {collections.map(([t, s, icon], i) => (
+                <div key={t} className={`ab-tile ab-tile-${i % 3}`}>
+                  <Icon name={icon} />
+                  <span className="ab-tile-title">{t}</span>
+                  <span className="ab-tile-sub">{s}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
 function DesktopPane() {
   const show = useSnackbar();
   const [pane, setPane] = useState<HTMLDivElement | null>(null);
   const [at, setAt] = useState('Recipes');
   return (
-    <Frame title="Medium flexible app bar beside a rail">
-      <div className="ab-desk ab-desk-rail">
-        <NavigationRail aria-label="Sections" className="ab-rail">
-          {sections.map(([icon, label]) => (
-            <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
-          ))}
-        </NavigationRail>
-        <div ref={setPane} className="ab-pane">
-          <TopAppBar variant="medium" title={at} subtitle="12 ingredients" scrollTarget={pane} actions={deskActions(show)} />
-          <List aria-label="Ingredients">
-            {rows.map(([name, amount]) => (
-              <ListItem key={name} headline={name} supporting={amount} leading={<Icon name="nutrition" />} />
-            ))}
-          </List>
+    <Frame title="Medium flexible app bar beside a rail" edge>
+      <div className="ex-window">
+        <DeskRail at={at} onPick={setAt} />
+        <div className="ex-window-pane">
+          <div ref={setPane} className="ex-window-scroll">
+            <TopAppBar variant="medium" title={at} subtitle="12 ingredients" scrollTarget={pane} actions={deskActions(show)} />
+            <List aria-label="Ingredients">
+              {rows.map(([name, amount]) => (
+                <ListItem key={name} headline={name} supporting={amount} leading={<Icon name="nutrition" />} />
+              ))}
+            </List>
+          </div>
         </div>
       </div>
     </Frame>
