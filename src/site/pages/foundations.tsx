@@ -572,7 +572,7 @@ function ScaffoldPreview({ current }: { current: Breakpoint }) {
 const RULER_MAX = 1920;
 const breakpointNav: Record<Breakpoint, [string, string]> = {
   compact: ['bottom_navigation', 'Navigation bar'],
-  medium: ['side_navigation', 'Collapsed rail'],
+  medium: ['side_navigation', 'Rail'],
   expanded: ['side_navigation', 'Rail'],
   large: ['menu_open', 'Expanded rail'],
   extraLarge: ['menu_open', 'Expanded rail'],

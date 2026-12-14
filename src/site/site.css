@@ -832,11 +832,11 @@ a.coverage-name:focus-visible {
   padding-block: var(--md-sys-measurement-space150);
   border-radius: var(--md-sys-shape-corner-large);
 }
-/* A stage beside the card narrows to fit; a preview frame needs the full width, so it waits for the card to end. */
+/* A stage beside the card narrows to fit; a preview frame or the to-scale breakpoint ruler needs the full width, so it waits for the card to end. */
 .site[data-window='expanded'] .page-content > :is(.stage, .spring) {
   display: flow-root;
 }
-.site[data-window='expanded'] .page-content > .ex-frame {
+.site[data-window='expanded'] .page-content > :is(.ex-frame, .ruler) {
   clear: inline-end;
 }
 
