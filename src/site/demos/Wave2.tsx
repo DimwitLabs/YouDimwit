@@ -287,12 +287,71 @@ function TabsPhone({ idBase, tabs, label, title, ...props }: { idBase: string; t
 
 const cities = ['Lisbon', 'Kyoto', 'Montréal', 'Cape Town', 'Reykjavík', 'Buenos Aires', 'Hanoi', 'Tbilisi'];
 
+const guideCities = [...cities, 'Marrakesh', 'Oaxaca', 'Ljubljana', 'Hobart'];
+const travelDests: [string, string][] = [['explore', 'Explore'], ['luggage', 'Trips'], ['bookmarks', 'Saved'], ['account_circle', 'Account']];
+const deskTabRows: Record<string, [string, string, string?][]> = {
+  general: [['language', 'Language', 'English (UK)'], ['payments', 'Currency', 'Euro, prices rounded'], ['straighten', 'Units', 'Metric, 24-hour clock'], ['flight_takeoff', 'Home airport', 'Lisbon (LIS)'], ['dark_mode', 'Appearance', 'Follows the system']],
+  alerts: [['notifications_active', 'Price drops', 'For saved trips, at most once a day'], ['update', 'Gate and time changes', 'Always, as soon as they happen'], ['mail', 'Weekly ideas', 'Sundays at 09:00'], ['do_not_disturb_on', 'Quiet hours', '22:00 to 07:00']],
+  privacy: [['location_on', 'Location', 'While using the app'], ['history', 'Search history', 'Kept for 90 days'], ['group', 'Trip sharing', 'Ana and Sam can see Japan and Vietnam'], ['download', 'Your data', 'Download a copy']],
+  payment: [['credit_card', 'Visa ending 4821', 'Default, expires 08/28'], ['account_balance_wallet', 'Travel credit', '€120, expires in March'], ['receipt_long', 'Receipts', '14 this year']],
+  itinerary: [['flight_takeoff', 'Tue 14 May', 'Lisbon to Kyoto, 1 stop, lands Wed 08:20'], ['temple_buddhist', 'Wed 15 May', 'Fushimi Inari at dawn, Nishiki market for lunch'], ['train', 'Sat 18 May', 'Shinkansen to Tokyo, 2 h 15'], ['flight', 'Sun 26 May', 'Tokyo to Hanoi, direct, 5 h 10'], ['sailing', 'Tue 28 May', 'Overnight boat in Ha Long Bay']],
+  bookings: [['hotel', 'Ryokan Yachiyo', 'Kyoto, 3 nights, confirmed'], ['hotel', 'Hotel Gracery', 'Tokyo, 4 nights, pay on arrival'], ['directions_boat', 'Ha Long cruise', '1 night, cabin 12'], ['confirmation_number', 'JR Pass', '7 days, collect at Kyoto station']],
+  notes: [['restaurant', 'Eat', 'Okonomiyaki in Nishiki, pho at Bat Dan'], ['checklist', 'Pack', 'Adapter type A, light rain jacket'], ['translate', 'Phrases', 'Arigatō, cảm ơn, sumimasen']],
+  budget: [['flight', 'Flights', '€1,840 of €2,000'], ['hotel', 'Stays', '€1,120 of €1,400'], ['restaurant', 'Food', '€310 so far'], ['savings', 'Left to spend', '€730']],
+};
+
+function TabsWindow({ title, idBase, rail, bar, tabs, ...props }: { title: string; idBase: string; rail: string; bar: string; tabs: TabItem[]; align?: 'center' | 'start'; scrollable?: boolean }) {
+  const [value, setValue] = useState(tabs[0].id);
+  const [active, setActive] = useState(rail);
+  return (
+    <Frame title={title} edge>
+      <div className="ex-window">
+        <DeskRail items={travelDests} active={active} onPick={setActive} fab={<Fab icon={<Icon name="add" />} aria-label="New trip" lowered color="tertiary-container" />} />
+        <div className="ex-window-pane">
+          <TopAppBar variant="small" title={bar} trailing={<IconButton icon={<Icon name="more_vert" />} aria-label="More" />} />
+          <Tabs idBase={idBase} aria-label={bar} tabs={tabs} value={value} onChange={setValue} {...props} />
+          <div className="ex-window-scroll">
+            {tabs.map((t) => (
+              <TabPanel key={t.id} idBase={idBase} id={t.id} active={value === t.id} className={props.align === 'center' ? 'tb-body tb-body-center' : 'tb-body'}>
+                <Rows rows={deskTabRows[t.id] ?? cityRows(t.label)} />
+              </TabPanel>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
 export function TabsDemo() {
   const [primary, setPrimary] = useState('flights');
   const [secondary, setSecondary] = useState('overview');
   return (
     <>
       <p className="lead">Primary tabs switch between the main views under an app bar; secondary tabs split one view further. The indicator slides on a spatial spring. Arrow keys, Home and End move between tabs.</p>
+      <h2>On wider windows</h2>
+      <p>
+        Fixed tabs that share a wide window equally grow too wide to read as a set. Give them <code>align="center"</code> or <code>align="start"</code>: each tab then
+        takes the widest tab's width, and the group sits in the middle of the body region or at its leading edge. Switch the preview to phone and they share the width again.
+      </p>
+      <TabsWindow
+        title="Fixed tabs, centred"
+        idBase="tabs-d-center"
+        rail="Account"
+        bar="Account"
+        align="center"
+        tabs={[{ id: 'general', label: 'General' }, { id: 'alerts', label: 'Alerts', badge: <Badge value={2} label="2 new alerts" /> }, { id: 'privacy', label: 'Privacy' }, { id: 'payment', label: 'Billing' }]}
+      />
+      <TabsWindow
+        title="Fixed tabs, at the leading edge"
+        idBase="tabs-d-start"
+        rail="Trips"
+        bar="Japan and Vietnam"
+        align="start"
+        tabs={[{ id: 'itinerary', label: 'Itinerary', icon: <Icon name="route" /> }, { id: 'bookings', label: 'Bookings', icon: <Icon name="confirmation_number" /> }, { id: 'notes', label: 'Notes', icon: <Icon name="sticky_note_2" /> }, { id: 'budget', label: 'Budget', icon: <Icon name="savings" /> }]}
+      />
+      <p>Scrollable tabs keep their own widths at any size; the first one starts 52px in from the leading edge, on the web as on phones.</p>
+      <TabsWindow title="Scrollable tabs" idBase="tabs-d-scroll" rail="Explore" bar="City guides" scrollable tabs={guideCities.map((c) => ({ id: c, label: c }))} />
       <h2>Primary</h2>
       <div className="w2-phones">
         <TabsPhone idBase="tabs-p-icon" label="Icon and label" title="Travel" tabs={tabSet} />
