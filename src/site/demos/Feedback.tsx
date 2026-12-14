@@ -8,6 +8,7 @@ import { Fab } from '../../lib/components/fab/Fab';
 import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
 import { SnackbarHost, useSnackbar } from '../../lib/components/snackbar/Snackbar';
 import { Tooltip } from '../../lib/components/tooltip/Tooltip';
+import { PhoneStatus } from './PhoneStatus';
 import './feedback.css';
 
 function Phone({ label, children }: { label: string; children: ReactNode }) {
@@ -15,14 +16,7 @@ function Phone({ label, children }: { label: string; children: ReactNode }) {
     <figure className="phone">
       <figcaption className="stage-label">{label}</figcaption>
       <div className="phone-screen fb-screen">
-        <div className="phone-status" aria-hidden="true">
-          <span>9:41</span>
-          <span className="phone-status-icons">
-            <Icon name="signal_cellular_alt" size={16} />
-            <Icon name="wifi" size={16} />
-            <Icon name="battery_full" size={16} />
-          </span>
-        </div>
+        <PhoneStatus />
         <SnackbarHost>{children}</SnackbarHost>
       </div>
     </figure>

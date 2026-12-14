@@ -7,6 +7,7 @@ import { Fab } from '../../lib/components/fab/Fab';
 import { Icon } from '../../lib/components/icon/Icon';
 import { List, ListItem } from '../../lib/components/list/List';
 import { href } from '../router';
+import { PhoneStatus } from './PhoneStatus';
 import './deprecated.css';
 
 function Replaced({ by, name }: { by: string; name: string }) {
@@ -20,18 +21,6 @@ function Replaced({ by, name }: { by: string; name: string }) {
   );
 }
 
-function StatusBar() {
-  return (
-    <div className="phone-status" aria-hidden="true">
-      <span>9:41</span>
-      <span className="phone-status-icons">
-        <Icon name="signal_cellular_alt" size={16} />
-        <Icon name="wifi" size={16} />
-        <Icon name="battery_full" size={16} />
-      </span>
-    </div>
-  );
-}
 
 const agenda: Record<string, [string, string][]> = {
   day: [['09:30', 'Stand-up'], ['13:00', 'Lunch with Priya'], ['16:00', 'Design review']],
@@ -103,7 +92,7 @@ export function BottomAppBarDemo() {
       <p className="lead">Up to four actions along the bottom edge of a phone screen, with an optional FAB at the end.</p>
       <figure className="phone dep-phone">
         <div className="phone-screen">
-          <StatusBar />
+          <PhoneStatus />
           <div className="phone-scroll">
             <p className="dep-screen-title">Notes</p>
             <List segmented className="dep-notes" aria-label="Notes">
@@ -193,7 +182,7 @@ export function NavigationDrawerDemo() {
       <p>On a phone the drawer opens from the menu button and closes when you pick a destination, press Escape or tap the scrim.</p>
       <figure className="phone dep-phone">
         <div className="phone-screen">
-          <StatusBar />
+          <PhoneStatus />
           {content(true)}
         </div>
       </figure>

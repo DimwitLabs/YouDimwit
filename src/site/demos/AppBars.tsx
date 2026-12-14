@@ -4,6 +4,7 @@ import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { Icon } from '../../lib/components/icon/Icon';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
 import { List, ListItem } from '../../lib/components/list/List';
+import { PhoneStatus } from './PhoneStatus';
 
 const back = <IconButton icon={<Icon name="arrow_back" />} aria-label="Back" />;
 const actions = (
@@ -44,14 +45,7 @@ function Scroller({ label, children, ...bar }: Omit<TopAppBarProps, 'scrollTarge
     <figure className="phone">
       <figcaption className="stage-label">{label}</figcaption>
       <div className="phone-screen">
-        <div className="phone-status" aria-hidden="true">
-          <span>9:41</span>
-          <span className="phone-status-icons">
-            <Icon name="signal_cellular_alt" size={16} />
-            <Icon name="wifi" size={16} />
-            <Icon name="battery_full" size={16} />
-          </span>
-        </div>
+        <PhoneStatus />
         <div ref={setEl} className="phone-scroll">
         <TopAppBar {...bar} scrollTarget={el} />
         {children && <p className="phone-note">{children}</p>}
