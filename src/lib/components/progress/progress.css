@@ -34,7 +34,7 @@
 .ydw-linear-track {
   position: absolute;
   inset-block: 0;
-  inset-inline-end: 0;
+  right: 0; /* physical: right-to-left is a mirror of the whole bar */
   left: calc(max(var(--p) * 100%, var(--dot)) + var(--gap));
   margin-block: auto;
   height: var(--thickness);
