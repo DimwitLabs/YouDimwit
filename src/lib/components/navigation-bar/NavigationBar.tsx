@@ -1,11 +1,14 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { cx, useRipple } from '../../internal/interaction';
 import './navigation-bar.css';
 
 export interface NavigationBarProps {
   'aria-label': string;
-  /** Horizontal items put the label beside the icon and centre the items, for medium windows. */
-  horizontal?: boolean;
+  /**
+   * Horizontal items put the label beside the icon and centre the items, for medium windows.
+   * Auto: horizontal once the bar itself is at least 600px wide, so it also adapts inside panes.
+   */
+  horizontal?: boolean | 'auto';
   /** Slides the bar away while scrolling down and back while scrolling up. Leave off when a screen reader is in use. */
   hideOnScroll?: boolean;
   /** The element that scrolls; the window when omitted. */
@@ -34,10 +37,22 @@ function useHiddenOnScroll(enabled: boolean | undefined, target: HTMLElement | n
 }
 
 /** Three to five destinations along the bottom of compact and medium windows. */
-export function NavigationBar({ horizontal, hideOnScroll, scrollTarget, children, className, ...rest }: NavigationBarProps) {
+export function NavigationBar({ horizontal: horizontalProp, hideOnScroll, scrollTarget, children, className, ...rest }: NavigationBarProps) {
   const hidden = useHiddenOnScroll(hideOnScroll, scrollTarget);
+  const ref = useRef<HTMLElement>(null);
+  const [wide, setWide] = useState(false);
+  const auto = horizontalProp === 'auto';
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || !auto) return;
+    const ro = new ResizeObserver(() => setWide(el.offsetWidth >= 600));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [auto]);
+  const horizontal = auto ? wide : horizontalProp;
   return (
     <nav
+      ref={ref}
       aria-label={rest['aria-label']}
       data-hidden={hidden || undefined}
       className={cx('ydw-nav-bar', horizontal && 'ydw-nav-bar-horizontal', className)}

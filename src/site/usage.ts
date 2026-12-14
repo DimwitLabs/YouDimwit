@@ -577,6 +577,13 @@ import { Badge } ${from('badge/Badge')}
   <NavigationBarItem icon={<Icon name="search" />} label="Search" href="/search" />
 </NavigationBar>`,
     },
+    {
+      title: 'Item layout from its own width',
+      code: `<NavigationBar aria-label="Main" horizontal="auto">
+  <NavigationBarItem icon={<Icon name="home" />} label="Home" href="/" active />
+  <NavigationBarItem icon={<Icon name="search" />} label="Search" href="/search" />
+</NavigationBar>`,
+    },
   ],
 
   'navigation-rail': [
