@@ -7,8 +7,6 @@ import { Badge } from '../../lib/components/badge/Badge';
 import { Radio } from '../../lib/components/radio/Radio';
 import { TextField } from '../../lib/components/text-field/TextField';
 import { ContextMenu, Menu, MenuDivider, MenuGroup, MenuItem, SubMenu } from '../../lib/components/menu/Menu';
-import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
-import { Tooltip } from '../../lib/components/tooltip/Tooltip';
 
 const ringtones = ['Chime', 'Marimba', 'Pebble', 'Ripple', 'Skylark', 'Tidepool', 'Woodblock', 'Zephyr'];
 
@@ -259,100 +257,4 @@ export function MenusDemo() {
   );
 }
 
-export function SnackbarDemo() {
-  const show = useSnackbar();
-  const [saved, setSaved] = useState(false);
-  return (
-    <>
-      <p className="lead">
-        Brief messages at the bottom of the window, one at a time. Plain ones leave after four seconds, so on the web say the same thing inline too; ones with an action stay until acted on or closed.
-      </p>
-      <h2>Configurations</h2>
-      <div className="stage stage-row">
-        <Button
-          onClick={() => {
-            setSaved(true);
-            show('Photo saved');
-          }}
-        >
-          {saved ? 'Saved' : 'Single line'}
-        </Button>
-        <Button variant="tonal" onClick={() => show('Conversation archived', { action: 'Undo', onAction: () => show('Conversation restored', { replace: true }) })}>Single line with action</Button>
-        <Button variant="outlined" onClick={() => show('Your library is synced. Downloads for offline listening finish once you join Wi-Fi.')}>Two lines</Button>
-        <Button variant="outlined" onClick={() => show('Two files could not be uploaded because the folder is full.', { action: 'Retry' })}>Two lines with action</Button>
-        <Button
-          variant="outlined"
-          onClick={() => show('This chat is now shared with your whole team, including new members.', { action: 'Change who can see it', actionOnNewLine: true })}
-        >
-          Longer action
-        </Button>
-      </div>
-      <h2>Behaviour</h2>
-      <div className="stage stage-row">
-        <Button variant="text" onClick={() => show('Offline. Changes sync when you reconnect.', { duration: 0 })}>Stays until closed</Button>
-        <Button variant="text" onClick={() => ['Uploading 1 of 3', 'Uploading 2 of 3', 'Uploading 3 of 3'].forEach((m) => show(m, { duration: 1500 }))}>Queue three</Button>
-        <Button
-          variant="text"
-          onClick={() => {
-            show('Sending…', { duration: 0, dismissible: false });
-            setTimeout(() => show('Message sent', { replace: true }), 1200);
-          }}
-        >
-          Replace an outdated one
-        </Button>
-      </div>
-    </>
-  );
-}
 
-export function TooltipsDemo() {
-  return (
-    <>
-      <p className="lead">
-        Plain tooltips label icon-only controls on hover, keyboard focus or long press. Rich tooltips add a subhead and up to two text buttons and stay open while you use them. Both leave 1.5 seconds after the pointer does, and only one shows at a time.
-      </p>
-      <h2>Plain</h2>
-      <div className="stage stage-row" style={{ gap: 24, paddingBlock: 48 }}>
-        <Tooltip text="Add to favourites">
-          <IconButton icon={<Icon name="favorite" />} aria-label="Favourite" />
-        </Tooltip>
-        <Tooltip text="Print">
-          <IconButton icon={<Icon name="print" />} aria-label="Print" />
-        </Tooltip>
-        <Tooltip text="Search" placement="below">
-          <IconButton icon={<Icon name="search" />} aria-label="Search" />
-        </Tooltip>
-        <span className="ydw-type-body-medium">Above by default; below for controls in a top app bar.</span>
-      </div>
-      <h2>Rich</h2>
-      <div className="stage stage-row" style={{ gap: 24, paddingBlock: 48 }}>
-        <Tooltip
-          subhead="Shared drives"
-          supporting="Files here belong to the team, so they stay put when someone leaves."
-          actions={
-            <>
-              <Button variant="text">Learn more</Button>
-              <Button variant="text">Create one</Button>
-            </>
-          }
-        >
-          <Button variant="outlined" icon={<Icon name="info" />}>Subhead and two buttons</Button>
-        </Tooltip>
-        <Tooltip subhead="Offline mode" supporting="Recent files open without a connection.">
-          <Button variant="outlined">Subhead only</Button>
-        </Tooltip>
-        <Tooltip supporting="Grouping keeps related tabs together." actions={<Button variant="text">Try it</Button>}>
-          <Button variant="outlined">Text and one button</Button>
-        </Tooltip>
-        <Tooltip
-          persistent
-          subhead="New: quick filters"
-          supporting="Pick a filter to narrow the list. This stays until you click elsewhere."
-          actions={<Button variant="text">Got it</Button>}
-        >
-          <Button variant="tonal">Persistent (click)</Button>
-        </Tooltip>
-      </div>
-    </>
-  );
-}
