@@ -137,8 +137,14 @@
 }
 .ydw-rail-badge {
   position: absolute;
-  inset-inline-start: 32px;
+  /* The 24px icon starts 16px in; badges overlap its top end by 12px, small ones by 6px, as in the navigation bar. */
+  inset-inline-start: 28px;
   top: 2px;
+  display: flex;
+}
+.ydw-rail-badge:has(.ydw-badge-small) {
+  inset-inline-start: 34px;
+  top: 4px;
 }
 .ydw-rail-indicator {
   position: relative;
@@ -170,6 +176,7 @@
 }
 .ydw-rail-expanded .ydw-rail-badge {
   position: static;
+  align-self: center;
   margin-inline-start: auto;
 }
 
