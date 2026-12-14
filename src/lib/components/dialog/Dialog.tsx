@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
 import { IconButton } from '../icon-button/IconButton';
+import { Scrim, useDialog } from '../../internal/modal';
 import './dialog.css';
 
 export interface DialogProps {
@@ -27,23 +28,31 @@ export interface DialogProps {
   fullScreen?: boolean;
   /** Ignores scrim clicks; Esc still closes, as the platform expects. */
   persistent?: boolean;
+  /**
+   * Centres the dialog over its nearest positioned ancestor instead of the window, for an app that lives in one region of a larger page;
+   * a full-screen one fills the region while it is under 600px wide. Esc and the scrim still close it, but focus is not trapped.
+   */
+  contained?: boolean;
   className?: string;
 }
 
 /** An M3 dialog on a native modal <dialog>: focus, Esc, inertness and stacking come from the browser. */
-export function Dialog({ open, onClose, headline, icon, children, actions, stackedActions, fullScreen, persistent, className }: DialogProps) {
+export function Dialog({ open, onClose, headline, icon, children, actions, stackedActions, fullScreen, persistent, contained, className }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = useState(false);
+  const [narrow, setNarrow] = useState(false);
   const titleId = useId();
   const bodyId = useId();
+  const onKeyDown = useDialog(ref, open, contained, onClose);
 
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
-  }, [open]);
+  useLayoutEffect(() => {
+    const region = ref.current?.parentElement;
+    if (!region || !contained || !fullScreen) return;
+    const ro = new ResizeObserver(() => setNarrow(region.clientWidth < 600));
+    ro.observe(region);
+    return () => ro.disconnect();
+  }, [contained, fullScreen]);
 
   useEffect(() => {
     const b = body.current;
@@ -58,31 +67,42 @@ export function Dialog({ open, onClose, headline, icon, children, actions, stack
   const title = headline && <h1 id={titleId} className="ydw-dialog-headline">{headline}</h1>;
 
   return (
-    <dialog
-      ref={ref}
-      className={cx('ydw-dialog', fullScreen && 'ydw-dialog-fullscreen', icon && !fullScreen && 'ydw-dialog-has-icon', className)}
-      aria-labelledby={headline ? titleId : bodyId}
-      aria-describedby={headline && children ? bodyId : undefined}
-      data-scrolls={scrolls || undefined}
-      onClose={onClose}
-      onClick={(e) => {
-        if (!persistent && e.target === e.currentTarget) onClose();
-      }}
-    >
-      {fullScreen ? (
-        <div className="ydw-dialog-header">
-          <IconButton icon={<Icon name="close" />} aria-label="Close" onClick={onClose} />
-          {title}
-          {actions && <div className="ydw-dialog-header-actions">{actions}</div>}
-        </div>
-      ) : (
-        <>
-          {icon && <span className="ydw-dialog-icon">{icon}</span>}
-          {title}
-        </>
-      )}
-      {children && <div ref={body} id={bodyId} className="ydw-dialog-body">{children}</div>}
-      {actions && !fullScreen && <div className={cx('ydw-dialog-actions', stackedActions && 'ydw-dialog-actions-stacked')}>{actions}</div>}
-    </dialog>
+    <>
+      {contained && <Scrim open={open} onClick={persistent ? undefined : onClose} />}
+      <dialog
+        ref={ref}
+        className={cx(
+          'ydw-dialog',
+          fullScreen && 'ydw-dialog-fullscreen',
+          icon && !fullScreen && 'ydw-dialog-has-icon',
+          contained && 'ydw-dialog-contained',
+          contained && fullScreen && narrow && 'ydw-dialog-fill',
+          className,
+        )}
+        aria-labelledby={headline ? titleId : bodyId}
+        aria-describedby={headline && children ? bodyId : undefined}
+        data-scrolls={scrolls || undefined}
+        onClose={onClose}
+        onClick={(e) => {
+          if (!persistent && e.target === e.currentTarget) onClose();
+        }}
+        onKeyDown={onKeyDown}
+      >
+        {fullScreen ? (
+          <div className="ydw-dialog-header">
+            <IconButton icon={<Icon name="close" />} aria-label="Close" onClick={onClose} />
+            {title}
+            {actions && <div className="ydw-dialog-header-actions">{actions}</div>}
+          </div>
+        ) : (
+          <>
+            {icon && <span className="ydw-dialog-icon">{icon}</span>}
+            {title}
+          </>
+        )}
+        {children && <div ref={body} id={bodyId} className="ydw-dialog-body">{children}</div>}
+        {actions && !fullScreen && <div className={cx('ydw-dialog-actions', stackedActions && 'ydw-dialog-actions-stacked')}>{actions}</div>}
+      </dialog>
+    </>
   );
 }
