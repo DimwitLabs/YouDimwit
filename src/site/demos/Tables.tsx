@@ -4,6 +4,8 @@ import { DataTable, type Column } from '../../lib/components/data-table/DataTabl
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { Icon } from '../../lib/components/icon/Icon';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
+import { LinearProgress } from '../../lib/components/progress/Progress';
+import { materialShapes, polygonToSvgPath, type MaterialShapeName } from '../../lib/shapes';
 
 interface Order {
   id: string;
@@ -50,8 +52,79 @@ const columns: Column<Order>[] = [
 
 const PAGE = 5;
 
+interface Product {
+  sku: string;
+  name: string;
+  maker: string;
+  icon: string;
+  shape: MaterialShapeName;
+  tone: 'primary' | 'secondary' | 'tertiary';
+  stock: number;
+  capacity: number;
+  sold: number;
+  price: number;
+}
+
+const products: Product[] = [
+  { sku: 'KT-204', name: 'Sourdough starter kit', maker: 'Field & Flour', icon: 'bakery_dining', shape: 'cookie9Sided', tone: 'tertiary', stock: 34, capacity: 60, sold: 182, price: 19 },
+  { sku: 'CI-118', name: 'Cast-iron skillet', maker: 'Northforge', icon: 'skillet', shape: 'sunny', tone: 'primary', stock: 6, capacity: 40, sold: 97, price: 64.5 },
+  { sku: 'LN-031', name: 'Linen tea towels', maker: 'Weft Studio', icon: 'dry_cleaning', shape: 'clover4Leaf', tone: 'secondary', stock: 52, capacity: 80, sold: 240, price: 7 },
+  { sku: 'BW-077', name: 'Beeswax candles', maker: 'Hive Row', icon: 'candle', shape: 'flower', tone: 'tertiary', stock: 0, capacity: 50, sold: 311, price: 7.5 },
+  { sku: 'WB-560', name: 'Walnut cutting board', maker: 'Grain Co.', icon: 'countertops', shape: 'pill', tone: 'primary', stock: 18, capacity: 25, sold: 64, price: 89 },
+  { sku: 'SB-012', name: 'Heritage seed box', maker: 'Old Root', icon: 'potted_plant', shape: 'clover8Leaf', tone: 'secondary', stock: 41, capacity: 45, sold: 128, price: 13.7 },
+];
+
+function Thumb({ shape, icon, tone }: Pick<Product, 'shape' | 'icon' | 'tone'>) {
+  return (
+    <span className={`table-thumb table-thumb-${tone}`} aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <path d={polygonToSvgPath(materialShapes[shape], 100)} />
+      </svg>
+      <Icon name={icon} filled />
+    </span>
+  );
+}
+
+const productColumns: Column<Product>[] = [
+  {
+    key: 'name',
+    header: 'Product',
+    sortBy: (p) => p.name,
+    cell: (p) => (
+      <span className="table-product">
+        <Thumb {...p} />
+        <span className="table-two-line">
+          <span>{p.name}</span>
+          <span className="table-sub">{p.maker} · {p.sku}</span>
+        </span>
+      </span>
+    ),
+  },
+  {
+    key: 'stock',
+    header: 'Stock',
+    sortBy: (p) => p.stock / p.capacity,
+    width: '200px',
+    cell: (p) =>
+      p.stock ? (
+        <span className="table-meter">
+          <LinearProgress value={p.stock / p.capacity} aria-label={`${p.name} stock`} />
+          <span className="table-sub">{p.stock} of {p.capacity}</span>
+        </span>
+      ) : (
+        <span className="table-status table-status-out">
+          <Icon name="block" />
+          Sold out
+        </span>
+      ),
+  },
+  { key: 'sold', header: 'Sold', numeric: true, sortBy: (p) => p.sold },
+  { key: 'price', header: 'Price', numeric: true, sortBy: (p) => p.price, cell: (p) => <span className="table-price">{money.format(p.price)}</span> },
+];
+
 export function TablesDemo() {
-  const [selected, setSelected] = useState<Set<string>>(new Set(['A-1043']));
+  const [picked, setPicked] = useState<Set<string>>(new Set(['CI-118']));
+  const [selected, setSelected] = useState<Set<string>>(new Set());
   const [page, setPage] = useState(0);
   const show = useSnackbar();
   const pages = Math.ceil(orders.length / PAGE);
@@ -59,31 +132,55 @@ export function TablesDemo() {
   return (
     <>
       <p className="lead">
-        M3 publishes no table, so this one is built from the system instead: a surface-container header, list-height rows, outline-variant rules,
-        secondary-container for selection and a spring on the sort arrow. Headers sort ascending, then descending, then back to the original order.
+        M3 publishes no table, so this one is built from the system. The segmented table sets rows as rounded segments in a container, the way Expressive
+        segmented lists do, and rounds a row fully when it is selected. Cells take any content: shapes, two lines, progress, chips. Select rows and the title
+        bar turns into a selection bar.
       </p>
 
-      <h2>Sortable and selectable</h2>
-      <div className="stage">
+      <h2>Segmented</h2>
+      <div className="stage stage-plain">
+        <DataTable
+          label="Inventory"
+          title="Inventory"
+          actions={
+            <>
+              <IconButton icon={<Icon name="filter_list" />} aria-label="Filter" onClick={() => show('Filters would open here')} />
+              <IconButton icon={<Icon name="add" />} variant="filled" aria-label="Add product" onClick={() => show('New product')} />
+            </>
+          }
+          selectionActions={
+            <>
+              <IconButton icon={<Icon name="sell" />} aria-label="Put on sale" onClick={() => show(`${picked.size} on sale`)} />
+              <IconButton icon={<Icon name="archive" />} aria-label="Archive" onClick={() => show(`${picked.size} archived`)} />
+            </>
+          }
+          rows={products}
+          columns={productColumns}
+          rowKey={(p) => p.sku}
+          selected={picked}
+          onSelectedChange={setPicked}
+        />
+      </div>
+
+      <h2>Outlined, with a footer</h2>
+      <div className="stage stage-plain">
         <DataTable
           label="Orders"
+          variant="outlined"
+          title="Orders"
+          selectionActions={<IconButton icon={<Icon name="delete" />} aria-label="Delete selected" onClick={() => show(`${selected.size} orders deleted`)} />}
           rows={orders}
           columns={columns}
           rowKey={(o) => o.id}
           selected={selected}
           onSelectedChange={setSelected}
           defaultSort={{ key: 'date', direction: 'descending' }}
-          footer={
-            <>
-              <span className="table-footer-note">{selected.size ? `${selected.size} selected · ${money.format(sum)}` : `${orders.length} orders`}</span>
-              <IconButton icon={<Icon name="delete" />} aria-label="Delete selected" disabled={!selected.size} onClick={() => show(`${selected.size} orders deleted`)} />
-            </>
-          }
+          footer={<span className="table-footer-note">{selected.size ? `Selected total ${money.format(sum)}` : `${orders.length} orders this month`}</span>}
         />
       </div>
 
       <h2>Compact, clickable rows, paged</h2>
-      <div className="stage">
+      <div className="stage stage-plain">
         <DataTable
           label="Orders, compact"
           density="compact"
@@ -104,9 +201,10 @@ export function TablesDemo() {
       </div>
 
       <h2>Empty</h2>
-      <div className="stage">
+      <div className="stage stage-plain">
         <DataTable
           label="Returns"
+          title="Returns"
           rows={[] as Order[]}
           columns={columns.slice(0, 4)}
           rowKey={(o) => o.id}
