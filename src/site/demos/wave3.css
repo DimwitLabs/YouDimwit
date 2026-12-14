@@ -1,0 +1,253 @@
+/* Page-specific layout for the slider, date picker, time picker and carousel demos. */
+
+.w3-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.w3-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.w3-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-title-small-font);
+  font-size: var(--md-sys-typescale-title-small-size);
+  line-height: var(--md-sys-typescale-title-small-line-height);
+  font-weight: var(--md-sys-typescale-title-small-weight);
+  letter-spacing: var(--md-sys-typescale-title-small-tracking);
+}
+.w3-field-head small {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+}
+.w3-field-value {
+  flex: none;
+  color: var(--md-sys-color-primary);
+  font-variant-numeric: tabular-nums;
+}
+.w3-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.w3-inline .ydw-slider {
+  flex: 1;
+}
+.w3-speed {
+  flex: none;
+  width: 96px;
+  min-width: 0;
+}
+
+.w3-verticals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 32px 24px;
+}
+.w3-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  height: 260px;
+}
+.w3-vertical .ydw-slider {
+  flex: 1;
+  min-height: 0;
+}
+
+.w3-caption {
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+}
+
+.w3-docked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+.w3-docked > * {
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 360px;
+}
+.w3-docked .ydw-date-docked {
+  width: 100%;
+}
+.w3-flush {
+  padding: 0;
+}
+
+.w3-cards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+.w3-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+.w3-calendar {
+  padding: 8px 0;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-high);
+}
+
+/* The dial picker's own dialog surface, so it can be tried on the page. */
+.w3-dialog {
+  display: inline-flex;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-high);
+  box-shadow: var(--md-sys-elevation-level3);
+}
+
+.w3-event {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+.w3-event-text {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.w3-event-title {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+}
+.w3-event-meta {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+}
+.w3-event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Carousels bring their own 16px side padding; 8px here lines their items up with the 24px stage inset. */
+.stage.w3-carousel-stage {
+  padding-inline: 8px;
+}
+/* 4px plus the text button's 12px padding puts its icon on the same 24px line. */
+.w3-carousel-stage > div:not(.ydw-carousel) {
+  margin-inline: 4px;
+}
+.w3-art {
+  --a: var(--md-sys-color-primary-container);
+  --b: var(--md-sys-color-tertiary);
+  --on: var(--md-sys-color-on-primary-container);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 18%, rgb(from var(--on) r g b / 0.16) 0 18%, transparent 19%),
+    linear-gradient(160deg, var(--a), var(--b));
+}
+.w3-art svg {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  height: min(55%, 150px);
+  aspect-ratio: 1;
+  max-width: 70%;
+  translate: -50% -50%;
+  fill: var(--on);
+  opacity: 0.85;
+}
+.w3-art-text {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px 16px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.45));
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+}
+.w3-art-title {
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+}
+.w3-art-place {
+  opacity: 0.85;
+  font-family: var(--md-sys-typescale-body-small-font);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+}
+@container (width < 120px) {
+  .w3-art-text {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .w3-art-text {
+    transition: opacity var(--ydw-fast-effects);
+  }
+}
+.w3-places {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+}
+.w3-phone {
+  width: min(300px, 100%);
+}
+.w3-phone .ydw-carousel-scroller {
+  border-radius: var(--md-sys-shape-corner-extra-large);
+}
+.w3-card > .stage-label {
+  margin: 0;
+}
+/* The wide carousel's own 16px padding sits in the 24px gap and stage inset, so its items line up with the phone. */
+.w3-bleed {
+  flex: 1 1 320px;
+}
+.w3-bleed:has(.ydw-carousel-centered-hero) {
+  margin-inline: -16px;
+}
+.w3-bleed:has(.ydw-carousel-centered-hero) > .stage-label {
+  margin-inline: 16px;
+}
+/* A phone has no wide space to show it in. */
+@media (width < 600px) {
+  .w3-bleed {
+    display: none;
+  }
+}
+.w3-bleed:has(.ydw-carousel-centered-hero) .ydw-carousel-scroller {
+  margin-top: -8px;
+}
