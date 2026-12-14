@@ -156,6 +156,26 @@
   white-space: nowrap;
 }
 
+/* Drawn by contained modals (internal/modal.tsx), which have no ::backdrop; 40 clears sticky app bars, sheets and search in the region. */
+.ydw-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgb(from var(--md-sys-color-scrim) r g b / 0.32);
+  visibility: hidden;
+  opacity: 0;
+}
+.ydw-scrim[data-open] {
+  visibility: visible;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ydw-scrim {
+    transition:
+      opacity var(--ydw-default-effects),
+      visibility var(--ydw-default-effects) allow-discrete;
+  }
+}
 .ydw-popover {
   margin: 0;
   border: 0;
