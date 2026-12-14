@@ -43,7 +43,7 @@ export function NavigationRail({ expanded, modal, open, onClose, contained, head
 
   if (modal) {
     const onBackdrop = (e: MouseEvent<HTMLDialogElement>) => {
-      if (e.target === e.currentTarget) onClose?.();
+      if (!contained && e.target === e.currentTarget) onClose?.();
     };
     return (
       <>

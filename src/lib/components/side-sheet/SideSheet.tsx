@@ -63,7 +63,7 @@ export function SideSheet({ open, onClose, title, children, actions, modal: moda
     );
 
   const onBackdrop = (e: MouseEvent<HTMLDialogElement>) => {
-    if (e.target === e.currentTarget) onClose();
+    if (!contained && e.target === e.currentTarget) onClose();
   };
 
   return (
