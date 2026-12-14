@@ -1,5 +1,6 @@
-import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import { useRef, type MouseEvent, type ReactNode } from 'react';
 import { cx, useRipple } from '../../internal/interaction';
+import { Scrim, useDialog } from '../../internal/modal';
 import './navigation-rail.css';
 
 export interface NavigationRailProps {
@@ -10,6 +11,11 @@ export interface NavigationRailProps {
   modal?: boolean;
   open?: boolean;
   onClose?: () => void;
+  /**
+   * Modal only: covers its nearest positioned ancestor instead of the whole window, for an app that lives in one region of a larger page.
+   * Esc and the scrim still close it, but focus is not trapped.
+   */
+  contained?: boolean;
   /** Sits above the items, always top-aligned: a menu button to expand, and the page's FAB (lowered, extended when expanded). */
   header?: ReactNode;
   /** Groups the items at the top (default) or the vertical centre, which is easier to reach on tablets. */
@@ -22,15 +28,9 @@ export interface NavigationRailProps {
   className?: string;
 }
 
-export function NavigationRail({ expanded, modal, open, onClose, header, align = 'top', hideWhenCollapsed, divider, children, className, ...rest }: NavigationRailProps) {
+export function NavigationRail({ expanded, modal, open, onClose, contained, header, align = 'top', hideWhenCollapsed, divider, children, className, ...rest }: NavigationRailProps) {
   const dialog = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const d = dialog.current;
-    if (!d) return;
-    if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
-  }, [open]);
+  const onKeyDown = useDialog(dialog, !!(modal && open), contained, onClose);
 
   const body = (
     <>
@@ -46,15 +46,19 @@ export function NavigationRail({ expanded, modal, open, onClose, header, align =
       if (e.target === e.currentTarget) onClose?.();
     };
     return (
-      <dialog
-        ref={dialog}
-        className={cx('ydw-rail ydw-rail-expanded ydw-rail-modal', className)}
-        onClose={onClose}
-        onClick={onBackdrop}
-        aria-label={rest['aria-label']}
-      >
-        {body}
-      </dialog>
+      <>
+        {contained && <Scrim open={!!open} onClick={onClose} />}
+        <dialog
+          ref={dialog}
+          className={cx('ydw-rail ydw-rail-expanded ydw-rail-modal', contained && 'ydw-rail-contained', className)}
+          onClose={onClose}
+          onClick={onBackdrop}
+          onKeyDown={onKeyDown}
+          aria-label={rest['aria-label']}
+        >
+          {body}
+        </dialog>
+      </>
     );
   }
 

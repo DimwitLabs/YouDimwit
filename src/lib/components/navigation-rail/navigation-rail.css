@@ -223,6 +223,12 @@
 .ydw-rail-modal::backdrop {
   background: rgb(from var(--md-sys-color-scrim) r g b / 0.32);
 }
+.ydw-rail-contained {
+  position: absolute;
+  z-index: 40; /* over its .ydw-scrim */
+  height: auto;
+  width: min(360px, calc(100% - 56px));
+}
 @media (prefers-reduced-motion: no-preference) {
   .ydw-rail-modal[open] {
     translate: 0 0;
