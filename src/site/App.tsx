@@ -21,6 +21,7 @@ import { SnackbarHost } from '../lib/components/snackbar/Snackbar';
 import { Card } from '../lib/components/card/Card';
 import { examples } from './examples';
 import { BeyondIndex } from './pages/Beyond';
+import { siteFonts, type SiteFont } from './brand';
 
 export interface SiteTheme {
   seed: string;
@@ -28,6 +29,7 @@ export interface SiteTheme {
   variant: SchemeVariant;
   contrast: ContrastLevel;
   motion: MotionSchemeName;
+  font: SiteFont;
 }
 
 type WindowClass = 'compact' | 'medium' | 'expanded';
@@ -65,7 +67,7 @@ function destinationOf(route: string): string {
 }
 
 const THEME_KEY = 'ydw-site-theme';
-const defaultTheme: SiteTheme = { seed: '#6750a4', mode: 'system', variant: 'tonal-spot', contrast: 'standard', motion: 'expressive' };
+const defaultTheme: SiteTheme = { seed: '#6750a4', mode: 'system', variant: 'tonal-spot', contrast: 'standard', motion: 'expressive', font: 'roboto' };
 
 /** Restores the viewer's last theme; storage can be missing or blocked in a sandboxed frame, so any failure falls back to the default. */
 function loadTheme(): SiteTheme {
@@ -78,6 +80,7 @@ function loadTheme(): SiteTheme {
       variant: schemeVariants.find((v) => v === saved.variant) ?? defaultTheme.variant,
       contrast: (['standard', 'medium', 'high'] as const).find((c) => c === saved.contrast) ?? defaultTheme.contrast,
       motion: (['expressive', 'standard'] as const).find((m) => m === saved.motion) ?? defaultTheme.motion,
+      font: saved.font && saved.font in siteFonts ? saved.font : defaultTheme.font,
     };
   } catch {
     return defaultTheme;
@@ -155,7 +158,7 @@ export function App() {
   );
 
   return (
-    <ThemeProvider global {...theme}>
+    <ThemeProvider global {...theme} typeface={siteFonts[theme.font].typeface}>
       <SnackbarHost>
       <div className="site" data-window={windowClass}>
         {windowClass !== 'compact' && (
