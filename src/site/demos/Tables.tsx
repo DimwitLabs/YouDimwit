@@ -5,7 +5,8 @@ import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { Icon } from '../../lib/components/icon/Icon';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
 import { LinearProgress } from '../../lib/components/progress/Progress';
-import { materialShapes, polygonToSvgPath, type MaterialShapeName } from '../../lib/shapes';
+import type { MaterialShapeName } from '../../lib/shapes';
+import { ShapeBadge } from '../../lib/components/shape-badge/ShapeBadge';
 
 interface Order {
   id: string;
@@ -74,16 +75,6 @@ const products: Product[] = [
   { sku: 'SB-012', name: 'Heritage seed box', maker: 'Old Root', icon: 'potted_plant', shape: 'clover8Leaf', tone: 'secondary', stock: 41, capacity: 45, sold: 128, price: 13.7 },
 ];
 
-function Thumb({ shape, icon, tone }: Pick<Product, 'shape' | 'icon' | 'tone'>) {
-  return (
-    <span className={`table-thumb table-thumb-${tone}`} aria-hidden="true">
-      <svg viewBox="0 0 100 100">
-        <path d={polygonToSvgPath(materialShapes[shape], 100)} />
-      </svg>
-      <Icon name={icon} filled />
-    </span>
-  );
-}
 
 const productColumns: Column<Product>[] = [
   {
@@ -92,7 +83,7 @@ const productColumns: Column<Product>[] = [
     sortBy: (p) => p.name,
     cell: (p) => (
       <span className="table-product">
-        <Thumb {...p} />
+        <ShapeBadge shape={p.shape} icon={p.icon} className={`table-thumb-${p.tone}`} />
         <span className="table-two-line">
           <span>{p.name}</span>
           <span className="table-sub">{p.maker} · {p.sku}</span>

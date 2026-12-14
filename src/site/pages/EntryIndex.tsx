@@ -1,29 +1,11 @@
 import type { ReactNode } from 'react';
 import { argbFromHex, hexFromArgb, Hct } from '@material/material-color-utilities';
 import { Card } from '../../lib/components/card/Card';
-import { Icon } from '../../lib/components/icon/Icon';
 import { ThemeProvider, useTheme } from '../../lib/theme/ThemeProvider';
-import { materialShapes, polygonToSvgPath, type MaterialShapeName } from '../../lib/shapes';
+import type { MaterialShapeName } from '../../lib/shapes';
+import { ShapeBadge } from '../../lib/components/shape-badge/ShapeBadge';
 import type { Entry } from '../registry';
 import { href } from '../router';
-
-const shapePaths = new Map<MaterialShapeName, string>();
-const shapePath = (shape: MaterialShapeName) => {
-  if (!shapePaths.has(shape)) shapePaths.set(shape, polygonToSvgPath(materialShapes[shape], 100));
-  return shapePaths.get(shape)!;
-};
-
-/** An icon on one of the Expressive library shapes; colours come from the `.shape-badge` CSS variables. */
-export function ShapeBadge({ shape, icon, size = 48, className }: { shape: MaterialShapeName; icon: string; size?: number; className?: string }) {
-  return (
-    <span className={className ? `shape-badge ${className}` : 'shape-badge'} style={{ ['--size' as string]: `${size}px` }}>
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <path d={shapePath(shape)} />
-      </svg>
-      <Icon name={icon} size={Math.round(size / 2)} />
-    </span>
-  );
-}
 
 /** The viewer's seed turned round the hue wheel, so scoped schemes stay in step with the theme sheet. */
 export function shiftedSeed(seed: string, degrees: number): string {
@@ -98,7 +80,7 @@ export function ComponentIndex({ entries }: { entries: Entry[] }) {
           <Scoped key={g.name} hue={g.hue} className="group-card">
             <section aria-labelledby={`group-${g.hue}`}>
               <div className="group-head">
-                <ShapeBadge shape={g.shape} icon={g.icon} size={56} className="shape-badge-strong" />
+                <ShapeBadge shape={g.shape} icon={g.icon} size={56} tone="strong" />
                 <h2 id={`group-${g.hue}`} className="group-title">
                   {g.name}
                 </h2>

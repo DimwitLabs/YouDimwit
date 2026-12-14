@@ -12,7 +12,8 @@ import { demos } from './demos';
 import { foundationPages } from './pages/foundations';
 import { Coverage } from './pages/Coverage';
 import { Home } from './pages/Home';
-import { ComponentIndex, EntryIndex, groupOf, ShapeBadge } from './pages/EntryIndex';
+import { ComponentIndex, EntryIndex, groupOf } from './pages/EntryIndex';
+import { ShapeBadge } from '../lib/components/shape-badge/ShapeBadge';
 import { ThemeSheet } from './ThemeSheet';
 import { SiteSearch } from './SiteSearch';
 import { breakpointFor } from '../lib/tokens/static';
@@ -206,7 +207,7 @@ function PageFacts({ entry, onTheme }: { entry: Entry; onTheme(): void }) {
   const replacement = entry.replacedBy && components.find((c) => c.id === entry.replacedBy);
   return (
     <aside className="page-facts" aria-label="About this page">
-      <ShapeBadge shape={group.shape} icon={entry.icon} size={64} className="page-facts-badge shape-badge-strong" />
+      <ShapeBadge shape={group.shape} icon={entry.icon} size={64} tone="strong" className="page-facts-badge" />
       <ul className="page-facts-list">
         <li>
           <Icon name={group.icon} />

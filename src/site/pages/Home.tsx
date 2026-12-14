@@ -4,7 +4,8 @@ import { materialShapeNames } from '../../lib/shapes';
 import { schemeVariants } from '../../lib/tokens/color';
 import { components, foundations } from '../registry';
 import { href } from '../router';
-import { EntryIndex, Scoped, ShapeBadge } from './EntryIndex';
+import { EntryIndex, Scoped } from './EntryIndex';
+import { ShapeBadge } from '../../lib/components/shape-badge/ShapeBadge';
 
 export function Home() {
   const built = components.filter((c) => c.status === 'built');
@@ -23,7 +24,7 @@ export function Home() {
         <Scoped hue={0} className="home-path-scope">
           <Card variant="filled" href={href('foundations')} className="home-path">
             <span className="home-path-top">
-              <ShapeBadge shape="flower" icon="palette" size={72} className="shape-badge-strong" />
+              <ShapeBadge shape="flower" icon="palette" size={72} tone="strong" />
               <Icon name="arrow_forward" />
             </span>
             <span className="home-path-title">Foundations</span>
@@ -33,7 +34,7 @@ export function Home() {
         <Scoped hue={260} className="home-path-scope">
           <Card variant="filled" href={href('components')} className="home-path">
             <span className="home-path-top">
-              <ShapeBadge shape="cookie9Sided" icon="widgets" size={72} className="shape-badge-strong" />
+              <ShapeBadge shape="cookie9Sided" icon="widgets" size={72} tone="strong" />
               <Icon name="arrow_forward" />
             </span>
             <span className="home-path-title">Components</span>
