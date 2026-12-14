@@ -509,7 +509,7 @@ export function DotGridDemo() {
         <Switch label="Spotlight" checked={spotlight} onChange={(e) => setSpotlight(e.target.checked)} />
       </div>
       <p>
-        <code>spotlight</code>, from Parcourse, shows stronger dots in a circle round a mouse pointer. It is off unless you ask for it, the one pointer-following
+        <code>spotlight</code> shows stronger dots in a circle round a mouse pointer. It is off unless you ask for it, the one pointer-following
         effect in the library, and it stays off on touch screens and when reduced motion is set.
       </p>
       <h2>Tones</h2>

@@ -8,7 +8,7 @@ export interface DotGridProps extends HTMLAttributes<HTMLDivElement> {
   /** `faint` behind text, `default` for a canvas, `strong` where the grid is something to snap to. */
   tone?: 'faint' | 'default' | 'strong';
   /**
-   * Opt-in: stronger dots in a circle around a fine pointer, from Parcourse's canvas. Off on touch and under reduced motion.
+   * Opt-in: stronger dots in a circle around a fine pointer. Off on touch and under reduced motion.
    * The one pointer-following effect in the library.
    */
   spotlight?: boolean;

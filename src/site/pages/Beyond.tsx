@@ -30,7 +30,7 @@ const mapping: { theirs: [string, App][]; ours: string; route: string }[] = [
   { theirs: [['NotesDrawer', 'Parcourse']], ours: 'Side sheet', route: 'side-sheets' },
   { theirs: [['NotesSheet', 'Parcourse']], ours: 'Bottom sheet', route: 'bottom-sheets' },
   { theirs: [['SecretField', 'Ebenezer'], ['PasswordInput', 'Parcourse']], ours: 'Text field with a trailing icon button', route: 'text-fields' },
-  { theirs: [['CanvasBackground', 'Parcourse']], ours: 'Dot grid: still by default, its pointer spotlight an opt-in brand option', route: 'dot-grid' },
+  { theirs: [['CanvasBackground', 'Parcourse']], ours: 'Dot grid, with an opt-in spotlight', route: 'dot-grid' },
 ];
 
 const skipped = [
