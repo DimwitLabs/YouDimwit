@@ -624,6 +624,15 @@ function Rail() {
   <NavigationRailItem icon={<Icon name="inbox" />} label="Inbox" href="/inbox" />
 </NavigationRail>`,
     },
+    {
+      title: 'Modal over one region of the page',
+      code: `<div style={{ position: 'relative', display: 'flex', height: 560 }}>
+  <NavigationRail aria-label="Main" modal contained open={open} onClose={() => setOpen(false)}>
+    <NavigationRailItem icon={<Icon name="inbox" />} label="Inbox" href="/inbox" />
+  </NavigationRail>
+  <main style={{ flex: 1 }}>{content}</main>
+</div>`,
+    },
   ],
 
   'app-bars': [
@@ -864,6 +873,15 @@ function Filters() {
       code: `<div style={{ display: 'flex' }}>
   <main style={{ flex: 1 }}>{content}</main>
   <SideSheet modal="auto" open={open} onClose={close} title="Details">
+    <Details />
+  </SideSheet>
+</div>`,
+    },
+    {
+      title: 'Modal over one region of the page',
+      code: `<div style={{ position: 'relative', display: 'flex', height: 560 }}>
+  <main style={{ flex: 1 }}>{content}</main>
+  <SideSheet modal="auto" contained open={open} onClose={close} title="Details">
     <Details />
   </SideSheet>
 </div>`,
