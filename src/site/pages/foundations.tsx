@@ -150,7 +150,8 @@ function WebText() {
       <h2>Web text</h2>
       <p>
         M3 names roles, not HTML elements, so headings choose a role by what they introduce. Put <code>ydw-prose</code> on any container of plain HTML and every
-        element below takes its role, colour and spacing from the theme. Outside it, the <code>ydw-type-*</code> classes set any role on any element, so a
+        element below takes its role, colour and spacing from the theme. Anything with a class, and everything inside it, keeps its own styles, so components
+        sit safely in prose; every page of this site is written that way. Outside it, the <code>ydw-type-*</code> classes set any role on any element, so a
         heading's level and its look stay independent.
       </p>
       <div className="web-text">

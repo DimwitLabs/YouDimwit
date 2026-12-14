@@ -192,7 +192,7 @@ export function App() {
               </p>
             </header>
             {page.entry && <PageFacts entry={page.entry} onTheme={() => setThemeOpen(true)} />}
-            <div className="page-content">{page.render(theme)}</div>
+            <div className="page-content ydw-prose">{page.render(theme)}</div>
             {page.entry && <Neighbours entry={page.entry} />}
           </main>
         </div>
