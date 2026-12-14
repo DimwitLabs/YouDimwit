@@ -91,6 +91,7 @@ export const extras: { id: string; name: string; icon: string; note: string }[] 
   { id: 'banner', icon: 'info', name: 'Banner', note: 'A tinted strip with a line, a sentence and an action' },
   { id: 'drop-zone', icon: 'upload_file', name: 'Drop zone', note: 'Drop or choose a file, with a busy state' },
   { id: 'colour-picker', icon: 'palette', name: 'Colour picker', note: 'Swatches and a custom colour as one radio group' },
+  { id: 'chat', icon: 'forum', name: 'Chat', note: 'Grouped bubbles, typing and suggested replies' },
 ];
 
 export const allEntries = [...foundations, ...components];

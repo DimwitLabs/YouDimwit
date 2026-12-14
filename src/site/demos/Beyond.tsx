@@ -14,8 +14,10 @@ import { Stat, StatGroup } from '../../lib/components/stat/Stat';
 import { Banner } from '../../lib/components/banner/Banner';
 import { DropZone } from '../../lib/components/drop-zone/DropZone';
 import { ColourPicker } from '../../lib/components/colour-picker/ColourPicker';
+import { Chat, ChatMessage, ChatSuggestions, ChatTyping } from '../../lib/components/chat/Chat';
 import { MiddleTruncate } from '../../lib/components/middle-truncate/MiddleTruncate';
 import { PhoneStatus } from './PhoneStatus';
+import { href } from '../router';
 import './beyond.css';
 
 function Phone({ label, children }: { label: string; children: ReactNode }) {
@@ -331,6 +333,98 @@ export function ColourPickerDemo() {
         </Phone>
       </div>
       <p>The site's theme sheet, behind the paint icon in the top bar, uses the same picker for seed colours, with the custom swatch.</p>
+    </>
+  );
+}
+
+interface Line {
+  from: 'mine' | 'theirs';
+  text: string;
+  meta?: string;
+}
+
+const answers: Record<string, string[]> = {
+  'Which ones are vegan?': ['The rye and the seeded spelt are both vegan.', 'The brioche has butter and egg, so not that one.'],
+  'Can I collect on Saturday?': ['Yes, Saturday collection runs 8 till 1.', 'Order by 6pm Friday and it’s ready when we open.'],
+  'Do you deliver?': ['Within three miles, on Tuesdays and Fridays, for £3.'],
+};
+
+function Assistant() {
+  const [lines, setLines] = useState<Line[]>([
+    { from: 'theirs', text: 'Morning! This week’s loaves are rye, seeded spelt and a brioche.' },
+    { from: 'theirs', text: 'Anything I can help with?' },
+  ]);
+  const [typing, setTyping] = useState(false);
+  const [asked, setAsked] = useState<string[]>([]);
+  const ask = (q: string) => {
+    setAsked((a) => [...a, q]);
+    setLines((l) => [...l, { from: 'mine', text: q }]);
+    setTyping(true);
+    window.setTimeout(() => {
+      setTyping(false);
+      setLines((l) => [...l, ...answers[q].map((text) => ({ from: 'theirs' as const, text }))]);
+    }, 1400);
+  };
+  const avatar = <ShapeBadge shape="cookie6Sided" icon="bakery_dining" size={32} tone="strong" />;
+  return (
+    <div className="by-chat-screen">
+      <TopAppBar title="Hearth & Loaf" subtitle="Usually replies at once" leading={<IconButton icon={<Icon name="arrow_back" />} aria-label="Back" />} />
+      <Chat label="Messages with Hearth & Loaf" className="by-chat">
+        {lines.map((l, i) => (
+          <ChatMessage key={i} from={l.from} avatar={l.from === 'theirs' ? avatar : undefined}>
+            {l.text}
+          </ChatMessage>
+        ))}
+        {typing && <ChatTyping label="Hearth & Loaf is typing" avatar={avatar} />}
+        {!typing && <ChatSuggestions suggestions={Object.keys(answers).filter((q) => !asked.includes(q))} onPick={ask} />}
+      </Chat>
+      <div className="by-compose">
+        <span className="by-compose-field">Message</span>
+        <IconButton variant="filled" icon={<Icon name="send" />} aria-label="Send" disabled />
+      </div>
+    </div>
+  );
+}
+
+function Thread() {
+  return (
+    <div className="by-chat-screen">
+      <TopAppBar title="Ada Reyes" leading={<IconButton icon={<Icon name="arrow_back" />} aria-label="Back" />} />
+      <Chat label="Messages with Ada Reyes" className="by-chat">
+        <ChatMessage from="theirs" avatar={<span className="ydw-list-avatar">A</span>}>Sketches for the cover are in</ChatMessage>
+        <ChatMessage from="theirs" avatar={<span className="ydw-list-avatar">A</span>}>Three directions, the second is my favourite</ChatMessage>
+        <ChatMessage from="theirs" avatar={<span className="ydw-list-avatar">A</span>} meta="10:02">
+          Can you look before Friday?
+        </ChatMessage>
+        <ChatMessage from="mine">Oh, the second one is lovely</ChatMessage>
+        <ChatMessage from="mine">Could the title sit a little lower?</ChatMessage>
+        <ChatMessage from="mine" meta="Read 10:14">
+          I'll send notes tonight
+        </ChatMessage>
+        <ChatMessage from="theirs" avatar={<span className="ydw-list-avatar">A</span>}>Perfect, thank you!</ChatMessage>
+      </Chat>
+    </div>
+  );
+}
+
+export function ChatDemo() {
+  return (
+    <>
+      <p className="lead">
+        Bubbles on each side of a thread. A run of messages from one side joins up, with tight corners where they meet and the last one pointing at its sender. The
+        thread is a live log that keeps to its newest message. Their side typing shows a loading indicator; suggested replies sit on your side as suggestion chips.
+      </p>
+      <div className="w2-phones">
+        <Phone label="An assistant, with suggested replies">
+          <Assistant />
+        </Phone>
+        <Phone label="A conversation, grouped into runs">
+          <Thread />
+        </Phone>
+      </div>
+      <p>
+        The <a href={href('snackbar')}>snackbar demo</a>'s chat phone uses it too.
+      </p>
     </>
   );
 }

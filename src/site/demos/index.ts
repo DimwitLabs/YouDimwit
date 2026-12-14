@@ -19,7 +19,7 @@ import { BottomSheetDemo, ButtonGroupsDemo, FabMenuDemo, NavigationBarDemo, Sear
 import { TablesDemo } from './Tables';
 import { DialogsDemo, MenusDemo } from './Overlays';
 import { SnackbarDemo, TooltipsDemo } from './Feedback';
-import { BannerDemo, ColourPickerDemo, DropZoneDemo, EmptyStateDemo, StatsDemo } from './Beyond';
+import { BannerDemo, ChatDemo, ColourPickerDemo, DropZoneDemo, EmptyStateDemo, StatsDemo } from './Beyond';
 
 export const demos: Record<string, ComponentType> = {
   tables: TablesDemo,
@@ -28,6 +28,7 @@ export const demos: Record<string, ComponentType> = {
   banner: BannerDemo,
   'drop-zone': DropZoneDemo,
   'colour-picker': ColourPickerDemo,
+  chat: ChatDemo,
   buttons: ButtonsDemo,
   'icon-buttons': IconButtonsDemo,
   chips: ChipsDemo,
