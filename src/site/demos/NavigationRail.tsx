@@ -18,7 +18,7 @@ const items: [string, string, ReactNode?][] = [
   ['star', 'Starred', <Badge key="b" />],
   ['delete', 'Trash'],
 ];
-const labels = ['Family', 'Travel', 'Receipts'];
+const labels = ['Family', 'Travel'];
 
 const mail: Record<string, [string, string, string][]> = {
   Inbox: [
@@ -95,7 +95,7 @@ function MailWindow({ title, startExpanded, startWidth, align }: { title: string
 
   return (
     <Frame title={title} edge startWidth={startWidth}>
-      <div ref={ref} className="ex-window">
+      <div ref={ref} className="ex-window rail-window">
         <NavigationRail
           aria-label="Mail"
           className="ex-window-rail"
@@ -215,19 +215,22 @@ export function NavigationRailDemo() {
         Collapsed or expanded; the expanded rail replaces the navigation drawer and can show secondary destinations, and its modal form overlays the page. The menu button switches between them, and a FAB sits at the top, growing into an extended FAB when expanded. This site's own navigation is one.
       </p>
       <h2>On wider windows</h2>
+      <p>The rail sits on the leading edge of the window, outside the panes, with three to seven destinations.</p>
+      <h3>Expanding in place</h3>
       <p>
-        The rail sits on the leading edge of the window, outside the panes, with three to seven destinations. The menu button expands it in place on wide windows: the
-        content narrows to make room, the FAB extends and secondary destinations appear. Switch the preview to tablet and the same button opens a modal rail instead;
-        switch to phone and a <a href={href('navigation-bar')}>navigation bar</a> takes over.
+        On wide windows the menu button expands the rail where it stands: the content narrows to make room, the FAB extends and secondary destinations appear. Press it
+        again to collapse the rail. Switch the preview to tablet and the same button opens a modal rail instead; switch to phone and a{' '}
+        <a href={href('navigation-bar')}>navigation bar</a> takes over.
       </p>
-      <MailWindow title="Collapsed rail beside the content" />
-      <MailWindow title="Expanded rail, pushing the content" startExpanded />
+      <MailWindow title="Expands and collapses in place" startExpanded />
+      <h3>Modal at medium widths</h3>
       <p>
         At medium widths there is room for a collapsed rail but not for an expanded one beside the content, so the menu button opens the expanded rail as a modal over a
         scrim. Esc, the scrim or a choice closes it. On tablets, centring the destinations brings them within reach of a thumb.
       </p>
-      <MailWindow title="Modal rail at medium widths, items centred" startWidth="tablet" align="center" />
-      <p>For immersive views such as reading or editing, the rail can stay hidden until the menu button brings it back; the content takes the room.</p>
+      <MailWindow title="Collapsed rail, items centred" startWidth="tablet" align="center" />
+      <h3>Hidden for immersive views</h3>
+      <p>For reading or editing, the rail can stay hidden until the menu button brings it back; the content takes the room.</p>
       <ReaderWindow />
       <h2>On a phone</h2>
       <p>Compact windows always use a navigation bar, never a standard rail. The modal rail can still open from a menu button to reach everything else.</p>

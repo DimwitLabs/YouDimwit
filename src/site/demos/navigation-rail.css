@@ -1,3 +1,7 @@
+/* Tall enough for the expanded rail, and fixed so the page does not move when the rail expands or collapses. */
+.rail-window {
+  height: 624px;
+}
 @container (width >= 600px) {
   .ex-window-rail.ydw-rail-hidden + .ex-window-pane {
     margin-inline-start: 8px;
