@@ -1,35 +1,8 @@
-.ss-window {
-  display: flex;
-  height: 460px;
-  margin: 12px 0 24px;
-  overflow: hidden;
-  border-radius: var(--md-sys-shape-corner-extra-large);
-  background: var(--md-sys-color-surface);
-  box-shadow:
-    0 0 0 1px var(--md-sys-color-outline-variant),
-    var(--md-sys-elevation-level1);
-}
-.ss-main {
-  flex: 1;
-  min-width: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-.ss-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 12px 4px 24px;
-  min-height: 64px;
-}
-.ss-bar h3 {
-  margin: 0;
-}
 .ss-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
   gap: 16px 12px;
-  padding: 8px 24px 24px;
+  padding: 8px 16px 24px;
 }
 .ss-photo {
   display: grid;
@@ -72,10 +45,14 @@
   aspect-ratio: 16 / 10;
 }
 .ss-name {
-  margin: 16px 0 0;
+  margin: 0;
+}
+.ss-when {
+  margin: 0 0 16px;
+  color: var(--md-sys-color-on-surface-variant);
 }
 .ss-meta {
-  margin-inline: -24px;
+  margin: 8px -24px 0;
 }
 .ss-section {
   margin: 8px 0 12px;
@@ -96,16 +73,35 @@
   gap: 16px;
   padding-top: 8px;
 }
-@media (max-width: 599px) {
-  .ss-window {
-    height: 520px;
-  }
-  .ss-grid {
-    grid-template-columns: repeat(2, 1fr);
-    padding-inline: 16px;
-  }
-}
+
 .ss-meta .ydw-list-item,
 .ss-more .ydw-list-item {
   padding-inline: 24px;
+}
+
+/* In an app window the standard sheet is a second pane: the photos pane keeps its 8px margin beside it. */
+.ex-window > .ydw-side-sheet-standard {
+  margin-block: 8px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-medium);
+  transition:
+    width var(--ydw-default-spatial),
+    margin var(--ydw-default-spatial),
+    visibility var(--ydw-default-spatial) allow-discrete;
+}
+.ex-window > .ydw-side-sheet-standard[data-open] {
+  margin-inline-end: 8px;
+}
+.ss-phone {
+  position: relative;
+}
+.ss-under-sheet {
+  padding-bottom: 104px;
+}
+.ss-bottom-details {
+  padding-bottom: 24px;
+}
+/* Tall enough for the sheet's details and actions without an inner scroll. */
+.ss-window {
+  min-height: 560px;
 }
