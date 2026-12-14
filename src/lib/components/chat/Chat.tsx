@@ -57,7 +57,9 @@ export function ChatTyping({ label, avatar }: { label: string; avatar?: ReactNod
     <div className="ydw-chat-message ydw-chat-theirs ydw-chat-typing" role="status">
       <span className="ydw-chat-avatar">{avatar}</span>
       <div className="ydw-chat-bubble">
-        <LoadingIndicator size={32} aria-label={label} />
+        <span aria-hidden="true">
+          <LoadingIndicator size={32} aria-label={label} />
+        </span>
         <span className="ydw-visually-hidden">{label}</span>
       </div>
     </div>
