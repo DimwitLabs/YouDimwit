@@ -208,8 +208,9 @@
     background-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-hover-state-layer-opacity) * 100%), var(--ydw-table-cell-bg));
   }
 }
-.ydw-table tbody tr[data-selected] > * {
-  background-color: var(--md-sys-color-secondary-container);
+/* Selection sets the base fill, so hover and press layer over it instead of replacing it. */
+.ydw-table tbody tr[data-selected] {
+  --ydw-table-cell-bg: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
 }
 .ydw-table tbody tr[data-clickable] {

@@ -1,0 +1,65 @@
+import { afterEach, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { useState } from 'react';
+import { DataTable, type Column } from './DataTable';
+
+interface Row {
+  id: string;
+  name: string;
+  qty: number;
+}
+
+const rows: Row[] = [
+  { id: 'a', name: 'Pear', qty: 3 },
+  { id: 'b', name: 'Apple', qty: 12 },
+  { id: 'c', name: 'Fig', qty: 1 },
+];
+const columns: Column<Row>[] = [
+  { key: 'name', header: 'Name', sortBy: (r) => r.name },
+  { key: 'qty', header: 'Qty', numeric: true, sortBy: (r) => r.qty },
+];
+
+afterEach(cleanup);
+
+const names = () => screen.getAllByRole('rowheader').map((c) => c.textContent);
+
+test('a header cycles ascending, descending, then the original order', () => {
+  render(<DataTable label="Fruit" rows={rows} columns={columns} rowKey={(r) => r.id} />);
+  const qty = screen.getByRole('button', { name: /Qty/ });
+  fireEvent.click(qty);
+  expect(names()).toEqual(['Fig', 'Pear', 'Apple']);
+  expect(screen.getByRole('columnheader', { name: /Qty/ }).getAttribute('aria-sort')).toBe('ascending');
+  fireEvent.click(qty);
+  expect(names()).toEqual(['Apple', 'Pear', 'Fig']);
+  fireEvent.click(qty);
+  expect(names()).toEqual(['Pear', 'Apple', 'Fig']);
+});
+
+function Selectable() {
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  return <DataTable label="Fruit" rows={rows} columns={columns} rowKey={(r) => r.id} selected={selected} onSelectedChange={setSelected} />;
+}
+
+test('select-all goes indeterminate, then selects everything, then clears', () => {
+  render(<Selectable />);
+  const all = screen.getByRole('checkbox', { name: 'Select all rows' }) as HTMLInputElement;
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Select Fig' }));
+  expect(all.indeterminate).toBe(true);
+  fireEvent.click(all);
+  expect(screen.getAllByRole('checkbox').every((c) => (c as HTMLInputElement).checked)).toBe(true);
+  fireEvent.click(all);
+  expect(screen.getAllByRole('checkbox').some((c) => (c as HTMLInputElement).checked)).toBe(false);
+});
+
+test('each row checkbox is named after its row', () => {
+  render(<Selectable />);
+  expect(screen.getByRole('checkbox', { name: 'Select Apple' })).toBeTruthy();
+});
+
+test('Enter on a clickable row opens it', () => {
+  const open = vi.fn();
+  render(<DataTable label="Fruit" rows={rows} columns={columns} rowKey={(r) => r.id} onRowClick={open} />);
+  const row = within(screen.getByRole('table')).getAllByRole('row')[2];
+  fireEvent.keyDown(row, { key: 'Enter' });
+  expect(open).toHaveBeenCalledWith(rows[1]);
+});

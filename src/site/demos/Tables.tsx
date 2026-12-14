@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import './tables.css';
-import { DataTable, type Column } from '../../lib/components/data-table/DataTable';
+import { DataTable, sortRows, type Column, type SortState } from '../../lib/components/data-table/DataTable';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { Icon } from '../../lib/components/icon/Icon';
 import { useSnackbar } from '../../lib/components/snackbar/Snackbar';
@@ -117,6 +117,7 @@ export function TablesDemo() {
   const [picked, setPicked] = useState<Set<string>>(new Set(['CI-118']));
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [page, setPage] = useState(0);
+  const [pageSort, setPageSort] = useState<SortState | null>(null);
   const show = useSnackbar();
   const pages = Math.ceil(orders.length / PAGE);
   const sum = orders.filter((o) => selected.has(o.id)).reduce((t, o) => t + o.total, 0);
@@ -171,11 +172,17 @@ export function TablesDemo() {
       </div>
 
       <h2>Compact, clickable rows, paged</h2>
+      <p>The page holds the sort, sorts every order with <code>sortRows</code>, then shows one page, so sorting by Total finds the largest order wherever it was.</p>
       <div className="stage stage-plain">
         <DataTable
           label="Orders, compact"
           density="compact"
-          rows={orders.slice(page * PAGE, page * PAGE + PAGE)}
+          rows={sortRows(orders, columns, pageSort).slice(page * PAGE, page * PAGE + PAGE)}
+          sort={pageSort}
+          onSortChange={(next) => {
+            setPageSort(next);
+            setPage(0);
+          }}
           columns={columns}
           rowKey={(o) => o.id}
           onRowClick={(o) => show(`Opened ${o.id}: ${o.item}`)}
