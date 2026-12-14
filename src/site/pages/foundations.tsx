@@ -185,9 +185,8 @@ function ShapePage() {
         {Object.entries(shapeScale).map(([name, px]) => (
           <div key={name} className="corner">
             <div style={{ borderRadius: `var(--md-sys-shape-corner-${kebab(name)})` }} />
-            <span>
-              {roleLabel(name)} <code>{px === 9999 ? 'full' : `${px}px`}</code>
-            </span>
+            <span className="corner-name">{roleLabel(name)}</span>
+            <span className="corner-value">{px === 9999 ? 'Half the height' : `${px}px`}</span>
           </div>
         ))}
       </div>
@@ -233,7 +232,7 @@ function ElevationPage() {
       </div>
       <h2>Lift on interaction</h2>
       <p>Press and hold the card: it rises from level 1 to level 3, as a dragged or picked-up item does.</p>
-      <div className="stage">
+      <div className="lift-stage">
         <div
           className="lift-card"
           data-lifted={lifted || undefined}
@@ -241,6 +240,7 @@ function ElevationPage() {
           onPointerUp={() => setLifted(false)}
           onPointerLeave={() => setLifted(false)}
         >
+          <Icon name="pan_tool" />
           <span className="ydw-type-title-medium">Hold me</span>
           <span className="ydw-type-body-medium">Level {lifted ? 3 : 1}</span>
         </div>
@@ -258,13 +258,15 @@ function SpringPlot({ token, scheme }: { token: SpringToken; scheme: 'standard' 
   const { duration } = springToCss(spec);
   const pts = Array.from({ length: 101 }, (_, i) => `${(i / 100) * PLOT_W},${plotY(springAt(spec, i / 100).value)}`).join(' ');
   return (
-    <svg viewBox={`0 0 ${PLOT_W} ${PLOT_H}`} className="plot" aria-hidden="true">
-      <line x1="0" x2={PLOT_W} y1={plotY(1)} y2={plotY(1)} />
-      <polyline points={pts} />
-      <text x="4" y={PLOT_H - 2}>
-        {spec.dampingRatio} damping · {spec.stiffness} stiffness · {duration}ms · 1s shown
-      </text>
-    </svg>
+    <>
+      <svg viewBox={`0 0 ${PLOT_W} ${PLOT_H}`} preserveAspectRatio="none" className="plot" aria-hidden="true">
+        <line x1="0" x2={PLOT_W} y1={plotY(1)} y2={plotY(1)} />
+        <polyline points={pts} />
+      </svg>
+      <span className="plot-caption">
+        {spec.dampingRatio} damping · {spec.stiffness} stiffness · {duration}ms
+      </span>
+    </>
   );
 }
 
@@ -275,21 +277,25 @@ function MotionPage({ theme }: { theme: SiteTheme }) {
       <p className="lead">
         Motion follows interaction. Springs move what the user pressed, dragged or changed; hover only lightens a state layer. Each spring is exported as a CSS <code>linear()</code> easing with its duration, and as a JS spring for gestures.
       </p>
-      <button className="motion-go ydw-state ydw-focus" onClick={() => setOn((o) => !o)} aria-pressed={on}>
-        Run every spring
-      </button>
+      <div className="motion-bar">
+        <Button size="m" icon={<Icon name={on ? 'replay' : 'play_arrow'} />} onClick={() => setOn((o) => !o)} aria-pressed={on}>
+          {on ? 'Send them back' : 'Run every spring'}
+        </Button>
+        <span className="motion-bar-note">Plots show the first second. The outlined column is the scheme the site uses now.</span>
+      </div>
       {springTokens.map((token) => (
-        <section key={token} className="spring">
-          <h3>
-            {roleLabel(token)} <code>{springVarBase(token)}</code>
-          </h3>
+        <section key={token} className="spring" aria-label={roleLabel(token)}>
+          <div className="spring-head">
+            <span className="spring-name">{roleLabel(token)}</span>
+            <code>{springVarBase(token)}</code>
+          </div>
           <div className="spring-row">
             {(['standard', 'expressive'] as const).map((scheme) => {
               const { easing, duration } = springToCss(motionSchemes[scheme][token]);
               const effects = token.endsWith('Effects');
               return (
                 <div key={scheme} className={scheme === theme.motion ? 'spring-cell current' : 'spring-cell'}>
-                  <span className="stage-label">{scheme}</span>
+                  <span className="spring-scheme">{scheme === theme.motion ? `${scheme}, in use` : scheme}</span>
                   <SpringPlot token={token} scheme={scheme} />
                   <div className="track">
                     <div
@@ -339,6 +345,7 @@ function InteractionPage() {
         <div className="state-tile state-drag-area">
           <span className="state-pct">{stateLayer.dragged * 100}%</span>
           <span className="state-name">Dragged</span>
+          <span className="state-hint">Drag the chip</span>
           <span
             className="drag-chip ydw-state"
             data-dragging={drag ? '' : undefined}
@@ -358,7 +365,38 @@ function InteractionPage() {
           </span>
         </div>
       </div>
+      <h2>On any colour</h2>
+      <p>The layer takes the content colour of whatever it sits on, so one rule serves every role. Press each swatch.</p>
+      <div className="swatch-row">
+        {swatches.map(([bg, fg]) => (
+          <Swatch key={bg} bg={bg} fg={fg} />
+        ))}
+      </div>
     </>
+  );
+}
+
+const swatches: [ColorRole, ColorRole][] = [
+  ['primary', 'onPrimary'],
+  ['primaryContainer', 'onPrimaryContainer'],
+  ['tertiary', 'onTertiary'],
+  ['surfaceContainerHighest', 'onSurface'],
+  ['inverseSurface', 'inverseOnSurface'],
+];
+
+function Swatch({ bg, fg }: { bg: ColorRole; fg: ColorRole }) {
+  const press = useRipple<HTMLButtonElement>();
+  return (
+    <button
+      type="button"
+      className="swatch ydw-state ydw-focus"
+      style={{ background: `var(${cssVarName(bg)})`, color: `var(${cssVarName(fg)})` }}
+      onPointerDown={press.handlers.onPointerDown}
+    >
+      {press.ripples}
+      <Icon name="touch_app" />
+      <span>{roleLabel(bg)}</span>
+    </button>
   );
 }
 
@@ -472,13 +510,15 @@ function LayoutPage() {
       <ScaffoldPreview current={current} />
       <p>Bars frame the page, rails hold navigation and toolbars along the edge, and panes carry the content. Wider windows add panes rather than stretching one.</p>
       <h2>Spacing</h2>
-      <p>Padding, gaps and margins come from one scale built on 8px (<code>space100</code>). Use padding and gaps on the parent before reaching for margins.</p>
+      <p>Padding, gaps and margins come from one scale built on 8px (<code>space100</code>), each a <code>--md-sys-measurement-*</code> variable. Use padding and gaps on the parent before reaching for margins.</p>
       <div className="spacing-scale">
         {Object.entries(spacingScale).map(([name, px]) => (
-          <div key={name} className="spacing-row">
-            <code>--md-sys-measurement-{name}</code>
-            <span className="spacing-bar" style={{ width: px }} />
-            <span>{px}px</span>
+          <div key={name} className="spacing-row" title={`--md-sys-measurement-${name}`}>
+            <span className="spacing-name">{name}</span>
+            <span className="spacing-track">
+              <span className="spacing-bar" style={{ width: px }} />
+            </span>
+            <span className="spacing-px">{px}px</span>
           </div>
         ))}
       </div>
