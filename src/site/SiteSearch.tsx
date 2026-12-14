@@ -19,7 +19,7 @@ const pages: SearchResult[] = [
       group: 'Components',
     })),
   ...extras.map((x) => ({ id: x.id, label: x.name, supporting: 'Beyond M3', icon: <Icon name={x.icon} />, group: 'Beyond M3' })),
-  ...examples.map((x) => ({ id: x.id, label: x.name, supporting: 'Example screen', icon: <Icon name={x.icon} />, group: 'Examples' })),
+  ...examples.map((x) => ({ id: x.id, label: x.name, supporting: 'Example pattern', icon: <Icon name={x.icon} />, group: 'Examples' })),
 ];
 
 const suggested = ['buttons', 'color', 'typography', 'navigation-rail', 'text-fields', 'motion'];

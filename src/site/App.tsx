@@ -323,10 +323,10 @@ function resolve(route: string): ResolvedPage {
   if (route === 'examples') {
     return {
       title: 'Examples',
-      overline: `${examples.length} screens`,
+      overline: `${examples.length} patterns`,
       render: () => (
         <>
-          <p className="lead">Whole screens built only from the library: one fictional harvest festival, with scoped themes, shape badges and designed headers doing the work.</p>
+          <p className="lead">Reusable patterns built from the library, each live in a preview frame you can resize and switch to dark, with the steps and code to build it yourself.</p>
           <div className="entry-grid">
             {examples.map((x) => (
               <Card key={x.id} variant="filled" href={href(x.id)} className="entry-card">
