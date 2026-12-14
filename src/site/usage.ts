@@ -642,4 +642,138 @@ import { Icon } ${from('icon/Icon')}
     },
   ],
 
+  toolbars: [
+    {
+      code: `import { Toolbar } ${from('toolbar/Toolbar')}
+import { IconButton } ${from('icon-button/IconButton')}
+import { Icon } ${from('icon/Icon')}
+
+<Toolbar aria-label="Text formatting">
+  <IconButton icon={<Icon name="format_bold" />} aria-label="Bold" />
+  <IconButton icon={<Icon name="format_italic" />} aria-label="Italic" />
+  <IconButton icon={<Icon name="format_underlined" />} aria-label="Underline" />
+</Toolbar>`,
+    },
+    {
+      title: 'Vibrant, with a FAB',
+      code: `import { Fab } ${from('fab/Fab')}
+
+<Toolbar vibrant aria-label="Drawing tools" fab={<Fab toolbar color="tertiary-container" icon={<Icon name="add" />} aria-label="New page" />}>
+  <IconButton icon={<Icon name="brush" />} aria-label="Brush" />
+  <IconButton icon={<Icon name="ink_eraser" />} aria-label="Eraser" />
+</Toolbar>`,
+    },
+    {
+      title: 'Docked, in place of a bottom app bar',
+      code: `<Toolbar type="docked" aria-label="Message actions" hideOnScroll>
+  <IconButton icon={<Icon name="archive" />} aria-label="Archive" />
+  <IconButton icon={<Icon name="delete" />} aria-label="Delete" />
+</Toolbar>`,
+    },
+  ],
+
+  tabs: [
+    {
+      code: `import { useState } from 'react';
+import { Tabs, TabPanel } ${from('tabs/Tabs')}
+import { Icon } ${from('icon/Icon')}
+
+const tabs = [
+  { id: 'flights', label: 'Flights', icon: <Icon name="flight" /> },
+  { id: 'hotels', label: 'Hotels', icon: <Icon name="hotel" /> },
+];
+
+function Travel() {
+  const [tab, setTab] = useState('flights');
+  return (
+    <>
+      <Tabs idBase="travel" aria-label="Travel" tabs={tabs} value={tab} onChange={setTab} />
+      <TabPanel idBase="travel" id="flights" active={tab === 'flights'}>Flights</TabPanel>
+      <TabPanel idBase="travel" id="hotels" active={tab === 'hotels'}>Hotels</TabPanel>
+    </>
+  );
+}`,
+    },
+    {
+      title: 'Secondary and scrollable',
+      code: `<Tabs idBase="flight" variant="secondary" aria-label="Flight details" tabs={details} value={detail} onChange={setDetail} />
+<Tabs idBase="cities" scrollable aria-label="Cities" tabs={cities} value={city} onChange={setCity} />`,
+    },
+  ],
+
+  'button-groups': [
+    {
+      code: `import { ButtonGroup } ${from('button-group/ButtonGroup')}
+import { Button } ${from('button/Button')}
+import { Icon } ${from('icon/Icon')}
+
+<ButtonGroup aria-label="Playback">
+  <Button variant="tonal" icon={<Icon name="skip_previous" />}>Back</Button>
+  <Button icon={<Icon name="play_arrow" />}>Play</Button>
+  <Button variant="tonal" icon={<Icon name="skip_next" />}>Next</Button>
+</ButtonGroup>`,
+    },
+    {
+      title: 'Connected, single select',
+      code: `import { useState } from 'react';
+
+function Range() {
+  const [range, setRange] = useState('Week');
+  return (
+    <ButtonGroup connected aria-label="Range">
+      {['Day', 'Week', 'Month'].map((r) => (
+        <Button key={r} variant="tonal" selected={range === r} onClick={() => setRange(r)}>{r}</Button>
+      ))}
+    </ButtonGroup>
+  );
+}`,
+    },
+  ],
+
+  'split-button': [
+    {
+      code: `import { SplitButton } ${from('split-button/SplitButton')}
+import { MenuItem } ${from('menu/Menu')}
+import { Icon } ${from('icon/Icon')}
+
+<SplitButton
+  label="Send"
+  icon={<Icon name="send" />}
+  onClick={send}
+  menu={
+    <>
+      <MenuItem label="Schedule send" icon={<Icon name="schedule_send" />} onSelect={schedule} />
+      <MenuItem label="Send without sound" icon={<Icon name="notifications_off" />} onSelect={sendQuietly} />
+    </>
+  }
+/>`,
+    },
+    {
+      title: 'Variants and sizes',
+      code: `<SplitButton variant="tonal" size="m" label="Save" onClick={save} menu={<MenuItem label="Save as copy" onSelect={saveCopy} />} />
+<SplitButton variant="outlined" iconOnly label="Share" icon={<Icon name="share" />} menu={shareItems} />`,
+    },
+  ],
+
+  'fab-menu': [
+    {
+      code: `import { FabMenu } ${from('fab-menu/FabMenu')}
+import { Icon } ${from('icon/Icon')}
+
+<FabMenu
+  icon={<Icon name="add" />}
+  aria-label="Create"
+  items={[
+    { icon: <Icon name="description" />, label: 'Document', onClick: newDocument },
+    { icon: <Icon name="table" />, label: 'Spreadsheet', onClick: newSheet },
+    { icon: <Icon name="folder" />, label: 'Folder', onClick: newFolder },
+  ]}
+/>`,
+    },
+    {
+      title: 'Colour and size',
+      code: `<FabMenu color="tertiary-container" size="m" icon={<Icon name="edit" />} aria-label="Write" items={items} />`,
+    },
+  ],
+
 };
