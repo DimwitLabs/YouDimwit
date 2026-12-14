@@ -776,4 +776,117 @@ import { Icon } ${from('icon/Icon')}
     },
   ],
 
+  'bottom-sheets': [
+    {
+      code: `import { useState } from 'react';
+import { BottomSheet } ${from('bottom-sheet/BottomSheet')}
+import { Button } ${from('button/Button')}
+
+function Share() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Share</Button>
+      <BottomSheet open={open} onClose={() => setOpen(false)} aria-label="Share">
+        <ShareTargets />
+      </BottomSheet>
+    </>
+  );
+}`,
+    },
+    {
+      title: 'Standard, beside the page',
+      code: `<BottomSheet variant="standard" open peekHeight={112} aria-label="Now playing">
+  <Player />
+</BottomSheet>`,
+    },
+    {
+      title: 'Stay a bottom sheet on desktop',
+      code: `<BottomSheet open={open} onClose={close} adaptive={false} aria-label="Filters">
+  <Filters />
+</BottomSheet>`,
+    },
+  ],
+
+  'side-sheets': [
+    {
+      code: `import { useState } from 'react';
+import { SideSheet } ${from('side-sheet/SideSheet')}
+import { Button } ${from('button/Button')}
+
+function Filters() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="tonal" onClick={() => setOpen(true)}>Filters</Button>
+      <SideSheet
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Filters"
+        actions={
+          <>
+            <Button onClick={() => setOpen(false)}>Apply</Button>
+            <Button variant="outlined" onClick={() => setOpen(false)}>Cancel</Button>
+          </>
+        }
+      >
+        <FilterForm />
+      </SideSheet>
+    </>
+  );
+}`,
+    },
+    {
+      title: 'Modal on phones, standard on desktop',
+      code: `<div style={{ display: 'flex' }}>
+  <main style={{ flex: 1 }}>{content}</main>
+  <SideSheet modal="auto" open={open} onClose={close} title="Details">
+    <Details />
+  </SideSheet>
+</div>`,
+    },
+    {
+      title: 'Detached, with a back button',
+      code: `<SideSheet detached open={open} onClose={close} onBack={back} title="Colour">
+  <ColourOptions />
+</SideSheet>`,
+    },
+  ],
+
+  search: [
+    {
+      code: `import { useState } from 'react';
+import { Search, type SearchResult } ${from('search/Search')}
+
+const cities: SearchResult[] = [
+  { id: 'lis', label: 'Lisbon', supporting: 'Portugal' },
+  { id: 'osl', label: 'Oslo', supporting: 'Norway' },
+];
+
+function CitySearch() {
+  const [query, setQuery] = useState('');
+  const results = cities.filter((c) => c.label.toLowerCase().includes(query.toLowerCase()));
+  return <Search placeholder="Search cities" value={query} onChange={setQuery} results={results} onSelect={(r) => setQuery(r.label)} />;
+}`,
+    },
+    {
+      title: 'Divided, docked, with actions',
+      code: `import { IconButton } ${from('icon-button/IconButton')}
+import { Icon } ${from('icon/Icon')}
+
+<Search
+  variant="divided"
+  layout="docked"
+  placeholder="Search mail"
+  value={query}
+  onChange={setQuery}
+  results={results}
+  onSelect={(r) => openMail(r.id)}
+  onSubmit={searchAll}
+  leading={<IconButton icon={<Icon name="menu" />} aria-label="Menu" />}
+  trailing={<IconButton icon={<Icon name="mic" />} aria-label="Search by voice" />}
+/>`,
+    },
+  ],
+
 };
