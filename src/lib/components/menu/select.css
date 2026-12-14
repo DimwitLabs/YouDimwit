@@ -1,0 +1,83 @@
+/* M3 select (text field dropdown) menu: the text field's look over a menu without gaps, split by dividers. */
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-select-box {
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+.ydw-select.ydw-field-disabled .ydw-select-box {
+  cursor: default;
+}
+.ydw-select-value {
+  min-height: var(--md-sys-typescale-body-large-line-height);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ydw-select-arrow {
+  transition: rotate var(--ydw-fast-spatial);
+}
+.ydw-select[data-open] .ydw-select-arrow {
+  rotate: 180deg;
+}
+.ydw-select[data-open] .ydw-field-trailing {
+  color: var(--accent);
+}
+
+.ydw-select[data-filled] .ydw-field-label {
+  translate: 0 -8px;
+  scale: 0.75;
+}
+.ydw-select.ydw-field-outlined[data-filled] .ydw-field-label {
+  translate: 0 -24px;
+}
+.ydw-select.ydw-field-has-leading.ydw-field-outlined[data-filled] .ydw-field-label {
+  translate: -36px -24px; /* 52px text start back to the notch's 16px */
+}
+.ydw-select.ydw-field-outlined[data-filled] .ydw-field-outline legend {
+  max-width: 100%;
+}
+/* The field keeps its focused look while its menu is open. */
+.ydw-select[data-open] .ydw-field-label {
+  color: var(--accent);
+}
+.ydw-select.ydw-field-filled[data-open] .ydw-field-box {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.ydw-select.ydw-field-outlined[data-open] .ydw-field-outline {
+  border-color: var(--accent);
+  border-width: 3px;
+  padding-inline: 10px;
+}
+
+.ydw-select-menu {
+  max-width: min(100vw - 16px, 560px);
+}
+.ydw-select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ydw-select-option[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.38;
+}
+.ydw-select-menu[data-keys] .ydw-select-option[data-active] {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: -3px;
+}
+.ydw-select-option[data-active]::before {
+  opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+}
+@layer ydw.components {
+/* A span is never :placeholder-shown, so the text field's float rule would always fire; an empty, unfocused select keeps the label resting. */
+.ydw-select.ydw-field:not([data-filled]):not(:focus-within) .ydw-select-box .ydw-field-label {
+  translate: none;
+  scale: none;
+}
+.ydw-select.ydw-field:not([data-filled]):not(:focus-within) .ydw-select-box .ydw-field-outline legend {
+  max-width: 0;
+}
+}
