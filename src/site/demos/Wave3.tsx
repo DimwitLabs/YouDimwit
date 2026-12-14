@@ -1,14 +1,16 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { RangeSlider, Slider, type SliderSize } from '../../lib/components/slider/Slider';
-import { DatePicker, DatePickerDialog, DateRangePicker, DateRangePickerDialog, DockedDatePicker, type DateRange } from '../../lib/components/date-picker/DatePicker';
+import {
+  DatePicker, DatePickerDialog, DateRangePicker, DateRangePickerDialog, DockedDatePicker, type DateRange,
+} from '../../lib/components/date-picker/DatePicker';
 import { TimePicker, TimePickerDialog, type Time } from '../../lib/components/time-picker/TimePicker';
 import { Carousel, type CarouselItem } from '../../lib/components/carousel/Carousel';
 import { Button } from '../../lib/components/button/Button';
 import { Icon } from '../../lib/components/icon/Icon';
 import { TextField } from '../../lib/components/text-field/TextField';
+import { List, ListItem } from '../../lib/components/list/List';
 import { materialShapes, polygonToSvgPath, type MaterialShapeName } from '../../lib/shapes';
 import './wave3.css';
-import { List, ListItem } from '../../lib/components/list/List';
 
 const sizes: SliderSize[] = ['xs', 's', 'm', 'l', 'xl'];
 // Quiet hours run from 20:00, one step an hour.
@@ -332,32 +334,40 @@ export function TimePickersDemo() {
   );
 }
 
-const slides: [string, MaterialShapeName, string, string][] = [
-  ['Mountains', 'triangle', 'primary', 'tertiary'],
-  ['Coast', 'semiCircle', 'tertiary', 'secondary'],
-  ['Forest', 'clover8Leaf', 'secondary', 'primary'],
-  ['Desert', 'sunny', 'tertiary', 'primary'],
-  ['City', 'square', 'primary', 'secondary'],
-  ['Lakes', 'oval', 'secondary', 'tertiary'],
-  ['Islands', 'puffy', 'primary', 'tertiary'],
-  ['Valley', 'arch', 'tertiary', 'secondary'],
+const slides: [string, string, MaterialShapeName, string, string][] = [
+  ['Mountains', 'Dolomites, Italy', 'triangle', 'primary', 'tertiary'],
+  ['Coast', 'Algarve, Portugal', 'semiCircle', 'tertiary', 'secondary'],
+  ['Forest', 'Black Forest, Germany', 'clover8Leaf', 'secondary', 'primary'],
+  ['Desert', 'Wadi Rum, Jordan', 'sunny', 'tertiary', 'primary'],
+  ['City', 'Lisbon, Portugal', 'square', 'primary', 'secondary'],
+  ['Lakes', 'Lake District, England', 'oval', 'secondary', 'tertiary'],
+  ['Islands', 'Lofoten, Norway', 'puffy', 'primary', 'tertiary'],
+  ['Valley', 'Yosemite, USA', 'arch', 'tertiary', 'secondary'],
 ];
 const aspects = [16 / 9, 9 / 16, 1, 3 / 4, 16 / 9, 1, 9 / 16, 3 / 4];
 
-function Art({ label, shape, a, b }: { label: string; shape: MaterialShapeName; a: string; b: string }) {
+function Art({ label, place, shape, a, b }: { label: string; place: string; shape: MaterialShapeName; a: string; b: string }) {
+  const style = {
+    '--a': `var(--md-sys-color-${a}-container)`,
+    '--b': `var(--md-sys-color-${b})`,
+    '--on': `var(--md-sys-color-on-${a}-container)`,
+  } as CSSProperties;
   return (
-    <div className="carousel-art" style={{ background: `linear-gradient(150deg, var(--md-sys-color-${a}-container), var(--md-sys-color-${b}))` }}>
+    <div className="w3-art" style={style}>
       <svg viewBox="0 0 100 100" aria-hidden="true">
-        <path d={polygonToSvgPath(materialShapes[shape], 100)} fill={`var(--md-sys-color-on-${a}-container)`} opacity="0.85" />
+        <path d={polygonToSvgPath(materialShapes[shape], 100)} />
       </svg>
-      <span>{label}</span>
+      <span className="w3-art-text">
+        <span className="w3-art-title">{label}</span>
+        <span className="w3-art-place">{place}</span>
+      </span>
     </div>
   );
 }
 
 export function CarouselDemo() {
   const [all, setAll] = useState(false);
-  const items: CarouselItem[] = slides.map(([label, shape, a, b]) => ({ key: label, label, content: <Art label={label} shape={shape} a={a} b={b} /> }));
+  const items: CarouselItem[] = slides.map(([label, place, shape, a, b]) => ({ key: label, label, content: <Art label={label} place={place} shape={shape} a={a} b={b} /> }));
   const mixed = items.map((it, i) => ({ ...it, width: Math.round(200 * aspects[i]) }));
   return (
     <>
@@ -368,52 +378,52 @@ export function CarouselDemo() {
 
       <h2>Multi-browse</h2>
       <p>Large, medium and small items at once, for browsing many pictures. Small items stay between 40 and 56px; the last items grow as you reach the end.</p>
-      <div className="stage">
+      <div className="stage w3-carousel-stage">
         <Carousel aria-label="Places" items={items} />
-        <Button variant="text" icon={<Icon name={all ? 'expand_less' : 'grid_view'} />} aria-expanded={all} onClick={() => setAll((v) => !v)}>
-          {all ? 'Hide list' : 'Show all'}
-        </Button>
+        <div>
+          <Button variant="text" icon={<Icon name={all ? 'expand_less' : 'grid_view'} />} aria-expanded={all} onClick={() => setAll((v) => !v)}>
+            {all ? 'Hide list' : 'Show all places'}
+          </Button>
+        </div>
         {all && (
-          <ul>
-            {slides.map(([label]) => <li key={label}>{label}</li>)}
-          </ul>
+          <List className="w3-places w3-flush" aria-label="All places">
+            {slides.map(([label, place]) => <ListItem key={label} leading={<Icon name="landscape" />} headline={label} supporting={place} />)}
+          </List>
         )}
       </div>
 
       <h2>Hero</h2>
       <p>One large item in the spotlight and a small preview of the next; it moves one item at a time.</p>
-      <div className="stage">
+      <div className="stage w3-carousel-stage">
         <Carousel aria-label="Featured places" layout="hero" items={items} height={240} />
       </div>
 
       <h2>Centred hero</h2>
       <p>A preview on both sides keeps the large item in the middle.</p>
-      <div className="stage">
+      <div className="stage w3-carousel-stage">
         <Carousel aria-label="Featured places, centred" layout="centered-hero" items={items} height={240} />
       </div>
 
       <h2>Uncontained</h2>
-      <p>One size throughout, cut off by the edge, and free scrolling with no snap. Room for text under each item.</p>
-      <div className="stage">
-        <Carousel aria-label="Places, uncontained" layout="uncontained" items={items} itemWidth={200} height={180} />
+      <p>One size throughout, cut off by the edge, and free scrolling with no snap.</p>
+      <div className="stage w3-carousel-stage">
+        <Carousel aria-label="Places, uncontained" layout="uncontained" items={items} itemWidth={200} height={200} />
       </div>
 
       <h2>Uncontained, mixed aspect ratios</h2>
       <p>Same behaviour, with each item as wide as its picture, from tall 9:16 to wide 16:9.</p>
-      <div className="stage">
+      <div className="stage w3-carousel-stage">
         <Carousel aria-label="Places, mixed sizes" layout="uncontained" items={mixed} height={200} />
       </div>
 
       <h2>Full-screen</h2>
       <p>One edge-to-edge item at a time that scrolls vertically and always snaps, for immersive feeds on phones in portrait. M3 keeps it to portrait compact and medium windows, so in a wide or landscape space the same carousel shows its items as a centred hero instead.</p>
-      <div className="stage stage-row" style={{ alignItems: 'flex-start', gap: 24 }}>
-        <div>
+      <div className="stage w3-cards">
+        <div className="w3-card w3-phone">
           <span className="stage-label">In a phone-sized space</span>
-          <div style={{ width: 300, overflow: 'hidden', borderRadius: 'var(--md-sys-shape-corner-extra-large)' }}>
-            <Carousel aria-label="Places, full-screen" layout="full-screen" items={items} height={480} />
-          </div>
+          <Carousel aria-label="Places, full-screen" layout="full-screen" items={items} height={480} />
         </div>
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div className="w3-card w3-bleed">
           <span className="stage-label">The same carousel in a wide space</span>
           <Carousel aria-label="Places, full-screen in a wide space" layout="full-screen" items={items} height={480} />
         </div>
