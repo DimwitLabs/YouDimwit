@@ -9,6 +9,8 @@ import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
 import { SnackbarHost, useSnackbar } from '../../lib/components/snackbar/Snackbar';
 import { Tooltip } from '../../lib/components/tooltip/Tooltip';
 import { PhoneStatus } from './PhoneStatus';
+import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
+import { Frame } from '../examples/Frame';
 import { Chat as ChatThread, ChatMessage } from '../../lib/components/chat/Chat';
 import './feedback.css';
 
@@ -138,13 +140,95 @@ function Chat() {
   );
 }
 
+const deskThreads = [
+  ...threads,
+  { id: 'e', from: 'Climbing crew', text: 'New route on the north wall', letter: 'C' },
+  { id: 'f', from: 'Harbour Bank', text: 'Your statement for May is ready', letter: 'H' },
+  { id: 'g', from: 'Library', text: 'Your hold is ready to collect', letter: 'L' },
+];
+
+function DeskInbox() {
+  const show = useSnackbar();
+  const [list, setList] = useState(deskThreads);
+  const archive = (id: string) => {
+    const index = list.findIndex((t) => t.id === id);
+    const thread = list[index];
+    setList((l) => l.filter((t) => t.id !== id));
+    show(`Conversation with ${thread.from} archived`, {
+      action: 'Undo',
+      onAction: () => setList((l) => (l.some((t) => t.id === id) ? l : [...l.slice(0, index), thread, ...l.slice(index)])),
+    });
+  };
+  return (
+    <>
+      <TopAppBar
+        title="Inbox"
+        trailing={
+          <>
+            <IconButton icon={<Icon name="mark_email_read" />} aria-label="Mark all as read" onClick={() => show('All 7 conversations marked as read')} />
+            <IconButton icon={<Icon name="refresh" />} aria-label="Refresh" onClick={() => setList(deskThreads)} />
+          </>
+        }
+      />
+      <List aria-label="Conversations" className="fb-desk-list">
+        {list.map((t) => (
+          <ListItem
+            key={t.id}
+            headline={t.from}
+            supporting={t.text}
+            leading={<span className="ydw-list-avatar" aria-hidden="true">{t.letter}</span>}
+            trailing={<IconButton icon={<Icon name="archive" />} aria-label={`Archive ${t.from}`} onClick={() => archive(t.id)} />}
+          />
+        ))}
+      </List>
+      {!list.length && <p className="fb-empty">All caught up. Refresh to bring them back.</p>}
+    </>
+  );
+}
+
+function DeskWindow() {
+  const [at, setAt] = useState('Inbox');
+  return (
+    <Frame title="Mail: archive a conversation, then undo" edge>
+      <div className="ex-window">
+        <NavigationRail
+          aria-label="Mail"
+          className="ex-window-rail"
+          header={
+            <>
+              <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
+              <Fab icon={<Icon name="edit" />} aria-label="Compose" lowered color="tertiary-container" />
+            </>
+          }
+        >
+          {[['inbox', 'Inbox'], ['send', 'Sent'], ['star', 'Starred'], ['archive', 'Archive']].map(([icon, label]) => (
+            <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
+          ))}
+        </NavigationRail>
+        <div className="ex-window-pane fb-desk">
+          <SnackbarHost>
+            <DeskInbox />
+          </SnackbarHost>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
 export function SnackbarDemo() {
   return (
     <>
       <p className="lead">
         Brief messages at the bottom of the window, one at a time. Plain ones leave after four seconds, so on the web say the same thing inline too; ones with an action stay until acted on or closed.
-        Each phone below has its own snackbar host, so its messages stay inside it.
+        Each preview below has its own snackbar host, so its messages stay inside it.
       </p>
+      <h2>On wider windows</h2>
+      <p>
+        On tablets and desktops a snackbar grows sideways to keep its message on one line, up to 672px, and sits at the bottom of the pane, here at the leading
+        edge, always in the same spot. Archive a conversation to see it, then switch the preview to phone: it spans the screen and wraps to two lines instead.
+      </p>
+      <DeskWindow />
+      <h2>On a phone</h2>
       <div className="w2-phones">
         <Phone label="Archive a conversation, then undo">
           <Inbox />

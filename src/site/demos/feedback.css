@@ -157,3 +157,17 @@
 .fb-delta.fb-muted {
   color: var(--md-sys-color-on-surface-variant);
 }
+
+/* The pane hosts its own snackbars; from 600px they sit at its leading edge. */
+.fb-desk .ydw-snackbar-region {
+  position: absolute;
+}
+@container (width >= 600px) {
+  .fb-desk .ydw-snackbar-region {
+    --ydw-snackbar-justify: flex-start;
+    padding-inline: 16px;
+  }
+}
+.fb-desk-list {
+  padding-bottom: 80px;
+}
