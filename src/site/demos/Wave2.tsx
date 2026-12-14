@@ -1,3 +1,5 @@
+import { DotGrid } from '../../lib/components/dot-grid/DotGrid';
+import { useParcourse } from '../brand';
 import { useMemo, useState, type ReactNode } from 'react';
 import { NavigationBar, NavigationBarItem } from '../../lib/components/navigation-bar/NavigationBar';
 import { Tabs, TabPanel, type TabItem } from '../../lib/components/tabs/Tabs';
@@ -426,6 +428,7 @@ function DrawingTools({ mode, setMode, vertical }: { mode: string; setMode: (m: 
 }
 
 export function ToolbarsDemo() {
+  const spotlight = useParcourse();
   const [mode, setMode] = useState('draw');
   const [hideScroller, setHideScroller] = useState<HTMLDivElement | null>(null);
   const [expanded, setExpanded] = useState(true);
@@ -443,44 +446,44 @@ export function ToolbarsDemo() {
       <div className="w2-canvas-grid">
         <figure className="w2-figure">
           <figcaption className="stage-label">Standard</figcaption>
-          <div className="w2-canvas">
+          <DotGrid spacing={16} spotlight={spotlight} className="w2-canvas">
             <Sketch />
             <Toolbar aria-label="Drawing tools">
               <DrawingTools mode={mode} setMode={setMode} />
               {more}
             </Toolbar>
-          </div>
+          </DotGrid>
         </figure>
         <figure className="w2-figure">
           <figcaption className="stage-label">Vibrant</figcaption>
-          <div className="w2-canvas">
+          <DotGrid spacing={16} spotlight={spotlight} className="w2-canvas">
             <Sketch />
             <Toolbar aria-label="Editing tools" vibrant>
               <DrawingTools mode={mode} setMode={setMode} />
               <IconButton variant="filled" icon={<Icon name="check" />} aria-label="Done" />
             </Toolbar>
-          </div>
+          </DotGrid>
         </figure>
       </div>
       <h2>Floating with FAB</h2>
       <div className="w2-canvas-grid">
         <figure className="w2-figure">
           <figcaption className="stage-label">Standard, secondary FAB</figcaption>
-          <div className="w2-canvas">
+          <DotGrid spacing={16} spotlight={spotlight} className="w2-canvas">
             <Sketch />
             <Toolbar aria-label="Drawing tools, with page FAB" fab={<Fab toolbar color="secondary-container" icon={<Icon name="add" />} aria-label="New page" />}>
               <DrawingTools mode={mode} setMode={setMode} />
             </Toolbar>
-          </div>
+          </DotGrid>
         </figure>
         <figure className="w2-figure">
           <figcaption className="stage-label">Vibrant, tertiary FAB</figcaption>
-          <div className="w2-canvas">
+          <DotGrid spacing={16} spotlight={spotlight} className="w2-canvas">
             <Sketch />
             <Toolbar vibrant aria-label="Drawing tools, vibrant, with page FAB" fab={<Fab toolbar color="tertiary-container" icon={<Icon name="add" />} aria-label="New page" />}>
               <DrawingTools mode={mode} setMode={setMode} />
             </Toolbar>
-          </div>
+          </DotGrid>
         </figure>
       </div>
       <h2>Vertical</h2>
@@ -488,21 +491,21 @@ export function ToolbarsDemo() {
       <div className="w2-canvas-grid">
         <figure className="w2-figure">
           <figcaption className="stage-label">Standard</figcaption>
-          <div className="w2-canvas w2-canvas-tall">
+          <DotGrid spacing={16} spotlight={spotlight} className="w2-canvas w2-canvas-tall">
             <Sketch />
             <Toolbar vertical aria-label="Drawing tools, vertical">
               <DrawingTools vertical mode={mode} setMode={setMode} />
             </Toolbar>
-          </div>
+          </DotGrid>
         </figure>
         <figure className="w2-figure">
           <figcaption className="stage-label">Vibrant, with FAB</figcaption>
-          <div className="w2-canvas w2-canvas-tall">
+          <DotGrid spacing={16} spotlight={spotlight} className="w2-canvas w2-canvas-tall">
             <Sketch />
             <Toolbar vertical vibrant aria-label="Drawing tools, vertical, with FAB" fab={<Fab toolbar color="tertiary-container" icon={<Icon name="add" />} aria-label="New page" />}>
               <DrawingTools vertical mode={mode} setMode={setMode} />
             </Toolbar>
-          </div>
+          </DotGrid>
         </figure>
       </div>
       <h2>Docked</h2>
