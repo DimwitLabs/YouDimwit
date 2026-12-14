@@ -9,6 +9,7 @@ import { typeScale } from '../tokens/static';
 import { typefaceOf } from '../tokens/staticCss';
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/prose.css';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 
