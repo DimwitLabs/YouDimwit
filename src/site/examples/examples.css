@@ -3,9 +3,12 @@
   display: flex;
   flex-direction: column;
   border-radius: var(--md-sys-shape-corner-extra-large);
-  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
   background: var(--md-sys-color-surface-container-low);
   overflow: hidden;
+}
+/* An app window's frame is the window: its title bar shares the window colour, under one set of corners. */
+.ex-frame:has(> .ex-frame-edge) {
+  background: var(--md-sys-color-surface-container);
 }
 .ex-frame-bar {
   display: flex;
@@ -73,26 +76,46 @@
   }
 }
 
-/* App windows fill the screen: the viewport takes the body's corner so the pane inside can sit 8px in and stay concentric. */
+/* At full width the window runs to the frame's edges and takes its bottom corners. Narrower, it sits on a darker backdrop, 8px in with 20px corners, concentric with the frame's 28. */
 .ex-frame-edge {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: var(--md-sys-color-surface-container-highest);
   transition: padding var(--ydw-default-spatial);
 }
-.ex-frame-edge:has(> [data-width='fill']) {
-  padding: 0;
+.ex-frame-edge:not(:has(> [data-width='fill'])) {
+  padding: 0 8px 8px;
 }
 .ex-frame-edge .ex-frame-viewport {
   overflow: hidden;
-  border-radius: inherit;
+  border-radius: 0;
+  background: var(--md-sys-color-surface-container);
+}
+.ex-frame-edge:not(:has(> [data-width='fill'])) .ex-frame-viewport {
+  border-radius: var(--md-sys-shape-corner-large-increased);
 }
 .ex-frame-edge .ex-frame-screen {
   padding: 0;
   gap: 0;
 }
+@container ex-frame (width < 560px) {
+  .ex-frame-edge,
+  .ex-frame-edge:not(:has(> [data-width='fill'])) {
+    margin: 0;
+    padding: 0;
+  }
+  .ex-frame-edge .ex-frame-viewport,
+  .ex-frame-edge:not(:has(> [data-width='fill'])) .ex-frame-viewport {
+    border-radius: 0;
+  }
+}
 
-/* A rail on the window colour and a rounded pane beside it, as on the site's own shell. */
+/* A rail on the window colour and a rounded pane beside it, as on the site's own shell. The window takes its content's height. */
 .ex-window {
+  position: relative;
   display: flex;
-  height: 528px;
+  min-height: 440px;
   background: var(--md-sys-color-surface-container);
 }
 /* 16px, not the rail's 44, so the menu button lines up with the pane's 64px app bar row 8px below the window's top. */
@@ -101,6 +124,14 @@
   padding-top: 16px;
   background: transparent;
 }
+.ex-window-rail .ydw-rail-header {
+  gap: 12px;
+}
+/* A modal rail opens where the collapsed one stands, so the menu button stays put. */
+.ex-window > .ydw-rail-modal {
+  padding-top: 16px;
+}
+/* 20px corners 8px inside the frame's 28px; 12px inside the 20px window when it is narrower than the frame. */
 .ex-window-pane {
   position: relative;
   flex: 1;
@@ -109,14 +140,18 @@
   flex-direction: column;
   overflow: hidden;
   margin: 8px 8px 8px 0;
-  border-radius: var(--md-sys-shape-corner-medium);
+  border-radius: var(--md-sys-shape-corner-large-increased);
   background: var(--md-sys-color-surface);
 }
+.ex-frame-edge:not(:has(> [data-width='fill'])) .ex-window-pane {
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+/* For demos that need a fixed height, such as a flexible app bar collapsing: a short inner scroller with a visible scrollbar. */
 .ex-window-scroll {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 /* The window behind the pane is surface-container, so a scrolled bar in that colour would erase the pane's top corners. */
 .ex-window-pane .ydw-top-app-bar[data-scrolled] {
@@ -129,7 +164,8 @@
   .ex-window-rail {
     display: none;
   }
-  .ex-window-pane {
+  .ex-window-pane,
+  .ex-frame-edge:not(:has(> [data-width='fill'])) .ex-window-pane {
     margin: 0;
     border-radius: 0;
   }
