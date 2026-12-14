@@ -3,13 +3,109 @@
 @layer ydw.components {
 .ydw-table {
   --ydw-table-row: 52px;
+  --ydw-table-head-bg: var(--md-sys-color-surface-container);
+  --ydw-table-cell-bg: transparent;
   display: flex;
   flex-direction: column;
+  color: var(--md-sys-color-on-surface);
+  overflow: clip;
+}
+.ydw-table-outlined {
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-large);
   background: var(--md-sys-color-surface);
-  color: var(--md-sys-color-on-surface);
-  overflow: clip;
+}
+/* A container card holding rounded row segments: 4px inner corners, large outer ones, large again when selected or pressed, as segmented lists do. */
+.ydw-table.ydw-table-segmented {
+  --ydw-table-cell-bg: var(--md-sys-color-surface);
+  padding: 8px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container);
+}
+.ydw-table.ydw-table-segmented table {
+  border-spacing: 0 2px;
+  margin-block: -2px;
+}
+.ydw-table.ydw-table-segmented th,
+.ydw-table.ydw-table-segmented td {
+  border-top: 0;
+}
+.ydw-table.ydw-table-segmented tbody tr:not(.ydw-table-empty-row) > * {
+  transition:
+    background-color var(--ydw-default-effects),
+    color var(--ydw-default-effects),
+    border-radius var(--ydw-fast-spatial);
+}
+.ydw-table.ydw-table-segmented tbody tr > :first-child {
+  border-start-start-radius: var(--md-sys-shape-corner-extra-small);
+  border-end-start-radius: var(--md-sys-shape-corner-extra-small);
+}
+.ydw-table.ydw-table-segmented tbody tr > :last-child {
+  border-start-end-radius: var(--md-sys-shape-corner-extra-small);
+  border-end-end-radius: var(--md-sys-shape-corner-extra-small);
+}
+.ydw-table.ydw-table-segmented tbody tr:first-child > :first-child,
+.ydw-table.ydw-table-segmented tbody tr:is([data-selected], :active, :focus-visible) > :first-child {
+  border-start-start-radius: var(--md-sys-shape-corner-large);
+}
+.ydw-table.ydw-table-segmented tbody tr:first-child > :last-child,
+.ydw-table.ydw-table-segmented tbody tr:is([data-selected], :active, :focus-visible) > :last-child {
+  border-start-end-radius: var(--md-sys-shape-corner-large);
+}
+.ydw-table.ydw-table-segmented tbody tr:last-child > :first-child,
+.ydw-table.ydw-table-segmented tbody tr:is([data-selected], :active, :focus-visible) > :first-child {
+  border-end-start-radius: var(--md-sys-shape-corner-large);
+}
+.ydw-table.ydw-table-segmented tbody tr:last-child > :last-child,
+.ydw-table.ydw-table-segmented tbody tr:is([data-selected], :active, :focus-visible) > :last-child {
+  border-end-end-radius: var(--md-sys-shape-corner-large);
+}
+.ydw-table.ydw-table-segmented thead th {
+  height: 48px;
+  border-bottom: 0;
+}
+.ydw-table.ydw-table-segmented .ydw-table-footer {
+  border-top: 0;
+  padding-inline: 8px 0;
+}
+.ydw-table-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+  transition:
+    background-color var(--ydw-default-effects),
+    color var(--ydw-default-effects),
+    padding var(--ydw-fast-spatial);
+}
+.ydw-table-outlined .ydw-table-head {
+  border-radius: 0;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+.ydw-table-head[data-selecting] {
+  padding-inline-start: 4px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.ydw-table.ydw-table-segmented .ydw-table-head {
+  margin-bottom: 8px;
+}
+.ydw-table-title {
+  flex: 1;
+  min-width: 0;
+  font: var(--md-sys-typescale-title-large-weight) var(--md-sys-typescale-title-large-size) / var(--md-sys-typescale-title-large-line-height)
+    var(--md-sys-typescale-title-large-font);
+}
+.ydw-table-count {
+  font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size) / var(--md-sys-typescale-title-medium-line-height)
+    var(--md-sys-typescale-title-medium-font);
+}
+.ydw-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 .ydw-table-compact {
   --ydw-table-row: 40px;
@@ -50,12 +146,12 @@
   height: 56px;
   border-top: 0;
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
-  background: var(--md-sys-color-surface-container);
+  background: var(--ydw-table-head-bg);
   color: var(--md-sys-color-on-surface-variant);
   font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) / var(--md-sys-typescale-label-large-line-height)
     var(--md-sys-typescale-label-large-font);
 }
-.ydw-table thead + tbody tr:first-child > * {
+.ydw-table-outlined thead + tbody tr:first-child > * {
   border-top: 0;
 }
 .ydw-table thead th.ydw-table-sorted {
@@ -105,11 +201,11 @@
   transform: rotate(180deg);
 }
 .ydw-table tbody tr:not(.ydw-table-empty-row) > * {
-  background-color: transparent;
+  background-color: var(--ydw-table-cell-bg);
 }
 @media (hover: hover) {
   .ydw-table tbody tr:not(.ydw-table-empty-row):hover > * {
-    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-hover-state-layer-opacity) * 100%), transparent);
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-hover-state-layer-opacity) * 100%), var(--ydw-table-cell-bg));
   }
 }
 .ydw-table tbody tr[data-selected] > * {
@@ -120,7 +216,7 @@
   cursor: pointer;
 }
 .ydw-table tbody tr[data-clickable]:active > * {
-  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-pressed-state-layer-opacity) * 100%), transparent);
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-pressed-state-layer-opacity) * 100%), var(--ydw-table-cell-bg));
 }
 .ydw-table tbody tr.ydw-focus:focus-visible {
   outline-offset: -3px;

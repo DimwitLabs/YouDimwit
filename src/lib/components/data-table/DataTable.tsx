@@ -2,6 +2,7 @@ import { useMemo, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
 import { Checkbox } from '../checkbox/Checkbox';
 import { Icon } from '../icon/Icon';
+import { IconButton } from '../icon-button/IconButton';
 import './data-table.css';
 
 export interface Column<T> {
@@ -21,7 +22,7 @@ export interface SortState {
   direction: 'ascending' | 'descending';
 }
 
-export interface DataTableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect'> {
+export interface DataTableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect' | 'title'> {
   rows: T[];
   columns: Column<T>[];
   rowKey: (row: T) => string;
@@ -34,6 +35,13 @@ export interface DataTableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 
   defaultSort?: SortState;
   onRowClick?: (row: T) => void;
   density?: 'comfortable' | 'compact';
+  /** Segmented rows sit as rounded segments in a container, like Expressive segmented lists; outlined is a flat bordered grid. */
+  variant?: 'segmented' | 'outlined';
+  title?: ReactNode;
+  /** Shown beside the title. */
+  actions?: ReactNode;
+  /** Replaces the title row while rows are selected. */
+  selectionActions?: ReactNode;
   /** Shown in place of rows when `rows` is empty. */
   empty?: ReactNode;
   footer?: ReactNode;
@@ -52,6 +60,10 @@ export function DataTable<T>({
   defaultSort,
   onRowClick,
   density = 'comfortable',
+  variant = 'segmented',
+  title,
+  actions,
+  selectionActions,
   empty,
   footer,
   className,
@@ -85,7 +97,25 @@ export function DataTable<T>({
     setSort((s) => (s?.key !== key ? { key, direction: 'ascending' } : s.direction === 'ascending' ? { key, direction: 'descending' } : undefined));
 
   return (
-    <div className={cx('ydw-table', density === 'compact' && 'ydw-table-compact', className)} {...rest}>
+    <div className={cx('ydw-table', `ydw-table-${variant}`, density === 'compact' && 'ydw-table-compact', className)} {...rest}>
+      {(title || actions || (selectable && selectionActions)) && (
+        <div className="ydw-table-head" data-selecting={(count > 0 && !!selectionActions) || undefined}>
+          {count > 0 && selectionActions ? (
+            <>
+              <IconButton icon={<Icon name="close" />} aria-label="Clear selection" onClick={() => onSelectedChange?.(new Set())} />
+              <span className="ydw-table-title ydw-table-count" aria-live="polite">
+                {count} selected
+              </span>
+              <span className="ydw-table-actions">{selectionActions}</span>
+            </>
+          ) : (
+            <>
+              <span className="ydw-table-title">{title}</span>
+              <span className="ydw-table-actions">{actions}</span>
+            </>
+          )}
+        </div>
+      )}
       <div className="ydw-table-scroll" tabIndex={0} role="region" aria-label={label}>
         <table>
           <colgroup>
