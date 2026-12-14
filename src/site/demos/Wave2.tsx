@@ -1,6 +1,8 @@
 import { DotGrid } from '../../lib/components/dot-grid/DotGrid';
 import { useMemo, useState, type ReactNode } from 'react';
 import { NavigationBar, NavigationBarItem } from '../../lib/components/navigation-bar/NavigationBar';
+import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
+import { Frame } from '../examples/Frame';
 import { Tabs, TabPanel, type TabItem } from '../../lib/components/tabs/Tabs';
 import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
 import { Button, type ButtonSize } from '../../lib/components/button/Button';
@@ -23,8 +25,6 @@ import { Chip, ChipSet } from '../../lib/components/chip/Chip';
 import { PhoneStatus } from './PhoneStatus';
 import { href } from '../router';
 import './wave2.css';
-import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
-import { Frame } from '../examples/Frame';
 
 const sizes: ButtonSize[] = ['xs', 's', 'm', 'l', 'xl'];
 const sizeNames: Record<ButtonSize, string> = { xs: 'Extra small', s: 'Small', m: 'Medium', l: 'Large', xl: 'Extra large' };
@@ -757,6 +757,41 @@ export function FabMenuDemo() {
 const shareTargets: [string, string][] = [['link', 'Copy link'], ['mail', 'Email'], ['print', 'Print'], ['qr_code', 'Show QR code']];
 const longTargets: [string, string][] = [...shareTargets, ['sms', 'Message'], ['bluetooth', 'Nearby device'], ['cloud_upload', 'Save to cloud'], ['description', 'Export as PDF'], ['photo', 'Save as image'], ['contacts', 'Send to contact'], ['note_add', 'Add to notes'], ['calendar_add_on', 'Add to calendar'], ['translate', 'Translate'], ['open_in_new', 'Open in browser']];
 
+function MapWindow() {
+  const [active, setActive] = useState('Trips');
+  return (
+    <Frame title="Standard sheet over a map" edge>
+      <div className="ex-window">
+        <DeskRail items={travelDests} active={active} onPick={setActive} fab={<Fab icon={<Icon name="add" />} aria-label="New trip" lowered color="tertiary-container" />} />
+        <div className="ex-window-pane">
+          <TopAppBar variant="small" title="Lisbon, three days" trailing={<IconButton icon={<Icon name="layers" />} aria-label="Map layers" />} />
+          <div className="w2-map" aria-hidden="true">
+            {[[18, 30], [46, 52], [70, 26], [58, 70]].map(([x, y], i) => (
+              <span key={i} className="w2-pin" style={{ left: `${x}%`, top: `${y}%` }}>
+                <Icon name="location_on" filled />
+              </span>
+            ))}
+          </div>
+          <BottomSheet variant="standard" open peekHeight={112} aria-label="Itinerary" style={{ position: 'absolute' }}>
+            <div className="w2-trip-head">
+              <div>
+                <div className="ydw-type-title-large">Itinerary</div>
+                <div className="ydw-type-body-medium w2-muted">4 stops · 6.2 km on foot</div>
+              </div>
+              <Button variant="tonal" icon={<Icon name="directions_walk" />}>Start</Button>
+            </div>
+            <List aria-label="Stops">
+              {[['Miradouro da Graça', 'Viewpoint, 9:00'], ['Alfama', 'Old quarter, 10:30'], ['Time Out Market', 'Lunch, 13:00'], ['Belém Tower', 'By tram, 15:30']].map(([t, s]) => (
+                <ListItem key={t} headline={t} supporting={s} leading={<Icon name="place" />} />
+              ))}
+            </List>
+          </BottomSheet>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
 export function BottomSheetDemo() {
   const [sheet, setSheet] = useState<'short' | 'long' | null>(null);
   const [standard, setStandard] = useState(true);
@@ -765,14 +800,24 @@ export function BottomSheetDemo() {
   const targets = sheet === 'long' ? longTargets : shareTargets;
   return (
     <>
-      <p className="lead">Sheets of secondary content anchored to the bottom edge. Drag the handle, or press it to step through the preset heights; a flick carries its speed into the spring.</p>
+      <p className="lead">
+        Sheets of secondary content anchored to the bottom edge, shown first on a wide window and then on a phone. Drag the handle, or press it to step through the preset heights;
+        a flick carries its speed into the spring.
+      </p>
+      <h2>Standard, on desktop</h2>
+      <p>
+        On a wide window the sheet stops growing at 640px and centres itself in its pane, leaving the content usable on both sides. When the content works as well
+        beside the page, a <a href={href('side-sheets')}>side sheet</a> is the better fit at this size. Switch the preview to phone and the sheet spans the screen.
+      </p>
+      <MapWindow />
       <h2>Modal</h2>
-      <p>Blocks the page behind a scrim until dismissed with the scrim, Esc, a downward drag or an action. It opens at no more than half the window; a taller one can be pulled up to full height and scrolled.</p>
-      {wide && (
-        <p>
-          Your window is wide, so this modal sheet opens from the side: M3 swaps bottom sheets for side sheets from the expanded breakpoint (840px), where a sheet across the bottom would be a long thin strip. Turn the switch on to keep it at the bottom anyway.
-        </p>
-      )}
+      <p>
+        On a window 840px or wider, M3 swaps a modal bottom sheet for a side sheet, since a sheet across the bottom would be a long thin strip.{' '}
+        {wide
+          ? 'Your window is that wide, so the buttons below open it from the side. Turn the switch on to keep it at the bottom anyway.'
+          : 'Your window is narrower, so the buttons below open it from the bottom.'}
+      </p>
+      <p>Either way it blocks the page behind a scrim until dismissed with the scrim, Esc, a downward drag or an action. It opens at no more than half the window; a taller one can be pulled up to full height and scrolled.</p>
       <div className="stage stage-row">
         <Button onClick={() => setSheet('short')}>Short sheet</Button>
         <Button variant="tonal" onClick={() => setSheet('long')}>Tall sheet</Button>
@@ -785,7 +830,7 @@ export function BottomSheetDemo() {
           ))}
         </List>
       </BottomSheet>
-      <h2>Standard</h2>
+      <h2>Standard, on a phone</h2>
       <p>Sits beside the page, which stays usable. It rests at a peek height and expands from there instead of closing.</p>
       <div className="w2-phones">
         <Phone label="Now playing, peeking over the library" height={560}>
@@ -817,35 +862,6 @@ export function BottomSheetDemo() {
             </List>
           </BottomSheet>
         </Phone>
-      </div>
-      <h2>Standard, on desktop</h2>
-      <p>
-        On a wide window the sheet stops growing at 640px and centres itself, leaving the page usable on both sides. When the content works as well
-        beside the page, a <a href={href('side-sheets')}>side sheet</a> is the better fit at this size.
-      </p>
-      <div className="w2-window w2-desk">
-        <PhoneBar title="Lisbon, three days" trailing={<IconButton icon={<Icon name="layers" />} aria-label="Map layers" />} />
-        <div className="w2-map" aria-hidden="true">
-          {[[18, 30], [46, 52], [70, 26], [58, 70]].map(([x, y], i) => (
-            <span key={i} className="w2-pin" style={{ left: `${x}%`, top: `${y}%` }}>
-              <Icon name="location_on" filled />
-            </span>
-          ))}
-        </div>
-        <BottomSheet variant="standard" open peekHeight={104} aria-label="Itinerary" style={{ position: 'absolute' }}>
-          <div className="w2-trip-head">
-            <div>
-              <div className="ydw-type-title-large">Itinerary</div>
-              <div className="ydw-type-body-medium w2-muted">4 stops · 6.2 km on foot</div>
-            </div>
-            <Button variant="tonal" icon={<Icon name="directions_walk" />}>Start</Button>
-          </div>
-          <List aria-label="Stops">
-            {[['Miradouro da Graça', 'Viewpoint, 9:00'], ['Alfama', 'Old quarter, 10:30'], ['Time Out Market', 'Lunch, 13:00'], ['Belém Tower', 'By tram, 15:30']].map(([t, s]) => (
-              <ListItem key={t} headline={t} supporting={s} leading={<Icon name="place" />} />
-            ))}
-          </List>
-        </BottomSheet>
       </div>
     </>
   );
