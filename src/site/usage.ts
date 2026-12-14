@@ -1011,4 +1011,162 @@ function Price() {
     },
   ],
 
+  carousel: [
+    {
+      code: `import { Carousel, type CarouselItem } ${from('carousel/Carousel')}
+
+const places: CarouselItem[] = [
+  { key: 'lisbon', label: 'Lisbon', content: <img src="/lisbon.jpg" alt="" /> },
+  { key: 'porto', label: 'Porto', content: <img src="/porto.jpg" alt="" /> },
+  { key: 'faro', label: 'Faro', content: <img src="/faro.jpg" alt="" /> },
+];
+
+<Carousel aria-label="Places" items={places} />`,
+    },
+    {
+      title: 'Layouts',
+      code: `<Carousel aria-label="Featured" layout="hero" items={places} height={240} />
+<Carousel aria-label="Featured, centred" layout="centered-hero" items={places} height={240} />
+<Carousel aria-label="More places" layout="uncontained" items={places} itemWidth={200} height={200} />`,
+    },
+  ],
+
+  'segmented-buttons': [
+    {
+      code: `import { useState } from 'react';
+import { SegmentedButton } ${from('segmented-button/SegmentedButton')}
+
+function Units() {
+  const [unit, setUnit] = useState('km');
+  return (
+    <SegmentedButton
+      aria-label="Distance unit"
+      segments={[{ value: 'km', label: 'Kilometres' }, { value: 'mi', label: 'Miles' }]}
+      value={unit}
+      onChange={setUnit}
+    />
+  );
+}`,
+    },
+    {
+      title: 'Multiple select',
+      code: `function Sizes() {
+  const [sizes, setSizes] = useState<string[]>(['m']);
+  return (
+    <SegmentedButton
+      multiple
+      aria-label="Sizes"
+      segments={[{ value: 's', label: 'S' }, { value: 'm', label: 'M' }, { value: 'l', label: 'L' }]}
+      value={sizes}
+      onChange={setSizes}
+    />
+  );
+}`,
+    },
+  ],
+
+  'bottom-app-bar': [
+    {
+      code: `import { BottomAppBar } ${from('bottom-app-bar/BottomAppBar')}
+import { IconButton } ${from('icon-button/IconButton')}
+import { Fab } ${from('fab/Fab')}
+import { Icon } ${from('icon/Icon')}
+
+<BottomAppBar aria-label="Note actions" fab={<Fab lowered icon={<Icon name="add" />} aria-label="New note" />}>
+  <IconButton icon={<Icon name="check_box" />} aria-label="New list" />
+  <IconButton icon={<Icon name="brush" />} aria-label="New drawing" />
+  <IconButton icon={<Icon name="mic" />} aria-label="New voice note" />
+</BottomAppBar>`,
+    },
+  ],
+
+  'navigation-drawer': [
+    {
+      code: `import { NavigationDrawer, NavigationDrawerItem, NavigationDrawerSection } ${from('navigation-drawer/NavigationDrawer')}
+import { Icon } ${from('icon/Icon')}
+
+<NavigationDrawer aria-label="Mail" headline="Mail">
+  <NavigationDrawerItem icon={<Icon name="inbox" />} label="Inbox" href="/inbox" badge="24" active />
+  <NavigationDrawerItem icon={<Icon name="send" />} label="Sent" href="/sent" />
+  <NavigationDrawerSection label="Labels">
+    <NavigationDrawerItem icon={<Icon name="label" />} label="Family" href="/labels/family" />
+  </NavigationDrawerSection>
+</NavigationDrawer>`,
+    },
+    {
+      title: 'Modal',
+      code: `<NavigationDrawer aria-label="Mail" modal open={open} onClose={() => setOpen(false)}>
+  <NavigationDrawerItem icon={<Icon name="inbox" />} label="Inbox" href="/inbox" />
+</NavigationDrawer>`,
+    },
+  ],
+
+  tables: [
+    {
+      code: `import { DataTable, type Column } ${from('data-table/DataTable')}
+
+interface Order { id: string; customer: string; total: number }
+
+const orders: Order[] = [
+  { id: 'A-102', customer: 'Ada Lovelace', total: 42 },
+  { id: 'A-103', customer: 'Alan Turing', total: 18.5 },
+];
+
+const columns: Column<Order>[] = [
+  { key: 'id', header: 'Order' },
+  { key: 'customer', header: 'Customer', sortBy: (o) => o.customer },
+  { key: 'total', header: 'Total', numeric: true, sortBy: (o) => o.total, cell: (o) => '£' + o.total.toFixed(2) },
+];
+
+<DataTable label="Orders" title="Orders" rows={orders} columns={columns} rowKey={(o) => o.id} />`,
+    },
+    {
+      title: 'Selection and actions',
+      code: `import { useState } from 'react';
+import { IconButton } ${from('icon-button/IconButton')}
+import { Icon } ${from('icon/Icon')}
+
+function Orders() {
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  return (
+    <DataTable
+      label="Orders"
+      title="Orders"
+      rows={orders}
+      columns={columns}
+      rowKey={(o) => o.id}
+      selected={selected}
+      onSelectedChange={setSelected}
+      actions={<IconButton icon={<Icon name="add" />} variant="filled" aria-label="New order" />}
+      selectionActions={<IconButton icon={<Icon name="delete" />} aria-label="Delete selected" />}
+    />
+  );
+}`,
+    },
+    {
+      title: 'Look, density, starting sort, empty',
+      code: `<DataTable
+  label="Orders"
+  variant="outlined"
+  density="compact"
+  rows={orders}
+  columns={columns}
+  rowKey={(o) => o.id}
+  defaultSort={{ key: 'total', direction: 'descending' }}
+  onRowClick={(o) => openOrder(o.id)}
+  empty="No orders yet"
+/>`,
+    },
+    {
+      title: 'Controlled sort with paging',
+      code: `import { sortRows, type SortState } ${from('data-table/DataTable')}
+
+function PagedOrders({ page }: { page: number }) {
+  const [sort, setSort] = useState<SortState | null>(null);
+  const shown = sortRows(orders, columns, sort).slice(page * 20, page * 20 + 20);
+  return <DataTable label="Orders" rows={shown} columns={columns} rowKey={(o) => o.id} sort={sort} onSortChange={setSort} />;
+}`,
+    },
+  ],
+
 };
