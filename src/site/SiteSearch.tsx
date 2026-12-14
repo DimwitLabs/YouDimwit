@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, type SearchResult } from '../lib/components/search/Search';
 import { IconButton } from '../lib/components/icon-button/IconButton';
 import { Icon } from '../lib/components/icon/Icon';
-import { components, foundations } from './registry';
+import { components, extras, foundations } from './registry';
 import { href } from './router';
 import { examples } from './examples';
 
@@ -18,6 +18,7 @@ const pages: SearchResult[] = [
       icon: <Icon name={e.icon} />,
       group: 'Components',
     })),
+  ...extras.map((x) => ({ id: x.id, label: x.name, supporting: 'Beyond M3', icon: <Icon name={x.icon} />, group: 'Beyond M3' })),
   ...examples.map((x) => ({ id: x.id, label: x.name, supporting: 'Example screen', icon: <Icon name={x.icon} />, group: 'Examples' })),
 ];
 

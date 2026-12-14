@@ -6,7 +6,7 @@ import { Icon } from '../lib/components/icon/Icon';
 import { IconButton } from '../lib/components/icon-button/IconButton';
 import { NavigationRail, NavigationRailItem, NavigationRailSection } from '../lib/components/navigation-rail/NavigationRail';
 import { TopAppBar } from '../lib/components/app-bar/TopAppBar';
-import { components, foundations, m3Url, type Entry } from './registry';
+import { components, extras, foundations, m3Url, type Entry } from './registry';
 import { href, useRoute } from './router';
 import { demos } from './demos';
 import { foundationPages } from './pages/foundations';
@@ -58,6 +58,7 @@ function destinationOf(route: string): string {
   if (foundations.some((f) => f.id === route)) return 'foundations';
   if (components.some((c) => c.id === route)) return 'components';
   if (examples.some((x) => x.id === route)) return 'examples';
+  if (extras.some((x) => x.id === route)) return 'components';
   return route;
 }
 
@@ -127,6 +128,11 @@ export function App() {
       <NavigationRailSection label="Components">
         {builtComponents.map((e) => (
           <NavigationRailItem key={e.id} href={href(e.id)} icon={<Icon name={e.icon} />} label={e.name} active={route === e.id} />
+        ))}
+      </NavigationRailSection>
+      <NavigationRailSection label="Beyond M3">
+        {extras.map((x) => (
+          <NavigationRailItem key={x.id} href={href(x.id)} icon={<Icon name={x.icon} />} label={x.name} active={route === x.id} />
         ))}
       </NavigationRailSection>
       <NavigationRailSection label="Examples">
@@ -332,6 +338,11 @@ function resolve(route: string): ResolvedPage {
         </>
       ),
     };
+  }
+  const extra = extras.find((x) => x.id === route);
+  if (extra && demos[extra.id]) {
+    const D = demos[extra.id];
+    return { title: extra.name, overline: 'Beyond M3', render: () => <D /> };
   }
   const example = examples.find((x) => x.id === route);
   if (example) {

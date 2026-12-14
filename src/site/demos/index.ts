@@ -16,9 +16,11 @@ import { LoadingDemo } from './Loading';
 import { BottomAppBarDemo, NavigationDrawerDemo, SegmentedButtonsDemo } from './Deprecated';
 import { CarouselDemo, DatePickersDemo, SlidersDemo, TimePickersDemo } from './Wave3';
 import { BottomSheetDemo, ButtonGroupsDemo, FabMenuDemo, NavigationBarDemo, SearchDemo, SplitButtonDemo, TabsDemo, ToolbarsDemo } from './Wave2';
+import { TablesDemo } from './Tables';
 import { DialogsDemo, MenusDemo, SnackbarDemo, TooltipsDemo } from './Overlays';
 
 export const demos: Record<string, ComponentType> = {
+  tables: TablesDemo,
   buttons: ButtonsDemo,
   'icon-buttons': IconButtonsDemo,
   chips: ChipsDemo,
