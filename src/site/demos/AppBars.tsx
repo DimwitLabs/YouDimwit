@@ -173,6 +173,13 @@ const collections: [string, string, string][] = [
   ['Salads', '15 recipes', 'eco'],
   ['Breakfast', '9 recipes', 'egg_alt'],
   ['Desserts', '21 recipes', 'icecream'],
+  ['Curries', '13 recipes', 'local_fire_department'],
+  ['Picnics', '7 recipes', 'outdoor_grill'],
+];
+const recent: [string, string][] = [
+  ['Lemon and blueberry loaf', 'Cooked on Sunday, 1 h 10'],
+  ['Roast tomato soup', 'Cooked on Thursday, 45 min'],
+  ['Chickpea and spinach curry', 'Cooked last week, 35 min'],
 ];
 
 function DesktopSearch() {
@@ -189,10 +196,12 @@ function DesktopSearch() {
               variant="search"
               title="Search recipes"
               onSearch={() => show('This would open the search view')}
+              leading={<Icon name="restaurant" filled className="ab-logo" />}
               searchTrailing={avatar}
               scrollTarget={pane}
               actions={deskActions(show)}
             />
+            <h3 className="ab-heading">Collections</h3>
             <div className="ab-tiles">
               {collections.map(([t, s, icon], i) => (
                 <div key={t} className={`ab-tile ab-tile-${i % 3}`}>
@@ -202,6 +211,12 @@ function DesktopSearch() {
                 </div>
               ))}
             </div>
+            <h3 className="ab-heading">Cooked recently</h3>
+            <List aria-label="Cooked recently">
+              {recent.map(([name, when]) => (
+                <ListItem key={name} headline={name} supporting={when} leading={<Icon name="history" />} />
+              ))}
+            </List>
           </div>
         </div>
       </div>
@@ -215,11 +230,11 @@ function DesktopPane() {
   const [at, setAt] = useState('Recipes');
   return (
     <Frame title="Medium flexible app bar beside a rail" edge>
-      <div className="ex-window">
+      <div className="ex-window ab-window-scrolls">
         <DeskRail at={at} onPick={setAt} />
         <div className="ex-window-pane">
           <div ref={setPane} className="ex-window-scroll">
-            <TopAppBar variant="medium" title={at} subtitle="12 ingredients" scrollTarget={pane} actions={deskActions(show)} />
+            <TopAppBar variant="medium" title="Lemon and blueberry loaf" subtitle="12 ingredients, serves 8" leading={back} scrollTarget={pane} actions={deskActions(show)} />
             <List aria-label="Ingredients">
               {rows.map(([name, amount]) => (
                 <ListItem key={name} headline={name} supporting={amount} leading={<Icon name="nutrition" />} />

@@ -267,6 +267,12 @@ const tabRows: Record<string, [string, string, string?][]> = {
   rules: [['sync_alt', 'Changes', 'Free up to 24 hours before'], ['money_off', 'Refunds', 'As travel credit'], ['how_to_reg', 'Check-in', 'Opens 30 hours before']],
 };
 const cityRows = (city: string): [string, string, string?][] => [['attractions', `Things to do in ${city}`, '24 ideas'], ['hotel', 'Where to stay', 'Neighbourhood guide'], ['directions_transit', 'Getting around', 'Passes and routes']];
+const deskCityRows = (city: string): [string, string, string?][] => [
+  ...cityRows(city),
+  ['restaurant', `Where to eat in ${city}`, 'Markets, cafés and late-night food'],
+  ['event', 'This month', 'Festivals, concerts and openings'],
+  ['wb_sunny', 'When to go', 'Weather and crowds by month'],
+];
 
 function TabsPhone({ idBase, tabs, label, title, ...props }: { idBase: string; tabs: TabItem[]; label: string; title: string; variant?: 'primary' | 'secondary'; scrollable?: boolean; iconOnly?: boolean }) {
   const [value, setValue] = useState(tabs[0].id);
@@ -313,7 +319,7 @@ function TabsWindow({ title, idBase, rail, bar, tabs, ...props }: { title: strin
           <div className="ex-window-scroll">
             {tabs.map((t) => (
               <TabPanel key={t.id} idBase={idBase} id={t.id} active={value === t.id} className={props.align === 'center' ? 'tb-body tb-body-center' : 'tb-body'}>
-                <Rows rows={deskTabRows[t.id] ?? cityRows(t.label)} />
+                <Rows rows={deskTabRows[t.id] ?? deskCityRows(t.label)} />
               </TabPanel>
             ))}
           </div>
@@ -761,7 +767,7 @@ function MapWindow() {
   const [active, setActive] = useState('Trips');
   return (
     <Frame title="Standard sheet over a map" edge>
-      <div className="ex-window">
+      <div className="ex-window w2-map-window">
         <DeskRail items={travelDests} active={active} onPick={setActive} fab={<Fab icon={<Icon name="add" />} aria-label="New trip" lowered color="tertiary-container" />} />
         <div className="ex-window-pane">
           <TopAppBar variant="small" title="Lisbon, three days" trailing={<IconButton icon={<Icon name="layers" />} aria-label="Map layers" />} />

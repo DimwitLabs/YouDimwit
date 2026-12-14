@@ -2,14 +2,14 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 12px;
-  padding: 8px 16px 16px;
+  padding: 0 16px 8px;
 }
 .ab-tile {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   gap: 2px;
-  height: 136px;
+  height: 120px;
   padding: 16px;
   border-radius: var(--md-sys-shape-corner-large);
 }
@@ -31,3 +31,28 @@
 .ab-tile-0 { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
 .ab-tile-1 { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 .ab-tile-2 { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+
+.ab-heading {
+  margin: 0;
+  padding: 12px 16px 12px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-title-small-font);
+  font-size: var(--md-sys-typescale-title-small-size);
+  line-height: var(--md-sys-typescale-title-small-line-height);
+  font-weight: var(--md-sys-typescale-title-small-weight);
+}
+.ab-logo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  color: var(--md-sys-color-primary);
+}
+@container (width < 600px) {
+  .ab-tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* The flexible bar needs something to scroll under it: a short window with a visible scrollbar. */
+.ab-window-scrolls {
+  height: 440px;
+}

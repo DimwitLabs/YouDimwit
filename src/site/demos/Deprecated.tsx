@@ -88,6 +88,9 @@ const notes = [
   ['Book club', 'Chapter 7 by Thursday'],
   ['Gift list', 'Scarf for Mum, puzzle for Leo'],
   ['Running plan', 'Tue 5k easy, Thu intervals, Sun long run'],
+  ['Flat viewing', 'Saturday at 11, ask about the heating'],
+  ['Recipes to try', 'Shakshuka, miso aubergine, lemon drizzle'],
+  ['Plants', 'Water the fern on Thursdays'],
 ];
 
 const noteActions = [

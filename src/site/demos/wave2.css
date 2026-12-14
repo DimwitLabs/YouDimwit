@@ -251,3 +251,7 @@
     display: none;
   }
 }
+/* The standard sheet over the map needs a fixed window to rest in. */
+.w2-map-window {
+  height: 480px;
+}
