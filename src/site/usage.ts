@@ -1250,4 +1250,117 @@ function Statement() {
     },
   ],
 
+  'colour-picker': [
+    {
+      code: `import { useState } from 'react';
+import { ColourPicker, type Colour } ${from('colour-picker/ColourPicker')}
+
+const colours: Colour[] = [
+  { value: '#6750a4', name: 'Violet' },
+  { value: '#386a20', name: 'Green' },
+  { value: '#b3261e', name: 'Red' },
+];
+
+function Accent() {
+  const [accent, setAccent] = useState(colours[0].value);
+  return <ColourPicker label="Accent colour" colours={colours} value={accent} onChange={setAccent} custom />;
+}`,
+    },
+  ],
+
+  chat: [
+    {
+      code: `import { Chat, ChatMessage, ChatSuggestions, ChatTyping } ${from('chat/Chat')}
+
+<Chat label="Messages with Sam">
+  <ChatMessage from="theirs" avatar={<img src="/sam.jpg" alt="" />}>Are we still on for Friday?</ChatMessage>
+  <ChatMessage from="mine" meta="Read">Yes, 7pm</ChatMessage>
+  <ChatTyping label="Sam is typing" avatar={<img src="/sam.jpg" alt="" />} />
+  <ChatSuggestions suggestions={['See you there', 'Can we make it 8?']} onPick={send} />
+</Chat>`,
+    },
+    {
+      title: 'From state',
+      code: `interface Message { id: string; from: 'mine' | 'theirs'; text: string; time: string }
+
+function Thread({ messages }: { messages: Message[] }) {
+  return (
+    <Chat label="Messages with Sam">
+      {messages.map((m) => (
+        <ChatMessage key={m.id} from={m.from} meta={m.time}>{m.text}</ChatMessage>
+      ))}
+    </Chat>
+  );
+}`,
+    },
+  ],
+
+  'middle-truncate': [
+    {
+      code: `import { MiddleTruncate } ${from('middle-truncate/MiddleTruncate')}
+
+<MiddleTruncate text="quarterly-report-final-version-2026-12.pdf" />
+<MiddleTruncate text="IMG_20261213_184512_HDR.jpg" tail={12} />`,
+    },
+  ],
+
+  'dot-grid': [
+    {
+      code: `import { DotGrid } ${from('dot-grid/DotGrid')}
+
+<DotGrid style={{ height: 320 }}>
+  <Board />
+</DotGrid>`,
+    },
+    {
+      title: 'Spacing, tone and spotlight',
+      code: `<DotGrid spacing={16} tone="faint">
+  <Notes />
+</DotGrid>
+<DotGrid tone="strong" spotlight style={{ height: 480 }}>
+  <Canvas />
+</DotGrid>`,
+    },
+  ],
+
+  'sentence-filter': [
+    {
+      code: `import { useState } from 'react';
+import { SentenceFilter, FilterToken } ${from('sentence-filter/SentenceFilter')}
+import { List, ListItem } ${from('list/List')}
+
+const cities = ['Lisbon', 'Paris', 'Rome'];
+
+function Trips() {
+  const [to, setTo] = useState<string | null>(null);
+  return (
+    <SentenceFilter label="Trip search" onApply={search}>
+      Flights to{' '}
+      <FilterToken label="Destination" value={to} placeholder="anywhere">
+        <List aria-label="Destination">
+          {cities.map((c) => (
+            <ListItem key={c} headline={c} selected={c === to} onClick={() => setTo(c)} />
+          ))}
+        </List>
+      </FilterToken>
+    </SentenceFilter>
+  );
+}`,
+    },
+    {
+      title: 'Several tokens and a reset',
+      code: `import { DatePicker } ${from('date-picker/DatePicker')}
+
+<SentenceFilter label="Trip search" onApply={search} applyLabel="Find flights" onReset={reset}>
+  Flights to{' '}
+  <FilterToken label="Destination" value={to} placeholder="anywhere">
+    <CityList />
+  </FilterToken>{' '}
+  on{' '}
+  <FilterToken label="Date" value={date?.toLocaleDateString()} placeholder="any day">
+    <DatePicker value={date} onChange={setDate} />
+  </FilterToken>
+</SentenceFilter>`,
+    },
+  ],
 };
