@@ -2,6 +2,7 @@
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-tooltip-plain {
+  width: max-content; /* a centred position-area cell is only as wide as the anchor, which would wrap the label */
   min-width: 40px;
   max-width: 320px;
   min-height: 24px;
