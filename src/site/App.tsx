@@ -14,6 +14,7 @@ import { Coverage } from './pages/Coverage';
 import { Home } from './pages/Home';
 import { ComponentIndex, EntryIndex, groupOf } from './pages/EntryIndex';
 import { ShapeBadge } from '../lib/components/shape-badge/ShapeBadge';
+import { Logo } from './Logo';
 import { ThemeSheet } from './ThemeSheet';
 import { SiteSearch } from './SiteSearch';
 import { breakpointFor } from '../lib/tokens/static';
@@ -202,7 +203,16 @@ export function App() {
             <header className="page-header" ref={setHeader}>
               <span className="page-overline">{page.overline}</span>
               <p className="page-title" aria-hidden="true">
-                {page.title}
+                {route === 'home' ? (
+                  <>
+                    <Logo className="page-logo" />
+                    <span>
+                      You<strong>Dimwit</strong>
+                    </span>
+                  </>
+                ) : (
+                  page.title
+                )}
               </p>
             </header>
             {page.entry && <PageFacts entry={page.entry} onTheme={() => setThemeOpen(true)} />}

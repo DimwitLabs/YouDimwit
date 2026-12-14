@@ -627,6 +627,21 @@ a.coverage-name:focus-visible {
   letter-spacing: var(--md-sys-typescale-display-medium-tracking);
   font-weight: var(--md-sys-typescale-display-medium-weight);
 }
+.page-title:has(.page-logo) {
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-measurement-space200);
+}
+.page-logo {
+  flex: none;
+  width: 2em;
+  height: 2em;
+}
+/* Fixed tones stay light in both modes, so the shapes behind never sink into a dark container colour. */
+.logo-accent { fill: var(--md-sys-color-tertiary-fixed-dim); }
+.logo-soft { fill: light-dark(var(--md-sys-color-primary-fixed-dim), var(--md-sys-color-primary-container)); }
+.logo-front { fill: var(--md-sys-color-primary); }
+.logo-bulb { fill: var(--md-sys-color-on-primary); }
 .site[data-window='compact'] .page-title {
   font-family: var(--md-sys-typescale-display-small-font);
   font-size: var(--md-sys-typescale-display-small-size);
