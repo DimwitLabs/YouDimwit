@@ -889,4 +889,126 @@ import { Icon } ${from('icon/Icon')}
     },
   ],
 
+  'date-pickers': [
+    {
+      code: `import { useState } from 'react';
+import { DatePickerDialog } ${from('date-picker/DatePicker')}
+import { Button } ${from('button/Button')}
+
+function Departure() {
+  const [open, setOpen] = useState(false);
+  const [date, setDate] = useState<Date | null>(null);
+  return (
+    <>
+      <Button variant="tonal" onClick={() => setOpen(true)}>{date ? date.toLocaleDateString() : 'Pick a date'}</Button>
+      <DatePickerDialog
+        open={open}
+        value={date}
+        min={new Date()}
+        onClose={() => setOpen(false)}
+        onConfirm={(d) => { setDate(d); setOpen(false); }}
+      />
+    </>
+  );
+}`,
+    },
+    {
+      title: 'Docked, under a text field',
+      code: `import { DockedDatePicker } ${from('date-picker/DatePicker')}
+
+function Birthday() {
+  const [date, setDate] = useState<Date | null>(null);
+  return <DockedDatePicker label="Date of birth" value={date} onChange={setDate} max={new Date()} />;
+}`,
+    },
+    {
+      title: 'Date ranges',
+      code: `import { DateRangePickerDialog, type DateRange } ${from('date-picker/DatePicker')}
+
+function Stay() {
+  const [open, setOpen] = useState(false);
+  const [range, setRange] = useState<DateRange>([null, null]);
+  return (
+    <DateRangePickerDialog
+      open={open}
+      value={range}
+      onClose={() => setOpen(false)}
+      onConfirm={(r) => { setRange(r); setOpen(false); }}
+    />
+  );
+}`,
+    },
+    {
+      title: 'The calendar alone',
+      code: `import { DatePicker } ${from('date-picker/DatePicker')}
+
+<DatePicker value={date} onChange={setDate} locale="en-GB" firstDayOfWeek={1} />`,
+    },
+  ],
+
+  'time-pickers': [
+    {
+      code: `import { useState } from 'react';
+import { TimePickerDialog, type Time } ${from('time-picker/TimePicker')}
+import { Button } ${from('button/Button')}
+
+function Alarm() {
+  const [open, setOpen] = useState(false);
+  const [time, setTime] = useState<Time>({ hours: 7, minutes: 30 });
+  return (
+    <>
+      <Button variant="tonal" onClick={() => setOpen(true)}>Set alarm</Button>
+      <TimePickerDialog
+        open={open}
+        value={time}
+        onClose={() => setOpen(false)}
+        onConfirm={(t) => { setTime(t); setOpen(false); }}
+      />
+    </>
+  );
+}`,
+    },
+    {
+      title: 'Inline, scrolling, 24-hour',
+      code: `import { TimePicker } ${from('time-picker/TimePicker')}
+
+<TimePicker variant="scroll" hour24 value={time} onChange={setTime} />`,
+    },
+    {
+      title: 'Keyboard input first',
+      code: `<TimePickerDialog input open={open} value={time} onClose={close} onConfirm={setTime} />`,
+    },
+  ],
+
+  sliders: [
+    {
+      code: `import { useState } from 'react';
+import { Slider } ${from('slider/Slider')}
+
+function Volume() {
+  const [volume, setVolume] = useState(40);
+  return <Slider aria-label="Volume" value={volume} onChange={setVolume} />;
+}`,
+    },
+    {
+      title: 'Range',
+      code: `import { RangeSlider } ${from('slider/Slider')}
+
+function Price() {
+  const [price, setPrice] = useState<[number, number]>([20, 80]);
+  return (
+    <RangeSlider aria-label={['Lowest price', 'Highest price']} min={0} max={200} value={price} onChange={setPrice} format={(v) => '£' + v} valueLabel />
+  );
+}`,
+    },
+    {
+      title: 'Stops, centred, sizes',
+      code: `import { Icon } ${from('icon/Icon')}
+
+<Slider aria-label="Rating" min={1} max={5} step={1} stops valueLabel value={rating} onChange={setRating} />
+<Slider aria-label="Balance" centered min={-10} max={10} value={balance} onChange={setBalance} />
+<Slider aria-label="Brightness" size="l" icon={<Icon name="light_mode" />} value={brightness} onChange={setBrightness} />`,
+    },
+  ],
+
 };
