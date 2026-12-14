@@ -92,6 +92,7 @@ export const extras: { id: string; name: string; icon: string; note: string }[] 
   { id: 'drop-zone', icon: 'upload_file', name: 'Drop zone', note: 'Drop or choose a file, with a busy state' },
   { id: 'colour-picker', icon: 'palette', name: 'Colour picker', note: 'Swatches and a custom colour as one radio group' },
   { id: 'chat', icon: 'forum', name: 'Chat', note: 'Grouped bubbles, typing and suggested replies' },
+  { id: 'middle-truncate', icon: 'short_text', name: 'Middle truncate', note: 'Long names cut in the middle, both ends readable' },
 ];
 
 export const allEntries = [...foundations, ...components];

@@ -8,6 +8,7 @@ import { List, ListItem } from '../../lib/components/list/List';
 import { TextField } from '../../lib/components/text-field/TextField';
 import { Card } from '../../lib/components/card/Card';
 import { ShapeBadge } from '../../lib/components/shape-badge/ShapeBadge';
+import { DataTable, type Column } from '../../lib/components/data-table/DataTable';
 import { ThemeProvider, useTheme } from '../../lib/theme/ThemeProvider';
 import { EmptyState } from '../../lib/components/empty-state/EmptyState';
 import { Stat, StatGroup } from '../../lib/components/stat/Stat';
@@ -425,6 +426,54 @@ export function ChatDemo() {
       <p>
         The <a href={href('snackbar')}>snackbar demo</a>'s chat phone uses it too.
       </p>
+    </>
+  );
+}
+
+interface Doc {
+  name: string;
+  owner: string;
+  size: string;
+}
+
+const docs: Doc[] = [
+  { name: 'Quarterly letter, final draft with Mia’s edits (v7).docx', owner: 'Mia Chen', size: '84 KB' },
+  { name: 'IMG_20261203_091544_harbour_wide_panorama.jpg', owner: 'Ada Reyes', size: '6.1 MB' },
+  { name: 'invoice-2026-12-hearth-and-loaf-0042.pdf', owner: 'You', size: '212 KB' },
+  { name: 'Notes.txt', owner: 'Tom Okafor', size: '3 KB' },
+  { name: 'press-schedule-january-through-march-2027-revised.xlsx', owner: 'You', size: '41 KB' },
+];
+
+const docColumns: Column<Doc>[] = [
+  { key: 'name', header: 'Name', width: '45%', sortBy: (d) => d.name, cell: (d) => <MiddleTruncate text={d.name} tail={12} className="by-doc-name" /> },
+  { key: 'owner', header: 'Owner', sortBy: (d) => d.owner },
+  { key: 'size', header: 'Size', numeric: true },
+];
+
+export function MiddleTruncateDemo() {
+  return (
+    <>
+      <p className="lead">
+        Long names cut in the middle, the way file managers do, so both the start and the end stay readable: two files that differ only in their date or extension
+        still look different. Screen readers get the full text, and hovering a cut name shows it whole.
+      </p>
+      <h2>In a table column</h2>
+      <div className="stage stage-plain">
+        <DataTable label="Shared files" title="Shared with you" rows={docs} columns={docColumns} rowKey={(d) => d.name} />
+      </div>
+      <h2>In a list on a phone</h2>
+      <div className="w2-phones">
+        <Phone label="Downloads">
+          <div className="phone-scroll">
+            <TopAppBar title="Downloads" />
+            <List aria-label="Downloads">
+              {docs.map((d) => (
+                <ListItem key={d.name} headline={<MiddleTruncate text={d.name} tail={10} />} supporting={`${d.size} · from ${d.owner}`} leading={<Icon name="draft" />} />
+              ))}
+            </List>
+          </div>
+        </Phone>
+      </div>
     </>
   );
 }
