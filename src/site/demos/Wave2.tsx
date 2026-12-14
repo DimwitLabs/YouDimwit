@@ -334,7 +334,7 @@ export function ButtonGroupsDemo() {
       </div>
       <h2>Connected: single-select</h2>
       <p>Pressing the selected option again clears it.</p>
-      <div className="stage" style={{ maxWidth: 480 }}>
+      <div className="stage w2-stage-lowest" style={{ maxWidth: 480 }}>
         <ButtonGroup connected aria-label="Range">
           {['Day', 'Week', 'Month', 'Year'].map((r) => (
             <Button key={r} variant="tonal" selected={range === r} onClick={() => setRange(range === r ? null : r)}>{r}</Button>
@@ -343,7 +343,7 @@ export function ButtonGroupsDemo() {
       </div>
       <h2>Connected: selection required</h2>
       <p>One option always stays selected.</p>
-      <div className="stage" style={{ maxWidth: 480 }}>
+      <div className="stage w2-stage-lowest" style={{ maxWidth: 480 }}>
         <ButtonGroup connected aria-label="View">
           {[['List', 'view_list'], ['Grid', 'grid_view'], ['Map', 'map']].map(([v, icon]) => (
             <Button key={v} icon={<Icon name={icon} />} selected={view === v} onClick={() => setView(v)}>{v}</Button>
@@ -351,7 +351,7 @@ export function ButtonGroupsDemo() {
         </ButtonGroup>
       </div>
       <h2>Connected: multi-select</h2>
-      <div className="stage" style={{ maxWidth: 480 }}>
+      <div className="stage w2-stage-lowest" style={{ maxWidth: 480 }}>
         <ButtonGroup connected aria-label="Repeat on">
           {['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d) => (
             <Button key={d} variant="outlined" selected={days.includes(d)} onClick={() => setDays(days.includes(d) ? days.filter((x) => x !== d) : [...days, d])}>{d}</Button>
@@ -359,9 +359,9 @@ export function ButtonGroupsDemo() {
         </ButtonGroup>
       </div>
       <h2>Connected sizes, round and square</h2>
-      <div className="stage stage-col">
+      <div className="stage stage-col w2-stage-lowest">
         {sizes.map((size) => (
-          <div key={size} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+          <div key={size} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 16 }}>
             {(['round', 'square'] as const).map((shape) => (
               <ButtonGroup key={shape} connected shape={shape} aria-label={`Text alignment, ${sizeNames[size]}, ${shape}`}>
                 {[['left', 'format_align_left'], ['center', 'format_align_center'], ['right', 'format_align_right']].map(([a, icon]) => (
