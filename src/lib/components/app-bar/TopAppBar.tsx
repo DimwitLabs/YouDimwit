@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
+import { useWidthAtLeast } from '../../internal/useWidthAtLeast';
+import { breakpoints } from '../../tokens/static';
 import { IconButton } from '../icon-button/IconButton';
 import { Icon } from '../icon/Icon';
 import { Menu, MenuItem } from '../menu/Menu';
@@ -72,14 +74,7 @@ export function TopAppBar({
 }: TopAppBarProps) {
   const { y, down } = useScroll(scrollTarget);
   const barRef = useRef<HTMLElement>(null);
-  const [wide, setWide] = useState(false);
-  useLayoutEffect(() => {
-    const el = barRef.current;
-    if (!el || !actions?.length) return;
-    const ro = new ResizeObserver(() => setWide(el.offsetWidth >= 600));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [!!actions?.length]);
+  const wide = useWidthAtLeast(barRef, breakpoints.medium);
   const room = wide ? 4 : 2;
   const fits = !actions || actions.length <= room;
   const shown = actions ? (fits ? actions : actions.slice(0, room - 1)) : [];

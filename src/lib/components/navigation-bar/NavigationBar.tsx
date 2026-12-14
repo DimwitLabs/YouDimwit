@@ -1,5 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { cx, useRipple } from '../../internal/interaction';
+import { useWidthAtLeast } from '../../internal/useWidthAtLeast';
+import { breakpoints } from '../../tokens/static';
 import './navigation-bar.css';
 
 export interface NavigationBarProps {
@@ -40,16 +42,8 @@ function useHiddenOnScroll(enabled: boolean | undefined, target: HTMLElement | n
 export function NavigationBar({ horizontal: horizontalProp, hideOnScroll, scrollTarget, children, className, ...rest }: NavigationBarProps) {
   const hidden = useHiddenOnScroll(hideOnScroll, scrollTarget);
   const ref = useRef<HTMLElement>(null);
-  const [wide, setWide] = useState(false);
-  const auto = horizontalProp === 'auto';
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el || !auto) return;
-    const ro = new ResizeObserver(() => setWide(el.offsetWidth >= 600));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [auto]);
-  const horizontal = auto ? wide : horizontalProp;
+  const wide = useWidthAtLeast(ref, breakpoints.medium);
+  const horizontal = horizontalProp === 'auto' ? wide : horizontalProp;
   return (
     <nav
       ref={ref}

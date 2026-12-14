@@ -1,8 +1,10 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
 import { IconButton } from '../icon-button/IconButton';
 import { Scrim, useDialog } from '../../internal/modal';
+import { useWidthAtLeast } from '../../internal/useWidthAtLeast';
+import { breakpoints } from '../../tokens/static';
 import './dialog.css';
 
 export interface DialogProps {
@@ -41,18 +43,11 @@ export function Dialog({ open, onClose, headline, icon, children, actions, stack
   const ref = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = useState(false);
-  const [narrow, setNarrow] = useState(false);
   const titleId = useId();
   const bodyId = useId();
   const onKeyDown = useDialog(ref, open, contained, onClose);
 
-  useLayoutEffect(() => {
-    const region = ref.current?.parentElement;
-    if (!region || !contained || !fullScreen) return;
-    const ro = new ResizeObserver(() => setNarrow(region.clientWidth < 600));
-    ro.observe(region);
-    return () => ro.disconnect();
-  }, [contained, fullScreen]);
+  const narrow = !useWidthAtLeast(ref, breakpoints.medium, { parent: true });
 
   useEffect(() => {
     const b = body.current;

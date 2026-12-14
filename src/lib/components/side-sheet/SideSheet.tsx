@@ -1,9 +1,10 @@
-import { useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useId, useRef, type MouseEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
 import { IconButton } from '../icon-button/IconButton';
 import { breakpoints } from '../../tokens/static';
 import { Scrim, useDialog } from '../../internal/modal';
+import { useWidthAtLeast } from '../../internal/useWidthAtLeast';
 import './side-sheet.css';
 
 export interface SideSheetProps {
@@ -35,18 +36,10 @@ export interface SideSheetProps {
 /** An M3 side sheet on the trailing edge (the left edge in right-to-left layouts). */
 export function SideSheet({ open, onClose, title, children, actions, modal: modalProp = true, contained, onBack, detached, className }: SideSheetProps) {
   const auto = modalProp === 'auto';
-  const [wide, setWide] = useState(() => typeof innerWidth === 'number' && innerWidth >= breakpoints.expanded);
-  const modal = auto ? !wide : modalProp;
   const ref = useRef<HTMLDialogElement>(null);
+  const wide = useWidthAtLeast(ref, breakpoints.expanded, { parent: true, hysteresis: 16 });
+  const modal = auto ? !wide : modalProp;
   const titleId = useId();
-
-  useLayoutEffect(() => {
-    const row = ref.current?.parentElement;
-    if (!row || !auto) return;
-    const ro = new ResizeObserver(() => setWide(row.clientWidth >= breakpoints.expanded));
-    ro.observe(row);
-    return () => ro.disconnect();
-  }, [auto]);
 
   const onKeyDown = useDialog(ref, open && modal, contained, onClose);
 
