@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { ScopedColourPage } from './patterns/ScopedColour';
 import { ShapeBadgesPage } from './patterns/ShapeBadges';
 import './examples.css';
 
@@ -12,5 +13,6 @@ export interface Example {
 
 /** Reusable patterns, each live in a preview frame with how it is built. */
 export const examples: Example[] = [
+  { id: 'example-scoped-colour', name: 'Scoped colour', icon: 'format_color_fill', summary: 'Each item grows its own scheme from its own seed.', Page: ScopedColourPage },
   { id: 'example-shape-badges', name: 'Shape badges', icon: 'interests', summary: 'Icons and monograms set on Expressive shapes.', Page: ShapeBadgesPage },
 ];
