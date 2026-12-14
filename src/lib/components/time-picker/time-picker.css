@@ -2,11 +2,17 @@
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.composites {
 .ydw-time {
+  /* The Expressive spec's surface-container-lowest reads as a black hole in dark mode; there the baseline tokens' highest takes its place. */
+  --ydw-time-surface: light-dark(var(--md-sys-color-surface-container-lowest), var(--md-sys-color-surface-container-highest));
+  user-select: none;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   gap: 24px;
   color: var(--md-sys-color-on-surface);
+}
+.ydw-time input {
+  user-select: text;
 }
 .ydw-time-horizontal {
   display: inline-grid;
@@ -44,7 +50,7 @@
   height: 80px;
   border: 0;
   border-radius: var(--md-sys-shape-corner-small);
-  background: var(--md-sys-color-surface-container-lowest);
+  background: var(--ydw-time-surface);
   color: var(--md-sys-color-on-surface);
   text-align: center;
   cursor: pointer;
@@ -96,7 +102,7 @@
   outline: none;
 }
 .ydw-time-field input:hover {
-  background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, var(--md-sys-color-surface-container-lowest));
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, var(--ydw-time-surface));
 }
 .ydw-time-field input:focus {
   border-radius: var(--md-sys-shape-corner-large);
@@ -143,7 +149,7 @@
   flex: 1;
   border: 0;
   border-radius: var(--md-sys-shape-corner-small);
-  background: var(--md-sys-color-surface-container-lowest);
+  background: var(--ydw-time-surface);
   color: var(--md-sys-color-on-surface-variant);
   cursor: pointer;
   font-family: var(--md-sys-typescale-title-medium-font);
@@ -182,7 +188,7 @@
   height: 256px;
   flex: none;
   border-radius: 50%;
-  background: var(--md-sys-color-surface-container-lowest);
+  background: var(--ydw-time-surface);
   touch-action: none;
   cursor: pointer;
   user-select: none;
@@ -259,7 +265,7 @@
   overscroll-behavior: contain;
   background:
     linear-gradient(var(--md-sys-color-primary-container), var(--md-sys-color-primary-container)) center / 100% 52px no-repeat,
-    var(--md-sys-color-surface-container-lowest);
+    var(--ydw-time-surface);
 }
 .ydw-time-scroll::-webkit-scrollbar {
   display: none;

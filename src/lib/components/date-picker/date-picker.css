@@ -2,6 +2,7 @@
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.composites {
 .ydw-calendar {
+  user-select: none;
   width: 328px;
   max-width: 100%;
   color: var(--md-sys-color-on-surface);

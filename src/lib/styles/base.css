@@ -1,6 +1,9 @@
 /* Hover only changes a state layer's opacity; springs are for press, drag and state changes. */
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.base {
+.ydw-theme ::selection {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 28%, transparent);
+}
 .ydw-theme {
   --ydw-motion-scale: 1;
   --ydw-fast-spatial: calc(var(--md-sys-motion-spring-fast-spatial-duration) * var(--ydw-motion-scale))
