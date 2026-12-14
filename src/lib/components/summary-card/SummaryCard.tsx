@@ -11,7 +11,7 @@ export interface SummaryFact {
 export interface SummaryCardProps {
   facts: SummaryFact[];
   title?: ReactNode;
-  /** Usually a ShapeBadge; it sits in the top corner, overlapping the first fact's row. */
+  /** Usually a ShapeBadge, in the top corner: beside the title, or beside the facts when there is no title. */
   badge?: ReactNode;
   /** Buttons, stacked full width: one filled, then tonal, then outlined. */
   actions?: ReactNode;
@@ -21,22 +21,34 @@ export interface SummaryCardProps {
 
 /** The essentials of one thing at a glance, with what you can do about it. */
 export function SummaryCard({ facts, title, badge, actions, children, className }: SummaryCardProps) {
+  const list = (
+    <ul className="ydw-summary-card-facts">
+      {facts.map((f, i) => (
+        <li key={i}>
+          <Icon name={f.icon} />
+          <span>{f.text}</span>
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <section className={cx('ydw-summary-card', className)}>
-      {(badge || title) && (
+      {title ? (
+        <>
+          <div className="ydw-summary-card-head">
+            <h3 className="ydw-summary-card-title">{title}</h3>
+            {badge}
+          </div>
+          {list}
+        </>
+      ) : badge ? (
         <div className="ydw-summary-card-head">
-          {title && <h3 className="ydw-summary-card-title">{title}</h3>}
+          {list}
           {badge}
         </div>
+      ) : (
+        list
       )}
-      <ul className="ydw-summary-card-facts">
-        {facts.map((f, i) => (
-          <li key={i}>
-            <Icon name={f.icon} />
-            <span>{f.text}</span>
-          </li>
-        ))}
-      </ul>
       {children}
       {actions && <div className="ydw-summary-card-actions">{actions}</div>}
     </section>
