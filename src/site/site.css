@@ -882,3 +882,57 @@ a.coverage-name:focus-visible {
     font-weight: var(--md-sys-typescale-title-medium-weight);
   }
 }
+
+.usage {
+  margin: 0 0 var(--md-sys-measurement-space300);
+  min-width: 0;
+}
+.usage-title {
+  margin-bottom: var(--md-sys-measurement-space100);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-title-small-font);
+  font-size: var(--md-sys-typescale-title-small-size);
+  line-height: var(--md-sys-typescale-title-small-line-height);
+  font-weight: var(--md-sys-typescale-title-small-weight);
+}
+/* 28px corner = the 40px copy button's 20px radius + its 8px inset, so the two curves are concentric. */
+.usage-block {
+  position: relative;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+.usage-code {
+  margin: 0;
+  overflow-x: auto;
+  padding: var(--md-sys-measurement-space300) var(--md-sys-measurement-space700) var(--md-sys-measurement-space300) var(--md-sys-measurement-space300);
+  font-family: var(--ydw-prose-mono);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+/* Phones: code starts under the copy button rather than scrolling beneath it. */
+.site[data-window='compact'] .usage-code {
+  padding-block-start: var(--md-sys-measurement-space600);
+}
+.usage-copy {
+  position: absolute;
+  inset-block-start: var(--md-sys-measurement-space100);
+  inset-inline-end: var(--md-sys-measurement-space100);
+  background: var(--md-sys-color-surface-container-high);
+}
+.usage-tag {
+  color: var(--md-sys-color-primary);
+}
+.usage-string {
+  color: var(--md-sys-color-tertiary);
+}
+.usage-keyword {
+  color: var(--md-sys-color-secondary);
+  font-weight: var(--md-sys-typescale-body-medium-weight-emphasized);
+}
+.usage-comment {
+  color: var(--md-sys-color-on-surface-variant);
+  font-style: italic;
+}

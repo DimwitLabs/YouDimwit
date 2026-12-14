@@ -17,10 +17,12 @@ import { ShapeBadge } from '../lib/components/shape-badge/ShapeBadge';
 import { ThemeSheet } from './ThemeSheet';
 import { SiteSearch } from './SiteSearch';
 import { breakpointFor } from '../lib/tokens/static';
-import { SnackbarHost } from '../lib/components/snackbar/Snackbar';
+import { SnackbarHost, useSnackbar } from '../lib/components/snackbar/Snackbar';
+import { Tooltip } from '../lib/components/tooltip/Tooltip';
 import { Card } from '../lib/components/card/Card';
 import { examples } from './examples';
 import { BeyondIndex } from './pages/Beyond';
+import { usage, type Snippet } from './usage';
 
 export interface SiteTheme {
   seed: string;
@@ -192,7 +194,10 @@ export function App() {
               </p>
             </header>
             {page.entry && <PageFacts entry={page.entry} onTheme={() => setThemeOpen(true)} />}
-            <div className="page-content ydw-prose">{page.render(theme)}</div>
+            <div className="page-content ydw-prose">
+              {page.render(theme)}
+              {usage[route] && <Usage snippets={usage[route]} />}
+            </div>
             {page.entry && <Neighbours entry={page.entry} />}
           </main>
         </div>
@@ -285,6 +290,48 @@ function Neighbours({ entry }: { entry: Entry }) {
         </a>
       )}
     </nav>
+  );
+}
+
+const TOKEN = /(\/\/.*)|('[^'\n]*'|"[^"\n]*")|((?<![\w>])<\/?[A-Za-z][\w.]*)|\b(import|from|type|const|function|return|interface|async|await)\b(?![=\w])/g;
+const TOKEN_CLASS = ['usage-comment', 'usage-string', 'usage-tag', 'usage-keyword'];
+
+function highlight(code: string) {
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of code.matchAll(TOKEN)) {
+    out.push(code.slice(last, m.index));
+    out.push(<span key={m.index} className={TOKEN_CLASS[m.slice(1).findIndex(Boolean)]}>{m[0]}</span>);
+    last = m.index + m[0].length;
+  }
+  out.push(code.slice(last));
+  return out;
+}
+
+function Usage({ snippets }: { snippets: Snippet[] }) {
+  const show = useSnackbar();
+  const copy = (code: string) =>
+    navigator.clipboard.writeText(code).then(
+      () => show('Code copied', { replace: true }),
+      () => show('Couldn’t copy; select the code instead', { replace: true }),
+    );
+  return (
+    <>
+      <h2>Usage</h2>
+      {snippets.map((s, i) => (
+        <figure key={i} className="usage">
+          {s.title && <figcaption className="usage-title">{s.title}</figcaption>}
+          <div className="usage-block">
+            <pre className="usage-code">
+              <code>{highlight(s.code)}</code>
+            </pre>
+            <Tooltip text="Copy code">
+              <IconButton className="usage-copy" icon={<Icon name="content_copy" />} aria-label={s.title ? `Copy code: ${s.title}` : 'Copy code'} onClick={() => copy(s.code)} />
+            </Tooltip>
+          </div>
+        </figure>
+      ))}
+    </>
   );
 }
 
