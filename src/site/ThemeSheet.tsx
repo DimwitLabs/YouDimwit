@@ -1,12 +1,11 @@
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { SideSheet } from '../lib/components/side-sheet/SideSheet';
 import { Button } from '../lib/components/button/Button';
 import { ButtonGroup } from '../lib/components/button-group/ButtonGroup';
 import { Icon } from '../lib/components/icon/Icon';
-import { Select } from '../lib/components/menu/Select';
 import { ColourPicker } from '../lib/components/colour-picker/ColourPicker';
 import { useSnackbar } from '../lib/components/snackbar/Snackbar';
-import { schemeVariants, type SchemeVariant } from '../lib/tokens/color';
+import { colorScheme, schemeVariants, type SchemeVariant } from '../lib/tokens/color';
 import { defaultTheme, type SiteTheme } from './App';
 
 const seeds = [
@@ -51,6 +50,38 @@ function Preview() {
         ))}
       </span>
     </div>
+  );
+}
+
+function SchemePicker({ theme, onChange }: { theme: SiteTheme; onChange(t: SiteTheme): void }) {
+  const { seed, contrast } = theme;
+  const tiles = useMemo(
+    () =>
+      schemeVariants.map((variant) => {
+        const light = colorScheme({ seed, variant, contrast });
+        const dark = colorScheme({ seed, variant, contrast, dark: true });
+        const pair = (role: keyof typeof light) => `light-dark(${light[role]}, ${dark[role]})`;
+        return { variant, dots: [pair('primary'), pair('secondary'), pair('tertiary')], surface: pair('surfaceContainerHighest') };
+      }),
+    [seed, contrast],
+  );
+  return (
+    <Section title="Scheme">
+      <div className="theme-schemes" role="radiogroup" aria-label="Scheme">
+        {tiles.map((t) => (
+          <label key={t.variant} className="theme-scheme ydw-state ydw-focus-within" data-selected={theme.variant === t.variant || undefined}>
+            <input type="radio" name="theme-scheme" checked={theme.variant === t.variant} onChange={() => onChange({ ...theme, variant: t.variant })} />
+            <span className="theme-scheme-dots" style={{ background: t.surface }} aria-hidden="true">
+              {t.dots.map((c, i) => (
+                <span key={i} style={{ background: c }} />
+              ))}
+            </span>
+            {label(t.variant)}
+          </label>
+        ))}
+      </div>
+      <p className="theme-note">{variantNotes[theme.variant]}</p>
+    </Section>
   );
 }
 
@@ -125,16 +156,7 @@ export function ThemeSheet({ open, onClose, theme, onChange }: { open: boolean; 
       <Section title="Seed colour">
         <ColourPicker label="Seed colour" colours={seeds} custom value={theme.seed} onChange={(seed) => onChange({ ...theme, seed })} />
       </Section>
-      <div className="theme-section theme-scheme">
-        <Select
-          label="Scheme"
-          variant="outlined"
-          options={schemeVariants.map((v) => ({ value: v, label: label(v), supporting: variantNotes[v] }))}
-          value={theme.variant}
-          onChange={(v) => onChange({ ...theme, variant: v as SchemeVariant })}
-          supporting={variantNotes[theme.variant]}
-        />
-      </div>
+      <SchemePicker theme={theme} onChange={onChange} />
       <Segments title="Mode" field="mode" options={['system', 'light', 'dark'] as const} theme={theme} onChange={onChange} icons={{ system: 'brightness_auto', light: 'light_mode', dark: 'dark_mode' }} />
       <Segments title="Contrast" field="contrast" options={['standard', 'medium', 'high'] as const} theme={theme} onChange={onChange} />
       <Segments title="Motion" field="motion" options={['expressive', 'standard'] as const} theme={theme} onChange={onChange} icons={{ expressive: 'animation', standard: 'motion_photos_paused' }} />
