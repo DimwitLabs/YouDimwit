@@ -5,6 +5,11 @@ import { NavigationDrawer, NavigationDrawerItem, NavigationDrawerSection } from 
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { Fab } from '../../lib/components/fab/Fab';
 import { Icon } from '../../lib/components/icon/Icon';
+import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
+import { Toolbar } from '../../lib/components/toolbar/Toolbar';
+import { Divider } from '../../lib/components/divider/Divider';
+import { Frame } from '../examples/Frame';
+import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
 import { List, ListItem } from '../../lib/components/list/List';
 import { href } from '../router';
 import { PhoneStatus } from './PhoneStatus';
@@ -85,11 +90,120 @@ const notes = [
   ['Running plan', 'Tue 5k easy, Thu intervals, Sun long run'],
 ];
 
+const noteActions = [
+  ['check_box', 'New list'],
+  ['brush', 'New drawing'],
+  ['mic', 'New voice note'],
+  ['image', 'New photo note'],
+];
+
+function NotesWindow() {
+  const [at, setAt] = useState('Notes');
+  const actions = noteActions.map(([icon, label]) => <IconButton key={icon} icon={<Icon name={icon} />} aria-label={label} />);
+  return (
+    <Frame title="Rail with a vertical toolbar opposite" edge>
+      <div className="ex-window">
+        <NavigationRail
+          aria-label="Notes"
+          align="center"
+          className="ex-window-rail"
+          header={
+            <>
+              <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
+              <Fab icon={<Icon name="add" />} aria-label="New note" lowered color="tertiary-container" />
+            </>
+          }
+        >
+          {[['lightbulb', 'Notes'], ['notifications', 'Reminders'], ['archive', 'Archive'], ['delete', 'Bin']].map(([icon, label]) => (
+            <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
+          ))}
+        </NavigationRail>
+        <div className="ex-window-pane">
+          <div className="ex-window-scroll">
+            <p className="dep-screen-title">{at}</p>
+            <div className="dep-note-grid">
+              {notes.map(([title, body]) => (
+                <article key={title} className="dep-note">
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+          <Toolbar vertical aria-label="New note actions" className="dep-side-tools">
+            {actions}
+          </Toolbar>
+          <Toolbar type="docked" aria-label="New note actions" className="dep-docked-tools">
+            {actions}
+          </Toolbar>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+const editGroups = [
+  [['undo', 'Undo'], ['redo', 'Redo']],
+  [['format_bold', 'Bold'], ['format_italic', 'Italic'], ['format_underlined', 'Underline']],
+  [['checklist', 'Checklist'], ['format_list_bulleted', 'Bulleted list'], ['format_list_numbered', 'Numbered list']],
+  [['image', 'Insert image'], ['link', 'Insert link'], ['mic', 'Dictate']],
+];
+
+function EditorWindow() {
+  return (
+    <Frame title="Rounded docked toolbar with dividers" edge>
+      <div className="ex-window">
+        <div className="ex-window-pane dep-editor">
+          <TopAppBar
+            variant="small"
+            title="Trip notes"
+            subtitle="Edited just now"
+            leading={<IconButton icon={<Icon name="arrow_back" />} aria-label="Back" />}
+            trailing={
+              <>
+                <IconButton icon={<Icon name="person_add" />} aria-label="Share" />
+                <IconButton icon={<Icon name="more_vert" />} aria-label="More" />
+              </>
+            }
+          />
+          <div className="ex-window-scroll dep-doc">
+            <h3>Lofoten in June</h3>
+            <p>Fly to Bodø, then the fast ferry to Svolvær: about three and a half hours, and worth booking a window seat on the starboard side.</p>
+            <p>Stay two nights in Reine and two in Henningsvær. The Reinebringen steps take an hour up; go early, before the day boats arrive.</p>
+            <p>Hire a car for the last two days to reach the beaches at Uttakleiv and Haukland, and keep an evening free for the midnight sun.</p>
+          </div>
+          <Toolbar type="docked" aria-label="Formatting" className="dep-round-tools">
+            {editGroups.map((group, i) => (
+              <div key={i} className="dep-tool-group">
+                {i > 0 && <Divider vertical />}
+                {group.map(([icon, label]) => (
+                  <IconButton key={icon} icon={<Icon name={icon} />} aria-label={label} />
+                ))}
+              </div>
+            ))}
+          </Toolbar>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
 export function BottomAppBarDemo() {
   return (
     <>
       <Replaced by="toolbars" name="docked toolbar" />
-      <p className="lead">Up to four actions along the bottom edge of a phone screen, with an optional FAB at the end.</p>
+      <p className="lead">Up to four actions along the bottom edge of a phone screen, with an optional FAB at the end. It was never meant for wide windows; start there to see what to use instead.</p>
+      <h2>On wider windows, use toolbars</h2>
+      <p>
+        From 600px a navigation rail takes the bottom bar's place for navigation, and its actions move to a vertical floating toolbar on the opposite edge. With both on
+        screen, centre the rail's items so the two line up. Switch the preview to phone and the actions drop back to a docked toolbar along the bottom.
+      </p>
+      <NotesWindow />
+      <p>
+        On the web and on large screens a docked toolbar can be rounded, and dividers sort a long run of actions into groups. More in <a href={href('toolbars')}>toolbars</a>.
+      </p>
+      <EditorWindow />
+      <h2>On a phone</h2>
       <figure className="phone dep-phone">
         <div className="phone-screen">
           <PhoneStatus />
