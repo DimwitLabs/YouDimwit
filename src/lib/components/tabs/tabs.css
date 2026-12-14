@@ -109,6 +109,6 @@
 }
 .ydw-tab-panel:focus-visible {
   outline: 3px solid var(--md-sys-color-secondary);
-  outline-offset: 2px;
+  outline-offset: -3px;
 }
 }
