@@ -6,6 +6,11 @@ import { Checkbox } from '../../lib/components/checkbox/Checkbox';
 import { Radio } from '../../lib/components/radio/Radio';
 import { Switch } from '../../lib/components/switch/Switch';
 import { Divider } from '../../lib/components/divider/Divider';
+import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
+import { TopAppBar } from '../../lib/components/app-bar/TopAppBar';
+import { Fab } from '../../lib/components/fab/Fab';
+import { Frame, useWidth } from '../examples/Frame';
+import './lists.css';
 
 const avatar = (letter: string) => <span className="ydw-list-avatar" aria-hidden="true">{letter}</span>;
 const swatch = (hue: string, cls = 'ydw-list-image') => (
@@ -14,6 +19,88 @@ const swatch = (hue: string, cls = 'ydw-list-image') => (
   </span>
 );
 const half = { display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' } as const;
+
+const contacts: [string, string, string, string][] = [
+  ['Ana Silva', 'Product designer', 'ana@example.com', 'Lisbon'],
+  ['Ben Okafor', 'Climbing partner', 'ben@example.com', 'Leeds'],
+  ['Chloé Martin', 'Neighbour, flat 4', 'chloe@example.com', 'Lyon'],
+  ['Daniel Berg', 'Brother', 'daniel@example.com', 'Oslo'],
+  ['Emi Tanaka', 'Book club', 'emi@example.com', 'Kyoto'],
+  ['Farah Haddad', 'Dentist', 'farah@example.com', 'Beirut'],
+  ['Gus Reyes', 'Football on Thursdays', 'gus@example.com', 'Oaxaca'],
+];
+
+function ContactsWindow() {
+  const [ref, width] = useWidth();
+  const [picked, setPicked] = useState<string | null>(null);
+  const [at, setAt] = useState('Contacts');
+  const twoPane = width >= 840;
+  const shown = picked ?? (twoPane ? contacts[0][0] : null);
+  const contact = contacts.find((c) => c[0] === shown);
+  const list = (
+    <div className="ex-window-pane ls-list-pane">
+      <TopAppBar variant="small" title="Contacts" trailing={<IconButton icon={<Icon name="search" />} aria-label="Search contacts" />} />
+      <List aria-label="Contacts" className="ls-list">
+        {contacts.map(([name, role]) => (
+          <ListItem key={name} headline={name} supporting={role} leading={avatar(name[0])} selected={twoPane && shown === name} onClick={() => setPicked(name)} />
+        ))}
+      </List>
+    </div>
+  );
+  const detail = contact && (
+    <div className="ex-window-pane ls-detail-pane">
+      <TopAppBar
+        variant="small"
+        title=""
+        leading={twoPane ? undefined : <IconButton icon={<Icon name="arrow_back" />} aria-label="Back to contacts" onClick={() => setPicked(null)} />}
+        trailing={
+          <>
+            <IconButton icon={<Icon name="edit" />} aria-label="Edit" />
+            <IconButton icon={<Icon name="more_vert" />} aria-label="More" />
+          </>
+        }
+      />
+      <div className="ls-detail">
+        <span className="ls-detail-avatar" aria-hidden="true">{contact[0][0]}</span>
+        <p className="ls-detail-name">{contact[0]}</p>
+        <p className="ls-detail-role">{contact[1]}</p>
+      </div>
+      <List aria-label={`${contact[0]}, details`}>
+        <ListItem headline={contact[2]} supporting="Email" leading={<Icon name="mail" />} />
+        <ListItem headline="+44 20 7946 0321" supporting="Mobile" leading={<Icon name="call" />} />
+        <ListItem headline={contact[3]} supporting="Home" leading={<Icon name="location_on" />} />
+      </List>
+    </div>
+  );
+  return (
+    <Frame title="Contacts: list and detail side by side" edge>
+      <div ref={ref} className="ex-window">
+        <NavigationRail
+          aria-label="People"
+          className="ex-window-rail"
+          header={
+            <>
+              <IconButton icon={<Icon name="menu" />} aria-label="Menu" />
+              <Fab icon={<Icon name="person_add" />} aria-label="New contact" lowered color="tertiary-container" />
+            </>
+          }
+        >
+          {[['contacts', 'Contacts'], ['star', 'Favourites'], ['group', 'Groups']].map(([icon, label]) => (
+            <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
+          ))}
+        </NavigationRail>
+        {twoPane ? (
+          <>
+            {list}
+            {detail}
+          </>
+        ) : (
+          (shown && detail) || list
+        )}
+      </div>
+    </Frame>
+  );
+}
 
 export function ListsDemo() {
   const [folder, setFolder] = useState('Inbox');
@@ -26,6 +113,13 @@ export function ListsDemo() {
         Expressive lists come in two styles. Standard items sit flat on the page; segmented items are separate rounded segments with a 2px gap.
         Either way an item rounds fully when pressed, focused or selected.
       </p>
+
+      <h2>On wider windows</h2>
+      <p>
+        On a phone a list runs edge to edge and choosing an item opens its details on a page of their own. From the expanded size the list and the details sit side by
+        side in two panes, and the chosen item stays selected. Switch the preview to tablet or phone and they go back to one pane at a time, with a back button.
+      </p>
+      <ContactsWindow />
 
       <h2>Standard and segmented</h2>
       <div className="stage" style={half}>
