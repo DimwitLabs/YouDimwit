@@ -17,6 +17,8 @@ import { ThemeSheet } from './ThemeSheet';
 import { SiteSearch } from './SiteSearch';
 import { breakpointFor } from '../lib/tokens/static';
 import { SnackbarHost } from '../lib/components/snackbar/Snackbar';
+import { Card } from '../lib/components/card/Card';
+import { examples } from './examples';
 
 export interface SiteTheme {
   seed: string;
@@ -48,12 +50,14 @@ const destinations = [
   { route: 'home', label: 'Overview', icon: 'home' },
   { route: 'foundations', label: 'Foundations', icon: 'palette' },
   { route: 'components', label: 'Components', icon: 'widgets' },
+  { route: 'examples', label: 'Examples', icon: 'auto_awesome_mosaic' },
   { route: 'coverage', label: 'Coverage', icon: 'checklist' },
 ];
 
 function destinationOf(route: string): string {
   if (foundations.some((f) => f.id === route)) return 'foundations';
   if (components.some((c) => c.id === route)) return 'components';
+  if (examples.some((x) => x.id === route)) return 'examples';
   return route;
 }
 
@@ -123,6 +127,11 @@ export function App() {
       <NavigationRailSection label="Components">
         {builtComponents.map((e) => (
           <NavigationRailItem key={e.id} href={href(e.id)} icon={<Icon name={e.icon} />} label={e.name} active={route === e.id} />
+        ))}
+      </NavigationRailSection>
+      <NavigationRailSection label="Examples">
+        {examples.map((x) => (
+          <NavigationRailItem key={x.id} href={href(x.id)} icon={<Icon name={x.icon} />} label={x.name} active={route === x.id} />
         ))}
       </NavigationRailSection>
     </>
@@ -303,6 +312,31 @@ function resolve(route: string): ResolvedPage {
         </>
       ),
     };
+  }
+  if (route === 'examples') {
+    return {
+      title: 'Examples',
+      overline: `${examples.length} screens`,
+      render: () => (
+        <>
+          <p className="lead">Whole screens built only from the library: one fictional harvest festival, with scoped themes, shape badges and designed headers doing the work.</p>
+          <div className="entry-grid">
+            {examples.map((x) => (
+              <Card key={x.id} variant="filled" href={href(x.id)} className="entry-card">
+                <ShapeBadge shape="flower" icon={x.icon} />
+                <span className="entry-name">{x.name}</span>
+                <span className="entry-note">{x.summary}</span>
+              </Card>
+            ))}
+          </div>
+        </>
+      ),
+    };
+  }
+  const example = examples.find((x) => x.id === route);
+  if (example) {
+    const P = example.Page;
+    return { title: example.name, overline: 'Example', render: () => <P /> };
   }
   const foundation = foundations.find((f) => f.id === route);
   if (foundation) {

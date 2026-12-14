@@ -4,6 +4,7 @@ import { IconButton } from '../lib/components/icon-button/IconButton';
 import { Icon } from '../lib/components/icon/Icon';
 import { components, foundations } from './registry';
 import { href } from './router';
+import { examples } from './examples';
 
 const pages: SearchResult[] = [
   ...foundations.map((e) => ({ id: e.id, label: e.name, supporting: 'Foundation', icon: <Icon name={e.icon} />, group: 'Foundations' })),
@@ -17,6 +18,7 @@ const pages: SearchResult[] = [
       icon: <Icon name={e.icon} />,
       group: 'Components',
     })),
+  ...examples.map((x) => ({ id: x.id, label: x.name, supporting: 'Example screen', icon: <Icon name={x.icon} />, group: 'Examples' })),
 ];
 
 const suggested = ['buttons', 'color', 'typography', 'navigation-rail', 'text-fields', 'motion'];
