@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-27
+
 ### Added
 
 - **The Kit:** Material 3 Expressive components for React, with dynamic colour, type, shape and spring motion tokens.
