@@ -34,7 +34,8 @@ export function animateSpring(
   }
 
   const tick = (now: number) => {
-    const t = (now - start) / 1000;
+    // A frame's timestamp can precede `start`, and a negative time would run the spring backwards.
+    const t = Math.max(0, (now - start) / 1000);
     const s = springAt(spec, t, from, to, v0);
     value = s.value;
     velocity = s.velocity;
