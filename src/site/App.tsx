@@ -68,6 +68,7 @@ function destinationOf(route: string): string {
   return route;
 }
 
+const siteTitle = 'YouDimwit | Material 3 Expressive in React';
 const THEME_KEY = 'ydw-site-theme';
 const THEME_TRIED_KEY = 'ydw-theme-tried';
 // A step brighter than Dimwit's navy ink; fidelity keeps it as the primary container, where tonal spot would grey it to slate.
@@ -155,6 +156,9 @@ export function App() {
   }, [route]);
 
   const page = resolve(route);
+  useEffect(() => {
+    document.title = route === 'home' ? siteTitle : `${page.title} | YouDimwit`;
+  }, [route, page.title]);
   const current = destinationOf(route);
   const [header, setHeader] = useState<HTMLElement | null>(null);
   const [titleInBar, setTitleInBar] = useState(false);

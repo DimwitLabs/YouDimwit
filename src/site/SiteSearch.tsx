@@ -3,7 +3,7 @@ import { Search, type SearchResult } from '../lib/components/search/Search';
 import { IconButton } from '../lib/components/icon-button/IconButton';
 import { Icon } from '../lib/components/icon/Icon';
 import { components, extras, foundations } from './registry';
-import { href } from './router';
+import { navigate } from './router';
 import { examples } from './examples';
 
 const pages: SearchResult[] = [
@@ -62,12 +62,12 @@ export function SiteSearch({ compact }: { compact: boolean }) {
         onSelect={(r) => {
           setQuery('');
           setActive(false);
-          location.hash = href(r.id);
+          navigate(r.id);
         }}
         onSubmit={() => {
           if (results[0] && query.trim()) {
             setQuery('');
-            location.hash = href(results[0].id);
+            navigate(results[0].id);
           }
         }}
       />
