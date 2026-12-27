@@ -1,0 +1,64 @@
+/* The frame's screen is the window; the panes sit on it 8px in, like the site's other window previews. */
+.desk-window {
+  display: grid;
+  background: var(--md-sys-color-surface-container);
+}
+/* The inset is on the row, not the window, so the panes still measure the window's full width. */
+.desk-window > .ydw-panes-row {
+  min-height: 440px;
+  padding: 8px;
+  gap: 8px;
+}
+.desk-pane {
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--md-sys-shape-corner-large-increased);
+  background: var(--md-sys-color-surface);
+}
+.ex-frame-edge:not(:has(> [data-width='fill'])) .desk-pane {
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+/* Rows sit 8px inside the pane, so their rounded states and focus ring are not cut by its corners. */
+.desk-pane .ydw-list {
+  padding: 8px;
+}
+/* 8px inset plus 8px in the row puts avatars and icons on the app bar title's 16px line. */
+.desk-pane .ydw-list-item {
+  padding-inline: 8px;
+}
+/* 16px lines the text up with the app bar's title above it. */
+.desk-body {
+  padding: 8px 16px 16px;
+}
+.desk-body > p {
+  max-width: 600px;
+  margin: 0 0 16px;
+}
+.desk-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.desk-row:last-child {
+  margin-bottom: 0;
+}
+/* Both panes are showing, so there is nowhere to go back to. */
+@container (width >= 840px) {
+  .desk-back {
+    display: none;
+  }
+}
+@container (width < 600px) {
+  .desk-window {
+    background: var(--md-sys-color-surface);
+  }
+  .desk-window > .ydw-panes-row {
+    padding: 0;
+    gap: 0;
+  }
+  .desk-pane,
+  .ex-frame-edge:not(:has(> [data-width='fill'])) .desk-pane {
+    border-radius: 0;
+  }
+}
