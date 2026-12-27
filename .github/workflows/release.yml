@@ -31,9 +31,8 @@ jobs:
       - run: npm ci
       - name: Check Tag Matches Version
         run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      # No token: npm trusts this workflow through its trusted publisher setting.
       - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   image:
     name: Image
