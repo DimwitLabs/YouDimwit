@@ -23,10 +23,12 @@ import { SiteSearch } from './SiteSearch';
 import { breakpointFor } from '../lib/tokens/static';
 import { SnackbarHost } from '../lib/components/snackbar/Snackbar';
 import { Card } from '../lib/components/card/Card';
+import { Chip } from '../lib/components/chip/Chip';
 import { examples } from './examples';
 import { BeyondIndex } from './pages/Beyond';
 import { usage } from './usage';
 import { Usage } from './CodeBlocks';
+import { version } from '../../package.json';
 
 export interface SiteTheme {
   seed: string;
@@ -70,6 +72,63 @@ function destinationOf(route: string): string {
   if (examples.some((x) => x.id === route)) return 'examples';
   if (route === 'beyond' || extras.some((x) => x.id === route)) return 'components';
   return route;
+}
+
+const repo = 'https://github.com/DimwitLabs/YouDimwit';
+const release = `${repo}/releases/tag/v${version}`;
+const githubMark = (
+  <svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true">
+    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+  </svg>
+);
+
+const footerLinks: [heading: string, links: [label: string, to: string][]][] = [
+  ['Docs', [['Get started', href('get-started')], ['Agents', href('agents')], ['Foundations', href('foundations')], ['Components', href('components')]]],
+  ['Project', [['GitHub', repo], ['npm', 'https://www.npmjs.com/package/@dimwitlabs/youdimwit'], ['Changelog', `${repo}/blob/main/CHANGELOG.md`], ['Licence', `${repo}/blob/main/LICENSE`]]],
+  ['Elsewhere', [['Dimwit Labs', 'https://dimwit.me'], ['Dimwittery', 'https://dimwit.me/dimwittery'], ['Ebenezer', 'https://github.com/DimwitLabs/Ebenezer'], ['Parcourse', 'https://parcourse.study']]],
+];
+
+function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <div className="site-footer-brand">
+        <Logo className="site-footer-logo" />
+        <div>
+          <p className="site-footer-name">
+            You<strong>Dimwit</strong>
+          </p>
+          <p>Material 3 Expressive in React</p>
+        </div>
+      </div>
+      <nav className="site-footer-links" aria-label="Site">
+        {footerLinks.map(([heading, links]) => (
+          <div key={heading}>
+            <h2>{heading}</h2>
+            <ul>
+              {links.map(([label, to]) => (
+                <li key={label}>
+                  <a className="ydw-focus" href={to}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+      <p className="site-footer-pledge">
+        <span>
+          Made with love and labour, and backed by the{' '}
+          <a className="ydw-focus" href="https://dimwit.me/pledge">
+            Dimwit Pledge
+          </a>
+        </span>
+        <a className="ydw-focus" href={release}>
+          v{version}
+        </a>
+      </p>
+    </footer>
+  );
 }
 
 const siteTitle = 'YouDimwit | Material 3 Expressive in React';
@@ -249,6 +308,12 @@ export function App() {
             trailing={
               <>
                 <SiteSearch compact={windowClass === 'compact'} />
+                {windowClass !== 'compact' && (
+                  <Chip className="site-version" icon={<Icon name="sell" />} title="Release notes" onClick={() => window.open(release, '_blank', 'noopener')}>
+                    v{version}
+                  </Chip>
+                )}
+                <IconButton href={repo} icon={githubMark} aria-label="YouDimwit on GitHub" title="GitHub" />
                 <IconButton ref={themeButton} icon={<Icon name="format_paint" />} aria-label="Theme" title="Theme" onClick={openTheme} />
               </>
             }
@@ -276,6 +341,7 @@ export function App() {
             </div>
             {page.entry && <Neighbours entry={page.entry} />}
           </main>
+          <SiteFooter />
         </div>
         <ThemeSheet open={themeOpen} onClose={() => setThemeOpen(false)} theme={theme} onChange={setTheme} />
       </div>

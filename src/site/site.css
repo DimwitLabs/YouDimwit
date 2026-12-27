@@ -1040,3 +1040,110 @@ a.coverage-name:focus-visible {
   color: var(--md-sys-color-on-surface-variant);
   font-style: italic;
 }
+
+/* Keeps the GitHub button's round state layer clear of the chip. */
+.site-version {
+  flex: none;
+  margin-inline-end: var(--md-sys-measurement-space100);
+}
+
+.site-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--md-sys-measurement-space400);
+  margin: var(--md-sys-measurement-space200);
+  padding: var(--md-sys-measurement-space300);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+}
+.site-footer p {
+  margin: 0;
+}
+.site-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-measurement-space200);
+  align-self: start;
+}
+.site-footer-logo {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+.site-footer-name {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+}
+.site-footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--md-sys-measurement-space200);
+}
+.site-footer h2 {
+  margin: 0 0 var(--md-sys-measurement-space100);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  font-weight: var(--md-sys-typescale-label-large-weight-emphasized);
+}
+.site-footer ul {
+  display: grid;
+  gap: var(--md-sys-measurement-space100);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+.site-footer a:hover {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+.site-footer-pledge {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--md-sys-measurement-space100) var(--md-sys-measurement-space300);
+  padding-top: var(--md-sys-measurement-space300);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+.site-footer-pledge a {
+  color: var(--md-sys-color-primary);
+}
+.site[data-window='compact'] .site-footer {
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--md-sys-measurement-space300);
+}
+/* Wide windows: the well ends where the page does, and the footer sits below it on the window's own colour. */
+.site:not([data-window='compact']) .site-body {
+  background: transparent;
+}
+.site:not([data-window='compact']) .site-main {
+  max-width: none;
+  /* The bar above is 72px tall, so a short page still fills the well. */
+  min-height: calc(100% - 72px);
+  border-radius: 0 0 var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface);
+}
+.site:not([data-window='compact']) .site-main > * {
+  max-width: 1232px;
+}
+.site:not([data-window='compact']) .site-footer {
+  max-width: 1232px;
+  margin: 0;
+  padding: var(--md-sys-measurement-space400) var(--md-sys-measurement-space300);
+  border-radius: 0;
+  background: none;
+}
