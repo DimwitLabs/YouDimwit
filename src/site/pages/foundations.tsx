@@ -202,7 +202,7 @@ function WebText() {
             <small>Yields one 900 g loaf. H<sub>2</sub>O at room temperature, about 22 °C.</small>
           </p>
         </article>
-        <DataTable className="web-text-map" label="HTML elements and their roles" variant="outlined" density="compact" rows={webText} columns={webColumns} rowKey={(r) => r.element} />
+        <DataTable className="web-text-map" label="HTML elements and their roles" rows={webText} columns={webColumns} rowKey={(r) => r.element} />
       </div>
     </>
   );
