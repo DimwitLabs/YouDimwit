@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
+import { Button } from '../button/Button';
 import { IconButton } from '../icon-button/IconButton';
 import { Icon } from '../icon/Icon';
 import './carousel.css';
@@ -22,6 +23,11 @@ export interface CarouselProps {
   /** Largest width in px for large items; uncontained items use it as their width. */
   itemWidth?: number;
   height?: number;
+  /** Dots under the carousel, one per scroll position, for pointer users who cannot swipe. Shown for 2 to 12 positions. */
+  pagination?: boolean;
+  /** Adds a text button beside the controls, for opening every item as a list or grid. */
+  onShowAll?: () => void;
+  showAllLabel?: string;
   className?: string;
 }
 
@@ -142,11 +148,38 @@ function useWidth(el: React.RefObject<HTMLElement | null>) {
   return width;
 }
 
-function Controls({ onGo, atStart, atEnd, vertical }: { onGo: (dir: number) => void; atStart: boolean; atEnd: boolean; vertical?: boolean }) {
+interface ControlsProps {
+  onGo: (dir: number) => void;
+  atStart: boolean;
+  atEnd: boolean;
+  vertical?: boolean;
+  /** Scroll positions and the current one, for the dots. */
+  count?: number;
+  current?: number;
+  onJump?: (index: number) => void;
+  onShowAll?: () => void;
+  showAllLabel?: string;
+}
+
+function Controls({ onGo, atStart, atEnd, vertical, count = 0, current = 0, onJump, onShowAll, showAllLabel = 'Show all' }: ControlsProps) {
   return (
     <div className="ydw-carousel-controls">
-      <IconButton icon={<Icon name={vertical ? 'keyboard_arrow_up' : 'chevron_left'} />} aria-label="Previous item" onClick={() => onGo(-1)} disabled={atStart} />
-      <IconButton icon={<Icon name={vertical ? 'keyboard_arrow_down' : 'chevron_right'} />} aria-label="Next item" onClick={() => onGo(1)} disabled={atEnd} />
+      {onShowAll && (
+        <Button variant="text" size="s" onClick={onShowAll}>
+          {showAllLabel}
+        </Button>
+      )}
+      <span className="ydw-carousel-arrows">
+        {onJump && count >= 2 && count <= 12 && (
+          <span className="ydw-carousel-dots" role="group" aria-label="Position">
+            {Array.from({ length: count }, (_, i) => (
+              <button key={i} type="button" className="ydw-carousel-dot ydw-focus" aria-label={`Position ${i + 1} of ${count}`} aria-current={i === current || undefined} onClick={() => onJump(i)} />
+            ))}
+          </span>
+        )}
+        <IconButton icon={<Icon name={vertical ? 'keyboard_arrow_up' : 'chevron_left'} />} aria-label="Previous item" onClick={() => onGo(-1)} disabled={atStart} />
+        <IconButton icon={<Icon name={vertical ? 'keyboard_arrow_down' : 'chevron_right'} />} aria-label="Next item" onClick={() => onGo(1)} disabled={atEnd} />
+      </span>
     </div>
   );
 }
@@ -161,7 +194,7 @@ const keyDir = (e: KeyboardEvent, vertical?: boolean): number | 'home' | 'end' |
   return map[e.key] ?? null;
 };
 
-function KeylineCarousel({ items, layout, itemWidth, height = 220, className, ...rest }: CarouselProps & { layout: CarouselLayout }) {
+function KeylineCarousel({ items, layout, itemWidth, height = 220, pagination, onShowAll, showAllLabel, className, ...rest }: CarouselProps & { layout: CarouselLayout }) {
   const scroller = useRef<HTMLDivElement>(null);
   const width = useWidth(scroller);
   const [offset, setOffset] = useState(0);
@@ -241,23 +274,36 @@ function KeylineCarousel({ items, layout, itemWidth, height = 220, className, ..
           </div>
         </div>
       </div>
-      <Controls onGo={go} atStart={offset <= 0.01} atEnd={offset >= maxOffset - 0.01} />
+      <Controls
+        onGo={go}
+        atStart={offset <= 0.01}
+        atEnd={offset >= maxOffset - 0.01}
+        count={maxOffset + 1}
+        current={Math.round(offset)}
+        onJump={pagination ? (i) => scroller.current?.scrollTo({ left: i * step, behavior: 'smooth' }) : undefined}
+        onShowAll={onShowAll}
+        showAllLabel={showAllLabel}
+      />
     </section>
   );
 }
 
-function FlowCarousel({ items, layout, itemWidth = 240, height, className, ...rest }: CarouselProps & { layout: CarouselLayout }) {
+function FlowCarousel({ items, layout, itemWidth = 240, height, pagination, onShowAll, showAllLabel, className, ...rest }: CarouselProps & { layout: CarouselLayout }) {
   const scroller = useRef<HTMLDivElement>(null);
   const vertical = layout === 'full-screen';
-  const [edge, setEdge] = useState({ start: true, end: false });
+  const [edge, setEdge] = useState({ start: true, end: false, count: 0, current: 0 });
 
   const measure = useCallback(() => {
     const el = scroller.current;
     if (!el) return;
     const pos = Math.abs(vertical ? el.scrollTop : el.scrollLeft);
     const room = vertical ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth;
-    setEdge({ start: pos <= 1, end: pos >= room - 1 });
-  }, [vertical]);
+    // A position is one page: an item's width across, or the box's height down.
+    const page = vertical ? el.clientHeight + 16 : itemWidth + GAP;
+    const last = Math.max(0, Math.round(room / page));
+    const end = pos >= room - 1;
+    setEdge({ start: pos <= 1, end, count: last + 1, current: end ? last : Math.min(last, Math.round(pos / page)) });
+  }, [vertical, itemWidth]);
   useLayoutEffect(measure, [measure, items.length]);
 
   const go = (dir: number | 'home' | 'end') => {
@@ -268,6 +314,12 @@ function FlowCarousel({ items, layout, itemWidth = 240, height, className, ...re
     if (dir === 'home') el.scrollTo({ [vertical ? 'top' : 'left']: 0, behavior: 'smooth' });
     else if (dir === 'end') el.scrollTo({ [vertical ? 'top' : 'left']: (vertical ? el.scrollHeight : el.scrollWidth) * rtl, behavior: 'smooth' });
     else el.scrollBy({ [vertical ? 'top' : 'left']: dir * page, behavior: 'smooth' });
+  };
+  const jump = (i: number) => {
+    const el = scroller.current;
+    if (!el) return;
+    const rtl = getComputedStyle(el).direction === 'rtl' ? -1 : 1;
+    el.scrollTo({ [vertical ? 'top' : 'left']: i * (vertical ? el.clientHeight + 16 : (itemWidth + GAP) * rtl), behavior: 'smooth' });
   };
   const onKey = (e: KeyboardEvent) => {
     const d = keyDir(e, vertical);
@@ -300,7 +352,7 @@ function FlowCarousel({ items, layout, itemWidth = 240, height, className, ...re
           </div>
         ))}
       </div>
-      <Controls onGo={go} atStart={edge.start} atEnd={edge.end} vertical={vertical} />
+      <Controls onGo={go} atStart={edge.start} atEnd={edge.end} vertical={vertical} count={edge.count} current={edge.current} onJump={pagination ? jump : undefined} onShowAll={onShowAll} showAllLabel={showAllLabel} />
     </section>
   );
 }

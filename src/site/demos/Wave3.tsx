@@ -377,14 +377,9 @@ export function CarouselDemo() {
       </p>
 
       <h2>Multi-browse</h2>
-      <p>Large, medium and small items at once, for browsing many pictures. Small items stay between 40 and 56px; the last items grow as you reach the end.</p>
+      <p>Large, medium and small items at once, for browsing many pictures. Small items stay between 40 and 56px; the last items grow as you reach the end. On a desktop, where there is no swipe, <code>pagination</code> adds a dot for each position and <code>onShowAll</code> adds a button that opens every item.</p>
       <div className="stage w3-carousel-stage">
-        <Carousel aria-label="Places" items={items} />
-        <div>
-          <Button variant="text" icon={<Icon name={all ? 'expand_less' : 'grid_view'} />} aria-expanded={all} onClick={() => setAll((v) => !v)}>
-            {all ? 'Hide list' : 'Show all places'}
-          </Button>
-        </div>
+        <Carousel aria-label="Places" items={items} pagination onShowAll={() => setAll((v) => !v)} showAllLabel={all ? 'Hide list' : 'Show all'} />
         {all && (
           <List className="w3-places w3-flush" aria-label="All places">
             {slides.map(([label, place]) => <ListItem key={label} leading={<Icon name="landscape" />} headline={label} supporting={place} />)}

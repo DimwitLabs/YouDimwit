@@ -94,11 +94,37 @@
 }
 .ydw-carousel-controls {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
   gap: 4px;
   padding-inline: 8px;
 }
-.ydw-carousel-full-screen .ydw-carousel-controls {
-  justify-content: center;
+/* Dots and arrows keep to the end; Show all, when present, takes the start. */
+.ydw-carousel-arrows {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+.ydw-carousel-dots {
+  display: flex;
+  margin-inline-end: 8px;
+}
+/* An 8px dot inside a 24px target. */
+.ydw-carousel-dot {
+  width: 24px;
+  height: 24px;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-outline-variant);
+  background-clip: content-box;
+  cursor: pointer;
+  transition: background-color var(--ydw-default-effects);
+}
+.ydw-carousel-dot[aria-current] {
+  background-color: var(--md-sys-color-primary);
+}
+.ydw-carousel-full-screen .ydw-carousel-arrows {
+  margin-inline: auto;
 }
 }

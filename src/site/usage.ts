@@ -1026,6 +1026,12 @@ const places: CarouselItem[] = [
 <Carousel aria-label="Places" items={places} />`,
     },
     {
+      title: 'Dots and Show all, for desktop',
+      code: `import { Carousel } from '@dimwitlabs/youdimwit';
+
+<Carousel aria-label="Places" items={places} pagination onShowAll={() => setOpen(true)} />`,
+    },
+    {
       title: 'Layouts',
       code: `<Carousel aria-label="Featured" layout="hero" items={places} height={240} />
 <Carousel aria-label="Featured, centred" layout="centered-hero" items={places} height={240} />
