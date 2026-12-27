@@ -12,6 +12,7 @@ import { href, useRoute } from './router';
 import { demos } from './demos';
 import { foundationPages } from './pages/foundations';
 import { Coverage } from './pages/Coverage';
+import { GetStarted } from './pages/GetStarted';
 import { Home } from './pages/Home';
 import { ComponentIndex, EntryIndex, groupOf } from './pages/EntryIndex';
 import { ShapeBadge } from '../lib/components/shape-badge/ShapeBadge';
@@ -54,6 +55,7 @@ const builtComponents = components.filter((c) => c.status === 'built').sort((a, 
 
 const destinations = [
   { route: 'home', label: 'Overview', icon: 'home' },
+  { route: 'get-started', label: 'Get started', icon: 'rocket_launch' },
   { route: 'foundations', label: 'Foundations', icon: 'palette' },
   { route: 'components', label: 'Components', icon: 'widgets' },
   { route: 'examples', label: 'Examples', icon: 'auto_awesome_mosaic' },
@@ -186,6 +188,7 @@ export function App() {
   const fullList = (
     <>
       <NavigationRailItem href={href('home')} icon={<Icon name="home" />} label="Overview" active={route === 'home'} />
+      <NavigationRailItem href={href('get-started')} icon={<Icon name="rocket_launch" />} label="Get started" active={route === 'get-started'} />
       <NavigationRailItem href={href('coverage')} icon={<Icon name="checklist" />} label="Coverage" active={route === 'coverage'} />
       {sections.map((sec) => (
         <details
@@ -377,6 +380,7 @@ interface ResolvedPage {
 
 function resolve(route: string): ResolvedPage {
   if (route === 'home') return { title: 'YouDimwit', overline: 'Material 3 Expressive in React', render: () => <Home /> };
+  if (route === 'get-started') return { title: fixedTitle[route], overline: 'Install and set up', render: () => <GetStarted /> };
   if (route === 'coverage') return { title: fixedTitle[route], overline: 'Against the spec', render: () => <Coverage /> };
   if (route === 'foundations') {
     return {

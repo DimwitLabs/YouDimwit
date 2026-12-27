@@ -7,6 +7,7 @@ import { navigate } from './router';
 import { examples } from './examples';
 
 const pages: SearchResult[] = [
+  { id: 'get-started', label: 'Get started', supporting: 'Install, set up, theme options and the agent skill', icon: <Icon name="rocket_launch" />, group: 'Guides' },
   ...foundations.map((e) => ({ id: e.id, label: e.name, supporting: 'Foundation', icon: <Icon name={e.icon} />, group: 'Foundations' })),
   ...components
     .filter((e) => e.status === 'built')
