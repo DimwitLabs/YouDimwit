@@ -681,6 +681,31 @@ a.coverage-name:focus-visible {
   font-weight: var(--md-sys-typescale-title-small-weight);
 }
 
+.home-made {
+  margin-top: var(--md-sys-measurement-space400);
+  border-radius: var(--md-sys-shape-corner-large);
+}
+/* The row fills the card and shares its corners, so hover and focus follow the card's shape. */
+.home-made > .ydw-list {
+  padding: 0;
+}
+.home-made summary {
+  border-radius: var(--md-sys-shape-corner-large);
+}
+.home-made summary:focus-visible {
+  outline-offset: -3px;
+}
+.home-made .ydw-list-nested {
+  padding-top: var(--md-sys-measurement-space100);
+}
+.home-made .ydw-list-nested > li {
+  padding: var(--md-sys-measurement-space100) var(--md-sys-measurement-space200);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.home-made .ydw-list-nested > li:last-child {
+  padding-bottom: var(--md-sys-measurement-space200);
+}
+
 .entry-note {
   margin-top: calc(-1 * var(--md-sys-measurement-space200));
   color: var(--md-sys-color-on-surface-variant);

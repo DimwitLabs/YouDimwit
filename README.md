@@ -1,6 +1,8 @@
-<img src="public/logo.svg" width="96" alt="">
+<img src="public/og-image.png" alt="YouDimwit: Material 3 Expressive for the web, built in React.">
 
 # YouDimwit
+
+[![AI-DECLARATION: copilot](https://img.shields.io/badge/䷼%20AI--DECLARATION-copilot-fee2e2?labelColor=fee2e2)](https://ai-declaration.md)
 
 Material 3 Expressive for the web, built in React from the spec and Compose Material 3's own tokens. See every component at [you.dimwit.me](https://you.dimwit.me).
 
