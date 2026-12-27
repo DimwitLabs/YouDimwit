@@ -69,6 +69,10 @@
 .ydw-prose :is(p, ul, ol, dl, blockquote, pre, figure, table, details):not([class], .ydw-prose [class] *) {
   margin: 0 0 1em;
 }
+/* Text spaces itself with a bottom margin only, so text that follows a component needs its own gap above. */
+.ydw-prose > [class] + :is(p, ul, ol, dl, blockquote, pre, figure, table, details):not([class]) {
+  margin-top: 1em;
+}
 .ydw-prose :is(small, figcaption, cite):not([class], .ydw-prose [class] *) {
   font-family: var(--md-sys-typescale-body-small-font);
   font-size: var(--md-sys-typescale-body-small-size);

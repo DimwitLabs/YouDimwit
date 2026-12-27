@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Prose Gaps:** Text inside `.ydw-prose` that follows a component now keeps a gap above it; before, it sat flush against the component.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added
