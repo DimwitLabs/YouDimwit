@@ -7,7 +7,7 @@ import { Icon } from '../lib/components/icon/Icon';
 import { IconButton } from '../lib/components/icon-button/IconButton';
 import { NavigationRail, NavigationRailItem } from '../lib/components/navigation-rail/NavigationRail';
 import { TopAppBar } from '../lib/components/app-bar/TopAppBar';
-import { components, extras, foundations, m3Url, type Entry } from './registry';
+import { components, extras, fixedPages, foundations, m3Url, type Entry } from './registry';
 import { href, useRoute } from './router';
 import { demos } from './demos';
 import { foundationPages } from './pages/foundations';
@@ -362,6 +362,7 @@ function Neighbours({ entry }: { entry: Entry }) {
   );
 }
 
+const fixedTitle: Record<string, string> = Object.fromEntries(fixedPages);
 
 interface ResolvedPage {
   title: string;
@@ -372,10 +373,10 @@ interface ResolvedPage {
 
 function resolve(route: string): ResolvedPage {
   if (route === 'home') return { title: 'YouDimwit', overline: 'Material 3 Expressive in React', render: () => <Home /> };
-  if (route === 'coverage') return { title: 'Coverage', overline: 'Against the spec', render: () => <Coverage /> };
+  if (route === 'coverage') return { title: fixedTitle[route], overline: 'Against the spec', render: () => <Coverage /> };
   if (route === 'foundations') {
     return {
-      title: 'Foundations',
+      title: fixedTitle[route],
       overline: `${foundations.length} foundations`,
       render: () => (
         <>
@@ -387,7 +388,7 @@ function resolve(route: string): ResolvedPage {
   }
   if (route === 'components') {
     return {
-      title: 'Components',
+      title: fixedTitle[route],
       overline: `${builtComponents.length} components`,
       render: () => (
         <>
@@ -402,7 +403,7 @@ function resolve(route: string): ResolvedPage {
   }
   if (route === 'examples') {
     return {
-      title: 'Examples',
+      title: fixedTitle[route],
       overline: `${examples.length} patterns`,
       render: () => (
         <>
@@ -420,7 +421,7 @@ function resolve(route: string): ResolvedPage {
       ),
     };
   }
-  if (route === 'beyond') return { title: 'Beyond M3', overline: `${extras.length} components`, render: () => <BeyondIndex /> };
+  if (route === 'beyond') return { title: fixedTitle[route], overline: `${extras.length} components`, render: () => <BeyondIndex /> };
   const extra = extras.find((x) => x.id === route);
   if (extra && demos[extra.id]) {
     const D = demos[extra.id];

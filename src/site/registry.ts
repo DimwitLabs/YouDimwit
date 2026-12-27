@@ -98,4 +98,26 @@ export const extras: { id: string; name: string; icon: string; note: string }[] 
   { id: 'sentence-filter', icon: 'tune', name: 'Sentence filter', note: 'Filters written as a sentence whose words open their own editors' },
 ];
 
+/** Reusable patterns. The pages themselves are in src/site/examples. */
+export const examplePages: { id: string; name: string; icon: string; summary: string }[] = [
+  { id: 'example-scoped-colour', name: 'Scoped colour', icon: 'format_color_fill', summary: 'Each item grows its own scheme from its own seed.' },
+  { id: 'example-shape-badges', name: 'Shape badges', icon: 'interests', summary: 'Icons and monograms set on Expressive shapes.' },
+  { id: 'example-display-header', name: 'Display header', icon: 'title', summary: 'Overline, display title and fact chips to open a screen.' },
+  { id: 'example-choice-cards', name: 'Choice cards', icon: 'checklist_rtl', summary: 'Whole-card options with monograms, as toggles or links.' },
+  { id: 'example-agenda', name: 'Agenda', icon: 'calendar_month', summary: 'Days anchored by date numerals, entries on tinted cards.' },
+  { id: 'example-timeline', name: 'Timeline', icon: 'timeline', summary: 'Steps on a rail, plain or showing progress.' },
+  { id: 'example-summary-card', name: 'Summary card', icon: 'receipt_long', summary: 'Key facts and actions stacked by emphasis.' },
+  { id: 'example-section-cards', name: 'Section cards', icon: 'dashboard', summary: 'Icon headers, tinted tiles and tonal action rows.' },
+  { id: 'example-detail-screen', name: 'Put together', icon: 'auto_awesome_mosaic', summary: 'The patterns combined into one detail screen.' },
+];
+
 export const allEntries = [...foundations, ...components];
+
+/** The pages that are not a registry entry. The build writes an address for each, and the app takes their titles from here. */
+export const fixedPages: [route: string, title: string, description: string][] = [
+  ['foundations', 'Foundations', 'Colour roles, type, shape, elevation, motion springs, layout and interaction states.'],
+  ['components', 'Components', 'Every Material 3 Expressive component, with each variant and state live.'],
+  ['examples', 'Examples', 'Reusable patterns built from the library, each live in a resizable preview.'],
+  ['beyond', 'Beyond M3', 'Components Material 3 does not publish, built from its tokens.'],
+  ['coverage', 'Coverage', 'What YouDimwit builds, checked against every page on m3.material.io.'],
+];
