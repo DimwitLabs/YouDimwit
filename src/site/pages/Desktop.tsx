@@ -7,6 +7,8 @@ import { DataTable, type Column } from '../../lib/components/data-table/DataTabl
 import { Button } from '../../lib/components/button/Button';
 import { Chip } from '../../lib/components/chip/Chip';
 import { Icon } from '../../lib/components/icon/Icon';
+import { Card } from '../../lib/components/card/Card';
+import { ThemeProvider, useTheme, type Density } from '../../lib/theme/ThemeProvider';
 import { Frame } from '../examples/Frame';
 import { href } from '../router';
 import './desktop.css';
@@ -175,6 +177,37 @@ const swapColumns: Column<(typeof swaps)[number]>[] = [
   { key: 'here', header: 'In this kit', cell: (r) => <a href={href(r[2])}>{r[3]}</a> },
 ];
 
+const densities: Density[] = [0, -1, -2, -3];
+
+function DensityDemo() {
+  const theme = useTheme();
+  const [density, setDensity] = useState<Density>(-2);
+  return (
+    <Card variant="outlined" className="desk-density">
+      <div className="desk-row" role="group" aria-label="Density">
+        {densities.map((d) => (
+          <Chip key={d} variant="filter" selected={d === density} onClick={() => setDensity(d)}>
+            {d === 0 ? 'Default' : String(d)}
+          </Chip>
+        ))}
+      </div>
+      <ThemeProvider {...theme} density={density}>
+        <div className="desk-row">
+          <Button>Save</Button>
+          <Button variant="tonal">Share</Button>
+          <IconButton icon={<Icon name="more_vert" />} aria-label="More" />
+          <Chip icon={<Icon name="event" />}>Today</Chip>
+        </div>
+        <List aria-label="Files">
+          <ListItem headline="Budget.xlsx" supporting="Edited yesterday" leading={<Icon name="table" />} />
+          <ListItem headline="Itinerary.pdf" supporting="Edited on Monday" leading={<Icon name="description" />} />
+          <ListItem headline="Photos" supporting="48 items" leading={<Icon name="folder" />} />
+        </List>
+      </ThemeProvider>
+    </Card>
+  );
+}
+
 export function DesktopPage() {
   return (
     <>
@@ -214,8 +247,9 @@ export function DesktopPage() {
       <DataTable label="Phone patterns and their desktop forms" rows={swaps} columns={swapColumns} rowKey={(r) => r[0]} />
       <h2>Density</h2>
       <p>
-        There is no global density switch. Go denser where the content is dense: the <code>xs</code> and <code>s</code> sizes of buttons and icon buttons, and <code>density="compact"</code> on a <a href={href('tables')}>table</a>. Keep every target at least 48px tall for touch, which the components do whatever their visible size.
+        <code>ThemeProvider</code> takes a <code>density</code> from <code>0</code> to <code>-3</code>, M3's own scale. Each step takes 4px off the height of buttons, chips, text fields, list and menu items, tabs and table rows. Set it on the whole app, or nest a provider round the one dense region; a nested provider starts from the defaults, so spread <code>useTheme()</code> into it to carry the rest of the theme through. Buttons, icon buttons and chips keep a 48px touch target whatever their visible size. List and menu items, tabs and table rows do get smaller, so keep the lower densities for screens used with a pointer.
       </p>
+      <DensityDemo />
       <h2>Motion</h2>
       <p>
         Pick the spring by how far and how much moves. Small things over short distances take the <code>fast</code> spatial spring; a pane crossing the window takes <code>slow</code>, or simply fades. The six springs are on the <a href={href('motion')}>Motion</a> page.

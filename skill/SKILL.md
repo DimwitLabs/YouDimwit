@@ -21,6 +21,7 @@ YouDimwit is a React kit for Material 3 Expressive: components, Material You col
 - **States:** hover, focus and press show as a state layer, not a colour change. Keep the focus ring and 48px touch targets.
 - **Windows:** lay out for the window class. Wide windows add panes (`ListDetail`, `SupportingPane`) and swap the navigation bar for a rail; they do not stretch a phone layout.
 - **Themes:** scope a different scheme to a section with a nested `ThemeProvider`, not with overrides.
+- **Density:** for a denser screen or region set `density` (`0` to `-3`) on `ThemeProvider`. Do not shrink heights by hand.
 
 ## Audit levels
 
