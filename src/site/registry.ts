@@ -28,6 +28,7 @@ export const foundations: Entry[] = [
   { id: 'elevation', icon: 'layers', name: 'Elevation', m3: '/styles/elevation/overview', status: 'built' },
   { id: 'motion', icon: 'animation', name: 'Motion', m3: '/styles/motion/overview', status: 'built' },
   { id: 'layout', icon: 'dashboard', name: 'Layout', m3: '/foundations/layout/layout-overview', status: 'built' },
+  { id: 'desktop', icon: 'desktop_windows', name: 'Desktop', m3: '/foundations/desktop/overview', status: 'built' },
   { id: 'interaction', icon: 'touch_app', name: 'Interaction states', m3: '/foundations/interaction/states/overview', status: 'built' },
 ];
 

@@ -14,6 +14,7 @@ import { Switch } from '../../lib/components/switch/Switch';
 import { Icon } from '../../lib/components/icon/Icon';
 import { DataTable, type Column } from '../../lib/components/data-table/DataTable';
 import { animateSpring, type SpringAnimation } from '../../lib/motion/animate';
+import { DesktopPage } from './Desktop';
 import './foundations.css';
 
 type Page = ComponentType<{ theme: SiteTheme }>;
@@ -639,6 +640,7 @@ function LayoutPage() {
 
 export const foundationPages: Record<string, Page> = {
   layout: LayoutPage,
+  desktop: DesktopPage,
   color: ColorPage,
   typography: TypographyPage,
   shape: ShapePage,
