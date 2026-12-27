@@ -1,0 +1,20 @@
+YouDimwit
+Copyright (c) 2026 Dimwit Labs
+
+YouDimwit is released under the MIT licence (see LICENSE).
+
+Parts of it come from projects under the Apache License, Version 2.0
+(see LICENSE-APACHE):
+
+- The shape code in src/lib/shapes is a TypeScript port of
+  androidx.graphics.shapes and the Compose Material 3 MaterialShapes,
+  Copyright The Android Open Source Project. Those files keep their
+  original headers and have been changed in the port.
+- Token values (colour roles, type scale, springs, component measurements)
+  are taken from the Compose Material 3 token files,
+  Copyright The Android Open Source Project.
+- The published package bundles @material/material-color-utilities,
+  Copyright Google LLC.
+
+Material Design is Google's. YouDimwit is not affiliated with or endorsed
+by Google.
