@@ -1,0 +1,14 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+// The package build. The site build (vite.config.ts) writes to dist/, so this one writes to dist-lib/.
+export default defineConfig({
+  plugins: [react()],
+  publicDir: false,
+  build: {
+    outDir: 'dist-lib',
+    lib: { entry: 'src/lib/index.ts', formats: ['es'], fileName: 'index', cssFileName: 'styles' },
+    // material-color-utilities is bundled: its extensionless imports do not resolve in Node.
+    rollupOptions: { external: ['react', 'react-dom', 'react/jsx-runtime'] },
+  },
+});

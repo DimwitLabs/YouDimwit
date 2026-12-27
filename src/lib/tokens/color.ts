@@ -67,6 +67,7 @@ export interface SchemeOptions {
 
 export const defaultSeed = '#6750a4';
 
+/** @internal The package bundles the colour utilities, so their types cannot appear in its own. */
 export function dynamicScheme({
   seed,
   dark = false,

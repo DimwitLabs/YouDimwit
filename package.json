@@ -1,29 +1,67 @@
 {
-  "name": "you-dimwit",
-  "private": true,
+  "name": "@dimwitlabs/youdimwit",
   "version": "0.1.0",
   "type": "module",
-  "description": "Material 3 Expressive, rebuilt from scratch in React.",
+  "description": "Material 3 Expressive for the web, built in React.",
+  "license": "MIT",
+  "homepage": "https://you.dimwit.me",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DimwitLabs/YouDimwit.git"
+  },
+  "keywords": [
+    "material-design",
+    "material-3",
+    "m3-expressive",
+    "react",
+    "components",
+    "design-system"
+  ],
+  "files": [
+    "dist-lib",
+    "NOTICE",
+    "LICENSE-APACHE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "types": "./dist-lib/types/index.d.ts",
+  "module": "./dist-lib/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/types/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./styles.css": "./dist-lib/styles.css"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -p tsconfig.json && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
-    "tokens": "tsx scripts/tokens.ts"
+    "tokens": "tsx scripts/tokens.ts",
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/types.mjs",
+    "prepublishOnly": "npm run build:lib"
   },
-  "dependencies": {
-    "@material/material-color-utilities": "^0.4.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
   },
   "devDependencies": {
+    "@material/material-color-utilities": "^0.4.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
