@@ -1,7 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ThemeProvider, type ThemeMode } from '../lib/theme/ThemeProvider';
 import { schemeVariants, type ContrastLevel, type SchemeVariant } from '../lib/tokens/color';
-import type { MotionSchemeName } from '../lib/motion/tokens';
+import { animateSpring, type SpringAnimation } from '../lib/motion/animate';
+import { motionSchemes, type MotionSchemeName } from '../lib/motion/tokens';
 import { Icon } from '../lib/components/icon/Icon';
 import { IconButton } from '../lib/components/icon-button/IconButton';
 import { NavigationRail, NavigationRailItem } from '../lib/components/navigation-rail/NavigationRail';
@@ -68,6 +69,7 @@ function destinationOf(route: string): string {
 }
 
 const THEME_KEY = 'ydw-site-theme';
+const THEME_TRIED_KEY = 'ydw-theme-tried';
 // A step brighter than Dimwit's navy ink; fidelity keeps it as the primary container, where tonal spot would grey it to slate.
 export const defaultTheme: SiteTheme = { seed: '#2456b8', mode: 'system', variant: 'fidelity', contrast: 'standard', motion: 'expressive' };
 
@@ -102,6 +104,48 @@ export function App() {
   const [railExpanded, setRailExpanded] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
+  // The theme button nudges until the sheet has been opened once, on this browser.
+  const [themeTried, setThemeTried] = useState(() => {
+    try {
+      return localStorage.getItem(THEME_TRIED_KEY) === '1';
+    } catch {
+      return true;
+    }
+  });
+  const openTheme = () => {
+    setThemeOpen(true);
+    setThemeTried(true);
+    try {
+      localStorage.setItem(THEME_TRIED_KEY, '1');
+    } catch {
+      return;
+    }
+  };
+  const themeButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const icon = themeButton.current?.querySelector<HTMLElement>('.ydw-icon');
+    if (themeTried || !icon) return;
+    let anim: SpringAnimation | undefined;
+    const timers: number[] = [];
+    // Three flicks, left, right, left: each starts the spring with a velocity and lets it settle, so the wiggle follows the motion scheme.
+    const flick = (velocity: number) => {
+      const from = anim?.value ?? 0;
+      anim?.stop();
+      anim = animateSpring(motionSchemes[theme.motion].defaultSpatial, { from, to: 0, velocity, onUpdate: (v) => (icon.style.rotate = `${v}deg`) });
+    };
+    const wiggle = () => {
+      timers.length = 0;
+      flick(-1400);
+      timers.push(window.setTimeout(() => flick(1800), 170), window.setTimeout(() => flick(-1200), 340));
+    };
+    const interval = setInterval(wiggle, 2600);
+    return () => {
+      clearInterval(interval);
+      timers.forEach(clearTimeout);
+      anim?.stop();
+      icon.style.rotate = '';
+    };
+  }, [themeTried, theme.motion]);
   const [pane, setPane] = useState<HTMLDivElement | null>(null);
   const scroller = windowClass === 'compact' ? null : pane;
 
@@ -195,7 +239,7 @@ export function App() {
             trailing={
               <>
                 <SiteSearch compact={windowClass === 'compact'} />
-                <IconButton icon={<Icon name="format_paint" />} aria-label="Theme" title="Theme" onClick={() => setThemeOpen(true)} />
+                <IconButton ref={themeButton} icon={<Icon name="format_paint" />} aria-label="Theme" title="Theme" onClick={openTheme} />
               </>
             }
           />
@@ -215,7 +259,7 @@ export function App() {
                 )}
               </p>
             </header>
-            {page.entry && <PageFacts entry={page.entry} onTheme={() => setThemeOpen(true)} />}
+            {page.entry && <PageFacts entry={page.entry} onTheme={openTheme} />}
             <div className="page-content ydw-prose">
               {page.render(theme)}
               {usage[route] && <Usage snippets={usage[route]} />}
