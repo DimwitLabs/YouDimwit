@@ -1,0 +1,36 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+/* The panes answer to their own width, not the window's, so a layout inside a narrow region still collapses. */
+.ydw-panes {
+  container-type: inline-size;
+  --ydw-pane-width: 360px;
+}
+.ydw-panes-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--md-sys-measurement-space300);
+  height: 100%;
+}
+/* Isolated, so a sticky app bar inside a pane cannot rise above the page's own bars. */
+.ydw-pane {
+  min-width: 0;
+  min-height: 0;
+  isolation: isolate;
+}
+.ydw-panes[data-layout='list-detail']:not([data-detail-open]) .ydw-pane-detail,
+.ydw-panes[data-layout='list-detail'][data-detail-open] .ydw-pane-fixed {
+  display: none;
+}
+/* 840px is the expanded breakpoint; container queries cannot read a custom property. */
+@container (width >= 840px) {
+  .ydw-panes[data-layout='list-detail'] > .ydw-panes-row {
+    grid-template-columns: var(--ydw-pane-width) minmax(0, 1fr);
+  }
+  .ydw-panes[data-layout='supporting'] > .ydw-panes-row {
+    grid-template-columns: minmax(0, 1fr) var(--ydw-pane-width);
+  }
+  .ydw-panes[data-layout='list-detail'] > .ydw-panes-row > .ydw-pane {
+    display: block;
+  }
+}
+}
