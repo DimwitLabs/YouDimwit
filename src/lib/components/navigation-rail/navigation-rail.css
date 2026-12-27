@@ -156,6 +156,14 @@
   min-width: 0;
   border-radius: 9999px;
 }
+/* The ring sits inside the pill: the item is as wide as the rail, and a scrolling rail clips anything outside it. */
+.ydw-rail-expanded .ydw-rail-item:focus-visible {
+  outline: none;
+}
+.ydw-rail-expanded .ydw-rail-item:focus-visible .ydw-rail-indicator {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: -3px;
+}
 .ydw-rail-expanded .ydw-rail-indicator {
   width: auto;
   height: 56px;
