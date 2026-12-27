@@ -2,7 +2,7 @@
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-icon-button {
-  --h: 40px;
+  --h: calc(40px + var(--ydw-dense, 0px));
   --icon: 24px;
   --space: 8px;
   --square: var(--md-sys-shape-corner-medium);
@@ -38,7 +38,7 @@
   border-radius: var(--pressed);
 }
 
-.ydw-icon-button.ydw-size-xs { --h: 32px; --icon: 20px; --space: 6px; }
+.ydw-icon-button.ydw-size-xs { --h: max(24px, calc(32px + var(--ydw-dense, 0px))); --icon: 20px; --space: 6px; }
 .ydw-icon-button.ydw-size-xs.ydw-width-narrow { --space: 4px; }
 .ydw-icon-button.ydw-size-xs.ydw-width-wide { --space: 10px; }
 .ydw-icon-button.ydw-size-s.ydw-width-narrow { --space: 4px; }

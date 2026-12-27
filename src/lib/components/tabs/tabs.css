@@ -35,7 +35,7 @@
 .ydw-tab {
   flex: 1 1 0;
   min-width: 0;
-  height: 48px;
+  height: calc(48px + var(--ydw-dense, 0px));
   padding: 0 16px;
   display: flex;
   align-items: center;
@@ -68,7 +68,7 @@
   color: var(--md-sys-color-on-surface);
 }
 .ydw-tab-stacked {
-  height: 64px;
+  height: calc(64px + var(--ydw-dense, 0px));
 }
 .ydw-tab-content {
   display: flex;

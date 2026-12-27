@@ -2,7 +2,7 @@
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-button {
-  --h: 40px;
+  --h: calc(40px + var(--ydw-dense, 0px));
   --pad: 16px;
   --gap: 8px;
   --icon: 20px;
@@ -59,7 +59,7 @@
 }
 
 .ydw-size-xs.ydw-button {
-  --h: 32px;
+  --h: max(24px, calc(32px + var(--ydw-dense, 0px)));
   --pad: 12px;
   --gap: 4px;
 }

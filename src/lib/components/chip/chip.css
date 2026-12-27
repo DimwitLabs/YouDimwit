@@ -7,7 +7,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 32px;
+  height: max(24px, calc(32px + var(--ydw-dense, 0px)));
   padding: 0 var(--pad);
   border: 0;
   border-radius: var(--radius);

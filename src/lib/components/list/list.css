@@ -24,18 +24,18 @@
   --ydw-icon-size: 24px;
 }
 .ydw-list-item {
-  min-height: 56px;
-  padding: 10px 16px;
+  min-height: calc(56px + var(--ydw-dense, 0px));
+  padding: max(4px, calc(10px + var(--ydw-dense, 0px) / 2)) 16px;
   border-radius: var(--md-sys-shape-corner-extra-small);
   transition:
     background-color var(--ydw-default-effects),
     border-radius var(--ydw-fast-spatial);
 }
 .ydw-list-2 {
-  min-height: 72px;
+  min-height: calc(72px + var(--ydw-dense, 0px));
 }
 .ydw-list-3 {
-  min-height: 88px;
+  min-height: calc(88px + var(--ydw-dense, 0px));
   align-items: flex-start;
   padding-block: 12px;
 }

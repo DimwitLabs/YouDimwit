@@ -15,7 +15,8 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 56px;
+  /* Stops at 48px: below that a filled field has no room for its floating label. */
+  min-height: max(48px, calc(56px + var(--ydw-dense, 0px)));
   padding-inline: 16px;
   gap: 16px;
   --ydw-icon-size: 24px;

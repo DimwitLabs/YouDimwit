@@ -2,7 +2,7 @@
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-table {
-  --ydw-table-row: 52px;
+  --ydw-table-row: calc(52px + var(--ydw-dense, 0px));
   --ydw-table-head-bg: var(--md-sys-color-surface-container);
   --ydw-table-cell-bg: transparent;
   display: flex;
@@ -108,7 +108,7 @@
   gap: 4px;
 }
 .ydw-table-compact {
-  --ydw-table-row: 40px;
+  --ydw-table-row: max(28px, calc(40px + var(--ydw-dense, 0px)));
 }
 .ydw-table-scroll {
   overflow: auto;

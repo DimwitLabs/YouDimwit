@@ -13,12 +13,16 @@ import '../styles/prose.css';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 
+export type Density = 0 | -1 | -2 | -3;
+
 export interface ThemeOptions {
   seed?: string;
   mode?: ThemeMode;
   variant?: SchemeVariant;
   contrast?: ContrastLevel;
   motion?: MotionSchemeName;
+  /** M3's density scale: each step below 0 takes 4px off the height of buttons, chips, fields, list and menu items, tabs and table rows. Buttons, icon buttons and chips keep a 48px touch target; items, tabs and rows get smaller. A nested provider starts again at 0. */
+  density?: Density;
   /** CSS font-family lists for M3's two reference typefaces; Roboto when unset. Load the fonts yourself. */
   typeface?: { brand?: string; plain?: string };
 }
@@ -32,6 +36,7 @@ const ThemeContext = createContext<ResolvedTheme>({
   variant: 'tonal-spot',
   contrast: 'standard',
   motion: 'expressive',
+  density: 0,
 });
 
 export const useTheme = () => useContext(ThemeContext);
@@ -61,12 +66,14 @@ export function themeVars({
   variant = 'tonal-spot',
   contrast = 'standard',
   motion = 'expressive',
+  density = 0,
   typeface,
 }: ThemeOptions): Record<string, string> {
   const light = colorScheme({ seed, variant, contrast, dark: false });
   const dark = colorScheme({ seed, variant, contrast, dark: true });
   const vars: Record<string, string> = {
     'color-scheme': mode === 'system' ? 'light dark' : mode,
+    '--ydw-dense': `${density * 4}px`,
   };
   for (const role of colorRoles) vars[cssVarName(role)] = `light-dark(${light[role]}, ${dark[role]})`;
   if (typeface) {
@@ -96,9 +103,10 @@ export function ThemeProvider({ children, global, className, style, ...options }
       variant: options.variant ?? 'tonal-spot',
       contrast: options.contrast ?? 'standard',
       motion: options.motion ?? 'expressive',
+      density: options.density ?? 0,
       typeface: options.typeface,
     }),
-    [options.seed, options.mode, options.variant, options.contrast, options.motion, options.typeface?.brand, options.typeface?.plain],
+    [options.seed, options.mode, options.variant, options.contrast, options.motion, options.density, options.typeface?.brand, options.typeface?.plain],
   );
   const vars = useMemo(() => themeVars(value), [value]);
   const inline = useMemo(() => {
