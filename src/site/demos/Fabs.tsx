@@ -268,6 +268,14 @@ export function ExtendedFabDemo() {
         </div>
       </div>
 
+      <h2>By window size</h2>
+      <p>
+        <code>expanded="auto"</code> shows the label from the expanded window size (840px) up and collapses to the icon below it, so one FAB serves a phone and a desktop. Resize the window to see it change.
+      </p>
+      <div className="stage">
+        <Fab icon={<Icon name="edit" />} label="Compose" expanded="auto" />
+      </div>
+
       <h2>Without an icon</h2>
       <div className="stage fab-cells">
         <Fab label="Check out" />

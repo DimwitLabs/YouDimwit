@@ -1,5 +1,6 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { chain, cx, useRipple } from '../../internal/interaction';
+import { atLeast, useBreakpoint } from '../../internal/breakpoint';
 import './fab.css';
 
 /** `surface` is a baseline style that M3 Expressive no longer recommends. */
@@ -14,8 +15,8 @@ export interface FabProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: FabSize;
   /** Makes it an extended FAB; the label is also its accessible name. */
   label?: string;
-  /** Extended FABs only: false collapses it to an icon-only FAB, keeping the label as its name. */
-  expanded?: boolean;
+  /** Extended FABs only: false collapses it to an icon-only FAB, keeping the label as its name. `auto` shows the label from the expanded window size (840px) up. */
+  expanded?: boolean | 'auto';
   /** Drops the shadow, for FABs placed on a surface such as a toolbar. */
   lowered?: boolean;
   /** Sits beside a floating toolbar: level 1 elevation (level 2 for the medium FAB), from FloatingToolbarFabTokens. */
@@ -23,11 +24,13 @@ export interface FabProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export const Fab = forwardRef<HTMLButtonElement, FabProps>(function Fab(
-  { icon, color = 'primary-container', size = 's', label, expanded = true, lowered, toolbar, className, onPointerDown, type = 'button', ...rest },
+  { icon, color = 'primary-container', size = 's', label, expanded: expandedProp = true, lowered, toolbar, className, onPointerDown, type = 'button', ...rest },
   ref,
 ) {
   const ripple = useRipple<HTMLButtonElement>(rest.disabled);
   const extended = label != null;
+  const wide = atLeast(useBreakpoint(), 'expanded');
+  const expanded = expandedProp === 'auto' ? wide : expandedProp;
   return (
     <button
       ref={ref}

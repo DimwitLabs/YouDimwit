@@ -96,6 +96,10 @@ function Pin() {
 <Fab icon={<Icon name="edit" />} label="Compose" onClick={compose} />`,
     },
     {
+      title: 'Label on wide windows only',
+      code: `<Fab icon={<Icon name="edit" />} label="Compose" expanded="auto" />`,
+    },
+    {
       title: 'Collapse while scrolling',
       code: `function ComposeFab({ scrolled }: { scrolled: boolean }) {
   return <Fab icon={<Icon name="edit" />} label="Compose" expanded={!scrolled} />;
