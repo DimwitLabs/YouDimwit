@@ -1,8 +1,7 @@
 name: CI
 
+# Pushes to main and tags are tested through the Release workflow, which calls this one.
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_call:
 
