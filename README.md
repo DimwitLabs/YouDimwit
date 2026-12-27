@@ -47,7 +47,7 @@ Fonts are yours to load. The components expect Roboto (the variable one with a w
 
 ## Use it with a coding agent
 
-[`skill/SKILL.md`](skill/SKILL.md) teaches an agent to build with YouDimwit and to audit an app against it. Copy the `skill` folder from this repository into your agent's skills folder as `you-dimwit`.
+[`skill/SKILL.md`](skill/SKILL.md) teaches an agent to build with YouDimwit and to audit an app against it. It comes with [Dimwittery](https://github.com/DimwitLabs/Dimwittery) as `/dimwittery:you-dimwit`; for any other agent, copy the `skill` folder from this repository into its skills folder as `you-dimwit`.
 
 ## Work on it
 
@@ -60,10 +60,10 @@ npm run dev
 ```
 
 - **`npm test`:** the unit tests.
-- **`npm run build`:** the showcase site, into `dist/`.
+- **`npm run build`:** the showcase site, into `dist/`, with a page and a sitemap entry for every address.
 - **`npm run build:lib`:** the package, into `dist-lib/`.
 
-A release is a `v*.*.*` tag on `main` whose number matches `package.json`; the Release workflow tests it and publishes to npm.
+Every push to `main` rebuilds the showcase image, which [you.dimwit.me](https://you.dimwit.me) follows. A release is a `v*.*.*` tag on `main` whose number matches `package.json`: the Release workflow tests it, publishes to npm and writes the GitHub Release from `CHANGELOG.md`.
 
 ## Licence
 
