@@ -3,16 +3,11 @@ export interface Snippet {
   code: string;
 }
 
-/** Swap for the package name once it has one. */
-const LIB = './lib/components';
-const from = (file: string) => `from '${LIB}/${file}';`;
-
 /** Code to copy for each component page, keyed by registry id. The first snippet carries the imports; later ones import only what they add. */
 export const usage: Record<string, Snippet[]> = {
   buttons: [
     {
-      code: `import { Button } ${from('button/Button')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { Button, Icon } from '@dimwitlabs/youdimwit';
 
 <Button onClick={save}>Save</Button>
 <Button variant="tonal" icon={<Icon name="add" />}>New list</Button>`,
@@ -49,9 +44,7 @@ function SaveToggle() {
 
   'icon-buttons': [
     {
-      code: `import { IconButton } ${from('icon-button/IconButton')}
-import { Icon } ${from('icon/Icon')}
-import { Tooltip } ${from('tooltip/Tooltip')}
+      code: `import { IconButton, Icon, Tooltip } from '@dimwitlabs/youdimwit';
 
 <Tooltip text="Add to favourites">
   <IconButton icon={<Icon name="favorite" />} aria-label="Add to favourites" onClick={save} />
@@ -84,8 +77,7 @@ function Pin() {
 
   fab: [
     {
-      code: `import { Fab } ${from('fab/Fab')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { Fab, Icon } from '@dimwitlabs/youdimwit';
 
 <Fab icon={<Icon name="edit" />} aria-label="Compose" onClick={compose} />`,
     },
@@ -99,8 +91,7 @@ import { Icon } ${from('icon/Icon')}
 
   'extended-fab': [
     {
-      code: `import { Fab } ${from('fab/Fab')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { Fab, Icon } from '@dimwitlabs/youdimwit';
 
 <Fab icon={<Icon name="edit" />} label="Compose" onClick={compose} />`,
     },
@@ -119,8 +110,7 @@ import { Icon } ${from('icon/Icon')}
 
   chips: [
     {
-      code: `import { Chip, ChipSet } ${from('chip/Chip')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { Chip, ChipSet, Icon } from '@dimwitlabs/youdimwit';
 
 <ChipSet label="Actions">
   <Chip icon={<Icon name="event" />} onClick={addToCalendar}>Add to calendar</Chip>
@@ -157,8 +147,7 @@ function Filters() {
     },
     {
       title: 'A second target that opens a menu',
-      code: `import { ChipAction } ${from('chip/Chip')}
-import { Menu, MenuItem } ${from('menu/Menu')}
+      code: `import { ChipAction, Menu, MenuItem } from '@dimwitlabs/youdimwit';
 
 function Distance() {
   const [distance, setDistance] = useState<string | null>(null);
@@ -187,7 +176,7 @@ function Distance() {
 
   cards: [
     {
-      code: `import { Card } ${from('card/Card')}
+      code: `import { Card } from '@dimwitlabs/youdimwit';
 
 <Card variant="elevated">
   <h3>Lisbon</h3>
@@ -207,8 +196,7 @@ function Distance() {
 
   lists: [
     {
-      code: `import { List, ListItem } ${from('list/List')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { List, ListItem, Icon } from '@dimwitlabs/youdimwit';
 
 <List aria-label="Contacts">
   <ListItem headline="Ada Lovelace" supporting="Mathematician" leading={<Icon name="person" />} href="/people/ada" />
@@ -218,7 +206,7 @@ import { Icon } ${from('icon/Icon')}
     {
       title: 'Selection controls',
       code: `import { useState } from 'react';
-import { Switch } ${from('switch/Switch')}
+import { Switch } from '@dimwitlabs/youdimwit';
 
 function WifiRow() {
   const [on, setOn] = useState(true);
@@ -231,7 +219,7 @@ function WifiRow() {
     },
     {
       title: 'Expanding groups, segmented',
-      code: `import { ListGroup } ${from('list/List')}
+      code: `import { ListGroup } from '@dimwitlabs/youdimwit';
 
 <List segmented aria-label="Settings">
   <ListGroup headline="Notifications" leading={<Icon name="notifications" />}>
@@ -245,7 +233,7 @@ function WifiRow() {
   'text-fields': [
     {
       code: `import { useState } from 'react';
-import { TextField } ${from('text-field/TextField')}
+import { TextField } from '@dimwitlabs/youdimwit';
 
 function Name() {
   const [name, setName] = useState('');
@@ -254,7 +242,7 @@ function Name() {
     },
     {
       title: 'Outlined, icons and help',
-      code: `import { Icon } ${from('icon/Icon')}
+      code: `import { Icon } from '@dimwitlabs/youdimwit';
 
 <TextField variant="outlined" label="Email" type="email" leading={<Icon name="mail" />} supporting="We never share it" />
 <TextField label="Password" type="password" error="At least 8 characters" />`,
@@ -275,7 +263,7 @@ function Name() {
   checkbox: [
     {
       code: `import { useState } from 'react';
-import { Checkbox } ${from('checkbox/Checkbox')}
+import { Checkbox } from '@dimwitlabs/youdimwit';
 
 function Terms() {
   const [agreed, setAgreed] = useState(false);
@@ -292,7 +280,7 @@ function Terms() {
   'radio-button': [
     {
       code: `import { useState } from 'react';
-import { Radio } ${from('radio/Radio')}
+import { Radio } from '@dimwitlabs/youdimwit';
 
 function Delivery() {
   const [speed, setSpeed] = useState('Standard');
@@ -310,7 +298,7 @@ function Delivery() {
   switch: [
     {
       code: `import { useState } from 'react';
-import { Switch } ${from('switch/Switch')}
+import { Switch } from '@dimwitlabs/youdimwit';
 
 function DarkMode() {
   const [dark, setDark] = useState(false);
@@ -327,8 +315,7 @@ function DarkMode() {
   dialogs: [
     {
       code: `import { useState } from 'react';
-import { Dialog } ${from('dialog/Dialog')}
-import { Button } ${from('button/Button')}
+import { Dialog, Button } from '@dimwitlabs/youdimwit';
 
 function DiscardDraft() {
   const [open, setOpen] = useState(false);
@@ -354,7 +341,7 @@ function DiscardDraft() {
     },
     {
       title: 'Icon, safe default, stacked actions',
-      code: `import { Icon } ${from('icon/Icon')}
+      code: `import { Icon } from '@dimwitlabs/youdimwit';
 
 <Dialog
   open={open}
@@ -383,9 +370,7 @@ function DiscardDraft() {
 
   menus: [
     {
-      code: `import { Menu, MenuItem } ${from('menu/Menu')}
-import { IconButton } ${from('icon-button/IconButton')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { Menu, MenuItem, IconButton, Icon } from '@dimwitlabs/youdimwit';
 
 <Menu aria-label="File actions" trigger={(p) => <IconButton {...p} icon={<Icon name="more_vert" />} aria-label="File actions" />}>
   <MenuItem label="Rename" icon={<Icon name="edit" />} onSelect={rename} />
@@ -395,8 +380,7 @@ import { Icon } ${from('icon/Icon')}
     {
       title: 'Selectable items in groups',
       code: `import { useState } from 'react';
-import { MenuGroup } ${from('menu/Menu')}
-import { Button } ${from('button/Button')}
+import { MenuGroup, Button } from '@dimwitlabs/youdimwit';
 
 function ViewMenu() {
   const [view, setView] = useState('Grid');
@@ -417,7 +401,7 @@ function ViewMenu() {
     },
     {
       title: 'Submenus and context menus',
-      code: `import { ContextMenu, MenuDivider, SubMenu } ${from('menu/Menu')}
+      code: `import { ContextMenu, MenuDivider, SubMenu } from '@dimwitlabs/youdimwit';
 
 <ContextMenu aria-label="Photo" target={<img src="/photo.jpg" alt="Harbour at dusk" />}>
   <MenuItem label="Copy" icon={<Icon name="content_copy" />} onSelect={copy} />
@@ -430,7 +414,7 @@ function ViewMenu() {
     },
     {
       title: 'Select, with grouped options',
-      code: `import { Select, type SelectOption } ${from('menu/Select')}
+      code: `import { Select, type SelectOption } from '@dimwitlabs/youdimwit';
 
 const countries: SelectOption[] = [
   { value: 'gb', label: 'United Kingdom', group: 'Europe' },
@@ -447,8 +431,7 @@ function Country() {
 
   snackbar: [
     {
-      code: `import { SnackbarHost, useSnackbar } ${from('snackbar/Snackbar')}
-import { Button } ${from('button/Button')}
+      code: `import { SnackbarHost, useSnackbar, Button } from '@dimwitlabs/youdimwit';
 
 <SnackbarHost>
   <App />
@@ -475,9 +458,7 @@ function ArchiveButton() {
 
   tooltips: [
     {
-      code: `import { Tooltip } ${from('tooltip/Tooltip')}
-import { IconButton } ${from('icon-button/IconButton')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { Tooltip, IconButton, Icon } from '@dimwitlabs/youdimwit';
 
 <Tooltip text="Version history">
   <IconButton icon={<Icon name="history" />} aria-label="Version history" />
@@ -491,7 +472,7 @@ import { Icon } ${from('icon/Icon')}
     },
     {
       title: 'Rich',
-      code: `import { Button } ${from('button/Button')}
+      code: `import { Button } from '@dimwitlabs/youdimwit';
 
 <Tooltip
   subhead="Shared drives"
@@ -506,8 +487,7 @@ import { Icon } ${from('icon/Icon')}
 
   badges: [
     {
-      code: `import { Badge, BadgedIcon } ${from('badge/Badge')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { Badge, BadgedIcon, Icon } from '@dimwitlabs/youdimwit';
 
 <BadgedIcon icon={<Icon name="mail" />} badge={<Badge value={3} label="3 unread" />} />`,
     },
@@ -520,7 +500,7 @@ import { Icon } ${from('icon/Icon')}
 
   divider: [
     {
-      code: `import { Divider } ${from('divider/Divider')}
+      code: `import { Divider } from '@dimwitlabs/youdimwit';
 
 <Divider />
 <Divider inset="start" />
@@ -530,7 +510,7 @@ import { Icon } ${from('icon/Icon')}
 
   'progress-indicators': [
     {
-      code: `import { CircularProgress, LinearProgress } ${from('progress/Progress')}
+      code: `import { CircularProgress, LinearProgress } from '@dimwitlabs/youdimwit';
 
 <LinearProgress value={0.4} aria-label="Uploading photos" />
 <CircularProgress aria-label="Loading" />`,
@@ -543,7 +523,7 @@ import { Icon } ${from('icon/Icon')}
     },
     {
       title: 'Inside a button',
-      code: `import { Button } ${from('button/Button')}
+      code: `import { Button } from '@dimwitlabs/youdimwit';
 
 <Button disabled icon={<CircularProgress size={18} thickness={2} track={false} aria-label="Saving" />}>Saving</Button>`,
     },
@@ -551,7 +531,7 @@ import { Icon } ${from('icon/Icon')}
 
   'loading-indicator': [
     {
-      code: `import { LoadingIndicator } ${from('loading-indicator/LoadingIndicator')}
+      code: `import { LoadingIndicator } from '@dimwitlabs/youdimwit';
 
 <LoadingIndicator aria-label="Loading messages" />
 <LoadingIndicator contained size={64} aria-label="Refreshing" />`,
@@ -560,9 +540,7 @@ import { Icon } ${from('icon/Icon')}
 
   'navigation-bar': [
     {
-      code: `import { NavigationBar, NavigationBarItem } ${from('navigation-bar/NavigationBar')}
-import { Icon } ${from('icon/Icon')}
-import { Badge } ${from('badge/Badge')}
+      code: `import { NavigationBar, NavigationBarItem, Icon, Badge } from '@dimwitlabs/youdimwit';
 
 <NavigationBar aria-label="Main">
   <NavigationBarItem icon={<Icon name="home" />} label="Home" href="/" active />
@@ -589,9 +567,7 @@ import { Badge } ${from('badge/Badge')}
   'navigation-rail': [
     {
       code: `import { useState } from 'react';
-import { NavigationRail, NavigationRailItem } ${from('navigation-rail/NavigationRail')}
-import { IconButton } ${from('icon-button/IconButton')}
-import { Icon } ${from('icon/Icon')}
+import { NavigationRail, NavigationRailItem, IconButton, Icon } from '@dimwitlabs/youdimwit';
 
 function Rail() {
   const [expanded, setExpanded] = useState(false);
@@ -609,7 +585,7 @@ function Rail() {
     },
     {
       title: 'Sections, when expanded',
-      code: `import { NavigationRailSection } ${from('navigation-rail/NavigationRail')}
+      code: `import { NavigationRailSection } from '@dimwitlabs/youdimwit';
 
 <NavigationRail aria-label="Main" expanded>
   <NavigationRailItem icon={<Icon name="inbox" />} label="Inbox" href="/inbox" active />
@@ -637,9 +613,7 @@ function Rail() {
 
   'app-bars': [
     {
-      code: `import { TopAppBar } ${from('app-bar/TopAppBar')}
-import { IconButton } ${from('icon-button/IconButton')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { TopAppBar, IconButton, Icon } from '@dimwitlabs/youdimwit';
 
 <TopAppBar
   title="Photos"
@@ -671,9 +645,7 @@ import { Icon } ${from('icon/Icon')}
 
   toolbars: [
     {
-      code: `import { Toolbar } ${from('toolbar/Toolbar')}
-import { IconButton } ${from('icon-button/IconButton')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { Toolbar, IconButton, Icon } from '@dimwitlabs/youdimwit';
 
 <Toolbar aria-label="Text formatting">
   <IconButton icon={<Icon name="format_bold" />} aria-label="Bold" />
@@ -683,7 +655,7 @@ import { Icon } ${from('icon/Icon')}
     },
     {
       title: 'Vibrant, with a FAB',
-      code: `import { Fab } ${from('fab/Fab')}
+      code: `import { Fab } from '@dimwitlabs/youdimwit';
 
 <Toolbar vibrant aria-label="Drawing tools" fab={<Fab toolbar color="tertiary-container" icon={<Icon name="add" />} aria-label="New page" />}>
   <IconButton icon={<Icon name="brush" />} aria-label="Brush" />
@@ -702,8 +674,7 @@ import { Icon } ${from('icon/Icon')}
   tabs: [
     {
       code: `import { useState } from 'react';
-import { Tabs, TabPanel } ${from('tabs/Tabs')}
-import { Icon } ${from('icon/Icon')}
+import { Tabs, TabPanel, Icon } from '@dimwitlabs/youdimwit';
 
 const tabs = [
   { id: 'flights', label: 'Flights', icon: <Icon name="flight" /> },
@@ -735,9 +706,7 @@ function Travel() {
 
   'button-groups': [
     {
-      code: `import { ButtonGroup } ${from('button-group/ButtonGroup')}
-import { Button } ${from('button/Button')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { ButtonGroup, Button, Icon } from '@dimwitlabs/youdimwit';
 
 <ButtonGroup aria-label="Playback">
   <Button variant="tonal" icon={<Icon name="skip_previous" />}>Back</Button>
@@ -764,9 +733,7 @@ function Range() {
 
   'split-button': [
     {
-      code: `import { SplitButton } ${from('split-button/SplitButton')}
-import { MenuItem } ${from('menu/Menu')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { SplitButton, MenuItem, Icon } from '@dimwitlabs/youdimwit';
 
 <SplitButton
   label="Send"
@@ -789,8 +756,7 @@ import { Icon } ${from('icon/Icon')}
 
   'fab-menu': [
     {
-      code: `import { FabMenu } ${from('fab-menu/FabMenu')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { FabMenu, Icon } from '@dimwitlabs/youdimwit';
 
 <FabMenu
   icon={<Icon name="add" />}
@@ -811,8 +777,7 @@ import { Icon } ${from('icon/Icon')}
   'bottom-sheets': [
     {
       code: `import { useState } from 'react';
-import { BottomSheet } ${from('bottom-sheet/BottomSheet')}
-import { Button } ${from('button/Button')}
+import { BottomSheet, Button } from '@dimwitlabs/youdimwit';
 
 function Share() {
   const [open, setOpen] = useState(false);
@@ -843,8 +808,7 @@ function Share() {
   'side-sheets': [
     {
       code: `import { useState } from 'react';
-import { SideSheet } ${from('side-sheet/SideSheet')}
-import { Button } ${from('button/Button')}
+import { SideSheet, Button } from '@dimwitlabs/youdimwit';
 
 function Filters() {
   const [open, setOpen] = useState(false);
@@ -897,7 +861,7 @@ function Filters() {
   search: [
     {
       code: `import { useState } from 'react';
-import { Search, type SearchResult } ${from('search/Search')}
+import { Search, type SearchResult } from '@dimwitlabs/youdimwit';
 
 const cities: SearchResult[] = [
   { id: 'lis', label: 'Lisbon', supporting: 'Portugal' },
@@ -912,8 +876,7 @@ function CitySearch() {
     },
     {
       title: 'Divided, docked, with actions',
-      code: `import { IconButton } ${from('icon-button/IconButton')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { IconButton, Icon } from '@dimwitlabs/youdimwit';
 
 <Search
   variant="divided"
@@ -933,8 +896,7 @@ import { Icon } ${from('icon/Icon')}
   'date-pickers': [
     {
       code: `import { useState } from 'react';
-import { DatePickerDialog } ${from('date-picker/DatePicker')}
-import { Button } ${from('button/Button')}
+import { DatePickerDialog, Button } from '@dimwitlabs/youdimwit';
 
 function Departure() {
   const [open, setOpen] = useState(false);
@@ -955,7 +917,7 @@ function Departure() {
     },
     {
       title: 'Docked, under a text field',
-      code: `import { DockedDatePicker } ${from('date-picker/DatePicker')}
+      code: `import { DockedDatePicker } from '@dimwitlabs/youdimwit';
 
 function Birthday() {
   const [date, setDate] = useState<Date | null>(null);
@@ -964,7 +926,7 @@ function Birthday() {
     },
     {
       title: 'Date ranges',
-      code: `import { DateRangePickerDialog, type DateRange } ${from('date-picker/DatePicker')}
+      code: `import { DateRangePickerDialog, type DateRange } from '@dimwitlabs/youdimwit';
 
 function Stay() {
   const [open, setOpen] = useState(false);
@@ -981,7 +943,7 @@ function Stay() {
     },
     {
       title: 'The calendar alone',
-      code: `import { DatePicker } ${from('date-picker/DatePicker')}
+      code: `import { DatePicker } from '@dimwitlabs/youdimwit';
 
 <DatePicker value={date} onChange={setDate} locale="en-GB" firstDayOfWeek={1} />`,
     },
@@ -990,8 +952,7 @@ function Stay() {
   'time-pickers': [
     {
       code: `import { useState } from 'react';
-import { TimePickerDialog, type Time } ${from('time-picker/TimePicker')}
-import { Button } ${from('button/Button')}
+import { TimePickerDialog, type Time, Button } from '@dimwitlabs/youdimwit';
 
 function Alarm() {
   const [open, setOpen] = useState(false);
@@ -1011,7 +972,7 @@ function Alarm() {
     },
     {
       title: 'Inline, scrolling, 24-hour',
-      code: `import { TimePicker } ${from('time-picker/TimePicker')}
+      code: `import { TimePicker } from '@dimwitlabs/youdimwit';
 
 <TimePicker variant="scroll" hour24 value={time} onChange={setTime} />`,
     },
@@ -1024,7 +985,7 @@ function Alarm() {
   sliders: [
     {
       code: `import { useState } from 'react';
-import { Slider } ${from('slider/Slider')}
+import { Slider } from '@dimwitlabs/youdimwit';
 
 function Volume() {
   const [volume, setVolume] = useState(40);
@@ -1033,7 +994,7 @@ function Volume() {
     },
     {
       title: 'Range',
-      code: `import { RangeSlider } ${from('slider/Slider')}
+      code: `import { RangeSlider } from '@dimwitlabs/youdimwit';
 
 function Price() {
   const [price, setPrice] = useState<[number, number]>([20, 80]);
@@ -1044,7 +1005,7 @@ function Price() {
     },
     {
       title: 'Stops, centred, sizes',
-      code: `import { Icon } ${from('icon/Icon')}
+      code: `import { Icon } from '@dimwitlabs/youdimwit';
 
 <Slider aria-label="Rating" min={1} max={5} step={1} stops valueLabel value={rating} onChange={setRating} />
 <Slider aria-label="Balance" centered min={-10} max={10} value={balance} onChange={setBalance} />
@@ -1054,7 +1015,7 @@ function Price() {
 
   carousel: [
     {
-      code: `import { Carousel, type CarouselItem } ${from('carousel/Carousel')}
+      code: `import { Carousel, type CarouselItem } from '@dimwitlabs/youdimwit';
 
 const places: CarouselItem[] = [
   { key: 'lisbon', label: 'Lisbon', content: <img src="/lisbon.jpg" alt="" /> },
@@ -1075,7 +1036,7 @@ const places: CarouselItem[] = [
   'segmented-buttons': [
     {
       code: `import { useState } from 'react';
-import { SegmentedButton } ${from('segmented-button/SegmentedButton')}
+import { SegmentedButton } from '@dimwitlabs/youdimwit';
 
 function Units() {
   const [unit, setUnit] = useState('km');
@@ -1108,10 +1069,7 @@ function Units() {
 
   'bottom-app-bar': [
     {
-      code: `import { BottomAppBar } ${from('bottom-app-bar/BottomAppBar')}
-import { IconButton } ${from('icon-button/IconButton')}
-import { Fab } ${from('fab/Fab')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { BottomAppBar, IconButton, Fab, Icon } from '@dimwitlabs/youdimwit';
 
 <BottomAppBar aria-label="Note actions" fab={<Fab lowered icon={<Icon name="add" />} aria-label="New note" />}>
   <IconButton icon={<Icon name="check_box" />} aria-label="New list" />
@@ -1123,8 +1081,7 @@ import { Icon } ${from('icon/Icon')}
 
   'navigation-drawer': [
     {
-      code: `import { NavigationDrawer, NavigationDrawerItem, NavigationDrawerSection } ${from('navigation-drawer/NavigationDrawer')}
-import { Icon } ${from('icon/Icon')}
+      code: `import { NavigationDrawer, NavigationDrawerItem, NavigationDrawerSection, Icon } from '@dimwitlabs/youdimwit';
 
 <NavigationDrawer aria-label="Mail" headline="Mail">
   <NavigationDrawerItem icon={<Icon name="inbox" />} label="Inbox" href="/inbox" badge="24" active />
@@ -1144,7 +1101,7 @@ import { Icon } ${from('icon/Icon')}
 
   tables: [
     {
-      code: `import { DataTable, type Column } ${from('data-table/DataTable')}
+      code: `import { DataTable, type Column } from '@dimwitlabs/youdimwit';
 
 interface Order { id: string; customer: string; total: number }
 
@@ -1164,8 +1121,7 @@ const columns: Column<Order>[] = [
     {
       title: 'Selection and actions',
       code: `import { useState } from 'react';
-import { IconButton } ${from('icon-button/IconButton')}
-import { Icon } ${from('icon/Icon')}
+import { IconButton, Icon } from '@dimwitlabs/youdimwit';
 
 function Orders() {
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -1200,7 +1156,7 @@ function Orders() {
     },
     {
       title: 'Controlled sort with paging',
-      code: `import { sortRows, type SortState } ${from('data-table/DataTable')}
+      code: `import { sortRows, type SortState } from '@dimwitlabs/youdimwit';
 
 function PagedOrders({ page }: { page: number }) {
   const [sort, setSort] = useState<SortState | null>(null);
@@ -1212,8 +1168,7 @@ function PagedOrders({ page }: { page: number }) {
 
   'empty-state': [
     {
-      code: `import { EmptyState } ${from('empty-state/EmptyState')}
-import { Button } ${from('button/Button')}
+      code: `import { EmptyState, Button } from '@dimwitlabs/youdimwit';
 
 <EmptyState
   icon="inbox"
@@ -1231,7 +1186,7 @@ import { Button } ${from('button/Button')}
 
   stats: [
     {
-      code: `import { Stat, StatGroup } ${from('stat/Stat')}
+      code: `import { Stat, StatGroup } from '@dimwitlabs/youdimwit';
 
 <StatGroup label="This month">
   <Stat icon="payments" label="Revenue" value="£12,400" sub="12% on last month" tone="positive" />
@@ -1255,8 +1210,7 @@ import { Button } ${from('button/Button')}
 
   banner: [
     {
-      code: `import { Banner } ${from('banner/Banner')}
-import { Button } ${from('button/Button')}
+      code: `import { Banner, Button } from '@dimwitlabs/youdimwit';
 
 <Banner icon="info" title="Your plan renews on 1 March" action={<Button variant="text" onClick={manage}>Manage</Button>}>
   We will charge the card ending 4242.
@@ -1271,7 +1225,7 @@ import { Button } ${from('button/Button')}
 
   'drop-zone': [
     {
-      code: `import { DropZone } ${from('drop-zone/DropZone')}
+      code: `import { DropZone } from '@dimwitlabs/youdimwit';
 
 <DropZone title="Drop a statement or choose a file" hint="CSV or OFX, up to 10 MB" accept=".csv,.ofx" onFiles={(files) => upload(files[0])} />`,
     },
@@ -1294,7 +1248,7 @@ function Statement() {
   'colour-picker': [
     {
       code: `import { useState } from 'react';
-import { ColourPicker, type Colour } ${from('colour-picker/ColourPicker')}
+import { ColourPicker, type Colour } from '@dimwitlabs/youdimwit';
 
 const colours: Colour[] = [
   { value: '#6750a4', name: 'Violet' },
@@ -1311,7 +1265,7 @@ function Accent() {
 
   chat: [
     {
-      code: `import { Chat, ChatMessage, ChatSuggestions, ChatTyping } ${from('chat/Chat')}
+      code: `import { Chat, ChatMessage, ChatSuggestions, ChatTyping } from '@dimwitlabs/youdimwit';
 
 <Chat label="Messages with Sam">
   <ChatMessage from="theirs" avatar={<img src="/sam.jpg" alt="" />}>Are we still on for Friday?</ChatMessage>
@@ -1338,7 +1292,7 @@ function Thread({ messages }: { messages: Message[] }) {
 
   'middle-truncate': [
     {
-      code: `import { MiddleTruncate } ${from('middle-truncate/MiddleTruncate')}
+      code: `import { MiddleTruncate } from '@dimwitlabs/youdimwit';
 
 <MiddleTruncate text="quarterly-report-final-version-2026-12.pdf" />
 <MiddleTruncate text="IMG_20261213_184512_HDR.jpg" tail={12} />`,
@@ -1347,7 +1301,7 @@ function Thread({ messages }: { messages: Message[] }) {
 
   'dot-grid': [
     {
-      code: `import { DotGrid } ${from('dot-grid/DotGrid')}
+      code: `import { DotGrid } from '@dimwitlabs/youdimwit';
 
 <DotGrid style={{ height: 320 }}>
   <Board />
@@ -1367,8 +1321,7 @@ function Thread({ messages }: { messages: Message[] }) {
   'sentence-filter': [
     {
       code: `import { useState } from 'react';
-import { SentenceFilter, FilterToken } ${from('sentence-filter/SentenceFilter')}
-import { List, ListItem } ${from('list/List')}
+import { SentenceFilter, FilterToken, List, ListItem } from '@dimwitlabs/youdimwit';
 
 const cities = ['Lisbon', 'Paris', 'Rome'];
 
@@ -1390,7 +1343,7 @@ function Trips() {
     },
     {
       title: 'Several tokens and a reset',
-      code: `import { DatePicker } ${from('date-picker/DatePicker')}
+      code: `import { DatePicker } from '@dimwitlabs/youdimwit';
 
 <SentenceFilter label="Trip search" onApply={search} applyLabel="Find flights" onReset={reset}>
   Flights to{' '}
