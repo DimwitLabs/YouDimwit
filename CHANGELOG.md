@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-28
+
+### Added
+
+- **Density:** `ThemeProvider` takes a `density` from `0` to `-3`. Each step takes 4px off the height of buttons, chips, text fields, list and menu items, tabs and table rows, for the whole app or one nested region.
+- **Carousel On Desktop:** `pagination` adds a dot for each position, and `onShowAll` adds a button for opening every item.
+- **FAB By Window Size:** `expanded="auto"` shows an extended FAB's label on wide windows and collapses it to the icon below 840px.
+- **Get Started:** A page on the showcase for installing, setting up, the theme options and the `you-dimwit` skill.
+- **Dimwittery:** The `you-dimwit` skill now installs with Dimwittery.
+
+### Changed
+
+- **Page Addresses:** Every showcase page has its own address, such as `/buttons`, and its own entry in the sitemap. Old `/#buttons` links still open the right page.
+- **Releases:** The showcase image is rebuilt on every push to `main`, and a version tag now writes the GitHub Release from this file.
+
+### Fixed
+
+- **Time Picker Surfaces:** The built stylesheet rewrote `light-dark()` into a form that never resolved, which left the time picker's dial and fields without a background, and one shape of the showcase logo black.
+- **Springs:** `animateSpring` could run its first frame backwards, which showed as a jump the wrong way.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added
