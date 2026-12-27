@@ -6,6 +6,7 @@ import { schemeVariants } from '../../lib/tokens/color';
 import { components, foundations } from '../registry';
 import { href } from '../router';
 import { EntryIndex, Scoped } from './EntryIndex';
+import { Usage } from '../CodeBlocks';
 import { ShapeBadge } from '../../lib/components/shape-badge/ShapeBadge';
 
 export function Home() {
@@ -53,6 +54,14 @@ export function Home() {
       </dl>
       <h2>Foundations</h2>
       <EntryIndex entries={foundations} shape="cookie12Sided" />
+      <h2>With a coding agent</h2>
+      <p>
+        The kit comes with a skill, <code>you-dimwit</code>, that teaches a coding agent to build with these components and to audit an app against them: find the hand-built UI, swap it for the kit, move the motion onto springs. <a href="https://dimwit.me/dimwittery">Dimwittery</a>, Dimwit's plugin of skills, installs it for you and keeps it up to date.
+      </p>
+      <Usage heading={null} snippets={[{ code: '/plugin marketplace add DimwitLabs/Dimwittery\n/plugin install dimwittery@dimwittery' }]} />
+      <p>
+        <a href={href('agents')}>Agents</a> has the four audit levels and how to add the skill to any other agent.
+      </p>
       {/* Mirrors the notes in AI-DECLARATION.md: change both together. */}
       <Card variant="outlined" className="home-made">
         <List aria-label="How it was made">

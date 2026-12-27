@@ -30,11 +30,6 @@ const themed = `<ThemeProvider
   <App />
 </ThemeProvider>`;
 
-const skillInstall = `/plugin marketplace add DimwitLabs/Dimwittery
-/plugin install dimwittery@dimwittery`;
-
-const skillRun = `/dimwittery:you-dimwit look src/screens`;
-
 type Option = [name: string, values: string, what: string];
 const options: Option[] = [
   ['seed', 'Any hex colour', 'The one colour the whole scheme grows from'],
@@ -49,19 +44,6 @@ const optionColumns: Column<Option>[] = [
   { key: 'name', header: 'Option', cell: (o) => <code>{o[0]}</code> },
   { key: 'values', header: 'Values', cell: (o) => o[1] },
   { key: 'what', header: 'What it does', cell: (o) => o[2] },
-];
-
-type Level = [name: string, changes: string, what: string];
-const levels: Level[] = [
-  ['look', 'No', 'Lists what a kit component or token should replace'],
-  ['swap', 'Yes', 'Replaces what look found with kit components and tokens'],
-  ['spring', 'Yes', 'Moves every transition onto the spring tokens'],
-  ['remake', 'After you approve', 'Rethinks screens for wide windows, plan first'],
-];
-const levelColumns: Column<Level>[] = [
-  { key: 'name', header: 'Level', cell: (l) => <code>{l[0]}</code> },
-  { key: 'changes', header: 'Changes code', cell: (l) => l[1] },
-  { key: 'what', header: 'What it does', cell: (l) => l[2] },
 ];
 
 export function GetStarted() {
@@ -109,14 +91,7 @@ export function GetStarted() {
 
       <h2>With a coding agent</h2>
       <p>
-        The <code>you-dimwit</code> skill teaches an agent to build with the kit and to audit an app against it. It comes with <a href="https://dimwit.me/dimwittery">Dimwittery</a>, Dimwit's set of skills for coding agents:
-      </p>
-      <Usage heading={null} snippets={[{ code: skillInstall }]} />
-      <p>Then ask for an audit at one of four levels, followed by what to audit: a path, a branch, or nothing for the whole app.</p>
-      <Usage heading={null} snippets={[{ code: skillRun }]} />
-      <DataTable label="Audit levels" rows={levels} columns={levelColumns} rowKey={(l) => l[0]} />
-      <p>
-        For any other agent, copy the <a href="https://github.com/DimwitLabs/YouDimwit/tree/main/skill">skill folder</a> from the repository into its skills folder as <code>you-dimwit</code>.
+        The kit comes with a skill that teaches a coding agent to build with it and to audit an app against it. <a href={href('agents')}>Agents</a> has how to install and run it.
       </p>
 
       <h2>The project</h2>
