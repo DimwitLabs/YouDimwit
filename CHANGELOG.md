@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Home Page:** The showcase home page follows the structure of m3.material.io: a hero with live components, picture cards for the main sections, what is in the kit as linked tiles, the releases, and next steps.
 - **Search Margins:** The Search bar sits 24px in from each side, and 12px when focused, as M3 has it; before it was 12px and none. A Search in a tight space is 24px narrower than it was.
 - **Fixed Pane Width:** `ListDetail` and `SupportingPane` give the fixed pane 412px once they are 1200px wide, as M3 does for large windows; it stays 360px below that. `--ydw-pane-width` still overrides both.
 - **Density Leaves Menus And Dialogs Alone:** `density` no longer shrinks menu items, or anything inside a dialog: its buttons, fields, lists and chips, and the date and time pickers. M3 keeps focused choices at full size.
