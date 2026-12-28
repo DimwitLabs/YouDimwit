@@ -2,6 +2,8 @@
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-dialog {
+  /* M3 keeps dialogs at full size: everything inside ignores the theme's density. */
+  --ydw-dense: 0px;
   min-width: 280px;
   max-width: min(560px, calc(100vw - 48px));
   max-height: calc(100dvh - 48px);

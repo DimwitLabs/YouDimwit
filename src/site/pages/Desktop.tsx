@@ -247,7 +247,7 @@ export function DesktopPage() {
       <DataTable label="Phone patterns and their desktop forms" rows={swaps} columns={swapColumns} rowKey={(r) => r[0]} />
       <h2>Density</h2>
       <p>
-        <code>ThemeProvider</code> takes a <code>density</code> from <code>0</code> to <code>-3</code>, M3's own scale. Each step takes 4px off the height of buttons, chips, text fields, list and menu items, tabs and table rows. Set it on the whole app, or nest a provider round the one dense region; a nested provider starts from the defaults, so spread <code>useTheme()</code> into it to carry the rest of the theme through. Buttons, icon buttons and chips keep a 48px touch target whatever their visible size. List and menu items, tabs and table rows do get smaller, so keep the lower densities for screens used with a pointer.
+        <code>ThemeProvider</code> takes a <code>density</code> from <code>0</code> to <code>-3</code>, M3's own scale. Each step takes 4px off the height of buttons, chips, text fields, list items, tabs and table rows. Menus, dialogs and snackbars keep their size, as M3 asks: a choice in front of you should stay easy to hit. Set it on the whole app, or nest a provider round the one dense region; a nested provider starts from the defaults, so spread <code>useTheme()</code> into it to carry the rest of the theme through. Buttons, icon buttons and chips keep a 48px touch target whatever their visible size. List items, tabs and table rows do get smaller, so keep the lower densities for screens used with a pointer.
       </p>
       <DensityDemo />
       <h2>Motion</h2>

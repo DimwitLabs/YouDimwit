@@ -21,7 +21,7 @@ export interface ThemeOptions {
   variant?: SchemeVariant;
   contrast?: ContrastLevel;
   motion?: MotionSchemeName;
-  /** M3's density scale: each step below 0 takes 4px off the height of buttons, chips, fields, list and menu items, tabs and table rows. Buttons, icon buttons and chips keep a 48px touch target; items, tabs and rows get smaller. A nested provider starts again at 0. */
+  /** M3's density scale: each step below 0 takes 4px off the height of buttons, chips, fields, list items, tabs and table rows; menus, dialogs and snackbars keep their size. Buttons, icon buttons and chips keep a 48px touch target; items, tabs and rows get smaller. A nested provider starts again at 0. */
   density?: Density;
   /** CSS font-family lists for M3's two reference typefaces; Roboto when unset. Load the fonts yourself. */
   typeface?: { brand?: string; plain?: string };

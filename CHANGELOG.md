@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Fixed Pane Width:** `ListDetail` and `SupportingPane` give the fixed pane 412px once they are 1200px wide, as M3 does for large windows; it stays 360px below that. `--ydw-pane-width` still overrides both.
+- **Density Leaves Menus And Dialogs Alone:** `density` no longer shrinks menu items, or anything inside a dialog: its buttons, fields, lists and chips, and the date and time pickers. M3 keeps focused choices at full size.
 
 ### Fixed
 
