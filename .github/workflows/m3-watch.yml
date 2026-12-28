@@ -1,0 +1,48 @@
+name: M3 watch
+
+# Looks once a day for changes to Material 3: page dates on m3.material.io and commits to Compose's token files.
+# A model reads each token change against the kit; what the kit already has is dropped, and the rest becomes one issue.
+# Needs the OPENROUTER_API_KEY secret; without it every change is reported. The M3_WATCH_MODEL variable overrides the model.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    name: Watch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Look for changes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          M3_WATCH_MODEL: ${{ vars.M3_WATCH_MODEL }}
+        run: npx tsx scripts/m3-watch.ts --write > body.md
+      - name: Open the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s body.md || exit 0
+          gh label create m3-watch --description "Material 3 changed upstream" --force
+          gh issue create --title "Material 3 changed, $(date -u +%F)" --label m3-watch --assignee deepanshkhurana --body-file body.md
+      # After the issue, so a failed issue is tried again tomorrow.
+      - name: Record what was seen
+        run: |
+          git diff --quiet .github/m3-watch.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: record what the M3 watch has seen" .github/m3-watch.json
+          git push
