@@ -4,7 +4,7 @@
 .ydw-search {
   position: relative;
   width: 100%;
-  max-width: 744px;
+  max-width: 768px; /* a 720px bar and its 24px margins */
   height: 56px;
 }
 .ydw-search-surface {
@@ -18,7 +18,7 @@
   display: flex;
   align-items: center;
   height: 56px;
-  margin-inline: 12px;
+  margin-inline: 24px;
   padding-inline: 4px; /* with the 48px slots, 40px buttons sit 8px in on every side, concentric with the pill */
   border-radius: 28px;
   background: var(--md-sys-color-surface-container-high);
@@ -31,7 +31,7 @@
 }
 /* Expressive: the contained bar grows wider when focused, its margin going from 24dp to 12dp. */
 .ydw-search-contained[data-open] .ydw-search-bar {
-  margin-inline: 0;
+  margin-inline: 12px;
 }
 .ydw-search-leading {
   flex: none;
@@ -134,7 +134,7 @@
 
 .ydw-search-docked .ydw-search-view {
   position: absolute;
-  inset-inline: 0;
+  inset-inline: 12px; /* the open bar's margin, so the view is as wide as the bar */
   top: calc(100% + 2px);
   min-height: 240px;
   max-height: calc(100dvh * 2 / 3);
@@ -155,7 +155,7 @@
 }
 .ydw-search-divided.ydw-search-docked .ydw-search-view {
   top: 100%;
-  inset-inline: 12px;
+  inset-inline: 24px;
   border-top: 1px solid var(--md-sys-color-outline);
   border-radius: 0 0 var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large);
 }

@@ -183,9 +183,6 @@
 .w2-appbar-search .ydw-search {
   max-width: none;
 }
-.w2-appbar-search .ydw-search-bar:not(:is([data-open] *)) {
-  margin-inline: 8px;
-}
 .w2-logo {
   display: grid;
   place-items: center;
