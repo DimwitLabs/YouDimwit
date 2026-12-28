@@ -9,7 +9,7 @@ YouDimwit is a React kit for Material 3 Expressive: components, Material You col
 
 ## Before writing any UI
 
-1. Check the app has `@dimwitlabs/youdimwit` installed, imports `@dimwitlabs/youdimwit/styles.css` once, and wraps its tree in `ThemeProvider`. If not, set that up first and say so.
+1. Check the app has `@dimwitlabs/youdimwit` installed, imports `@dimwitlabs/youdimwit/styles.css` once, and wraps its tree in `ThemeProvider`. If the package is missing, say so and stop: adding it is the user's step. If only the import or the provider is missing, add it and say so.
 2. Read the package's types (`node_modules/@dimwitlabs/youdimwit/dist-lib/types`) for the component you need. Do not guess props.
 3. Use a kit component when one fits. Write new markup only for what the kit lacks.
 
