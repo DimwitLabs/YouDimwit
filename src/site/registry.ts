@@ -121,5 +121,6 @@ export const fixedPages: [route: string, title: string, description: string][] =
   ['components', 'Components', 'Every Material 3 Expressive component, with each variant and state live.'],
   ['examples', 'Examples', 'Reusable patterns built from the library, each live in a resizable preview.'],
   ['beyond', 'Beyond M3', 'Components Material 3 does not publish, built from its tokens.'],
+  ['credits', 'Credits', 'Thanks to Material Design, and the code, values and fonts YouDimwit is built on.'],
   ['coverage', 'Coverage', 'What YouDimwit builds, checked against every page on m3.material.io.'],
 ];

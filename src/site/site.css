@@ -1147,3 +1147,16 @@ a.coverage-name:focus-visible {
   border-radius: 0;
   background: none;
 }
+
+.credits-thanks {
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-measurement-space300);
+}
+.credits-thanks .lead {
+  margin: 0;
+}
+.site[data-window='compact'] .credits-thanks {
+  flex-direction: column;
+  align-items: flex-start;
+}

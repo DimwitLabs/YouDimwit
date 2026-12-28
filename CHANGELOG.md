@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Credits:** A page on the showcase that thanks the Material Design team and lists the code, values and fonts the kit is built on.
 - **Shape Usage:** The Shape page now has code for putting an icon on a shape, drawing any shape as an SVG path, and morphing one into another.
 
 ### Changed

@@ -14,6 +14,7 @@ import { foundationPages } from './pages/foundations';
 import { Coverage } from './pages/Coverage';
 import { GetStarted } from './pages/GetStarted';
 import { Agents } from './pages/Agents';
+import { Credits } from './pages/Credits';
 import { Home } from './pages/Home';
 import { ComponentIndex, EntryIndex, groupOf } from './pages/EntryIndex';
 import { ShapeBadge } from '../lib/components/shape-badge/ShapeBadge';
@@ -84,7 +85,7 @@ const githubMark = (
 
 const footerLinks: [heading: string, links: [label: string, to: string][]][] = [
   ['Docs', [['Get started', href('get-started')], ['Agents', href('agents')], ['Foundations', href('foundations')], ['Components', href('components')]]],
-  ['Project', [['GitHub', repo], ['npm', 'https://www.npmjs.com/package/@dimwitlabs/youdimwit'], ['Changelog', `${repo}/blob/main/CHANGELOG.md`], ['Licence', `${repo}/blob/main/LICENSE`]]],
+  ['Project', [['GitHub', repo], ['npm', 'https://www.npmjs.com/package/@dimwitlabs/youdimwit'], ['Changelog', `${repo}/blob/main/CHANGELOG.md`], ['Credits', href('credits')]]],
   ['Elsewhere', [['Dimwit Labs', 'https://dimwit.me'], ['Dimwittery', 'https://dimwit.me/dimwittery'], ['Ebenezer', 'https://github.com/DimwitLabs/Ebenezer'], ['Parcourse', 'https://parcourse.study']]],
 ];
 
@@ -451,6 +452,7 @@ function resolve(route: string): ResolvedPage {
   if (route === 'home') return { title: 'YouDimwit', overline: 'Material 3 Expressive in React', render: () => <Home /> };
   if (route === 'get-started') return { title: fixedTitle[route], overline: 'Install and set up', render: () => <GetStarted /> };
   if (route === 'agents') return { title: fixedTitle[route], overline: 'The you-dimwit skill', render: () => <Agents /> };
+  if (route === 'credits') return { title: fixedTitle[route], overline: 'With thanks', render: () => <Credits /> };
   if (route === 'coverage') return { title: fixedTitle[route], overline: 'Against the spec', render: () => <Coverage /> };
   if (route === 'foundations') {
     return {
