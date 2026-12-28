@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { allEntries, components, extras } from './registry';
+import { allEntries, components, extras, foundations } from './registry';
 import { demos } from './demos';
 import { foundationPages } from './pages/foundations';
 import { usage } from './usage';
@@ -23,10 +23,12 @@ it('points replaced entries at a component that exists', () => {
     expect(components.some((c) => c.id === e.replacedBy)).toBe(true);
 });
 
-it('gives every built component and extra a usage snippet, and nothing else', () => {
+it('gives every built component and extra a usage snippet, and none to a page that does not exist', () => {
   const pages = [...components.filter((c) => c.status === 'built'), ...extras].map((e) => e.id);
   for (const id of pages) expect(usage[id]?.length, `${id} has no usage`).toBeGreaterThan(0);
-  for (const id of Object.keys(usage)) expect(pages, `${id} is not a component page`).toContain(id);
+  // A foundation may have usage too, where it gives the app something to call, as Shape does.
+  const known = [...pages, ...foundations.map((f) => f.id)];
+  for (const id of Object.keys(usage)) expect(known, `${id} is not a page`).toContain(id);
 });
 
 it('starts each usage with its imports', () => {

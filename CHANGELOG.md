@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Shape Usage:** The Shape page now has code for putting an icon on a shape, drawing any shape as an SVG path, and morphing one into another.
+
 ### Changed
 
 - **Search Margins:** The Search bar sits 24px in from each side, and 12px when focused, as M3 has it; before it was 12px and none. A Search in a tight space is 24px narrower than it was.

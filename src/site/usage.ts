@@ -5,6 +5,33 @@ export interface Snippet {
 
 /** Code to copy for each component page, keyed by registry id. The first snippet carries the imports; later ones import only what they add. */
 export const usage: Record<string, Snippet[]> = {
+  shape: [
+    {
+      title: 'An icon or initials on a shape',
+      code: `import { ShapeBadge } from '@dimwitlabs/youdimwit';
+
+<ShapeBadge shape="cookie9Sided" icon="palette" size={72} tone="strong" />
+<ShapeBadge shape="sunny" monogram="AL" label="Ada Lovelace" />`,
+    },
+    {
+      title: 'Any shape as an SVG path',
+      code: `import { materialShapes, polygonToSvgPath } from '@dimwitlabs/youdimwit';
+
+// The path fits a 100 by 100 box. Use it as a fill, or as a clip for a picture.
+<svg viewBox="0 0 100 100" width={96} height={96} fill="var(--md-sys-color-primary)">
+  <path d={polygonToSvgPath(materialShapes.heart, 100)} />
+</svg>`,
+    },
+    {
+      title: 'Morph one shape into another',
+      code: `import { materialShapes, Morph, morphToSvgPath } from '@dimwitlabs/youdimwit';
+
+const morph = new Morph(materialShapes.circle, materialShapes.flower);
+
+// progress runs from 0 (the first shape) to 1 (the second); drive it with animateSpring.
+<path d={morphToSvgPath(morph, progress, 100)} />`,
+    },
+  ],
   buttons: [
     {
       code: `import { Button, Icon } from '@dimwitlabs/youdimwit';
