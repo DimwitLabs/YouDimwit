@@ -216,7 +216,7 @@ export function DesktopPage() {
       </p>
       <h2>Panes</h2>
       <p>
-        Wider windows add panes; they do not stretch one. <code>ListDetail</code> puts a 360px list beside a detail that takes the rest, and below the expanded breakpoint shows whichever one <code>detailOpen</code> names. The panes measure their own width, so the layout also folds inside a narrow region of a wide page.
+        Wider windows add panes; they do not stretch one. <code>ListDetail</code> puts a 360px list beside a detail that takes the rest (412px once the panes are 1200px wide), and below the expanded breakpoint shows whichever one <code>detailOpen</code> names. The panes measure their own width, so the layout also folds inside a narrow region of a wide page.
       </p>
       <pre>
         <code>{`<ListDetail

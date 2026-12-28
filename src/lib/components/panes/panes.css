@@ -3,9 +3,10 @@
 /* The panes answer to their own width, not the window's, so a layout inside a narrow region still collapses. */
 .ydw-panes {
   container-type: inline-size;
-  --ydw-pane-width: 360px;
 }
+/* M3's fixed pane: 360dp, and 412dp from the large breakpoint. Set --ydw-pane-width on the panes to choose your own. */
 .ydw-panes-row {
+  --pane: var(--ydw-pane-width, 360px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--md-sys-measurement-space300);
@@ -24,13 +25,18 @@
 /* 840px is the expanded breakpoint; container queries cannot read a custom property. */
 @container (width >= 840px) {
   .ydw-panes[data-layout='list-detail'] > .ydw-panes-row {
-    grid-template-columns: var(--ydw-pane-width) minmax(0, 1fr);
+    grid-template-columns: var(--pane) minmax(0, 1fr);
   }
   .ydw-panes[data-layout='supporting'] > .ydw-panes-row {
-    grid-template-columns: minmax(0, 1fr) var(--ydw-pane-width);
+    grid-template-columns: minmax(0, 1fr) var(--pane);
   }
   .ydw-panes[data-layout='list-detail'] > .ydw-panes-row > .ydw-pane {
     display: block;
+  }
+}
+@container (width >= 1200px) {
+  .ydw-panes-row {
+    --pane: var(--ydw-pane-width, 412px);
   }
 }
 }

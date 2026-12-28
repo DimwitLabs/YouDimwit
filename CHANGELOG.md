@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Fixed Pane Width:** `ListDetail` and `SupportingPane` give the fixed pane 412px once they are 1200px wide, as M3 does for large windows; it stays 360px below that. `--ydw-pane-width` still overrides both.
+
 ### Fixed
 
 - **Prose Gaps:** Text inside `.ydw-prose` that follows a component now keeps a gap above it; before, it sat flush against the component.
