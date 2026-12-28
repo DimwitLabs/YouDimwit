@@ -15,7 +15,7 @@
   border-radius: var(--md-sys-shape-corner-large-increased);
   background: var(--md-sys-color-surface);
 }
-.ex-frame-edge:not(:has(> [data-width='fill'])) .desk-pane {
+.ex-frame-edge .desk-pane {
   border-radius: var(--md-sys-shape-corner-medium);
 }
 /* Rows sit 8px inside the pane, so their rounded states and focus ring are not cut by its corners. */
@@ -58,7 +58,7 @@
     gap: 0;
   }
   .desk-pane,
-  .ex-frame-edge:not(:has(> [data-width='fill'])) .desk-pane {
+  .ex-frame-edge .desk-pane {
     border-radius: 0;
   }
 }

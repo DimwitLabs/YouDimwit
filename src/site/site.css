@@ -333,6 +333,17 @@ code:not(pre code) {
   letter-spacing: var(--md-sys-typescale-label-medium-tracking);
   font-weight: var(--md-sys-typescale-label-medium-weight);
 }
+/* A label that follows an example in the same stage starts a new group, so it needs air above it. */
+.stage > .stage-label:not(:first-child) {
+  margin-top: 24px;
+}
+/* In a column the 16px gap is already there: take it off under the label and top it up above. */
+.stage-col > .stage-label {
+  margin-bottom: -8px;
+}
+.stage-col > .stage-label:not(:first-child) {
+  margin-top: 8px;
+}
 
 .props {
   width: 100%;

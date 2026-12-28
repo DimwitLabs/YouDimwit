@@ -8,7 +8,8 @@ import { Icon } from '../../lib/components/icon/Icon';
 const widths = [
   { id: 'phone', label: 'Phone', icon: 'smartphone', max: '360px' },
   { id: 'tablet', label: 'Tablet', icon: 'tablet', max: '720px' },
-  { id: 'fill', label: 'Fill', icon: 'width_full', max: '100%' },
+  // Capped, so an app in a wide frame keeps the proportions of a real window.
+  { id: 'fill', label: 'Desktop', icon: 'computer', max: '1040px' },
 ] as const;
 
 const prefersDark = () => typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
@@ -45,7 +46,7 @@ export function Frame({ title, seed, edge, startWidth = 'fill', children }: { ti
         />
       </div>
       <ThemeProvider {...site} seed={seed ?? site.seed} mode={effective} className={edge ? 'ex-frame-body ex-frame-edge' : 'ex-frame-body'}>
-        <div className="ex-frame-viewport" data-width={width} style={{ maxWidth: widths.find((w) => w.id === width)!.max }}>
+        <div className="ex-frame-viewport" style={{ maxWidth: widths.find((w) => w.id === width)!.max }}>
           <div className="ex-frame-screen">{children}</div>
         </div>
       </ThemeProvider>

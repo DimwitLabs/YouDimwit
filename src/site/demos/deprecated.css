@@ -186,7 +186,8 @@
   font-size: var(--md-sys-typescale-body-large-size);
   line-height: var(--md-sys-typescale-body-large-line-height);
 }
-.dep-editor {
+/* With no rail beside it the editor is the whole window. Two classes, to win over .ex-window-pane's own margin. */
+.ex-window-pane.dep-editor {
   margin: 0;
   border-radius: 0;
 }
@@ -200,6 +201,7 @@
   gap: 4px;
 }
 .dep-tool-group > .ydw-divider {
+  align-self: center;
   height: 24px;
   margin-inline: 8px;
 }

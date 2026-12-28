@@ -78,37 +78,27 @@
   }
 }
 
-/* At full width the window runs to the frame's edges and takes its bottom corners. Narrower, it sits on a darker backdrop, 8px in with 20px corners, concentric with the frame's 28. */
+/* An app window sits on a darker backdrop, 8px in with 20px corners, concentric with the frame's 28. */
 .ex-frame-edge {
   margin: 0;
-  padding: 0;
+  padding: 8px;
   border-radius: 0;
   background: var(--md-sys-color-surface-container-highest);
-  transition: padding var(--ydw-default-spatial);
-}
-.ex-frame-edge:not(:has(> [data-width='fill'])) {
-  padding: 8px;
 }
 .ex-frame-edge .ex-frame-viewport {
   overflow: hidden;
-  border-radius: 0;
-  background: var(--md-sys-color-surface-container);
-}
-.ex-frame-edge:not(:has(> [data-width='fill'])) .ex-frame-viewport {
   border-radius: var(--md-sys-shape-corner-large-increased);
+  background: var(--md-sys-color-surface-container);
 }
 .ex-frame-edge .ex-frame-screen {
   padding: 0;
   gap: 0;
 }
 @container ex-frame (width < 560px) {
-  .ex-frame-edge,
-  .ex-frame-edge:not(:has(> [data-width='fill'])) {
-    margin: 0;
+  .ex-frame-edge {
     padding: 0;
   }
-  .ex-frame-edge .ex-frame-viewport,
-  .ex-frame-edge:not(:has(> [data-width='fill'])) .ex-frame-viewport {
+  .ex-frame-edge .ex-frame-viewport {
     border-radius: 0;
   }
 }
@@ -145,7 +135,7 @@
   border-radius: var(--md-sys-shape-corner-large-increased);
   background: var(--md-sys-color-surface);
 }
-.ex-frame-edge:not(:has(> [data-width='fill'])) .ex-window-pane {
+.ex-frame-edge .ex-window-pane {
   border-radius: var(--md-sys-shape-corner-medium);
 }
 /* For demos that need a fixed height, such as a flexible app bar collapsing: a short inner scroller with a visible scrollbar. */
@@ -166,8 +156,7 @@
   .ex-window-rail {
     display: none;
   }
-  .ex-window-pane,
-  .ex-frame-edge:not(:has(> [data-width='fill'])) .ex-window-pane {
+  .ex-window-pane {
     margin: 0;
     border-radius: 0;
   }
