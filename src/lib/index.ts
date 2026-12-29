@@ -50,6 +50,7 @@ export * from './components/stat/Stat';
 export * from './components/summary-card/SummaryCard';
 export * from './components/switch/Switch';
 export * from './components/tabs/Tabs';
+export * from './components/tag/Tag';
 export * from './components/text-field/TextField';
 export * from './components/time-picker/TimePicker';
 export * from './components/timeline/Timeline';
