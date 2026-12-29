@@ -2,6 +2,7 @@ import {
   useCallback, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject, type ToggleEvent,
 } from 'react';
 import { cx, useRipple } from '../../internal/interaction';
+import { Anchor } from '../../internal/link';
 import { useAnchor } from '../../internal/anchor';
 import { Icon } from '../icon/Icon';
 import './menu.css';
@@ -26,6 +27,12 @@ interface SurfaceProps {
 }
 
 export interface MenuProps extends SurfaceProps {
+  /** Width in px. Unset, a menu is as wide as its items, from 112px to 280px. */
+  width?: number;
+  /** Above the items, and not one of them: who is signed in. */
+  header?: ReactNode;
+  /** Below the items: a theme switch. Tab reaches its controls. */
+  footer?: ReactNode;
   /** Renders the button that opens the menu; spread the props on a native button. */
   trigger: (props: MenuTriggerProps) => ReactNode;
 }
@@ -77,19 +84,22 @@ function onMenuPointerOver(e: React.PointerEvent<HTMLElement>) {
 const surfaceClass = ({ vibrant, baseline, className }: Omit<SurfaceProps, 'children'>) =>
   cx('ydw-menu ydw-popover', vibrant && 'ydw-menu-vibrant', baseline && 'ydw-menu-baseline', className);
 
-export function Menu({ trigger, children, ...rest }: MenuProps) {
+export function Menu({ trigger, width, header, footer, children, ...rest }: MenuProps) {
+  const framed = !!(header || footer);
   const id = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const surfaceRef = useRef<HTMLDivElement>(null);
+  const framedRef = useRef<HTMLDivElement>(null);
+  const menuRef = framed ? framedRef : surfaceRef;
   const focusOnOpen = useRef<'first' | 'last' | null>(null);
-  const { triggerStyle, popoverStyle } = useAnchor(triggerRef, menuRef);
+  const { triggerStyle, popoverStyle } = useAnchor(triggerRef, surfaceRef);
 
   const onTriggerKey = (e: KeyboardEvent<HTMLElement>) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
       focusOnOpen.current = e.key === 'ArrowUp' ? 'last' : 'first';
       if (e.key.startsWith('Arrow')) {
         e.preventDefault();
-        menuRef.current?.showPopover();
+        surfaceRef.current?.showPopover();
       }
     }
   };
@@ -107,23 +117,44 @@ export function Menu({ trigger, children, ...rest }: MenuProps) {
         ref: triggerRef,
         popoverTarget: id,
         'aria-haspopup': 'menu',
-        'aria-controls': id,
+        'aria-controls': framed ? `${id}-items` : id,
         onKeyDown: onTriggerKey,
         style: triggerStyle,
       })}
       <div
-        ref={menuRef}
+        ref={surfaceRef}
         id={id}
         popover="auto"
-        role="menu"
-        aria-label={rest['aria-label']}
-        className={cx(surfaceClass(rest), 'ydw-anchored')}
-        style={popoverStyle}
+        className={cx(surfaceClass(rest), 'ydw-anchored', framed && 'ydw-menu-framed')}
+        style={width ? { ...popoverStyle, width, maxWidth: 'calc(100vw - 16px)' } : popoverStyle}
         onToggle={onToggle}
-        onKeyDown={onMenuKey}
-        onPointerOver={onMenuPointerOver}
+        onBlur={(e) => {
+          // Tab may leave a footer's controls. The trigger closes the menu by itself.
+          const to = e.relatedTarget;
+          if (framed && to && !e.currentTarget.contains(to) && !triggerRef.current?.contains(to)) e.currentTarget.hidePopover();
+        }}
+        {...(!framed && { role: 'menu', 'aria-label': rest['aria-label'], onKeyDown: onMenuKey, onPointerOver: onMenuPointerOver })}
       >
-        {children}
+        {framed ? (
+          <>
+            {header && <div className="ydw-menu-header">{header}</div>}
+            <div
+              ref={framedRef}
+              id={`${id}-items`}
+              role="menu"
+              tabIndex={0}
+              aria-label={rest['aria-label']}
+              className="ydw-menu-items ydw-focus"
+              onKeyDown={(e) => e.key !== 'Tab' && onMenuKey(e)}
+              onPointerOver={onMenuPointerOver}
+            >
+              {children}
+            </div>
+            {footer && <div className="ydw-menu-footer">{footer}</div>}
+          </>
+        ) : (
+          children
+        )}
       </div>
     </>
   );
@@ -179,9 +210,11 @@ export function ContextMenu({ target, children, ...rest }: ContextMenuProps) {
 export interface MenuItemProps {
   label: ReactNode;
   icon?: ReactNode;
+  /** A second line. */
   supporting?: ReactNode;
   /** A keyboard shortcut or short value at the end. */
   trailingText?: ReactNode;
+  /** An icon at the end. */
   trailingIcon?: ReactNode;
   /** A Badge, after the label. */
   badge?: ReactNode;
@@ -190,17 +223,26 @@ export interface MenuItemProps {
    * Multi-select (menuitemcheckbox) stays open; with `single` it is a menuitemradio and closes the menu.
    */
   selected?: boolean;
+  /** With `selected`: one item of the group at a time, like a radio button. */
   single?: boolean;
   disabled?: boolean;
   /** Overrides whether choosing the item closes the menu. */
   keepOpen?: boolean;
   /** `danger` turns the item red, for destructive actions. */
   tone?: 'danger';
+  /** Makes the item a link. */
+  href?: string;
+  target?: string;
+  rel?: string;
+  download?: string | boolean;
+  /** Called when the item is chosen, before the menu closes. */
   onSelect?: () => void;
 }
 
-export function MenuItem({ label, icon, supporting, trailingText, trailingIcon, badge, selected, single, disabled, keepOpen, tone, onSelect }: MenuItemProps) {
-  const ripple = useRipple<HTMLButtonElement>(disabled);
+export function MenuItem({ label, icon, supporting, trailingText, trailingIcon, badge, selected, single, disabled, keepOpen, tone, href, target, rel, download, onSelect }: MenuItemProps) {
+  const ripple = useRipple<HTMLElement>(disabled);
+  const link = !!href && !disabled;
+  const Tag = link ? Anchor : 'button';
   const stays = keepOpen ?? (selected !== undefined && !single);
   const select = useCallback(
     (el: HTMLElement) => {
@@ -211,8 +253,8 @@ export function MenuItem({ label, icon, supporting, trailingText, trailingIcon, 
     [disabled, stays, onSelect],
   );
   return (
-    <button
-      type="button"
+    <Tag
+      {...(link ? { href, target, rel, download } : { type: 'button' as const })}
       role={selected === undefined ? 'menuitem' : single ? 'menuitemradio' : 'menuitemcheckbox'}
       aria-checked={selected}
       aria-disabled={disabled || undefined}
@@ -220,7 +262,7 @@ export function MenuItem({ label, icon, supporting, trailingText, trailingIcon, 
       data-selected={selected || undefined}
       className={cx('ydw-menu-item ydw-state ydw-focus', tone && `ydw-tone-${tone}`)}
       onPointerDown={ripple.handlers.onPointerDown}
-      onClick={(e) => select(e.currentTarget)}
+      onClick={(e: MouseEvent<HTMLElement>) => select(e.currentTarget)}
     >
       {ripple.ripples}
       {(icon || selected !== undefined) && <span className="ydw-menu-icon">{selected ? <Icon name="check" /> : icon}</span>}
@@ -231,7 +273,7 @@ export function MenuItem({ label, icon, supporting, trailingText, trailingIcon, 
       {badge && <span className="ydw-menu-badge">{badge}</span>}
       {trailingText && <span className="ydw-menu-trailing">{trailingText}</span>}
       {trailingIcon && <span className="ydw-menu-icon">{trailingIcon}</span>}
-    </button>
+    </Tag>
   );
 }
 
