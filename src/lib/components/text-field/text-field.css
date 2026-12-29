@@ -3,6 +3,7 @@
 @layer ydw.components {
 .ydw-field {
   --accent: var(--md-sys-color-primary);
+  position: relative; /* holds a hidden label */
   display: inline-flex;
   flex-direction: column;
   min-width: 210px;
