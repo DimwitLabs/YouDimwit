@@ -54,3 +54,16 @@
   margin: 8px -12px 0;
 }
 }
+@layer ydw.components {
+.ydw-tooltip-wrap {
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+.ydw-tooltip-wrap-box {
+  display: inline-flex;
+  max-width: 100%;
+}
+/* A disabled control swallows the pointer, so the wrapper takes it. */
+.ydw-tooltip-wrap > :disabled {
+  pointer-events: none;
+}
+}

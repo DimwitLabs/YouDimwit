@@ -16,8 +16,10 @@ const supportsHint = () => typeof HTMLElement !== 'undefined' && 'popover' in HT
 let shown: HTMLElement | null = null;
 
 export interface TooltipProps {
-  /** One focusable element; it gets aria-describedby pointing at the tooltip. */
-  children: ReactElement<Record<string, unknown>>;
+  /** One focusable element, which gets aria-describedby pointing at the tooltip; or plain text, which gets a focusable wrapper. */
+  children: ReactElement<Record<string, unknown>> | string;
+  /** Adds that wrapper around anything else that cannot take focus: a Tag, or a button that may be disabled. */
+  wrap?: boolean;
   /** Plain tooltips: short text only. */
   text?: string;
   /** Plain tooltips sit above by default; use below for controls in a top app bar. */
@@ -30,8 +32,18 @@ export interface TooltipProps {
   persistent?: boolean;
 }
 
-export function Tooltip({ children, text, placement = 'above', subhead, supporting, actions, persistent }: TooltipProps) {
+export function Tooltip({ children: child, wrap, text, placement = 'above', subhead, supporting, actions, persistent }: TooltipProps) {
   const id = useId();
+  const wrapped = wrap || typeof child === 'string';
+  // A control that is enabled for now takes focus itself; a second stop on the wrapper would be in the way.
+  const focusable = typeof child !== 'string' && 'disabled' in child.props && !child.props.disabled;
+  const children = wrapped ? (
+    <span tabIndex={focusable ? undefined : 0} role="group" className={cx('ydw-tooltip-wrap ydw-focus', typeof child !== 'string' && 'ydw-tooltip-wrap-box')}>
+      {child}
+    </span>
+  ) : (
+    (child as ReactElement<Record<string, unknown>>)
+  );
   const trigger = useRef<HTMLElement>(null);
   const tip = useRef<HTMLDivElement>(null);
   const rich = !text;
@@ -92,14 +104,14 @@ export function Tooltip({ children, text, placement = 'above', subhead, supporti
       clearTimeout(pressTimer);
       for (const [target, type, fn] of on) target.removeEventListener(type, fn);
     };
-  }, [sticky]);
+  }, [sticky, wrapped]);
 
   return (
     <>
-      {cloneElement(children, {
+      {cloneElement(children as ReactElement<Record<string, unknown>>, {
         ref: trigger,
         'aria-describedby': id,
-        style: { ...(children.props.style as object), ...triggerStyle },
+        style: { ...((children.props as { style?: object }).style), ...triggerStyle },
       })}
       <div
         ref={tip}
