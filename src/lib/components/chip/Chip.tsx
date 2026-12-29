@@ -1,4 +1,5 @@
-import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type PointerEvent, type ReactNode, type Ref } from 'react';
+import { Anchor } from '../../internal/link';
 import { chain, cx, useRipple } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
 import './chip.css';
@@ -7,24 +8,36 @@ import './chip.css';
 export type ChipVariant = 'assist' | 'filter' | 'input' | 'suggestion';
 
 export interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** `assist` starts something, `filter` toggles, `input` stands for something typed, `suggestion` offers a reply. @default 'assist' */
   variant?: ChipVariant;
   icon?: ReactNode;
   /** Input chips only: a 24px image or initial for a person. The chip becomes fully rounded. */
   avatar?: ReactNode;
+  /** A shadow in place of the outline, for a chip over an image. */
   elevated?: boolean;
   /** Filter and input chips only. A filter chip shows a check in place of its icon when selected. */
   selected?: boolean;
   /** Input chips only: shows a remove button that calls this. */
   onRemove?: () => void;
+  /** Renders a link that looks like a chip. With `disabled` it stays a button. */
+  href?: string;
+  target?: string;
+  rel?: string;
   /** A second target at the end of the chip, such as a `ChipAction` that opens a menu of more filters. */
   action?: ReactNode;
 }
 
+/** A label too long for its chip shows in full on hover. Set each time, as the label may have changed. */
+const titleIfCut = (e: PointerEvent<HTMLElement>) => {
+  const label = e.currentTarget.querySelector<HTMLElement>('.ydw-chip-label');
+  if (label) e.currentTarget.title = label.scrollWidth > label.clientWidth ? (label.textContent ?? '') : '';
+};
+
 export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(
-  { variant = 'assist', icon, avatar, elevated, selected, onRemove, action, className, children, onPointerDown, type = 'button', ...rest },
+  { variant = 'assist', icon, avatar, elevated, selected, onRemove, action, className, children, onPointerDown, onPointerEnter, type = 'button', href, target, rel, ...rest },
   ref,
 ) {
-  const ripple = useRipple<HTMLButtonElement>(rest.disabled);
+  const ripple = useRipple<HTMLElement>(rest.disabled);
   const toggles = variant === 'filter';
   const leading = toggles && selected ? <Icon name="check" /> : icon;
   const trailing = onRemove ? (
@@ -32,29 +45,38 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(
   ) : (
     action
   );
-  const chip = (
-    <button
-      ref={ref}
-      type={type}
-      aria-pressed={toggles ? !!selected : undefined}
-      data-selected={selected || undefined}
-      {...rest}
-      onPointerDown={chain(ripple.handlers.onPointerDown, onPointerDown)}
-      className={cx(
-        'ydw-chip ydw-state ydw-focus ydw-target',
-        `ydw-chip-${variant}`,
-        (variant === 'filter' || variant === 'input') && 'ydw-chip-expressive',
-        elevated && 'ydw-chip-elevated',
-        avatar ? 'ydw-chip-has-avatar' : leading && 'ydw-chip-has-icon',
-        trailing && 'ydw-chip-has-action',
-        !trailing && className,
-      )}
-    >
+  const shared = {
+    'data-selected': selected || undefined,
+    ...rest,
+    onPointerDown: chain(ripple.handlers.onPointerDown, onPointerDown),
+    onPointerEnter: rest.title === undefined ? chain(titleIfCut, onPointerEnter) : onPointerEnter,
+    className: cx(
+      'ydw-chip ydw-state ydw-focus ydw-target',
+      `ydw-chip-${variant}`,
+      (variant === 'filter' || variant === 'input') && 'ydw-chip-expressive',
+      elevated && 'ydw-chip-elevated',
+      avatar ? 'ydw-chip-has-avatar' : leading && 'ydw-chip-has-icon',
+      trailing && 'ydw-chip-has-action',
+      !trailing && className,
+    ),
+  };
+  const content = (
+    <>
       {ripple.ripples}
       {avatar ? <span className="ydw-chip-avatar">{avatar}</span> : leading && <span className="ydw-chip-icon">{leading}</span>}
       <span className="ydw-chip-label">{children}</span>
-    </button>
+    </>
   );
+  const chip =
+    href && !rest.disabled ? (
+      <Anchor ref={ref as Ref<HTMLAnchorElement>} {...(shared as unknown as AnchorHTMLAttributes<HTMLAnchorElement>)} href={href} target={target} rel={rel} aria-current={selected ? 'true' : undefined}>
+        {content}
+      </Anchor>
+    ) : (
+      <button ref={ref} type={type} aria-pressed={toggles ? !!selected : undefined} {...shared}>
+        {content}
+      </button>
+    );
   if (!trailing) return chip;
   return (
     <span className={cx('ydw-chip-group', className)} data-selected={selected || undefined} data-disabled={rest.disabled || undefined}>
@@ -65,8 +87,8 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(
 });
 
 export interface ChipActionProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** A Material Symbols name, such as `arrow_drop_down`. */
-  icon: string;
+  /** A Material Symbols name, such as `arrow_drop_down`, or your own icon. */
+  icon: ReactNode;
   'aria-label': string;
 }
 
@@ -74,7 +96,7 @@ export interface ChipActionProps extends ButtonHTMLAttributes<HTMLButtonElement>
 export const ChipAction = forwardRef<HTMLButtonElement, ChipActionProps>(function ChipAction({ icon, className, type = 'button', ...rest }, ref) {
   return (
     <button ref={ref} type={type} {...rest} className={cx('ydw-chip-action ydw-state ydw-focus ydw-target', className)}>
-      <Icon name={icon} />
+      <Icon>{icon}</Icon>
     </button>
   );
 });

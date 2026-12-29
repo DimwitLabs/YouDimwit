@@ -8,3 +8,20 @@
   text-underline-offset: 0.2em;
 }
 }
+@layer ydw.components {
+button.ydw-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+button.ydw-link:disabled {
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+  cursor: default;
+}
+}
