@@ -1,0 +1,79 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-fold {
+  border-radius: 24px;
+  background: var(--md-sys-color-surface-container-lowest);
+  box-shadow: var(--md-sys-elevation-level1);
+}
+.ydw-fold-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 24px;
+  list-style: none;
+  cursor: pointer;
+}
+.ydw-fold-head::-webkit-details-marker {
+  display: none;
+}
+.ydw-fold-lead {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: var(--md-sys-typescale-title-medium-weight-emphasized);
+  transition: background-color var(--ydw-fast-effects), color var(--ydw-fast-effects);
+}
+.ydw-fold[open] .ydw-fold-lead,
+.ydw-fold-lead[data-done] {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.ydw-fold-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.ydw-fold-title {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+}
+.ydw-fold-summary {
+  overflow: hidden;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ydw-fold-chevron {
+  flex: none;
+  color: var(--md-sys-color-on-surface-variant);
+  transition: rotate var(--ydw-fast-spatial);
+}
+.ydw-fold[open] .ydw-fold-chevron {
+  rotate: 180deg;
+}
+.ydw-fold-body {
+  padding: 4px 20px 20px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+/* Lines the body up under the title when there is a leading circle. */
+.ydw-fold-head:has(.ydw-fold-lead) + .ydw-fold-body {
+  padding-inline-start: 76px;
+}
+}

@@ -24,6 +24,7 @@ export * from './components/drop-zone/DropZone';
 export * from './components/empty-state/EmptyState';
 export * from './components/fab-menu/FabMenu';
 export * from './components/fab/Fab';
+export * from './components/fold-card/FoldCard';
 export * from './components/hero-card/HeroCard';
 export * from './components/icon-button/IconButton';
 export * from './components/icon/Icon';
