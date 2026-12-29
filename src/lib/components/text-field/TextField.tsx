@@ -1,11 +1,16 @@
 import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
 import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
+import { IconButton } from '../icon-button/IconButton';
 import './text-field.css';
 
 type Shared = {
   label: string;
-  variant?: 'filled' | 'outlined';
+  /**
+   * `soft`: a static label above a rounded filled box.
+   * `sticker`: an outlined pill with a hard offset shadow; its label shows as the placeholder.
+   */
+  variant?: 'filled' | 'outlined' | 'soft' | 'sticker';
   leading?: ReactNode;
   trailing?: ReactNode;
   prefix?: string;
@@ -13,6 +18,8 @@ type Shared = {
   supporting?: ReactNode;
   /** Replaces the supporting text, turns the field red, sets aria-invalid and shows an error icon unless `trailing` is set. */
   error?: string;
+  /** With `type="password"`: adds a trailing button that shows or hides what was typed. */
+  reveal?: boolean;
   className?: string;
 };
 
@@ -28,9 +35,19 @@ export type TextFieldProps = Shared &
   );
 
 export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, TextFieldProps>(function TextField(props, ref) {
-  const { label, variant = 'filled', leading, trailing, prefix, suffix, supporting, error, className, multiline, ...fieldProps } = props;
+  const { label, variant = 'filled', leading, trailing, prefix, suffix, supporting, error, reveal, className, multiline, ...fieldProps } = props;
   const { textArea, ...rest } = fieldProps as typeof fieldProps & { textArea?: boolean };
-  const end = trailing ?? (error && <Icon name="error" />);
+  const [shown, setShown] = useState(false);
+  const type = (rest as InputHTMLAttributes<HTMLInputElement>).type;
+  const end =
+    reveal && !multiline && type === 'password' ? (
+      <>
+        {trailing}
+        <IconButton icon={<Icon name={shown ? 'visibility_off' : 'visibility'} />} aria-label={shown ? 'Hide password' : 'Show password'} disabled={rest.disabled} onClick={() => setShown(!shown)} />
+      </>
+    ) : (
+      trailing ?? (error && <Icon name="error" />)
+    );
   const id = useId();
   const inputId = rest.id ?? id;
   const helpId = `${inputId}-help`;
@@ -46,8 +63,16 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
     'aria-describedby': help || max ? helpId : undefined,
   };
 
+  const labelEl = (
+    <label htmlFor={inputId} className="ydw-field-label">
+      {label}
+      {rest.required && <span aria-hidden="true">*</span>}
+    </label>
+  );
+
   return (
     <div className={cx('ydw-field', `ydw-field-${variant}`, error && 'ydw-field-error', rest.disabled && 'ydw-field-disabled', leading && 'ydw-field-has-leading', multiline && 'ydw-field-multiline', (textArea || (multiline && (rest as TextareaHTMLAttributes<HTMLTextAreaElement>).rows)) && 'ydw-field-textarea', className)}>
+      {variant === 'soft' && labelEl}
       <div className="ydw-field-box">
         {leading && <span className="ydw-field-leading">{leading}</span>}
         <div className="ydw-field-main">
@@ -68,6 +93,7 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
               ref={ref as React.Ref<HTMLInputElement>}
               {...(rest as InputHTMLAttributes<HTMLInputElement>)}
               {...common}
+              type={shown ? 'text' : type}
               onChange={(e) => {
                 setLength(e.target.value.length);
                 (rest as InputHTMLAttributes<HTMLInputElement>).onChange?.(e);
@@ -75,10 +101,7 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
             />
           )}
           {suffix && <span className="ydw-field-affix">{suffix}</span>}
-          <label htmlFor={inputId} className="ydw-field-label">
-            {label}
-            {rest.required && <span aria-hidden="true">*</span>}
-          </label>
+          {variant !== 'soft' && labelEl}
         </div>
         {end && <span className="ydw-field-trailing">{end}</span>}
         {variant === 'outlined' && (

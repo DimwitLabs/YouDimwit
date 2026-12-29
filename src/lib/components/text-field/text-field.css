@@ -261,3 +261,95 @@ textarea.ydw-field-input {
   border-color: rgb(from var(--md-sys-color-on-surface) r g b / 0.12);
 }
 }
+@layer ydw.components {
+:is(.ydw-field-soft, .ydw-field-sticker) .ydw-field-box {
+  padding-inline: 20px;
+  transition:
+    box-shadow var(--ydw-fast-effects),
+    border-color var(--ydw-fast-effects);
+}
+:is(.ydw-field-soft, .ydw-field-sticker) .ydw-field-box:has(.ydw-field-trailing) {
+  padding-inline-end: 16px;
+}
+/* A button sits nearly concentric with the rounded end. */
+:is(.ydw-field-soft, .ydw-field-sticker) .ydw-field-box:has(.ydw-field-trailing > :is(.ydw-button, .ydw-icon-button)) {
+  padding-inline-end: 6px;
+}
+/* Neither label floats; the :is() matches the weight of the floating-label rules. */
+:is(.ydw-field-soft, .ydw-field-sticker):is(:focus-within, :has(.ydw-field-input:not(:placeholder-shown))) .ydw-field-label {
+  translate: none;
+  scale: none;
+}
+
+.ydw-field-soft .ydw-field-label {
+  position: static;
+  margin-bottom: 8px;
+  padding-inline: 4px;
+  pointer-events: auto;
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+}
+.ydw-field-soft .ydw-field-box {
+  min-height: 48px;
+  border-radius: 24px;
+  background: var(--md-sys-color-surface-container-highest);
+}
+.ydw-field-soft:focus-within .ydw-field-box,
+.ydw-field-soft.ydw-field-error .ydw-field-box {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.ydw-field-soft .ydw-field-main {
+  padding-block: 12px;
+}
+.ydw-field-soft .ydw-field-input::placeholder,
+.ydw-field-soft .ydw-field-affix {
+  opacity: 1;
+}
+.ydw-field-soft .ydw-field-support {
+  padding: 8px 4px 0;
+}
+.ydw-field-soft.ydw-field-disabled .ydw-field-box {
+  background: rgb(from var(--md-sys-color-on-surface) r g b / 0.04);
+}
+
+.ydw-field-sticker {
+  --shadow: var(--md-sys-color-secondary-container);
+}
+.ydw-field-sticker:focus-within {
+  --shadow: var(--md-sys-color-primary-container);
+}
+.ydw-field-sticker.ydw-field-error {
+  --shadow: var(--md-sys-color-error-container);
+}
+.ydw-field-sticker .ydw-field-box {
+  box-sizing: border-box;
+  min-height: 56px;
+  border: 1.5px solid var(--md-sys-color-on-surface);
+  border-radius: 28px;
+  background: var(--md-sys-color-surface-container-lowest);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.ydw-field-sticker:focus-within .ydw-field-box,
+.ydw-field-sticker.ydw-field-error .ydw-field-box {
+  border-color: var(--accent);
+}
+.ydw-field-sticker .ydw-field-main {
+  padding-block: calc(16px - 1.5px);
+}
+.ydw-field-sticker .ydw-field-label {
+  top: calc(16px - 1.5px);
+}
+/* The label is the placeholder: it goes once there is text, and stands in for any placeholder or affix until then. */
+.ydw-field-sticker:has(.ydw-field-input:not(:placeholder-shown)) .ydw-field-label,
+.ydw-field-sticker.ydw-field .ydw-field-input::placeholder,
+.ydw-field-sticker:has(.ydw-field-input:placeholder-shown) .ydw-field-affix {
+  opacity: 0;
+}
+.ydw-field-sticker.ydw-field-disabled .ydw-field-box {
+  border-color: var(--disabled);
+  box-shadow: none;
+}
+}
