@@ -50,3 +50,7 @@ test('paletteContrast checks the warning pair, against the default for the half 
 test('paletteContrast refuses a colour it cannot measure', () => {
   expect(() => paletteContrast({ palette: { primary: '#fff' } })).toThrow('#rrggbb');
 });
+
+test('paletteContrast checks faint text on the surface', () => {
+  expect(paletteContrast({ palette: { surface: '#ffffff', onSurface: '#000000', onSurfaceVariant: '#333333', faint: ['#eeeeee', '#767676'] } }).filter((i) => i.text === 'faint')).toMatchObject([{ on: 'surface', mode: 'light' }]);
+});

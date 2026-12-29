@@ -19,6 +19,11 @@
   /* M3 has no warning role; a theme's palette can replace this pair. */
   --ydw-color-warning-container: light-dark(#ffdf9e, #5b4300);
   --ydw-color-on-warning-container: light-dark(#261a00, #ffdf9e);
+  /* The same pair under the prefix the other roles use. */
+  --md-sys-color-warning-container: var(--ydw-color-warning-container);
+  --md-sys-color-on-warning-container: var(--ydw-color-on-warning-container);
+  /* A step quieter than on-surface-variant, for a timestamp or a count; 4.5:1 on surface and the two lowest containers, so not for a tinted card. */
+  --ydw-color-faint: light-dark(color-mix(in oklab, var(--md-sys-color-on-surface-variant) 90%, var(--md-sys-color-surface)), color-mix(in oklab, var(--md-sys-color-on-surface-variant) 76%, var(--md-sys-color-surface)));
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-ref-typeface-plain);
   -webkit-tap-highlight-color: transparent;

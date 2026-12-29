@@ -68,7 +68,7 @@ export * from './components/toolbar/Toolbar';
 export * from './components/tooltip/Tooltip';
 export * from './shapes/index';
 // Named, not `export *`: these files also hold helpers that are not part of the package.
-export { ThemeProvider, paletteContrast, useTheme } from './theme/ThemeProvider';
+export { ThemeProvider, paletteContrast, paletteGaps, themeVars, useTheme } from './theme/ThemeProvider';
 export type { LinkComponent, LinkComponentProps } from './internal/link';
 export type { Density, Palette, PaletteColor, ThemeMode, ThemeOptions, ThemeProviderProps } from './theme/ThemeProvider';
 export { colorRoles, colorScheme, contrastLevels, contrastRatio, defaultSeed, schemeToCss, schemeVariants } from './tokens/color';

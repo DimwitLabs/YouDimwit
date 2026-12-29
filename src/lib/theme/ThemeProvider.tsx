@@ -20,8 +20,8 @@ export type Density = 0 | -1 | -2 | -3;
 
 /** A six-digit hex (#rrggbb) for both modes, or one each for light and dark. */
 export type PaletteColor = string | [light: string, dark: string];
-type PaletteRole = ColorRole | 'warningContainer' | 'onWarningContainer';
-/** The generated roles, plus the kit's own warning pair, which M3 does not have. */
+type PaletteRole = ColorRole | 'warningContainer' | 'onWarningContainer' | 'faint';
+/** The generated roles, plus the kit's own: the warning pair and `faint` text, which M3 does not have. */
 export type Palette = Partial<Record<PaletteRole, PaletteColor>>;
 
 export interface ThemeOptions {
@@ -36,6 +36,8 @@ export interface ThemeOptions {
   typeface?: { brand?: string; plain?: string };
   /** Hand-picked colours that replace generated ones, set once here; roles left out stay generated. Check them with paletteContrast. */
   palette?: Palette;
+  /** The colour spec the roles are generated with: `2025` is Expressive, `2021` is the earlier Material You, for an app that already has its colours. */
+  spec?: '2021' | '2025';
   /** Icon buttons and FABs draw filled icons, as M3 asks, or outlined ones. Icons that show a state, such as the current page or a toggle that is on, stay filled either way. */
   icons?: 'filled' | 'outlined';
 }
@@ -46,7 +48,7 @@ const pair = (c: PaletteColor) => (typeof c === 'string' ? [c, c] : c);
 
 /** The values base.css sets, [light, dark]; a test keeps the two the same. */
 export const warningDefaults = { warningContainer: ['#ffdf9e', '#5b4300'], onWarningContainer: ['#261a00', '#ffdf9e'] };
-const palettePairs: [PaletteRole, PaletteRole][] = [...contrastPairs, ['onWarningContainer', 'warningContainer']];
+const palettePairs: [Exclude<PaletteRole, 'faint'>, Exclude<PaletteRole, 'faint'>][] = [...contrastPairs, ['onWarningContainer', 'warningContainer']];
 
 const ThemeContext = createContext<ResolvedTheme>({
   seed: defaultSeed,
@@ -55,6 +57,7 @@ const ThemeContext = createContext<ResolvedTheme>({
   contrast: 'standard',
   motion: 'expressive',
   density: 0,
+  spec: '2025',
   icons: 'filled',
 });
 
@@ -76,6 +79,7 @@ function motionVars(name: MotionSchemeName): Record<string, string> {
 }
 
 /**
+ * A theme's CSS variables by name, for a stylesheet made at build time: a docs site, an email.
  * Colours are light-dark() pairs, so color-scheme picks the mode and `system`
  * follows the OS with no script or re-render.
  */
@@ -86,12 +90,13 @@ export function themeVars({
   contrast = 'standard',
   motion = 'expressive',
   density = 0,
+  spec = '2025',
   icons = 'filled',
   typeface,
   palette,
 }: ThemeOptions): Record<string, string> {
-  const light = colorScheme({ seed, variant, contrast, dark: false });
-  const dark = colorScheme({ seed, variant, contrast, dark: true });
+  const light = colorScheme({ seed, variant, contrast, spec, dark: false });
+  const dark = colorScheme({ seed, variant, contrast, spec, dark: true });
   const vars: Record<string, string> = {
     ...(mode !== 'inherit' && { 'color-scheme': mode === 'system' ? 'light dark' : mode }),
     '--ydw-dense': `${density * 4}px`,
@@ -114,20 +119,38 @@ export function themeVars({
 }
 
 /** The text-on-background pairs a palette touches that fall under 4.5:1, for a test or a console check. Throws on a colour that is not #rrggbb, which it could not measure. */
-export function paletteContrast({ palette = {}, seed = defaultSeed, variant, contrast }: ThemeOptions) {
+export function paletteContrast({ palette = {}, seed = defaultSeed, variant, contrast, spec }: ThemeOptions) {
   const issues: { text: PaletteRole; on: PaletteRole; mode: 'light' | 'dark'; ratio: number }[] = [];
   for (const c of Object.values(palette).flatMap(pair)) if (!/^#[0-9a-f]{6}$/i.test(c)) throw new Error(`paletteContrast needs #rrggbb colours, got ${c}`);
   (['light', 'dark'] as const).forEach((mode, i) => {
     const { warningContainer, onWarningContainer } = warningDefaults;
-    const scheme = { ...colorScheme({ seed, variant, contrast, dark: mode === 'dark' }), warningContainer: warningContainer[i], onWarningContainer: onWarningContainer[i] };
-    const at = (role: PaletteRole) => (palette[role] ? pair(palette[role])[i] : scheme[role]);
+    const scheme = { ...colorScheme({ seed, variant, contrast, spec, dark: mode === 'dark' }), warningContainer: warningContainer[i], onWarningContainer: onWarningContainer[i] };
+    const at = (role: Exclude<PaletteRole, 'faint'>) => (palette[role] ? pair(palette[role])[i] : scheme[role]);
     for (const [text, on] of palettePairs) {
       if (!palette[text] && !palette[on]) continue;
       const ratio = contrastRatio(at(text), at(on));
       if (ratio < 4.5) issues.push({ text, on, mode, ratio });
     }
+    if (palette.faint) {
+      const ratio = contrastRatio(pair(palette.faint)[i], at('surface'));
+      if (ratio < 4.5) issues.push({ text: 'faint', on: 'surface', mode, ratio });
+    }
   });
   return issues;
+}
+
+// Roles that show side by side, so a hand-picked one next to a generated one can clash.
+const families: ColorRole[][] = [
+  ['primary', 'onPrimary', 'primaryContainer', 'onPrimaryContainer'],
+  ['secondary', 'onSecondary', 'secondaryContainer', 'onSecondaryContainer'],
+  ['tertiary', 'onTertiary', 'tertiaryContainer', 'onTertiaryContainer'],
+  ['error', 'onError', 'errorContainer', 'onErrorContainer'],
+  ['surface', 'onSurface', 'onSurfaceVariant', 'surfaceContainerLowest', 'surfaceContainerLow', 'surfaceContainer', 'surfaceContainerHigh', 'surfaceContainerHighest', 'outline', 'outlineVariant'],
+];
+
+/** The roles a palette leaves to the seed in families it has started: a page colour with no `surfaceContainer` gives soft fields the seed's tint. */
+export function paletteGaps(palette: Palette): ColorRole[] {
+  return families.filter((f) => f.some((r) => palette[r])).flatMap((f) => f.filter((r) => !palette[r]));
 }
 
 export interface ThemeProviderProps extends ThemeOptions {
@@ -153,12 +176,13 @@ export function ThemeProvider({ children, link, iconSet, global, className, styl
       contrast: options.contrast ?? 'standard',
       motion: options.motion ?? 'expressive',
       density: options.density ?? 0,
+      spec: options.spec ?? ('2025' as const),
       icons: options.icons ?? 'filled',
       typeface: options.typeface,
       palette: options.palette,
     }),
     // The palette is compared by content: callers pass a fresh object each render.
-    [options.seed, options.mode, options.variant, options.contrast, options.motion, options.density, options.icons, options.typeface?.brand, options.typeface?.plain, JSON.stringify(options.palette)],
+    [options.seed, options.mode, options.variant, options.contrast, options.motion, options.density, options.spec, options.icons, options.typeface?.brand, options.typeface?.plain, JSON.stringify(options.palette)],
   );
   const vars = useMemo(() => themeVars(value), [value]);
   const inline = useMemo(() => {

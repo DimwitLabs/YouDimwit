@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   border: 0;
-  border-radius: var(--md-sys-shape-corner-medium);
+  border-radius: var(--ydw-card-corner, var(--md-sys-shape-corner-medium));
   color: var(--md-sys-color-on-surface);
   font: inherit;
   text-align: start;
@@ -19,7 +19,7 @@
 }
 .ydw-card-elevated {
   background: var(--md-sys-color-surface-container-low);
-  box-shadow: var(--md-sys-elevation-level1);
+  box-shadow: var(--ydw-card-shadow, var(--md-sys-elevation-level1));
 }
 .ydw-card-outlined {
   background: var(--md-sys-color-surface);
