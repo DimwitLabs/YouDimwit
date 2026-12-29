@@ -12,12 +12,14 @@ export interface StatProps {
   tone?: 'positive' | 'negative';
   /** A Material Symbols name beside the label; tiles only. */
   icon?: string;
+  /** Colours the value itself. */
+  valueTone?: 'primary' | 'error';
 }
 
 /** One figure. Use it inside a StatGroup, which supplies the list it belongs to. */
-export function Stat({ label, value, sub, tone, icon }: StatProps) {
+export function Stat({ label, value, sub, tone, icon, valueTone }: StatProps) {
   return (
-    <div className={cx('ydw-stat', tone && `ydw-stat-${tone}`)}>
+    <div className={cx('ydw-stat', tone && `ydw-stat-${tone}`, valueTone && `ydw-stat-value-${valueTone}`)}>
       <dt className="ydw-stat-label">
         {icon && <Icon name={icon} />}
         {label}
@@ -38,17 +40,22 @@ export interface StatGroupProps {
    * `hero`: the first figure large, for the one number a screen is about (a balance, this month's sales).
    * `tiles`: each figure on its own tonal tile, for a dashboard's row of measures.
    * `inline`: label over value in a divided row, for facts inside a card or under a header.
+   * `box`: the value over its label in a padded tonal box.
+   * `tile`: as `box` with a larger figure, on a raised light surface.
+   * `plain`: a small label over a medium value, with no box.
    */
-  look?: 'hero' | 'tiles' | 'inline';
+  look?: 'hero' | 'tiles' | 'inline' | 'box' | 'tile' | 'plain';
+  /** Lays the figures out in this many equal columns, with rows of equal height. */
+  columns?: number;
   /** Names the group for assistive tech. */
   label?: string;
   children: ReactNode;
   className?: string;
 }
 
-export function StatGroup({ look = 'tiles', label, children, className }: StatGroupProps) {
+export function StatGroup({ look = 'tiles', columns, label, children, className }: StatGroupProps) {
   return (
-    <dl aria-label={label} className={cx('ydw-stats', `ydw-stats-${look}`, className)}>
+    <dl aria-label={label} className={cx('ydw-stats', `ydw-stats-${look}`, columns && 'ydw-stats-columns', className)} style={columns ? { ['--cols' as string]: columns } : undefined}>
       {children}
     </dl>
   );
