@@ -6,14 +6,14 @@ import { ShapeBadge } from '../shape-badge/ShapeBadge';
 import './empty-state.css';
 
 export interface EmptyStateProps {
-  /** A Material Symbols name. */
-  icon: string;
+  /** A Material Symbols name or your own icon. */
+  icon: ReactNode;
   title: ReactNode;
   /** One sentence on why it is empty or what fills it. */
   line?: ReactNode;
-  /** Usually one button that fills it. */
+  /** The button that fills it. Two sit side by side: pass them in a fragment, the main one first. */
   action?: ReactNode;
-  /** The badge's shape; ignored when inline. */
+  /** The badge's shape; ignored when inline. @default 'cookie9Sided' */
   shape?: MaterialShapeName;
   /** A single quiet row for inside a card or list, with no badge. */
   inline?: boolean;
@@ -25,7 +25,7 @@ export function EmptyState({ icon, title, line, action, shape = 'cookie9Sided', 
   if (inline)
     return (
       <div className={cx('ydw-empty ydw-empty-inline', className)}>
-        <Icon name={icon} />
+        <Icon>{icon}</Icon>
         <span className="ydw-empty-text">
           <span className="ydw-empty-title">{title}</span>
           {line && <span className="ydw-empty-line">{line}</span>}

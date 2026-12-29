@@ -1,5 +1,5 @@
-import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, expect, it, vi } from 'vitest';
 import { Avatar } from './Avatar';
 
 afterEach(cleanup);
@@ -14,4 +14,15 @@ it('shows the picture over the initials, which stay as the fallback', () => {
   const avatar = screen.getByRole('img', { name: 'Ada' });
   expect(avatar.textContent).toBe('A');
   expect(avatar.querySelector('img')?.getAttribute('src')).toBe('a.png');
+});
+
+it('is a button or a link when it does something, and takes other props', () => {
+  const open = vi.fn();
+  render(<><Avatar name="Ada" aria-label="Account menu" aria-haspopup="menu" onClick={open} /><Avatar name="Alan" href="/alan" title="Alan" /><Avatar name="Grace" popoverTarget="menu" /></>);
+  const trigger = screen.getByRole('button', { name: 'Account menu' });
+  fireEvent.click(trigger);
+  expect(open).toHaveBeenCalledOnce();
+  expect(trigger.getAttribute('aria-haspopup')).toBe('menu');
+  expect(screen.getByRole('button', { name: 'Grace' }).getAttribute('popovertarget')).toBe('menu');
+  expect(screen.getByRole('link', { name: 'Alan' }).title).toBe('Alan');
 });

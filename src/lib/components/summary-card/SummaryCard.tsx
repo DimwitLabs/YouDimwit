@@ -4,7 +4,7 @@ import { Icon } from '../icon/Icon';
 import './summary-card.css';
 
 export interface SummaryFact {
-  icon: string;
+  icon: ReactNode;
   text: ReactNode;
 }
 
@@ -25,7 +25,7 @@ export function SummaryCard({ facts, title, badge, actions, children, className 
     <ul className="ydw-summary-card-facts">
       {facts.map((f, i) => (
         <li key={i}>
-          <Icon name={f.icon} />
+          <Icon>{f.icon}</Icon>
           <span>{f.text}</span>
         </li>
       ))}

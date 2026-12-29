@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
 import { materialShapes, polygonToSvgPath, type MaterialShapeName } from '../../shapes';
 import { Icon } from '../icon/Icon';
@@ -8,13 +8,13 @@ export type ShapeBadgeTone = 'container' | 'strong' | 'surface';
 
 export interface ShapeBadgeProps {
   shape: MaterialShapeName;
-  /** A Material Symbols name, drawn at half the badge's size. */
-  icon?: string;
+  /** A Material Symbols name or your own icon, drawn at half the badge's size. */
+  icon?: ReactNode;
   /** One or two letters, used when there is no icon. */
   monogram?: string;
-  /** Pixels, square. */
+  /** Pixels, square. @default 48 */
   size?: number;
-  /** `container` sits on surfaces, `strong` draws the eye, `surface` sits on a tinted card. */
+  /** `container` sits on surfaces, `strong` draws the eye, `surface` sits on a tinted card. @default 'container' */
   tone?: ShapeBadgeTone;
   /** Names the badge for assistive tech; without it the badge is decorative. */
   label?: string;
@@ -41,7 +41,7 @@ export function ShapeBadge({ shape, icon, monogram, size = 48, tone = 'container
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <path d={pathOf(shape)} />
       </svg>
-      {icon ? <Icon name={icon} size={Math.round(size / 2)} /> : <span className="ydw-shape-badge-monogram">{monogram}</span>}
+      {icon ? <Icon size={Math.round(size / 2)}>{icon}</Icon> : <span className="ydw-shape-badge-monogram">{monogram}</span>}
     </span>
   );
 }

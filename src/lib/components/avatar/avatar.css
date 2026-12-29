@@ -4,7 +4,6 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  overflow: hidden;
   border-radius: 50%;
   background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
@@ -22,5 +21,17 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: inherit;
+}
+.ydw-avatar-interactive {
+  padding: 0;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* Above the picture, which would hide them. */
+.ydw-avatar-interactive::before,
+.ydw-avatar-interactive > .ydw-ripple-host {
+  z-index: 1;
 }
 }

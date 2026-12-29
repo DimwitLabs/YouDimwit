@@ -5,8 +5,10 @@ import { Icon } from '../icon/Icon';
 import './colour-picker.css';
 
 export interface Colour {
-  /** A #rrggbb hex, or any CSS background such as a gradient. */
+  /** What `onChange` reports. Drawn as the swatch too, unless `swatch` is set. */
   value: string;
+  /** Any CSS background to draw instead, such as a gradient for a value like `metal`. */
+  swatch?: string;
   /** Read out and shown on hover, since a swatch has no text. */
   name: string;
 }
@@ -64,7 +66,7 @@ export function ColourPicker({ label, colours, value, onChange, custom, classNam
   return (
     <div ref={group} role="radiogroup" aria-label={label} className={cx('ydw-colour-picker', className)} onKeyDown={onKeyDown}>
       {colours.map((c, i) => (
-        <Swatch key={c.value} name={c.name} colour={c.value} checked={i === preset} tabbable={i === checked} onClick={() => onChange(c.value)} />
+        <Swatch key={c.value} name={c.name} colour={c.swatch ?? c.value} checked={i === preset} tabbable={i === checked} onClick={() => onChange(c.value)} />
       ))}
       {custom && (
         <>

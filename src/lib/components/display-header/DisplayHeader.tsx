@@ -9,10 +9,10 @@ export function Overline({ children, className }: { children: ReactNode; classNa
 }
 
 /** A static fact with a leading icon; not interactive, unlike a chip. */
-export function FactChip({ icon, children, className }: { icon: string; children: ReactNode; className?: string }) {
+export function FactChip({ icon, children, className }: { icon: ReactNode; children: ReactNode; className?: string }) {
   return (
     <span className={cx('ydw-fact-chip', className)}>
-      <Icon name={icon} size={18} />
+      <Icon size={18}>{icon}</Icon>
       {children}
     </span>
   );
@@ -20,11 +20,14 @@ export function FactChip({ icon, children, className }: { icon: string; children
 
 export interface DisplayHeaderProps {
   title: ReactNode;
+  /** A short line above the title: usually an Overline. */
   overline?: ReactNode;
   subtitle?: ReactNode;
   /** FactChips, wrapped under the subtitle. */
   facts?: ReactNode;
+  /** The heading's level. @default 2 */
   level?: 1 | 2 | 3;
+  /** @default 'start' */
   align?: 'start' | 'center';
   className?: string;
 }

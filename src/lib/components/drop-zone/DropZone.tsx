@@ -6,29 +6,39 @@ import { ShapeBadge } from '../shape-badge/ShapeBadge';
 import './drop-zone.css';
 
 export interface DropZoneProps {
-  /** A Material Symbols name. */
-  icon?: string;
+  /** A Material Symbols name or your own icon. @default 'upload_file' */
+  icon?: ReactNode;
+  /** The shape behind the icon. @default 'cookie9Sided' */
   shape?: MaterialShapeName;
   title: ReactNode;
   /** What it takes, such as "CSV or OFX, up to 10 MB". */
   hint?: ReactNode;
   /** As on a file input. Dropped files are not filtered by it: check them in `onFiles`. */
   accept?: string;
+  /** Takes several files at once. */
   multiple?: boolean;
   /** Shows a loading indicator in place of the icon and stops taking files. */
   busy?: boolean;
-  /** Read out while busy, such as "Reading statement". */
+  /** Read out while busy, such as "Reading statement". @default 'Working' */
   busyLabel?: string;
   disabled?: boolean;
-  onFiles(files: File[]): void;
+  /** Every file taken. */
+  onFiles?(files: File[]): void;
+  /** The first file taken, for a zone that takes one. */
+  onFile?(file: File): void;
   className?: string;
 }
 
 /** A dashed area that takes dropped files, or opens the file chooser through a real file input. */
-export function DropZone({ icon = 'upload_file', shape = 'cookie9Sided', title, hint, accept, multiple, busy, busyLabel = 'Working', disabled, onFiles, className }: DropZoneProps) {
+export function DropZone({ icon = 'upload_file', shape = 'cookie9Sided', title, hint, accept, multiple, busy, busyLabel = 'Working', disabled, onFiles, onFile, className }: DropZoneProps) {
   const id = useId();
   const [over, setOver] = useState(false);
   const off = busy || disabled;
+  const take = (files: File[]) => {
+    if (!files.length) return;
+    onFiles?.(multiple ? files : files.slice(0, 1));
+    onFile?.(files[0]);
+  };
 
   const onDragOver = (e: DragEvent) => {
     e.preventDefault();
@@ -42,7 +52,7 @@ export function DropZone({ icon = 'upload_file', shape = 'cookie9Sided', title, 
     e.preventDefault();
     setOver(false);
     const files = [...e.dataTransfer.files];
-    if (!off && files.length) onFiles(multiple ? files : files.slice(0, 1));
+    if (!off) take(files);
   };
 
   return (
@@ -68,7 +78,7 @@ export function DropZone({ icon = 'upload_file', shape = 'cookie9Sided', title, 
         onChange={(e) => {
           const files = [...(e.target.files ?? [])];
           e.target.value = '';
-          if (files.length) onFiles(files);
+          take(files);
         }}
       />
       <span className="ydw-drop-zone-badge">

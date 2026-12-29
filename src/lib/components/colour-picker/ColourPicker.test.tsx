@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { ColourPicker } from './ColourPicker';
@@ -36,4 +36,13 @@ test('a value that is not a hex, such as a gradient, draws instead of throwing',
   const metal = 'linear-gradient(#ccc, #888)';
   render(<ColourPicker label="Card face" colours={[...colours, { value: metal, name: 'Metal' }]} value={metal} onChange={() => {}} custom />);
   expect(screen.getByRole('radio', { name: 'Metal' }).getAttribute('aria-checked')).toBe('true');
+});
+
+test('a swatch is drawn in place of its value, and the value is what is reported', () => {
+  const pick = vi.fn();
+  render(<ColourPicker label="Card face" colours={[...colours, { value: 'metal', swatch: 'linear-gradient(#ccc, #888)', name: 'Metal' }]} value="#386a20" onChange={pick} />);
+  const metal = screen.getByRole('radio', { name: 'Metal' });
+  expect(metal.style.getPropertyValue('--swatch')).toContain('gradient');
+  fireEvent.click(metal);
+  expect(pick).toHaveBeenCalledWith('metal');
 });
