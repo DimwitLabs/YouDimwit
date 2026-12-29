@@ -1,4 +1,5 @@
 import { useId, useRef, type MouseEvent, type ReactNode } from 'react';
+import { ButtonVariantContext } from '../../internal/buttonVariant';
 import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
 import { IconButton } from '../icon-button/IconButton';
@@ -10,7 +11,11 @@ import './side-sheet.css';
 export interface SideSheetProps {
   open: boolean;
   onClose: () => void;
-  title: string;
+  title: ReactNode;
+  /** A second, quieter line under the title. */
+  subtitle?: ReactNode;
+  /** Icon buttons before the close button, such as an export. */
+  headerActions?: ReactNode;
   children: ReactNode;
   /** Buttons at the bottom, start-aligned, above a divider. */
   actions?: ReactNode;
@@ -34,7 +39,7 @@ export interface SideSheetProps {
 }
 
 /** An M3 side sheet on the trailing edge (the left edge in right-to-left layouts). */
-export function SideSheet({ open, onClose, title, children, actions, modal: modalProp = true, contained, onBack, detached, className }: SideSheetProps) {
+export function SideSheet({ open, onClose, title, subtitle, headerActions, children, actions, modal: modalProp = true, contained, onBack, detached, className }: SideSheetProps) {
   const auto = modalProp === 'auto';
   const ref = useRef<HTMLDialogElement>(null);
   const wide = useWidthAtLeast(ref, breakpoints.expanded, { parent: true, hysteresis: 16 });
@@ -44,15 +49,19 @@ export function SideSheet({ open, onClose, title, children, actions, modal: moda
   useDialog(ref, open && modal, contained, onClose);
 
   const content = (
-    <>
+    <ButtonVariantContext value="filled">
       <div className={cx('ydw-side-sheet-head', onBack && 'ydw-side-sheet-head-back')}>
         {onBack && <IconButton icon={<Icon name="arrow_back" />} aria-label="Back" onClick={onBack} />}
-        <h2 id={titleId}>{title}</h2>
+        <div className="ydw-side-sheet-title">
+          <h2 id={titleId}>{title}</h2>
+          {subtitle && <p>{subtitle}</p>}
+        </div>
+        {headerActions && <div className="ydw-side-sheet-header-actions">{headerActions}</div>}
         <IconButton icon={<Icon name="close" />} aria-label="Close" onClick={onClose} />
       </div>
       <div className="ydw-side-sheet-body">{children}</div>
       {actions && <div className="ydw-side-sheet-actions">{actions}</div>}
-    </>
+    </ButtonVariantContext>
   );
 
   if (!modal)
