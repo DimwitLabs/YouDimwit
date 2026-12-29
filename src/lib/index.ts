@@ -58,6 +58,7 @@ export * from './components/snackbar/Snackbar';
 export * from './components/split-button/SplitButton';
 export * from './components/stat/Stat';
 export * from './components/step-progress/StepProgress';
+export * from './components/stepper/Stepper';
 export * from './components/summary-card/SummaryCard';
 export * from './components/switch/Switch';
 export * from './components/tabs/Tabs';
