@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Theme palette:** `ThemeProvider` takes a `palette` of hand-picked colours, set once, that replace the generated ones role by role; `paletteContrast` lists any picked pair that is hard to read.
+- **Warning colour:** A warning pair the kit adds to M3's roles, used by banners, tags and step progress, and replaceable from the palette.
+- **Danger tone:** `tone="danger"` on Button, IconButton and menu items draws any variant in the error colours.
+- **Hero card, Tag, Step progress, Fold card, Segmented bar, Round checkbox, Avatar, Key cap and Link:** Nine new Beyond M3 components, each with a page on the showcase.
+- **Stat:** Box, tile and plain looks that put the value above its label, a `columns` count, and `valueTone`.
+- **Text field:** Soft and sticker variants, and `reveal` for a password's show-and-hide button.
+- **Choice card:** A stacked layout, a checkbox mark for picking several, an optional stroke, and `ChoiceGroup` for equal columns.
+- **Segmented button:** A track variant with a flush, inset or raised thumb, two sizes and counts.
+- **Banner:** Success, warning and tertiary tones, and `iconAlign`.
+- **Snackbar:** Success, error and loading tones with their icons, and a pill shape.
+- **Progress:** A label and value beside a linear indicator, and content inside a circular one.
+- **Divider:** A `label` centred between two lines.
+- **Checkbox and radio:** `labelSize` sets the label to medium (14px) on Checkbox, Radio and their round versions; large (16px) stays the default.
+
+### Changed
+
+- **Banner:** The icon centres itself when a banner has a title and no body.
+
 ## [0.2.1] - 2026-12-29
 
 ### Added
