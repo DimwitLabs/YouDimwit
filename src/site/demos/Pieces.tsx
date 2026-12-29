@@ -1,0 +1,155 @@
+import { useState } from 'react';
+import { FoldCard } from '../../lib/components/fold-card/FoldCard';
+import { HeroCard } from '../../lib/components/hero-card/HeroCard';
+import { Link } from '../../lib/components/link/Link';
+import { LinearProgress } from '../../lib/components/progress/Progress';
+import { SegmentedBar } from '../../lib/components/segmented-bar/SegmentedBar';
+import { Stat, StatGroup } from '../../lib/components/stat/Stat';
+import { StepProgress, type StepProgressStep } from '../../lib/components/step-progress/StepProgress';
+import { Tag } from '../../lib/components/tag/Tag';
+import { Banner } from '../../lib/components/banner/Banner';
+import { href } from '../router';
+import './pieces.css';
+
+const tones = ['neutral', 'positive', 'negative', 'info', 'tertiary', 'warning'] as const;
+
+export function TagDemo() {
+  return (
+    <>
+      <p className="lead">A short label on a thing: a status, a category, a result. It is not a button; for something to press or remove, use a chip.</p>
+      <h2>Tones</h2>
+      <div className="stage">
+        <span className="stage-label">Tinted</span>
+        <div className="stage-row">{tones.map((t) => <Tag key={t} tone={t}>{t}</Tag>)}</div>
+        <span className="stage-label">Solid, for the one tag that must be seen</span>
+        <div className="stage-row">{tones.map((t) => <Tag key={t} tone={t} solid>{t}</Tag>)}</div>
+      </div>
+      <h2>Sizes, shapes and marks</h2>
+      <div className="stage">
+        <div className="stage-row">
+          <Tag size="s" tone="positive">Small</Tag>
+          <Tag tone="positive">Medium</Tag>
+          <Tag size="l" tone="positive">Large</Tag>
+          <Tag shape="square" tone="info">Square</Tag>
+          <Tag size="s" caps tone="tertiary">Capitals</Tag>
+          <Tag dot tone="positive">Live</Tag>
+          <Tag size="l" solid tone="positive" icon="north_east">12.4%</Tag>
+          <Tag size="l" solid tone="negative" icon="south_east">3.1%</Tag>
+        </div>
+      </div>
+    </>
+  );
+}
+
+const run: StepProgressStep[] = [
+  { label: 'Reading the video', state: 'done' },
+  { label: 'Writing the sections', state: 'active', note: 'Section 3 of 6' },
+  { label: 'Making the quiz', state: 'pending' },
+];
+
+export function StepProgressDemo() {
+  const [blocked, setBlocked] = useState(true);
+  return (
+    <>
+      <p className="lead">
+        A job that runs in steps, as it happens: what is done, what is running, what is still to come. A step can stop and ask before going on. For steps a person
+        walks through, or a history, use a <Link href={href('example-timeline')}>timeline</Link>.
+      </p>
+      <h2>Running</h2>
+      <div className="stage pc-narrow">
+        <StepProgress aria-label="Making your course" steps={run} />
+      </div>
+      <h2>Stopped to ask</h2>
+      <div className="stage pc-narrow">
+        <StepProgress
+          aria-label="Making your course"
+          steps={[run[0], blocked ? { label: 'This video is very long', state: 'blocked', note: 'It may take ten minutes.' } : { ...run[1], note: undefined }, run[2]]}
+          onProceed={() => setBlocked(false)}
+          onCancel={() => setBlocked(false)}
+        />
+      </div>
+    </>
+  );
+}
+
+export function FoldCardDemo() {
+  return (
+    <>
+      <p className="lead">A card that opens. Closed, it says what is inside in one line; use it for settings sections and for lessons or steps that are read one at a time.</p>
+      <h2>Settings sections</h2>
+      <div className="stage">
+        <div className="stage-col">
+        <FoldCard icon="palette" title="Appearance" summary="Dark, green" defaultOpen>
+          Pick a theme and a colour.
+        </FoldCard>
+        <FoldCard icon="lock" title="Security" summary="Two-step sign-in is off" badge={<Tag tone="negative" shape="square">Off</Tag>}>
+          Turn on two-step sign-in.
+        </FoldCard>
+</div>
+      </div>
+      <h2>Numbered steps</h2>
+      <div className="stage">
+        <div className="stage-col">
+        <FoldCard step={1} done title="Variables" summary="04:10">Names for values.</FoldCard>
+        <FoldCard step={2} title="Functions" summary="12:40" badge={<Tag tone="info" size="s">Current</Tag>}>Steps you can run again.</FoldCard>
+        <FoldCard step={3} title="Loops" summary="09:05">Doing a thing many times.</FoldCard>
+</div>
+      </div>
+    </>
+  );
+}
+
+export function HeroCardDemo() {
+  return (
+    <>
+      <p className="lead">
+        The one number a screen is about, on a card that can be seen from across the room: a balance, a score, a total. One per screen. The figure grows with the
+        card, and everything on it takes the card's own text colour.
+      </p>
+      <h2>What it can hold</h2>
+      <div className="stage">
+        <div className="pc-heroes">
+        <HeroCard icon="account_balance" title="Net worth" meta="As of today" figure="₹42.6L" trend="12.4%" sentence="Up ₹4.7L since January." stats={[{ label: 'XIRR', value: '14.2%' }, { label: 'Invested', value: '₹8.1L' }, { label: 'Gain', value: '₹4.3L' }]} foot="Prices from 3:30 pm" footIcon="schedule" />
+        <HeroCard icon="credit_card" title="Cards" meta="2 due this week" figure="₹38,400" trend="8.2%" trendDirection="down" sentence="Spending is up on last month." foot="Statement on the 14th" footIcon="event" />
+        <HeroCard tone="tertiary" icon="shield" title="Insurance" meta="3 policies" pair={[{ label: 'Cover', figure: '₹1.5Cr', hint: 'Life and health' }, { label: 'Premiums', figure: '₹64K', hint: 'A year' }]} sentence="Next renewal is in March." />
+        <HeroCard tone="secondary" icon="school" title="This week" meta="4 of 6 sections" figure="87%" trend="5 points" sentence="Your best week so far." />
+        <HeroCard tone="surface" icon="receipt_long" title="Expenses" meta="December" figure="₹52,300" sentence="₹8,100 under your usual month." foot="12 days left" />
+        <HeroCard tone="primary" icon="savings" title="Saved" meta="This year" figure="₹2.4L" sentence="On track for your goal." />
+</div>
+      </div>
+      <h2>Compact</h2>
+      <div className="stage">
+        <div className="pc-heroes">
+        <HeroCard compact icon="show_chart" title="Position" meta="412 units" figure="₹3.2L" trend="21%" />
+        <HeroCard compact tone="tertiary" icon="timer" title="Study streak" meta="Best: 14" figure="9 days" trend="2" />
+</div>
+      </div>
+      <h2>With other pieces</h2>
+      <div className="stage">
+        <div className="pc-combo">
+        <HeroCard icon="account_balance" title="Net worth" meta="As of today" figure="₹42.6L" trend="12.4%" sentence="Up ₹4.7L since January." stats={[{ label: 'XIRR', value: '14.2%' }, { label: 'Invested', value: '₹8.1L' }, { label: 'Gain', value: '₹4.3L' }]} />
+        <div className="stage-col">
+          <SegmentedBar aria-label="Where it sits" parts={[{ label: 'Equity', value: 52 }, { label: 'Debt', value: 30 }, { label: 'Gold', value: 18 }]} />
+          <StatGroup look="box" columns={2} label="This month">
+            <Stat label="This month" value="₹52,300" sub="Under budget" />
+            <Stat label="Due this week" value="2" sub="Cards" valueTone="error" />
+          </StatGroup>
+          <Banner tone="warning" icon="warning" title="Opening balance missing">Add one so returns are right.</Banner>
+        </div>
+</div>
+      </div>
+      <div className="stage">
+        <div className="pc-combo">
+        <HeroCard tone="secondary" icon="school" title="Python basics" meta="4 of 6 sections" figure="87%" trend="5 points" sentence="Your best week so far." />
+        <div className="stage-col">
+          <LinearProgress aria-label="Accuracy" value={0.8} label="Accuracy" valueText="4/5" />
+          <LinearProgress aria-label="Recall" value={0.6} label="Recall" valueText="3/5" />
+          <FoldCard step={1} done title="Variables" summary="04:10">Names for values.</FoldCard>
+          <FoldCard step={2} title="Functions" summary="12:40">Steps you can run again.</FoldCard>
+        </div>
+</div>
+      </div>
+    </>
+  );
+}
+

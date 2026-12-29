@@ -96,6 +96,10 @@ export const extras: { id: string; name: string; icon: string; note: string }[] 
   { id: 'middle-truncate', icon: 'short_text', name: 'Middle truncate', note: 'Long names cut in the middle, both ends readable' },
   { id: 'dot-grid', icon: 'grid_4x4', name: 'Dot grid', note: 'A squared-paper texture for canvases and boards' },
   { id: 'sentence-filter', icon: 'tune', name: 'Sentence filter', note: 'Filters written as a sentence whose words open their own editors' },
+  { id: 'hero-card', icon: 'featured_play_list', name: 'Hero card', note: 'The one number a screen is about, on a card of its own' },
+  { id: 'tag', icon: 'sell', name: 'Tag', note: 'A status or category label, in six tones' },
+  { id: 'step-progress', icon: 'checklist', name: 'Step progress', note: 'A running job, step by step, that can stop to ask' },
+  { id: 'fold-card', icon: 'expand_circle_down', name: 'Fold card', note: 'A card that opens, with its summary on the closed face' },
 ];
 
 /** Reusable patterns. The pages themselves are in src/site/examples. */

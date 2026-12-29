@@ -1245,6 +1245,78 @@ function PagedOrders({ page }: { page: number }) {
     },
   ],
 
+  'hero-card': [
+    {
+      code: `import { HeroCard } from '@dimwitlabs/youdimwit';
+
+<HeroCard
+  icon="account_balance"
+  title="Net worth"
+  meta="As of today"
+  figure="₹42.6L"
+  trend="12.4%"
+  sentence="Up ₹4.7L since January."
+  stats={[{ label: 'XIRR', value: '14.2%' }, { label: 'Invested', value: '₹8.1L' }]}
+  foot="Prices from 3:30 pm"
+  footIcon="schedule"
+/>`,
+    },
+    {
+      title: 'Two figures, another colour, compact',
+      code: `<HeroCard tone="tertiary" icon="shield" title="Insurance" pair={[{ label: 'Cover', figure: '₹1.5Cr' }, { label: 'Premiums', figure: '₹64K', hint: 'A year' }]} />
+<HeroCard compact icon="show_chart" title="Position" figure="₹3.2L" trend="21%" />
+<HeroCard title="Cards" figure="₹38,400" trend="8.2%" trendDirection="down" />`,
+    },
+  ],
+
+  tag: [
+    {
+      code: `import { Tag } from '@dimwitlabs/youdimwit';
+
+<Tag tone="positive">Correct</Tag>
+<Tag tone="negative" shape="square">Overdue</Tag>
+<Tag tone="info" size="s" caps>Skipped</Tag>
+<Tag tone="positive" size="l" solid icon="north_east">12.4%</Tag>
+<Tag tone="positive" dot>Live</Tag>`,
+    },
+  ],
+
+  'step-progress': [
+    {
+      code: `import { StepProgress } from '@dimwitlabs/youdimwit';
+
+<StepProgress
+  aria-label="Making your course"
+  steps={[
+    { label: 'Reading the video', state: 'done' },
+    { label: 'Writing the sections', state: 'active', note: 'Section 3 of 6' },
+    { label: 'Making the quiz', state: 'pending' },
+  ]}
+/>`,
+    },
+    {
+      title: 'A step that stops to ask',
+      code: `<StepProgress
+  steps={[{ label: 'This video is very long', state: 'blocked', note: 'It may take ten minutes.' }]}
+  onProceed={carryOn}
+  onCancel={stop}
+/>`,
+    },
+  ],
+
+  'fold-card': [
+    {
+      code: `import { FoldCard, Tag } from '@dimwitlabs/youdimwit';
+
+<FoldCard icon="palette" title="Appearance" summary="Dark, green" defaultOpen>
+  Pick a theme and a colour.
+</FoldCard>
+<FoldCard step={2} done title="Functions" summary="12:40" badge={<Tag tone="info" size="s">Current</Tag>}>
+  Steps you can run again.
+</FoldCard>`,
+    },
+  ],
+
   banner: [
     {
       code: `import { Banner, Button } from '@dimwitlabs/youdimwit';

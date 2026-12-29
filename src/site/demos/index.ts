@@ -20,6 +20,7 @@ import { TablesDemo } from './Tables';
 import { SentenceFilterDemo } from './SentenceFilter';
 import { DialogsDemo, MenusDemo } from './Overlays';
 import { SnackbarDemo, TooltipsDemo } from './Feedback';
+import { FoldCardDemo, HeroCardDemo, StepProgressDemo, TagDemo } from './Pieces';
 import { BannerDemo, ChatDemo, ColourPickerDemo, DotGridDemo, DropZoneDemo, EmptyStateDemo, MiddleTruncateDemo, StatsDemo } from './Beyond';
 
 export const demos: Record<string, ComponentType> = {
@@ -33,6 +34,10 @@ export const demos: Record<string, ComponentType> = {
   chat: ChatDemo,
   'middle-truncate': MiddleTruncateDemo,
   'dot-grid': DotGridDemo,
+  'hero-card': HeroCardDemo,
+  tag: TagDemo,
+  'step-progress': StepProgressDemo,
+  'fold-card': FoldCardDemo,
   buttons: ButtonsDemo,
   'icon-buttons': IconButtonsDemo,
   chips: ChipsDemo,
