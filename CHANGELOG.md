@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-29
+
 ### Added
 
 - **Theme palette:** `ThemeProvider` takes a `palette` of hand-picked colours, set once, that replace the generated ones role by role; `paletteContrast` lists any picked pair that is hard to read.
@@ -26,6 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Banner:** The icon centres itself when a banner has a title and no body.
+
+### Fixed
+
+- **Skill:** The you-dimwit skill's header is valid YAML again, so tools that read it strictly load the skill.
 
 ## [0.2.1] - 2026-12-29
 
