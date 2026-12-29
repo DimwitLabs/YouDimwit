@@ -1,4 +1,4 @@
-import { ValueFirstStats } from './Options';
+import { BannerTones, ValueFirstStats } from './Options';
 import { useRef, useState, type ReactNode } from 'react';
 import { Button } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
@@ -224,6 +224,7 @@ export function BannerDemo() {
           </div>
         </Phone>
       </div>
+      <BannerTones />
     </>
   );
 }

@@ -1,7 +1,11 @@
 import { useState } from 'react';
+import { Banner } from '../../lib/components/banner/Banner';
 import { Button } from '../../lib/components/button/Button';
+import { ChoiceCard, ChoiceGroup } from '../../lib/components/choice-card/ChoiceCard';
+import { Divider } from '../../lib/components/divider/Divider';
 import { Icon } from '../../lib/components/icon/Icon';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
+import { CircularProgress, LinearProgress } from '../../lib/components/progress/Progress';
 import { SegmentedButton, type Segment } from '../../lib/components/segmented-button/SegmentedButton';
 import { Stat, StatGroup } from '../../lib/components/stat/Stat';
 import { TextField } from '../../lib/components/text-field/TextField';
@@ -117,3 +121,84 @@ export function SegmentedTracks() {
   );
 }
 
+export function BannerTones() {
+  return (
+    <>
+      <h2>Success, warning and tertiary</h2>
+      <p>
+        Warning uses a colour pair the kit adds, since M3 has no warning role. An icon centres itself on a one-line banner and sits with the title otherwise;{' '}
+        <code>iconAlign</code> sets it by hand.
+      </p>
+      <div className="stage">
+        <div className="stage-col">
+        <Banner tone="success" icon="check_circle" title="Connected">The key works.</Banner>
+        <Banner tone="warning" icon="warning" title="Opening balance missing">Add one so returns are right.</Banner>
+        <Banner tone="tertiary" icon="auto_awesome" title="A note in the assistant's voice" />
+        <Banner tone="warning" icon="warning" title="Set to centre" iconAlign="center">With one line of detail.</Banner>
+</div>
+      </div>
+    </>
+  );
+}
+
+export function ProgressWithContent() {
+  return (
+    <>
+      <h2>With a label, a value or a centre</h2>
+      <p>A linear indicator can carry a label before it and a value after it; a large circular one can hold a figure.</p>
+      <div className="stage pc-narrow">
+        <div className="stage-col">
+        <LinearProgress aria-label="Accuracy" value={0.8} label="Accuracy" valueText="4/5" />
+        <LinearProgress aria-label="Recall" value={0.6} label="Recall" valueText="3/5" />
+        <LinearProgress aria-label="Speed" value={1} label="Speed" valueText="5/5" />
+        <CircularProgress aria-label="Score, 8 of 10" value={0.8} size={144} thickness={8}>
+          <span className="pc-score"><b>8</b>/10</span>
+        </CircularProgress>
+</div>
+      </div>
+    </>
+  );
+}
+
+export function LabelledDivider() {
+  return (
+    <>
+      <h2>With a label</h2>
+      <div className="stage pc-narrow">
+        <div className="stage-col">
+        <Button variant="tonal">Continue with a passkey</Button>
+        <Divider label="or" />
+        <TextField variant="soft" label="Email" />
+</div>
+      </div>
+    </>
+  );
+}
+
+export function ChoiceTiles() {
+  const [style, setStyle] = useState('Visual');
+  const [kinds, setKinds] = useState(['Mutual funds']);
+  const tiles = [['visibility', 'Visual'], ['menu_book', 'Reader'], ['construction', 'Builder']];
+  return (
+    <>
+      <h3 className="ex-question">How do you learn?</h3>
+      <ChoiceGroup columns={3} aria-label="Learning style">
+        {tiles.map(([icon, t]) => (
+          <ChoiceCard key={t} layout="stacked" leading={<Icon name={icon} />} title={t} name="style" selected={style === t} onSelect={() => setStyle(t)} />
+        ))}
+      </ChoiceGroup>
+      <h3 className="ex-question">The same, without the stroke</h3>
+      <ChoiceGroup columns={3} aria-label="Learning style, no stroke">
+        {tiles.map(([icon, t]) => (
+          <ChoiceCard key={t} layout="stacked" stroke={false} leading={<Icon name={icon} />} title={t} name="style-flat" selected={style === t} onSelect={() => setStyle(t)} />
+        ))}
+      </ChoiceGroup>
+      <h3 className="ex-question">Pick any that apply</h3>
+      <ChoiceGroup columns={1} aria-label="What you hold">
+        {[['savings', 'Mutual funds', 'Units and NAV'], ['account_balance', 'Deposits', 'Rate and term']].map(([icon, t, note]) => (
+          <ChoiceCard key={t} mark="checkbox" leading={<Icon name={icon} />} title={t} note={note} name="kinds" selected={kinds.includes(t)} onSelect={() => setKinds(kinds.includes(t) ? kinds.filter((k) => k !== t) : [...kinds, t])} />
+        ))}
+      </ChoiceGroup>
+    </>
+  );
+}

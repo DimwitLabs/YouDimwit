@@ -5,6 +5,7 @@ import { Button } from '../../../lib/components/button/Button';
 import { useSnackbar } from '../../../lib/components/snackbar/Snackbar';
 import type { MaterialShapeName } from '../../../lib/shapes';
 import { ExamplePage } from '../Frame';
+import { ChoiceTiles } from '../../demos/Options';
 import { href } from '../../router';
 
 const plans: { id: string; monogram: string; title: string; note: string; shape: MaterialShapeName }[] = [
@@ -36,6 +37,7 @@ export function ChoiceCardsDemo() {
         <Button variant="text">Compare plans</Button>
         <Button onClick={() => show(`${plans.find((p) => p.id === plan)!.title} plan chosen`)}>Continue</Button>
       </div>
+      <ChoiceTiles />
     </>
   );
 }
@@ -48,6 +50,7 @@ export function ChoiceCardsPage() {
       steps={[
         <><code>ChoiceCard</code> is an outlined <a href={href('cards')}>Card</a> laid out as a row: a <code>leading</code> slot, a title and a note, and a trailing icon.</>,
         <>Give it a <code>name</code> and it becomes a real radio button: cards sharing the name form one group, arrow keys move the choice, and the chosen card fills, tightens its corners on a spring and shows a check. Leave the name out and give an <code>href</code> for a link with an arrow.</>,
+        <><code>layout="stacked"</code> puts the icon above a centred label, <code>mark="checkbox"</code> lets several be picked, and <code>stroke={false}</code> tells cards apart by fill alone. A <code>ChoiceGroup</code> keeps them in equal columns.</>,
         <>Put a monogram <a href={href('example-shape-badges')}>ShapeBadge</a> in <code>leading</code>, and finish with a <a href={href('buttons')}>Button</a> that acts on the choice.</>,
       ]}
       code={`

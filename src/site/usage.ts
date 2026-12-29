@@ -497,6 +497,12 @@ function ArchiveButton() {
       title: 'Long action, until dismissed',
       code: `show('Couldn’t connect. Your changes are saved on this device.', { action: 'Try again', onAction: retry, actionOnNewLine: true, duration: 0 });`,
     },
+    {
+      title: 'Tones and shape, beyond M3',
+      code: `show('Saved', { tone: 'success' });
+show('Could not save', { tone: 'error' }); // stays until closed
+show('Saving your notes', { tone: 'loading', shape: 'pill' });`,
+    },
   ],
 
   tooltips: [
@@ -549,6 +555,10 @@ function ArchiveButton() {
 <Divider inset="start" />
 <Divider vertical />`,
     },
+    {
+      title: 'With a label',
+      code: `<Divider label="or" />`,
+    },
   ],
 
   'progress-indicators': [
@@ -569,6 +579,11 @@ function ArchiveButton() {
       code: `import { Button } from '@dimwitlabs/youdimwit';
 
 <Button disabled icon={<CircularProgress size={18} thickness={2} track={false} aria-label="Saving" />}>Saving</Button>`,
+    },
+    {
+      title: 'With a label, a value or a centre',
+      code: `<LinearProgress aria-label="Accuracy" value={0.8} label="Accuracy" valueText="4/5" />
+<CircularProgress aria-label="Score, 8 of 10" value={0.8} size={144} thickness={8}>8/10</CircularProgress>`,
     },
   ],
 
@@ -1411,6 +1426,11 @@ function PagedOrders({ page }: { page: number }) {
       title: 'Tones',
       code: `<Banner icon="lightbulb" tone="info" title="Tip">Drag rows to reorder them.</Banner>
 <Banner icon="error" tone="error" title="Payment failed">Check your card details and try again.</Banner>`,
+    },
+    {
+      title: 'Success, warning and tertiary',
+      code: `<Banner tone="success" icon="check_circle" title="Connected" />
+<Banner tone="warning" icon="warning" title="Opening balance missing" iconAlign="center">Add one so returns are right.</Banner>`,
     },
   ],
 

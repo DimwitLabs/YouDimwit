@@ -208,6 +208,19 @@ function DeskWindow() {
   );
 }
 
+function Tones() {
+  const show = useSnackbar();
+  return (
+    <div className="stage-col fb-tones">
+      <Button variant="tonal" onClick={() => show('Saved', { tone: 'success' })}>Success</Button>
+      <Button variant="tonal" onClick={() => show('Could not save', { tone: 'error' })}>Error, stays until closed</Button>
+      <Button variant="tonal" onClick={() => show('Saving your notes', { tone: 'loading' })}>Loading</Button>
+      <Button variant="tonal" onClick={() => show('Saved', { tone: 'success', shape: 'pill' })}>Success, as a pill</Button>
+      <Button variant="tonal" onClick={() => show('Saved', { tone: 'success', icon: false })}>Success, no icon</Button>
+    </div>
+  );
+}
+
 export function SnackbarDemo() {
   return (
     <>
@@ -231,6 +244,9 @@ export function SnackbarDemo() {
         </Phone>
         <Phone label="Replace an outdated message, stay while offline">
           <Chat />
+        </Phone>
+        <Phone label="Tones and the pill shape">
+          <Tones />
         </Phone>
       </div>
     </>

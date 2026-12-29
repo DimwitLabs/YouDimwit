@@ -1,3 +1,4 @@
+import { ProgressWithContent } from './Options';
 import { useEffect, useState, type ReactNode } from 'react';
 import { CircularProgress, LinearProgress } from '../../lib/components/progress/Progress';
 import { Button } from '../../lib/components/button/Button';
@@ -157,6 +158,7 @@ export function ProgressDemo() {
           {busy ? 'Sending' : 'Send'}
         </Button>
       </div>
+      <ProgressWithContent />
     </>
   );
 }

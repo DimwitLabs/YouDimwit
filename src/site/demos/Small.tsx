@@ -1,3 +1,4 @@
+import { LabelledDivider } from './Options';
 import type { ReactNode } from 'react';
 import { Divider } from '../../lib/components/divider/Divider';
 import { Badge, BadgedIcon } from '../../lib/components/badge/Badge';
@@ -58,6 +59,7 @@ export function DividerDemo() {
           ))}
         </div>
       </div>
+      <LabelledDivider />
     </>
   );
 }
