@@ -57,8 +57,8 @@ export * from './components/toolbar/Toolbar';
 export * from './components/tooltip/Tooltip';
 export * from './shapes/index';
 // Named, not `export *`: these files also hold helpers that are not part of the package.
-export { ThemeProvider, useTheme } from './theme/ThemeProvider';
-export type { Density, ThemeMode, ThemeOptions, ThemeProviderProps } from './theme/ThemeProvider';
+export { ThemeProvider, paletteContrast, useTheme } from './theme/ThemeProvider';
+export type { Density, Palette, PaletteColor, ThemeMode, ThemeOptions, ThemeProviderProps } from './theme/ThemeProvider';
 export { colorRoles, colorScheme, contrastLevels, contrastRatio, defaultSeed, schemeToCss, schemeVariants } from './tokens/color';
 export type { ColorRole, ColorScheme, ContrastLevel, SchemeOptions, SchemeVariant } from './tokens/color';
 export { breakpointFor, breakpoints, elevationLevels, shapeScale, spacingScale, typeScale } from './tokens/static';

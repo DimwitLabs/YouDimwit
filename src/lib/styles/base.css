@@ -16,6 +16,9 @@
   --ydw-default-effects: var(--md-sys-motion-spring-default-effects-duration)
     var(--md-sys-motion-spring-default-effects);
   --ydw-slow-effects: var(--md-sys-motion-spring-slow-effects-duration) var(--md-sys-motion-spring-slow-effects);
+  /* M3 has no warning role; a theme's palette can replace this pair. */
+  --ydw-color-warning-container: light-dark(#ffdf9e, #5b4300);
+  --ydw-color-on-warning-container: light-dark(#261a00, #ffdf9e);
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-ref-typeface-plain);
   -webkit-tap-highlight-color: transparent;

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { themeVars } from './ThemeProvider';
+import { paletteContrast, themeVars } from './ThemeProvider';
 
 test('a brand typeface reaches the display roles and leaves body text alone', () => {
   const vars = themeVars({ typeface: { brand: 'Fraunces' } });
@@ -11,4 +11,23 @@ test('a brand typeface reaches the display roles and leaves body text alone', ()
 test('each density step takes 4px off, and the default takes none', () => {
   expect(themeVars({})['--ydw-dense']).toBe('0px');
   expect(themeVars({ density: -2 })['--ydw-dense']).toBe('-8px');
+});
+
+test('a palette replaces the roles it names, per mode, and leaves the rest generated', () => {
+  const plain = themeVars({});
+  const vars = themeVars({ palette: { primary: '#4c6546', error: ['#a13d3d', '#ffb4ab'], warningContainer: '#fef6ec' } });
+  expect(vars['--md-sys-color-primary']).toBe('light-dark(#4c6546, #4c6546)');
+  expect(vars['--md-sys-color-error']).toBe('light-dark(#a13d3d, #ffb4ab)');
+  expect(vars['--ydw-color-warning-container']).toBe('light-dark(#fef6ec, #fef6ec)');
+  expect(vars['--md-sys-color-secondary']).toBe(plain['--md-sys-color-secondary']);
+});
+
+test('paletteContrast reports only hand-picked pairs that are hard to read', () => {
+  expect(paletteContrast({ palette: { primary: '#4c6546', onPrimary: '#ffffff' } }).filter((i) => i.mode === 'light')).toEqual([]);
+  const bad = paletteContrast({ palette: { primary: '#dbe6d3', onPrimary: '#ffffff' } });
+  expect(bad[0]).toMatchObject({ text: 'onPrimary', on: 'primary', mode: 'light' });
+});
+
+test('paletteContrast refuses a colour it cannot measure', () => {
+  expect(() => paletteContrast({ palette: { primary: '#fff' } })).toThrow('#rrggbb');
 });

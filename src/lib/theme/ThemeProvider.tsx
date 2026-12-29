@@ -1,7 +1,7 @@
 import { createContext, useContext, useLayoutEffect, useMemo, type CSSProperties, type ReactNode } from 'react';
 import {
-  colorRoles, colorScheme, cssVarName, defaultSeed, kebab,
-  type ContrastLevel, type SchemeVariant,
+  colorRoles, colorScheme, contrastPairs, contrastRatio, cssVarName, defaultSeed, kebab,
+  type ColorRole, type ContrastLevel, type SchemeVariant,
 } from '../tokens/color';
 import { motionSchemes, springTokens, springVarBase, type MotionSchemeName } from '../motion/tokens';
 import { springToCss } from '../motion/spring';
@@ -15,6 +15,11 @@ export type ThemeMode = 'light' | 'dark' | 'system';
 
 export type Density = 0 | -1 | -2 | -3;
 
+/** A six-digit hex (#rrggbb) for both modes, or one each for light and dark. */
+export type PaletteColor = string | [light: string, dark: string];
+/** The generated roles, plus the kit's own warning pair, which M3 does not have. */
+export type Palette = Partial<Record<ColorRole | 'warningContainer' | 'onWarningContainer', PaletteColor>>;
+
 export interface ThemeOptions {
   seed?: string;
   mode?: ThemeMode;
@@ -25,9 +30,13 @@ export interface ThemeOptions {
   density?: Density;
   /** CSS font-family lists for M3's two reference typefaces; Roboto when unset. Load the fonts yourself. */
   typeface?: { brand?: string; plain?: string };
+  /** Hand-picked colours that replace generated ones, set once here; roles left out stay generated. Check them with paletteContrast. */
+  palette?: Palette;
 }
 
-type ResolvedTheme = Required<Omit<ThemeOptions, 'typeface'>> & Pick<ThemeOptions, 'typeface'>;
+type ResolvedTheme = Required<Omit<ThemeOptions, 'typeface' | 'palette'>> & Pick<ThemeOptions, 'typeface' | 'palette'>;
+
+const pair = (c: PaletteColor) => (typeof c === 'string' ? [c, c] : c);
 
 
 const ThemeContext = createContext<ResolvedTheme>({
@@ -68,6 +77,7 @@ export function themeVars({
   motion = 'expressive',
   density = 0,
   typeface,
+  palette,
 }: ThemeOptions): Record<string, string> {
   const light = colorScheme({ seed, variant, contrast, dark: false });
   const dark = colorScheme({ seed, variant, contrast, dark: true });
@@ -76,6 +86,10 @@ export function themeVars({
     '--ydw-dense': `${density * 4}px`,
   };
   for (const role of colorRoles) vars[cssVarName(role)] = `light-dark(${light[role]}, ${dark[role]})`;
+  for (const [role, c] of Object.entries(palette ?? {})) {
+    const name = role in light ? cssVarName(role as ColorRole) : `--ydw-color-${kebab(role)}`;
+    vars[name] = `light-dark(${pair(c).join(', ')})`;
+  }
   if (typeface) {
     for (const face of ['brand', 'plain'] as const) if (typeface[face]) vars[`--md-ref-typeface-${face}`] = typeface[face];
     // The role fonts are resolved where they are declared, so a nested theme has to declare them again.
@@ -85,6 +99,22 @@ export function themeVars({
     }
   }
   return { ...vars, ...motionVars(motion) };
+}
+
+/** The text-on-background pairs a palette touches that fall under 4.5:1, for a test or a console check. Throws on a colour that is not #rrggbb, which it could not measure. */
+export function paletteContrast({ palette = {}, seed = defaultSeed, variant, contrast }: ThemeOptions) {
+  const issues: { text: ColorRole; on: ColorRole; mode: 'light' | 'dark'; ratio: number }[] = [];
+  for (const c of Object.values(palette).flatMap(pair)) if (!/^#[0-9a-f]{6}$/i.test(c)) throw new Error(`paletteContrast needs #rrggbb colours, got ${c}`);
+  (['light', 'dark'] as const).forEach((mode, i) => {
+    const scheme = colorScheme({ seed, variant, contrast, dark: mode === 'dark' });
+    const at = (role: ColorRole) => (palette[role] ? pair(palette[role])[i] : scheme[role]);
+    for (const [text, on] of contrastPairs) {
+      if (!palette[text] && !palette[on]) continue;
+      const ratio = contrastRatio(at(text), at(on));
+      if (ratio < 4.5) issues.push({ text, on, mode, ratio });
+    }
+  });
+  return issues;
 }
 
 export interface ThemeProviderProps extends ThemeOptions {
@@ -105,8 +135,10 @@ export function ThemeProvider({ children, global, className, style, ...options }
       motion: options.motion ?? 'expressive',
       density: options.density ?? 0,
       typeface: options.typeface,
+      palette: options.palette,
     }),
-    [options.seed, options.mode, options.variant, options.contrast, options.motion, options.density, options.typeface?.brand, options.typeface?.plain],
+    // The palette is compared by content: callers pass a fresh object each render.
+    [options.seed, options.mode, options.variant, options.contrast, options.motion, options.density, options.typeface?.brand, options.typeface?.plain, JSON.stringify(options.palette)],
   );
   const vars = useMemo(() => themeVars(value), [value]);
   const inline = useMemo(() => {
