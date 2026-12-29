@@ -69,3 +69,24 @@
   }
 }
 }
+@layer ydw.components {
+.ydw-banner-success {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+.ydw-banner-warning {
+  background: var(--ydw-color-warning-container);
+  color: var(--ydw-color-on-warning-container);
+}
+.ydw-banner-tertiary {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+.ydw-banner:is(.ydw-banner-success, .ydw-banner-warning, .ydw-banner-tertiary) .ydw-banner-action .ydw-button-text {
+  color: inherit;
+}
+.ydw-banner-icon-center .ydw-banner-icon {
+  align-self: center;
+  margin-top: 0;
+}
+}

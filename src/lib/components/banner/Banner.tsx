@@ -13,14 +13,16 @@ export interface BannerProps {
   /** Usually one button; it drops under the text when the banner is narrow. */
   action?: ReactNode;
   /** `neutral` for context, `info` for a note worth reading, `error` for warnings and errors. */
-  tone?: 'neutral' | 'info' | 'error';
+  tone?: 'neutral' | 'info' | 'error' | 'success' | 'warning' | 'tertiary';
+  /** Where the icon sits: `start` is level with the title. Defaults to `center` for a title alone, `start` with body text. */
+  iconAlign?: 'start' | 'center';
   className?: string;
 }
 
 /** A tinted strip inside a form, card or page section: an icon, a bold line, a sentence and an optional action. */
-export function Banner({ icon, title, children, action, tone = 'neutral', className }: BannerProps) {
+export function Banner({ icon, title, children, action, tone = 'neutral', iconAlign = children ? 'start' : 'center', className }: BannerProps) {
   return (
-    <div className={cx('ydw-banner', `ydw-banner-${tone}`, className)}>
+    <div className={cx('ydw-banner', `ydw-banner-${tone}`, iconAlign === 'center' && 'ydw-banner-icon-center', className)}>
       <div className="ydw-banner-inner">
         <Icon name={icon} className="ydw-banner-icon" />
         <p className="ydw-banner-text">
