@@ -358,3 +358,48 @@ textarea.ydw-field-input {
   box-shadow: none;
 }
 }
+@layer ydw.components {
+/* No label to show: the text takes the middle and the placeholder and affixes always show. */
+.ydw-field-filled.ydw-field-bare .ydw-field-main {
+  padding-block: 16px;
+}
+.ydw-field.ydw-field-bare.ydw-field-bare .ydw-field-input::placeholder,
+.ydw-field.ydw-field-bare.ydw-field-bare .ydw-field-affix {
+  opacity: 1;
+}
+.ydw-field-bare .ydw-field-outline {
+  inset-block-start: 0;
+}
+
+.ydw-field-compact .ydw-field-box {
+  min-height: 40px;
+  --ydw-icon-size: 20px;
+}
+.ydw-field-compact :is(.ydw-field-leading, .ydw-field-trailing) > .ydw-icon-button {
+  margin-block: -4px;
+}
+.ydw-field-compact.ydw-field-filled .ydw-field-main {
+  padding-block: 20px 4px;
+}
+.ydw-field-compact.ydw-field-filled .ydw-field-label {
+  top: 12px;
+}
+.ydw-field-compact:is(.ydw-field-bare, .ydw-field-soft, .ydw-field-outlined) .ydw-field-main {
+  padding-block: 8px;
+}
+.ydw-field-compact.ydw-field-outlined .ydw-field-label {
+  top: 8px;
+}
+.ydw-field-compact.ydw-field-outlined:is(:focus-within, :has(.ydw-field-input:not(:placeholder-shown))) .ydw-field-label {
+  translate: 0 -16px;
+}
+.ydw-field-compact.ydw-field-has-leading.ydw-field-outlined:is(:focus-within, :has(.ydw-field-input:not(:placeholder-shown))) .ydw-field-label {
+  translate: -32px -16px;
+}
+.ydw-field-compact.ydw-field-sticker .ydw-field-main {
+  padding-block: calc(8px - 1.5px);
+}
+.ydw-field-compact.ydw-field-sticker .ydw-field-label {
+  top: calc(8px - 1.5px);
+}
+}
