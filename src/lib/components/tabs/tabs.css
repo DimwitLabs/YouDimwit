@@ -103,11 +103,11 @@
 .ydw-tab-badge-on-icon:has(.ydw-badge-small) {
   top: 0;
 }
-.ydw-tabs-primary .ydw-tab[aria-selected='true'] {
+.ydw-tabs-primary .ydw-tab:is([aria-selected='true'], [aria-current='page']) {
   color: var(--md-sys-color-primary);
   --ydw-icon-fill: 1;
 }
-.ydw-tabs-secondary .ydw-tab[aria-selected='true'] {
+.ydw-tabs-secondary .ydw-tab:is([aria-selected='true'], [aria-current='page']) {
   color: var(--md-sys-color-on-surface);
 }
 .ydw-tabs-indicator {
@@ -129,5 +129,36 @@
 .ydw-tab-panel:focus-visible {
   outline: 3px solid var(--md-sys-color-secondary);
   outline-offset: -3px;
+}
+}
+@layer ydw.components {
+a.ydw-tab {
+  text-decoration: none;
+}
+.ydw-tabs-flush {
+  padding-inline-start: 0;
+  scroll-padding-inline: 16px;
+}
+.ydw-tabs-vertical {
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+.ydw-tabs-vertical .ydw-tabs-row {
+  flex-direction: column;
+  gap: 4px;
+}
+.ydw-tabs-vertical .ydw-tab {
+  flex: none;
+  justify-content: flex-start;
+  border-radius: 24px;
+  text-align: start;
+}
+.ydw-tabs-vertical .ydw-tab-content {
+  gap: 12px;
+}
+.ydw-tabs-vertical .ydw-tab:is([aria-selected='true'], [aria-current='page']) {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
 }
 }
