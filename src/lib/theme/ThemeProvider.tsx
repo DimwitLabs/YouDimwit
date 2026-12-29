@@ -17,8 +17,9 @@ export type Density = 0 | -1 | -2 | -3;
 
 /** A six-digit hex (#rrggbb) for both modes, or one each for light and dark. */
 export type PaletteColor = string | [light: string, dark: string];
+type PaletteRole = ColorRole | 'warningContainer' | 'onWarningContainer';
 /** The generated roles, plus the kit's own warning pair, which M3 does not have. */
-export type Palette = Partial<Record<ColorRole | 'warningContainer' | 'onWarningContainer', PaletteColor>>;
+export type Palette = Partial<Record<PaletteRole, PaletteColor>>;
 
 export interface ThemeOptions {
   seed?: string;
@@ -38,6 +39,9 @@ type ResolvedTheme = Required<Omit<ThemeOptions, 'typeface' | 'palette'>> & Pick
 
 const pair = (c: PaletteColor) => (typeof c === 'string' ? [c, c] : c);
 
+/** The values base.css sets, [light, dark]; a test keeps the two the same. */
+export const warningDefaults = { warningContainer: ['#ffdf9e', '#5b4300'], onWarningContainer: ['#261a00', '#ffdf9e'] };
+const palettePairs: [PaletteRole, PaletteRole][] = [...contrastPairs, ['onWarningContainer', 'warningContainer']];
 
 const ThemeContext = createContext<ResolvedTheme>({
   seed: defaultSeed,
@@ -103,12 +107,13 @@ export function themeVars({
 
 /** The text-on-background pairs a palette touches that fall under 4.5:1, for a test or a console check. Throws on a colour that is not #rrggbb, which it could not measure. */
 export function paletteContrast({ palette = {}, seed = defaultSeed, variant, contrast }: ThemeOptions) {
-  const issues: { text: ColorRole; on: ColorRole; mode: 'light' | 'dark'; ratio: number }[] = [];
+  const issues: { text: PaletteRole; on: PaletteRole; mode: 'light' | 'dark'; ratio: number }[] = [];
   for (const c of Object.values(palette).flatMap(pair)) if (!/^#[0-9a-f]{6}$/i.test(c)) throw new Error(`paletteContrast needs #rrggbb colours, got ${c}`);
   (['light', 'dark'] as const).forEach((mode, i) => {
-    const scheme = colorScheme({ seed, variant, contrast, dark: mode === 'dark' });
-    const at = (role: ColorRole) => (palette[role] ? pair(palette[role])[i] : scheme[role]);
-    for (const [text, on] of contrastPairs) {
+    const { warningContainer, onWarningContainer } = warningDefaults;
+    const scheme = { ...colorScheme({ seed, variant, contrast, dark: mode === 'dark' }), warningContainer: warningContainer[i], onWarningContainer: onWarningContainer[i] };
+    const at = (role: PaletteRole) => (palette[role] ? pair(palette[role])[i] : scheme[role]);
+    for (const [text, on] of palettePairs) {
       if (!palette[text] && !palette[on]) continue;
       const ratio = contrastRatio(at(text), at(on));
       if (ratio < 4.5) issues.push({ text, on, mode, ratio });

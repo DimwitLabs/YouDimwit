@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { paletteContrast, themeVars } from './ThemeProvider';
+import { paletteContrast, themeVars, warningDefaults } from './ThemeProvider';
 
 test('a brand typeface reaches the display roles and leaves body text alone', () => {
   const vars = themeVars({ typeface: { brand: 'Fraunces' } });
@@ -26,6 +27,14 @@ test('paletteContrast reports only hand-picked pairs that are hard to read', () 
   expect(paletteContrast({ palette: { primary: '#4c6546', onPrimary: '#ffffff' } }).filter((i) => i.mode === 'light')).toEqual([]);
   const bad = paletteContrast({ palette: { primary: '#dbe6d3', onPrimary: '#ffffff' } });
   expect(bad[0]).toMatchObject({ text: 'onPrimary', on: 'primary', mode: 'light' });
+});
+
+test('paletteContrast checks the warning pair, against the default for the half left out', () => {
+  expect(paletteContrast({ palette: { warningContainer: '#fef6ec', onWarningContainer: '#a08040' } })[0]).toMatchObject({ text: 'onWarningContainer', on: 'warningContainer', mode: 'light' });
+  expect(paletteContrast({ palette: { warningContainer: '#fef6ec' } }).map((i) => i.mode)).toEqual(['dark']);
+  const css = readFileSync('src/lib/styles/base.css', 'utf8');
+  expect(css).toContain(`--ydw-color-warning-container: light-dark(${warningDefaults.warningContainer.join(', ')})`);
+  expect(css).toContain(`--ydw-color-on-warning-container: light-dark(${warningDefaults.onWarningContainer.join(', ')})`);
 });
 
 test('paletteContrast refuses a colour it cannot measure', () => {
