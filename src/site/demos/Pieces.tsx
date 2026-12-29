@@ -1,8 +1,12 @@
 import { useState } from 'react';
+import { Avatar } from '../../lib/components/avatar/Avatar';
+import { Checkbox } from '../../lib/components/checkbox/Checkbox';
 import { FoldCard } from '../../lib/components/fold-card/FoldCard';
 import { HeroCard } from '../../lib/components/hero-card/HeroCard';
+import { Kbd } from '../../lib/components/kbd/Kbd';
 import { Link } from '../../lib/components/link/Link';
 import { LinearProgress } from '../../lib/components/progress/Progress';
+import { RoundCheckbox, RoundRadio } from '../../lib/components/round-checkbox/RoundCheckbox';
 import { SegmentedBar } from '../../lib/components/segmented-bar/SegmentedBar';
 import { Stat, StatGroup } from '../../lib/components/stat/Stat';
 import { StepProgress, type StepProgressStep } from '../../lib/components/step-progress/StepProgress';
@@ -35,6 +39,50 @@ export function TagDemo() {
           <Tag dot tone="positive">Live</Tag>
           <Tag size="l" solid tone="positive" icon="north_east">12.4%</Tag>
           <Tag size="l" solid tone="negative" icon="south_east">3.1%</Tag>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function AvatarDemo() {
+  return (
+    <>
+      <p className="lead">A person as a circle: their picture, or their initials when there is none. The name is always what a screen reader hears.</p>
+      <div className="stage">
+        <div className="stage-row">
+          <Avatar name="Ada Lovelace" size={56} />
+          <Avatar name="Alan Turing" />
+          <Avatar name="Grace" size={32} />
+          <Avatar name="Katherine Johnson" size={24} />
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function KbdDemo() {
+  return (
+    <>
+      <p className="lead">A key cap, for shortcuts written in a sentence or beside a menu item.</p>
+      <div className="stage">
+        <div className="stage-col">
+          <span><Kbd>Shift</Kbd> + <Kbd>Enter</Kbd> for a new line</span>
+          <span>Press <Kbd>/</Kbd> to search, <Kbd>Esc</Kbd> to close</span>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function LinkDemo() {
+  return (
+    <>
+      <p className="lead">A link inside or beside text. For a link that should look like a button, give a button or card an address instead.</p>
+      <div className="stage">
+        <div className="stage-col">
+          <span>Read the <Link href={href('get-started')}>setup guide</Link> before you start.</span>
+          <span><Link href={href('beyond')}>Forgot password?</Link></span>
         </div>
       </div>
     </>
@@ -99,6 +147,22 @@ export function FoldCardDemo() {
   );
 }
 
+export function SegmentedBarDemo() {
+  return (
+    <>
+      <p className="lead">One whole, split into its parts: where money sits, how time was spent. The legend carries the names and shares, so nothing depends on colour alone.</p>
+      <div className="stage">
+        <div className="stage-col">
+        <span className="stage-label">With its legend</span>
+        <SegmentedBar aria-label="Where it sits" parts={[{ label: 'Equity', value: 52 }, { label: 'Debt', value: 30 }, { label: 'Gold', value: 18 }]} />
+        <span className="stage-label">Bar alone, when the names are beside it already</span>
+        <SegmentedBar aria-label="Storage" legend={false} parts={[{ label: 'Photos', value: 61 }, { label: 'Files', value: 24 }, { label: 'Mail', value: 9 }, { label: 'Other', value: 6 }]} />
+</div>
+      </div>
+    </>
+  );
+}
+
 export function HeroCardDemo() {
   return (
     <>
@@ -153,3 +217,36 @@ export function HeroCardDemo() {
   );
 }
 
+export function RoundCheckboxDemo() {
+  return (
+    <>
+      <p className="lead">
+        A softer checkbox and radio button, for apps whose shapes are round throughout. They are real inputs and behave as the standard ones do; the{' '}
+        <Link href={href('checkbox')}>M3 checkbox</Link> stays the default.
+      </p>
+      <h2>Beside the standard one</h2>
+      <div className="stage">
+        <div className="stage-row">
+          <RoundCheckbox label="Off" />
+          <RoundCheckbox label="On" defaultChecked />
+          <RoundCheckbox label="Mixed" indeterminate />
+          <RoundCheckbox label="Disabled" disabled />
+          <Checkbox label="Standard" defaultChecked />
+        </div>
+        <div className="stage-row">
+          <RoundRadio name="pc-round" label="One" defaultChecked />
+          <RoundRadio name="pc-round" label="Two" />
+          <RoundCheckbox label="Medium label" labelSize="medium" defaultChecked />
+          <Checkbox label="Medium label" labelSize="medium" defaultChecked />
+        </div>
+      </div>
+      <h2>As a whole row</h2>
+      <div className="stage pc-narrow">
+        <div className="stage-col">
+        <RoundCheckbox row label="Retain my notes" defaultChecked />
+        <RoundCheckbox row label="Keep Knowledge Graph entries" />
+</div>
+      </div>
+    </>
+  );
+}

@@ -1,5 +1,7 @@
 import { Fragment, useState, type CSSProperties } from 'react';
 import { Checkbox } from '../../lib/components/checkbox/Checkbox';
+import { Link } from '../../lib/components/link/Link';
+import { href } from '../router';
 import { Radio } from '../../lib/components/radio/Radio';
 import { Switch } from '../../lib/components/switch/Switch';
 import './selection.css';
@@ -14,7 +16,7 @@ export function CheckboxDemo() {
   const some = items.some(Boolean);
   return (
     <>
-      <p className="lead">Native checkboxes, so forms, labels and keyboard work as the browser does them. A parent checkbox turns indeterminate when only some of its children are checked.</p>
+      <p className="lead">Native checkboxes, so forms, labels and keyboard work as the browser does them. A parent checkbox turns indeterminate when only some of its children are checked. For a softer look, Beyond M3 has a <Link href={href('round-checkbox')}>round checkbox</Link>.</p>
       <div className="stage sel-grid">
         <section className="sel-panel" aria-labelledby="cb-toppings">
           <h3 id="cb-toppings" className="sel-panel-title">Toppings</h3>

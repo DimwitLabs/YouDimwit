@@ -1317,6 +1317,57 @@ function PagedOrders({ page }: { page: number }) {
     },
   ],
 
+  'segmented-bar': [
+    {
+      code: `import { SegmentedBar } from '@dimwitlabs/youdimwit';
+
+<SegmentedBar
+  aria-label="Where it sits"
+  parts={[
+    { label: 'Equity', value: 52 },
+    { label: 'Debt', value: 30 },
+    { label: 'Gold', value: 18 },
+  ]}
+/>`,
+    },
+  ],
+
+  'round-checkbox': [
+    {
+      code: `import { RoundCheckbox, RoundRadio } from '@dimwitlabs/youdimwit';
+
+<RoundCheckbox label="Keep my notes" defaultChecked />
+<RoundCheckbox row label="Retain my notes" checked={keep} onChange={(e) => setKeep(e.target.checked)} />
+<RoundRadio name="size" label="Small" defaultChecked />
+<RoundRadio name="size" label="Large" />`,
+    },
+  ],
+
+  avatar: [
+    {
+      code: `import { Avatar } from '@dimwitlabs/youdimwit';
+
+<Avatar name="Ada Lovelace" />
+<Avatar name="Alan Turing" src="/people/alan.jpg" size={56} />`,
+    },
+  ],
+
+  kbd: [
+    {
+      code: `import { Kbd } from '@dimwitlabs/youdimwit';
+
+<Kbd>Shift</Kbd> + <Kbd>Enter</Kbd> for a new line`,
+    },
+  ],
+
+  link: [
+    {
+      code: `import { Link } from '@dimwitlabs/youdimwit';
+
+<Link href="/reset">Forgot password?</Link>`,
+    },
+  ],
+
   banner: [
     {
       code: `import { Banner, Button } from '@dimwitlabs/youdimwit';
