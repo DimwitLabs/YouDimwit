@@ -1,4 +1,5 @@
 import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode, type Ref } from 'react';
+import { Anchor } from '../../internal/link';
 import { chain, cx, useRipple } from '../../internal/interaction';
 import type { ButtonSize } from '../button/Button';
 import './icon-button.css';
@@ -10,9 +11,13 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
   icon: ReactNode;
   /** Required: an icon alone has no accessible name. On the web M3 also wants a tooltip, so wrap it in Tooltip. */
   'aria-label': string;
+  /** How much it stands out: `standard` has no container. @default 'standard' */
   variant?: IconButtonVariant;
+  /** 32, 40, 56, 96 or 136px high. @default 's' */
   size?: ButtonSize;
+  /** The container's width against its height. @default 'default' */
   width?: 'narrow' | 'default' | 'wide';
+  /** `square` has rounded corners; a selected toggle swaps the two. @default 'round' */
   shape?: 'round' | 'square';
   /** Makes it a toggle: sets aria-pressed and swaps round and square when selected. */
   selected?: boolean;
@@ -32,7 +37,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
   const classes = cx('ydw-icon-button ydw-state ydw-focus ydw-target', `ydw-icon-button-${variant}`, `ydw-size-${size}`, `ydw-width-${width}`, `ydw-shape-${shape}`, tone && `ydw-tone-${tone}`, className);
   if (href)
     return (
-      <a
+      <Anchor
         ref={ref as Ref<HTMLAnchorElement>}
         {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
         href={href}
@@ -43,7 +48,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       >
         {ripple.ripples}
         {icon}
-      </a>
+      </Anchor>
     );
   return (
     <button

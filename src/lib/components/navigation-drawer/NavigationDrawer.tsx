@@ -1,4 +1,5 @@
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import { Anchor } from '../../internal/link';
 import { cx, useRipple } from '../../internal/interaction';
 import './navigation-drawer.css';
 
@@ -73,7 +74,7 @@ export function NavigationDrawerItem({ icon, label, href, active, badge, onClick
     onClick,
     onPointerDown: ripple.handlers.onPointerDown,
   };
-  return href ? <a href={href} {...props}>{content}</a> : <button type="button" {...props}>{content}</button>;
+  return href ? <Anchor href={href} {...props}>{content}</Anchor> : <button type="button" {...props}>{content}</button>;
 }
 
 export function NavigationDrawerSection({ label, children }: { label: string; children: ReactNode }) {

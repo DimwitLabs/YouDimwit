@@ -1,4 +1,5 @@
 import type { MouseEvent, ReactNode } from 'react';
+import { Anchor } from '../../internal/link';
 import { cx, useRipple } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
 import './list.css';
@@ -64,7 +65,7 @@ export function ListItem(props: ListItemProps) {
   const { leading, trailing, trailingText, href, onClick, actions, control, selected, disabled, className } = props;
   const ripple = useRipple<HTMLElement>(disabled);
   const link = !!href && !disabled;
-  const Tag = link ? 'a' : onClick ? 'button' : control ? 'label' : 'div';
+  const Tag = link ? Anchor : onClick ? 'button' : control ? 'label' : 'div';
   const interactive = Tag !== 'div';
   const itemClass = cx('ydw-list-item', `ydw-list-${lines(props)}`, actions && 'ydw-list-multi', className);
   const target = cx(

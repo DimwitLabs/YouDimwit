@@ -1,15 +1,19 @@
 import type { ButtonHTMLAttributes, HTMLAttributes, MouseEvent, ReactNode } from 'react';
+import { Anchor } from '../../internal/link';
 import { cx, useRipple } from '../../internal/interaction';
 import './card.css';
 
 export type CardVariant = 'elevated' | 'filled' | 'outlined';
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'onClick'> {
+  [data: `data-${string}`]: unknown;
+  /** `elevated` has a shadow, `filled` a stronger tint, `outlined` a border. @default 'filled' */
   variant?: CardVariant;
   /** Makes the whole card one link, with state layers and press feedback. */
   href?: string;
   /** Makes the whole card one button. Don't put other interactive content inside. */
   onClick?: (e: MouseEvent<HTMLElement>) => void;
+  /** Dims the card and stops it being pressed. */
   disabled?: boolean;
   /** Shows the picked-up state while the card is being moved. */
   dragged?: boolean;
@@ -28,10 +32,10 @@ export function Card({ variant = 'filled', href, onClick, disabled, dragged, off
   const shared = { className: classes, 'data-dragging': dragged || undefined, 'data-disabled': disabled || undefined };
   if (href && !disabled)
     return (
-      <a href={href} {...shared} onPointerDown={ripple.handlers.onPointerDown} onClick={onClick} {...(rest as HTMLAttributes<HTMLAnchorElement>)}>
+      <Anchor href={href} {...shared} onPointerDown={ripple.handlers.onPointerDown} onClick={onClick} {...(rest as HTMLAttributes<HTMLAnchorElement>)}>
         {ripple.ripples}
         {children}
-      </a>
+      </Anchor>
     );
   if (onClick)
     return (

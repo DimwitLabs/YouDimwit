@@ -7,6 +7,7 @@ import { motionSchemes, springTokens, springVarBase, type MotionSchemeName } fro
 import { springToCss } from '../motion/spring';
 import { typeScale } from '../tokens/static';
 import { typefaceOf } from '../tokens/staticCss';
+import { LinkContext, type LinkComponent } from '../internal/link';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/prose.css';
@@ -124,13 +125,16 @@ export function paletteContrast({ palette = {}, seed = defaultSeed, variant, con
 
 export interface ThemeProviderProps extends ThemeOptions {
   children?: ReactNode;
+  /** Your router's link, so every `href` in the kit changes page without a reload. It gets an anchor's props. Nested providers share it. */
+  link?: LinkComponent;
   /** Themes <html> instead of rendering a wrapper, so page background and top-layer UI match. */
   global?: boolean;
   className?: string;
   style?: CSSProperties;
 }
 
-export function ThemeProvider({ children, global, className, style, ...options }: ThemeProviderProps) {
+export function ThemeProvider({ children, link, global, className, style, ...options }: ThemeProviderProps) {
+  const inheritedLink = useContext(LinkContext);
   const value = useMemo(
     () => ({
       seed: options.seed ?? defaultSeed,
@@ -164,13 +168,15 @@ export function ThemeProvider({ children, global, className, style, ...options }
 
   return (
     <ThemeContext.Provider value={value}>
-      {global ? (
-        children
-      ) : (
-        <div className={['ydw-theme', className].filter(Boolean).join(' ')} style={{ ...inline, ...style }}>
-          {children}
-        </div>
-      )}
+      <LinkContext.Provider value={link ?? inheritedLink}>
+        {global ? (
+          children
+        ) : (
+          <div className={['ydw-theme', className].filter(Boolean).join(' ')} style={{ ...inline, ...style }}>
+            {children}
+          </div>
+        )}
+      </LinkContext.Provider>
     </ThemeContext.Provider>
   );
 }

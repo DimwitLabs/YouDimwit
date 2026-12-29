@@ -1,4 +1,5 @@
 import { useRef, type MouseEvent, type ReactNode } from 'react';
+import { Anchor } from '../../internal/link';
 import { cx, useRipple } from '../../internal/interaction';
 import { Scrim, useDialog } from '../../internal/modal';
 import './navigation-rail.css';
@@ -103,9 +104,9 @@ export function NavigationRailItem({ icon, label, href, active, badge, onClick }
     onPointerDown: ripple.handlers.onPointerDown,
   };
   return href ? (
-    <a href={href} {...props}>
+    <Anchor href={href} {...props}>
       {content}
-    </a>
+    </Anchor>
   ) : (
     <button type="button" {...props}>
       {content}

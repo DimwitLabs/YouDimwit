@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { Anchor } from '../../internal/link';
 import { cx, useRipple } from '../../internal/interaction';
 import { useWidthAtLeast } from '../../internal/useWidthAtLeast';
 import { breakpoints } from '../../tokens/static';
@@ -60,6 +61,7 @@ export interface NavigationBarItemProps {
   icon: ReactNode;
   label: string;
   href?: string;
+  /** The current page; its icon fills. */
   active?: boolean;
   /** A Badge; it overlaps the top end of the icon. */
   badge?: ReactNode;
@@ -88,5 +90,5 @@ export function NavigationBarItem({ icon, label, href, active, badge, onClick }:
     onClick,
     onPointerDown: ripple.handlers.onPointerDown,
   };
-  return href ? <a href={href} {...props}>{content}</a> : <button type="button" {...props}>{content}</button>;
+  return href ? <Anchor href={href} {...props}>{content}</Anchor> : <button type="button" {...props}>{content}</button>;
 }

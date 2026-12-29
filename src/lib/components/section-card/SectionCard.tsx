@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Anchor } from '../../internal/link';
 import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
 import './section-card.css';
@@ -70,9 +71,9 @@ export function ActionRow({ icon, title, note, href, onClick, className }: Actio
   );
   const classes = cx('ydw-action-row ydw-state ydw-focus', className);
   return href ? (
-    <a href={href} onClick={onClick} className={classes}>
+    <Anchor href={href} onClick={onClick} className={classes}>
       {content}
-    </a>
+    </Anchor>
   ) : (
     <button type="button" onClick={onClick} className={classes}>
       {content}
