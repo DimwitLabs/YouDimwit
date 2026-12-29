@@ -70,10 +70,20 @@ function SaveToggle() {
 <Button variant="outlined" icon={<Icon name="expand_more" />} trailingIcon>Sort by</Button>`,
     },
     {
+      title: 'As a link',
+      code: `<Button href="/docs">Read the docs</Button>
+<Button href="/report.pdf" download variant="outlined">Download report</Button>`,
+    },
+    {
       title: 'Danger tone, beyond M3',
       code: `<Button tone="danger">Delete course</Button>
 <Button tone="danger" variant="text">Remove</Button>
 <IconButton tone="danger" icon={<Icon name="delete" />} aria-label="Delete" />`,
+    },
+    {
+      title: 'Loading and full width',
+      code: `<Button loading={saving} onClick={save}>Save changes</Button>
+<Button fullWidth type="submit">Sign in</Button>`,
     },
   ],
 
@@ -211,6 +221,10 @@ function Distance() {
   );
 }`,
     },
+    {
+      title: 'As a link',
+      code: `<Chip href="/recipes">Recipes</Chip>`,
+    },
   ],
 
   cards: [
@@ -230,6 +244,13 @@ function Distance() {
     {
       title: 'Offset, a brand option outside M3',
       code: `<Card offset href="/trips/lisbon">Lisbon</Card>`,
+    },
+    {
+      title: 'Your own corner and shadow',
+      code: `:root {
+  --ydw-card-corner: 28px;
+  --ydw-card-shadow: 0 8px 24px rgb(0 0 0 / 0.12); /* elevated cards */
+}`,
     },
   ],
 
@@ -312,6 +333,13 @@ function Name() {
 <TextField variant="sticker" label="Paste a video link" trailing={<Button>Start</Button>} />
 <TextField label="Password" type="password" reveal />`,
     },
+    {
+      title: 'Counter, compact, clear and format',
+      code: `<TextField label="Note" maxLength={80} counter="near-limit" />
+<TextField variant="soft" compact hideLabel label="Search" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} />
+<TextField label="Amount" value={amount} onChange={(e) => setAmount(e.target.value)} format={(v) => (v ? Number(v).toLocaleString('en-IN') : v)} />
+<TextField label="Email" type="email" required showValidation />`,
+    },
   ],
 
   checkbox: [
@@ -328,6 +356,10 @@ function Terms() {
       title: 'Indeterminate and error',
       code: `<Checkbox label="Select all" checked={false} indeterminate onChange={selectAll} />
 <Checkbox label="Required" error />`,
+    },
+    {
+      title: 'With a line under the label',
+      code: `<Checkbox label="Upgrade automatically" supporting="New versions install overnight." />`,
     },
   ],
 
@@ -347,6 +379,10 @@ function Delivery() {
   );
 }`,
     },
+    {
+      title: 'With a line under the label',
+      code: `<Radio name="plan" label="Yearly" supporting="Two months free." />`,
+    },
   ],
 
   switch: [
@@ -363,6 +399,10 @@ function DarkMode() {
       title: 'Icons on the handle',
       code: `<Switch label="Notifications" icons defaultChecked />
 <Switch label="Wi-Fi" icons="selected" />`,
+    },
+    {
+      title: 'With a line under the label',
+      code: `<Switch label="Weekly summary" supporting="An email every Monday morning." />`,
     },
   ],
 
@@ -620,6 +660,12 @@ async function makeCourse(url: string) {
   <Button variant="text" icon={<Icon name="info" />}>About</Button>
 </Tooltip>`,
     },
+    {
+      title: 'On a disabled button, a tag or text',
+      code: `<Tooltip text="Add an entry first" wrap><Button disabled={!entries.length}>Export</Button></Tooltip>
+<Tooltip text="Replies in a fixed shape" wrap><Tag>JSON mode</Tag></Tooltip>
+<Tooltip text="12 June 2026, 14:05">2 hours ago</Tooltip>`,
+    },
   ],
 
   badges: [
@@ -859,6 +905,12 @@ function Travel() {
       code: `<Tabs idBase="account" align="center" aria-label="Account" tabs={details} value={detail} onChange={setDetail} />
 <Tabs idBase="trip" align="start" aria-label="Trip" tabs={details} value={detail} onChange={setDetail} />`,
     },
+    {
+      title: 'Icons beside labels, down the side, as links',
+      code: `<Tabs iconPosition="beside" scrollable flush tabs={tabs} value={tab} onChange={setTab} idBase="page" aria-label="Page" />
+<Tabs vertical tabs={tabs} value={tab} onChange={setTab} idBase="side" aria-label="Sections" />
+<Tabs tabs={[{ id: 'open', label: 'Open', href: '/open' }, { id: 'closed', label: 'Closed', href: '/closed' }]} value="open" idBase="nav" aria-label="Issues" />`,
+    },
   ],
 
   'button-groups': [
@@ -1011,6 +1063,12 @@ function Filters() {
       title: 'Detached, with a back button',
       code: `<SideSheet detached open={open} onClose={close} onBack={back} title="Colour">
   <ColourOptions />
+</SideSheet>`,
+    },
+    {
+      title: 'Two-line title and header buttons',
+      code: `<SideSheet open={open} onClose={close} title="Notes" subtitle="Linear algebra, 4 pages" headerActions={<IconButton icon={<Icon name="download" />} aria-label="Export" />}>
+  <Notes />
 </SideSheet>`,
     },
   ],
@@ -1239,6 +1297,31 @@ function Units() {
   onChange={setRange}
 />`,
     },
+    {
+      title: 'Icons only',
+      code: `<SegmentedButton
+  aria-label="View"
+  segments={[
+    { value: 'grid', icon: <Icon name="grid_view" />, 'aria-label': 'Grid' },
+    { value: 'list', icon: <Icon name="view_list" />, 'aria-label': 'List' },
+  ]}
+  value={view}
+  onChange={setView}
+/>`,
+    },
+    {
+      title: 'Track: sort arrow, stacked, locked',
+      code: `<SegmentedButton
+  aria-label="Sort by"
+  variant="track"
+  size="s"
+  layout="auto"
+  disabled={saving}
+  value={sort}
+  onChange={setSort}
+  segments={[{ value: 'name', label: 'Name' }, { value: 'date', label: 'Date', trailingIcon: <Icon name="arrow_downward" /> }]}
+/>`,
+    },
   ],
 
   'bottom-app-bar': [
@@ -1367,6 +1450,10 @@ function PagedOrders({ page }: { page: number }) {
       code: `<EmptyState icon="search_off" shape="sunny" title="Nothing matches" line="Try fewer filters." />
 <EmptyState inline icon="event_busy" title="No events today" />`,
     },
+    {
+      title: 'Two actions',
+      code: `<EmptyState icon="receipt_long" title="No entries yet" action={<><Button>Add entry</Button><Button variant="outlined">Import</Button></>} />`,
+    },
   ],
 
   stats: [
@@ -1399,6 +1486,10 @@ function PagedOrders({ page }: { page: number }) {
   <Stat label="Loss" value="₹0.4L" valueTone="error" />
 </StatGroup>`,
     },
+    {
+      title: 'With an action',
+      code: `<Stat label="Spent" value="₹61,300" tone="error" sub="12% over" action={<IconButton size="xs" icon={<Icon name="edit" />} aria-label="Edit budget" />} />`,
+    },
   ],
 
   'hero-card': [
@@ -1422,6 +1513,10 @@ function PagedOrders({ page }: { page: number }) {
       code: `<HeroCard tone="tertiary" icon="shield" title="Insurance" pair={[{ label: 'Cover', figure: '₹1.5Cr' }, { label: 'Premiums', figure: '₹64K', hint: 'A year' }]} />
 <HeroCard compact icon="show_chart" title="Position" figure="₹3.2L" trend="21%" />
 <HeroCard title="Cards" figure="₹38,400" trend="8.2%" trendDirection="down" />`,
+    },
+    {
+      title: 'A pill that is not a trend',
+      code: `<HeroCard title="Card bill" figure="₹18,240" trend="Due 21 June" trendIcon="event" trendTone="warning" foot="Updated today" hideFootWhenNarrow />`,
     },
   ],
 
@@ -1458,6 +1553,25 @@ function PagedOrders({ page }: { page: number }) {
   onCancel={stop}
 />`,
     },
+    {
+      title: 'A step with its own question',
+      code: `<StepProgress
+  steps={[
+    {
+      label: 'You have this course',
+      state: 'blocked',
+      tone: 'ask',
+      note: 'Make it again, or open the one you have?',
+      actions: (
+        <>
+          <Button size="xs" variant="outlined" onClick={openIt}>Open it</Button>
+          <Button size="xs" onClick={makeAgain}>Make again</Button>
+        </>
+      ),
+    },
+  ]}
+/>`,
+    },
   ],
 
   'fold-card': [
@@ -1470,6 +1584,13 @@ function PagedOrders({ page }: { page: number }) {
 <FoldCard step={2} done title="Functions" summary="12:40" badge={<Tag tone="info" size="s">Current</Tag>}>
   Steps you can run again.
 </FoldCard>`,
+    },
+    {
+      title: 'Full width, lazy, and as a link',
+      code: `<FoldCard icon="tune" title="Filters" flush lazy>
+  <FilterForm />
+</FoldCard>
+<FoldCard icon="history" title="Past reports" href="/reports" />`,
     },
   ],
 
@@ -1525,7 +1646,8 @@ function ApiKey({ saved }: { saved: boolean }) {
       code: `import { Avatar } from '@dimwitlabs/youdimwit';
 
 <Avatar name="Ada Lovelace" />
-<Avatar name="Alan Turing" src="/people/alan.jpg" size={56} />`,
+<Avatar name="Alan Turing" src="/people/alan.jpg" size={56} />
+<Avatar name="Ada Lovelace" aria-label="Open your account" onClick={openAccount} />`,
     },
   ],
 
@@ -1543,13 +1665,17 @@ function ApiKey({ saved }: { saved: boolean }) {
 
 <Link href="/reset">Forgot password?</Link>`,
     },
+    {
+      title: 'A button that looks like a link',
+      code: `<Link onClick={signOut}>Sign out instead</Link>`,
+    },
   ],
 
   banner: [
     {
       code: `import { Banner, Button } from '@dimwitlabs/youdimwit';
 
-<Banner icon="info" title="Your plan renews on 1 March" action={<Button variant="text" onClick={manage}>Manage</Button>}>
+<Banner icon="info" title="Your plan renews on 1 March" action={<Button onClick={manage}>Manage</Button>}>
   We will charge the card ending 4242.
 </Banner>`,
     },
@@ -1562,6 +1688,13 @@ function ApiKey({ saved }: { saved: boolean }) {
       title: 'Success, warning and tertiary',
       code: `<Banner tone="success" icon="check_circle" title="Connected" />
 <Banner tone="warning" icon="warning" title="Opening balance missing" iconAlign="center">Add one so returns are right.</Banner>`,
+    },
+    {
+      title: 'One plain sentence',
+      code: `<Banner tone="info">Prices are from the close of the last trading day.</Banner>
+<Banner tone="warning" icon="label_off" action={<Button>Fix</Button>}>Two entries have no category.</Banner>
+<Banner tone="error" icon="error" action={<Button variant="filled">Retry</Button>}>The import stopped halfway.</Banner>
+<Banner icon="info" action={<Button variant="text">Hide</Button>}>Times are shown in your own time zone.</Banner>`,
     },
   ],
 
@@ -1585,6 +1718,10 @@ function Statement() {
   return <DropZone title="Drop a statement" multiple busy={busy} busyLabel="Reading statement" onFiles={read} />;
 }`,
     },
+    {
+      title: 'One file',
+      code: `<DropZone title="Drop your statement" accept=".csv" onFile={(file) => read(file)} />`,
+    },
   ],
 
   'colour-picker': [
@@ -1596,6 +1733,7 @@ const colours: Colour[] = [
   { value: '#6750a4', name: 'Violet' },
   { value: '#386a20', name: 'Green' },
   { value: '#b3261e', name: 'Red' },
+  { value: 'metal', swatch: 'linear-gradient(135deg, #d7dade, #8d939b)', name: 'Metal' },
 ];
 
 function Accent() {
