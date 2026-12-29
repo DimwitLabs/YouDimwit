@@ -21,8 +21,11 @@ export function List({ segmented, children, className, ...rest }: ListProps) {
 }
 
 interface ItemContent {
+  /** The main line. */
   headline: ReactNode;
+  /** A line or two under the headline. */
   supporting?: ReactNode;
+  /** A small line above the headline. */
   overline?: ReactNode;
   /** An icon, or a span with `ydw-list-avatar`, an img with `ydw-list-image` or `ydw-list-video`, or a selection control. */
   leading?: ReactNode;
@@ -34,15 +37,25 @@ interface ItemContent {
 export interface ListItemProps extends ItemContent {
   /** A status icon or a selection control. */
   trailing?: ReactNode;
+  /** A short value at the end. */
   trailingText?: ReactNode;
+  /** A second line under `trailingText`, which grows to the headline's size: an amount and its change. */
+  trailingSupporting?: ReactNode;
   /** Makes the item a link. */
   href?: string;
+  target?: string;
+  rel?: string;
+  /** Saves the linked file instead of opening it. */
+  download?: string | boolean;
+  /** `div` for a row on its own, outside a List. */
+  as?: 'li' | 'div';
   /** Makes the item a button. */
   onClick?: (e: MouseEvent<HTMLElement>) => void;
   /** Secondary actions, such as icon buttons, kept outside the primary target of a link or button item. */
   actions?: ReactNode;
   /** Set when `leading` or `trailing` is a checkbox, radio or switch: the whole item becomes its label, and a checked checkbox or radio selects the item. */
   control?: boolean;
+  /** Marks the current page of a link, or a pressed button. */
   selected?: boolean;
   disabled?: boolean;
 }
@@ -62,7 +75,7 @@ function Text({ headline, supporting, overline }: ItemContent) {
 }
 
 export function ListItem(props: ListItemProps) {
-  const { leading, trailing, trailingText, href, onClick, actions, control, selected, disabled, className } = props;
+  const { leading, trailing, trailingText, trailingSupporting, href, target: linkTarget, rel, download, as: Row = 'li', onClick, actions, control, selected, disabled, className } = props;
   const ripple = useRipple<HTMLElement>(disabled);
   const link = !!href && !disabled;
   const Tag = link ? Anchor : onClick ? 'button' : control ? 'label' : 'div';
@@ -77,7 +90,7 @@ export function ListItem(props: ListItemProps) {
     <Tag
       className={target}
       data-selected={(!actions && selected) || undefined}
-      href={link ? href : undefined}
+      {...(link && { href, target: linkTarget, rel, download })}
       aria-current={link && selected ? 'page' : undefined}
       type={Tag === 'button' ? 'button' : undefined}
       aria-pressed={Tag === 'button' ? selected : undefined}
@@ -89,12 +102,19 @@ export function ListItem(props: ListItemProps) {
       {interactive && ripple.ripples}
       {leading && <span className="ydw-list-leading">{leading}</span>}
       <Text {...props} />
-      {trailingText && <span className="ydw-list-trailing-text">{trailingText}</span>}
+      {trailingSupporting ? (
+        <span className="ydw-list-value">
+          <span className="ydw-list-headline">{trailingText}</span>
+          <span className="ydw-list-supporting">{trailingSupporting}</span>
+        </span>
+      ) : (
+        trailingText && <span className="ydw-list-trailing-text">{trailingText}</span>
+      )}
       {trailing && <span className="ydw-list-trailing">{trailing}</span>}
     </Tag>
   );
   return (
-    <li className="ydw-list-row">
+    <Row className="ydw-list-row">
       {actions ? (
         <div className={itemClass} data-selected={selected || undefined} aria-disabled={disabled || undefined}>
           {primary}
@@ -103,7 +123,7 @@ export function ListItem(props: ListItemProps) {
       ) : (
         primary
       )}
-    </li>
+    </Row>
   );
 }
 
