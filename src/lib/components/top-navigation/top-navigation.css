@@ -1,0 +1,75 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 64px;
+  padding-inline: 24px;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  transition: background-color var(--ydw-default-effects);
+}
+.ydw-top-nav[data-scrolled] {
+  background: var(--md-sys-color-surface-container);
+}
+.ydw-top-nav-folded {
+  gap: 4px;
+  padding-inline: 8px 16px;
+}
+.ydw-top-nav-brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  letter-spacing: var(--md-sys-typescale-title-large-tracking);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+  font-weight: var(--md-sys-typescale-title-large-weight-emphasized);
+}
+.ydw-top-nav-items {
+  display: flex;
+  min-width: 0;
+  gap: 4px;
+}
+.ydw-top-nav-item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: var(--md-sys-color-on-surface-variant);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  transition: background-color var(--ydw-default-effects), color var(--ydw-default-effects);
+}
+.ydw-top-nav-item[aria-current] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.ydw-top-nav-trailing {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+}

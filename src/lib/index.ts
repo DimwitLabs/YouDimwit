@@ -68,6 +68,7 @@ export * from './components/time-picker/TimePicker';
 export * from './components/timeline/Timeline';
 export * from './components/toolbar/Toolbar';
 export * from './components/tooltip/Tooltip';
+export * from './components/top-navigation/TopNavigation';
 export * from './shapes/index';
 // Named, not `export *`: these files also hold helpers that are not part of the package.
 export { ThemeProvider, paletteContrast, paletteGaps, themeVars, useTheme } from './theme/ThemeProvider';
