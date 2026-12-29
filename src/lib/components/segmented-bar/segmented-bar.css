@@ -1,0 +1,47 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-segbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ydw-segbar-track {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+}
+.ydw-segbar-track > span {
+  flex-basis: 0;
+  min-width: 6px;
+  border-radius: 6px;
+}
+.ydw-segbar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+.ydw-segbar-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ydw-segbar-legend b {
+  color: var(--md-sys-color-on-surface);
+  font-weight: var(--md-sys-typescale-body-medium-weight-emphasized);
+  font-variant-numeric: tabular-nums;
+}
+.ydw-segbar-swatch {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+}

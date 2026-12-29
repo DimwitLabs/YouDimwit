@@ -41,6 +41,9 @@ export * from './components/progress/Progress';
 export * from './components/radio/Radio';
 export * from './components/search/Search';
 export * from './components/section-card/SectionCard';
+// Named: the file also exports a helper for its test.
+export { SegmentedBar } from './components/segmented-bar/SegmentedBar';
+export type { SegmentedBarPart, SegmentedBarProps } from './components/segmented-bar/SegmentedBar';
 export * from './components/segmented-button/SegmentedButton';
 export * from './components/sentence-filter/SentenceFilter';
 export * from './components/shape-badge/ShapeBadge';
