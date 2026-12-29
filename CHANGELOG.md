@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Agents page:** The `you-dimwit` skill is on the page in full, in a card that opens, with a copy button, for agents without Dimwittery.
+
+### Fixed
+
+- **Colour picker:** A colour that is not a `#rrggbb` hex, such as a gradient, draws as a swatch instead of throwing.
+- **Hero card:** The figure is a `div`, so a tooltip or other block content inside it is valid HTML.
+- **Palette:** `paletteContrast` checks the warning pair too, so a hard-to-read `onWarningContainer` is listed.
+- **Snackbar:** A snackbar shows above a dialog that is already open, not behind its backdrop.
+
 ## [0.3.0] - 2026-12-29
 
 ### Added
