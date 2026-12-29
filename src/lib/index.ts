@@ -39,6 +39,7 @@ export * from './components/navigation-rail/NavigationRail';
 export * from './components/panes/Panes';
 export * from './components/progress/Progress';
 export * from './components/radio/Radio';
+export * from './components/round-checkbox/RoundCheckbox';
 export * from './components/search/Search';
 export * from './components/section-card/SectionCard';
 // Named: the file also exports a helper for its test.

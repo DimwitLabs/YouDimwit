@@ -1,0 +1,86 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-round-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  cursor: pointer;
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+}
+.ydw-round-check input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.ydw-round-check-box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-surface-container-lowest);
+  box-shadow: inset 0 0 0 1.5px var(--md-sys-color-outline);
+  color: transparent;
+  transition: background-color var(--ydw-fast-effects);
+  --ydw-icon-size: 16px;
+}
+.ydw-round-radio .ydw-round-check-box {
+  border-radius: 50%;
+}
+.ydw-round-check input:is(:checked, :indeterminate) + .ydw-round-check-box {
+  background: var(--md-sys-color-primary);
+  box-shadow: none;
+  color: var(--md-sys-color-on-primary);
+}
+/* A mixed box shows a dash in place of the check. */
+.ydw-round-check input[type='checkbox']:indeterminate + .ydw-round-check-box .ydw-icon {
+  display: none;
+}
+.ydw-round-check input[type='checkbox']:indeterminate + .ydw-round-check-box::after {
+  content: '';
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.ydw-round-check input:focus-visible + .ydw-round-check-box {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+.ydw-round-check:has(:disabled) {
+  cursor: default;
+  opacity: 0.38;
+}
+.ydw-round-check-row {
+  display: flex;
+  padding: 10px 16px;
+  border-radius: var(--md-sys-shape-corner-large-increased);
+  background: var(--md-sys-color-surface-container);
+  box-shadow: inset 0 0 0 1.5px var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  transition: background-color var(--ydw-fast-effects);
+}
+.ydw-round-check-row:has(input:checked) {
+  background: var(--md-sys-color-secondary-container);
+  box-shadow: inset 0 0 0 1.5px var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.ydw-round-check-row:has(:disabled)::before {
+  opacity: 0;
+}
+.ydw-round-check.ydw-label-medium {
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+}
