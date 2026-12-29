@@ -7,10 +7,12 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
   error?: boolean;
   /** Wraps the box in a label, so the text toggles it too. */
   label?: ReactNode;
+  /** The label's text size: `large` (16px) by default, `medium` (14px) for dense forms. */
+  labelSize?: 'medium' | 'large';
 }
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
-  { indeterminate, error, label, className, ...rest },
+  { indeterminate, error, label, labelSize, className, ...rest },
   ref,
 ) {
   const input = useRef<HTMLInputElement>(null);
@@ -30,7 +32,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
   );
   if (!label) return box;
   return (
-    <label className={cx('ydw-checkbox-label', className)}>
+    <label className={cx('ydw-checkbox-label', labelSize === 'medium' && 'ydw-label-medium', className)}>
       {box}
       <span>{label}</span>
     </label>

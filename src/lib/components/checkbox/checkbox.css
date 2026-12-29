@@ -119,4 +119,9 @@
   cursor: default;
   color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
 }
+.ydw-checkbox-label.ydw-label-medium {
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
 }
