@@ -26,13 +26,20 @@
     "**/*.css"
   ],
   "types": "./dist-lib/types/index.d.ts",
+  "main": "./dist-lib/index.cjs",
   "module": "./dist-lib/index.js",
   "exports": {
     ".": {
+      "require": {
+        "types": "./dist-lib/cjs/types/index.d.ts",
+        "default": "./dist-lib/index.cjs"
+      },
       "types": "./dist-lib/types/index.d.ts",
       "import": "./dist-lib/index.js"
     },
-    "./styles.css": "./dist-lib/styles.css"
+    "./styles.css": "./dist-lib/styles.css",
+    "./css/*.css": "./dist-lib/css/*.css",
+    "./css/parts/*": null
   },
   "publishConfig": {
     "access": "public",
@@ -45,7 +52,7 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
     "tokens": "tsx scripts/tokens.ts",
-    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/types.mjs",
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/types.mjs && node scripts/css.mjs",
     "prepublishOnly": "npm run build:lib"
   },
   "peerDependencies": {
