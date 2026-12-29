@@ -7,6 +7,73 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Button:** `href` makes it a real link, with `target`, `rel` and `download`.
+- **Avatar:** `onClick`, `href` or a menu's trigger props make it a button or a link, and it takes any other attribute.
+- **Tag:** Takes any attribute a span does, so it can carry a `title` or sit in a tooltip.
+- **Choice card:** `disabled`, for every kind of card.
+- **Dialog:** `width`, and `aria-label` for a dialog with no headline.
+- **Segmented button:** `aria-label` on a segment, to name one that shows only an icon.
+- **Colour picker:** `swatch` on a colour, to draw a background other than its value.
+- **Theme:** `mode="inherit"` follows the light or dark mode the app already sets.
+- **Icons:** `kitIcons` lists the Material Symbols the kit draws by itself, for apps that load only the icons they use.
+- **Theme icons:** `icons="outlined"` draws icon buttons and FABs with outlined icons.
+- **Theme link:** `link` takes your router's link, and every `href` in the kit then changes page without a reload.
+- **Secret field:** A new Beyond M3 component for a stored key that can be replaced or removed, but never read back.
+- **Select:** A soft look, a search box, a `badge` on an option and a coloured group heading.
+- **Choice card:** `size="s"` for compact rows, `pressed` makes it a toggle, `trailing` replaces its mark, and `look="add"` draws a dashed card for a new option.
+- **Dialog:** `steps` and a `footer` for full-screen dialogs.
+- **Snackbar:** `snackbar()` shows one from anywhere and returns a handle to update or close it; info and warning tones; an action can be a link.
+- **List:** `trailingSupporting` for a two-line value, and `target` and `rel` on a linked item.
+- **Navigation rail:** `brand` and `footer`.
+- **Step progress:** A blocked step takes its own `actions`, and `tone="ask"` for a plain question.
+- **Data table:** `narrow="cards"` turns rows into cards under 600px, and the selection bar has an "All" button that selects every row.
+- **Top navigation:** A new Beyond M3 bar with the app's name, its page links and the account. Under 600px the links fold into a menu, each with a line on what it is for.
+- **New Beyond M3 components:** Settings layout, page header, field group, stepper, weekday picker, icon picker, copy button and status line.
+- **Button:** `loading` keeps its width and ignores presses, and `fullWidth` fills its place.
+- **Link:** With `onClick` and no `href` it is a button that looks like a link.
+- **Chip:** `href`, and a label too long for its place shows in full on hover.
+- **Text field:** `hideLabel`, `compact`, `onClear`, `format` for how a value reads at rest, `counter` to hide the count or keep it until the limit is near, and `showValidation` for the browser's own messages. The label can be any content.
+- **Checkbox, radio and switch:** `supporting`, a line under the label.
+- **Choice group:** `columns` can differ by window width.
+- **Segmented button:** `trailingIcon` and `title` on a segment, `disabled` for the whole control, and a 28px size and stacked icons for tracks.
+- **Your own icons:** Every component that took an icon name takes any icon, and `iconSet` on the theme replaces the icon font.
+- **Banner:** The icon and the title are optional, and solid, outlined and text buttons all take the banner's colours.
+- **Tones:** Tag and stat take `success` and `error`, the names banner and snackbar use. `positive` and `negative` still work.
+- **Stat:** `action`, and two more value colours.
+- **Hero card:** `trendIcon`, `trendTone`, `statColumns`, `hideFootWhenNarrow`, and a second line and tone on its boxes.
+- **Fold card:** `href`, `flush`, `lazy`, a two-line summary, and any other attribute.
+- **Section card:** `count`, `actions` beside the title, and `collapsible`.
+- **Drop zone:** `onFile`, for one file.
+- **Dialog:** `tone="danger"`, `onStep`, and an icon in full-screen headers.
+- **Tooltip:** Works on plain text, and with `wrap` on anything else that cannot take focus, such as a tag or a disabled button.
+- **Menu:** `width`, a `header` and a `footer`, and items that are links.
+- **Side sheet:** `subtitle`, `headerActions`, and a title of any content.
+- **Tabs:** `vertical`, icons beside labels, `flush` to drop the indent, and tabs that are links.
+- **List item:** `download`, and `as="div"` for a row outside a list.
+- **Theme:** `spec` picks the 2021 colours, `themeVars` gives a theme's CSS variables, and `paletteGaps` lists roles a palette leaves to the seed.
+- **Colours:** A `faint` text colour, and the warning pair under the `--md-sys-color` prefix.
+- **Cards:** `--ydw-card-corner` and `--ydw-card-shadow`.
+- **Stylesheets:** `css/base.css` and one file for each component, to load only what an app uses.
+- **Types:** Defaults, and notes on the props that needed them.
+- **Move an app:** A new page on bringing an app with its own styles onto the kit.
+- **CommonJS:** The package also loads with `require`.
+- **Get Started:** How to use the kit with a router, how to set text weight, and how to load fewer icons.
+
+### Changed
+
+- **Banner:** A button that names no variant is outlined there, not filled.
+- **Hero card:** Two boxes share the row equally, and a long note in the header moves to its own line.
+- **Select:** One with more than 12 options opens with a search box; `search={false}` turns it off.
+- **Data table:** The selection bar stays in view as the page scrolls.
+
+### Fixed
+
+- **Dialogs, side sheets and modal rails:** One dropped by its parent instead of closed still plays its exit and gives focus back.
+- **Text field:** The counter follows a value cleared from outside.
+- **Text weight:** Body text in every component reads its weight from the typescale tokens, as titles and labels already did.
+
 ## [0.3.1] - 2026-12-29
 
 ### Added

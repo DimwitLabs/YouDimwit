@@ -16,12 +16,14 @@ YouDimwit is a React kit for Material 3 Expressive: components, Material You col
 ## Rules the kit follows, and you must too
 
 - **Colour:** only `--md-sys-color-*` roles. No hex values in components, and pair each surface with its matching `on-` role. For a warning use `--ydw-color-warning-container` with `--ydw-color-on-warning-container`: M3 has no warning role.
-- **Brand colours:** an app with hand-picked colours gives them to `ThemeProvider` once, as `palette` (role by role, a `#rrggbb` or a `[light, dark]` pair); roles left out stay generated from the seed. Never colour one component by hand to match a brand. Run `paletteContrast` on the palette and fix any pair it lists.
-- **Fonts:** set `typeface` (`brand`, `plain`) on `ThemeProvider`. Text weight and size come from the typescale tokens; to make every label bolder, override the token once, not each component.
+- **Brand colours:** an app with hand-picked colours gives them to `ThemeProvider` once, as `palette` (role by role, a `#rrggbb` or a `[light, dark]` pair); roles left out stay generated from the seed. Never colour one component by hand to match a brand. Run `paletteContrast` on the palette and fix any pair it lists, and `paletteGaps` to see which related roles still come from the seed.
+- **Fonts:** set `typeface` (`brand`, `plain`) on `ThemeProvider`. Text weight and size come from the typescale tokens; to make every label bolder, override the token once, not each component. For outlined icons in buttons set `icons="outlined"` on `ThemeProvider`.
+- **Router links:** pass the app's router link to `ThemeProvider` as `link`, once. Then use `href` on kit components; do not wrap them in a router link.
 - **Shape, type, space:** the `--md-sys-shape-*`, `--md-sys-typescale-*` and `--md-sys-measurement-*` tokens.
 - **Motion:** the spring tokens (`--ydw-fast-spatial`, `--ydw-default-effects` and the rest) or `animateSpring`. No hand-written durations or easings. Motion answers a press, a drag or a state change; nothing moves on hover.
 - **States:** hover, focus and press show as a state layer, not a colour change. Keep the focus ring and 48px touch targets.
 - **Windows:** lay out for the window class. Wide windows add panes (`ListDetail`, `SupportingPane`) and swap the navigation bar for a rail; they do not stretch a phone layout.
+- **Existing themes:** in an app with its own light and dark switch, set `mode="inherit"` so the kit follows the app's `color-scheme`. Put the app's resets in a cascade layer declared before `ydw`, or they undo the kit's styles.
 - **Themes:** scope a different scheme to a section with a nested `ThemeProvider`, not with overrides.
 - **Density:** for a denser screen or region set `density` (`0` to `-3`) on `ThemeProvider`. Do not shrink heights by hand.
 - **Sizes:** buttons come in M3's fixed heights. When an app's size falls between two, use the smaller; do not invent one.
@@ -39,6 +41,16 @@ The kit has pieces M3 does not publish. Use them before writing your own:
 | A card that opens, with a summary when closed | `FoldCard` |
 | One whole split into parts, with a legend | `SegmentedBar` |
 | A person's picture or initials | `Avatar` |
+| A stored key or token that is never shown again | `SecretField` |
+| A bar with the app's name, page links and the account | `TopNavigation` with `TopNavigationItem` |
+| The top of a page in an app | `PageHeader` |
+| Settings in sections | `SettingsLayout` |
+| A label, hint and error around a control with none | `FieldGroup` |
+| Numbered steps of a form | `Stepper` |
+| Days of the week | `WeekdayPicker` |
+| Choosing an icon | `IconPicker` |
+| Copying a link or a key | `CopyButton` |
+| A dot and words: running, stopped | `StatusLine` |
 | A keyboard key in a sentence | `Kbd` |
 | A text link | `Link` |
 | A softer checkbox or radio, or one that is a whole row | `RoundCheckbox`, `RoundRadio` |
@@ -47,11 +59,21 @@ The kit has pieces M3 does not publish. Use them before writing your own:
 
 Options that go beyond M3 on standard components:
 
+- **Links that look like buttons:** `href` on `Button`, `IconButton` and `Avatar`. Do not put the kit's class names on your own anchor.
 - **Destructive actions:** `tone="danger"` on `Button`, `IconButton` and menu items. Do not restyle a button red by hand.
+- **Waiting:** `loading` on `Button`. Do not swap its label or disable it by hand.
+- **Icons:** any icon prop takes a Material Symbols name or your own element.
+- **Faint text:** `--ydw-color-faint`, quieter than `on-surface-variant`, on the lowest surfaces only.
 - **Text fields:** `variant="soft"` (label above a rounded box) and `variant="sticker"` (one bold field a screen is about); `reveal` adds show and hide to a password; `trailing` holds a button inside the field.
-- **Choices:** `ChoiceCard` with `layout="stacked"` for icon tiles, `mark="checkbox"` to pick several, `stroke={false}` for fill-only cards, inside a `ChoiceGroup`.
+- **Choices:** `ChoiceCard` with `layout="stacked"` for icon tiles, `mark="checkbox"` to pick several, `stroke={false}` for fill-only cards, inside a `ChoiceGroup`. `pressed` makes one a toggle, `trailing` holds a count, `look="add"` is the "something else" card.
+- **Selects:** `variant="soft"` beside soft fields; `search`, `badge` and `groupTone` for long lists.
+- **Confirming a deletion:** `tone="danger"` on `Dialog` and on its confirming button.
+- **Account menus:** `header`, `footer` and `width` on `Menu`; links are `href` on `MenuItem`.
+- **Longer tasks in a dialog:** `steps`, `step` and `footer` on a full-screen `Dialog`.
+- **Tables on a phone:** `narrow="cards"` on `DataTable`, with a `role` on each column.
+- **Navigation rail:** `brand` and `footer`.
 - **Segmented control in a track:** `SegmentedButton` with `variant="track"`, a `thumb` of `flush`, `inset` or `raised`, and a `count` on a segment.
-- **Snackbars:** `tone` of `success`, `error` or `loading`, and `shape="pill"`. Error and loading stay until closed or replaced.
+- **Snackbars:** `tone` of `info`, `success`, `warning`, `error` or `loading`, and `shape="pill"`. Error and loading stay until closed or replaced. Outside a component call `snackbar()`, which returns `update` and `close`.
 - **Progress with text:** `label` and `valueText` on `LinearProgress`; children inside a large `CircularProgress`.
 - **A divider with a word in it:** `label` on `Divider`.
 - **Smaller labels:** `labelSize="medium"` on `Checkbox`, `Radio` and their round versions.
