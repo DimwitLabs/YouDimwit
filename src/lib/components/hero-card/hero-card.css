@@ -1,0 +1,162 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-hero {
+  --ydw-hero-bg: var(--md-sys-color-primary-container);
+  --ydw-hero-ink: var(--md-sys-color-on-primary-container);
+  --ydw-hero-quiet: color-mix(in oklab, var(--ydw-hero-ink) 78%, var(--ydw-hero-bg));
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--ydw-hero-bg);
+  color: var(--ydw-hero-ink);
+}
+.ydw-hero-secondary {
+  --ydw-hero-bg: var(--md-sys-color-secondary-container);
+  --ydw-hero-ink: var(--md-sys-color-on-secondary-container);
+}
+.ydw-hero-tertiary {
+  --ydw-hero-bg: var(--md-sys-color-tertiary-container);
+  --ydw-hero-ink: var(--md-sys-color-on-tertiary-container);
+}
+.ydw-hero-surface {
+  --ydw-hero-bg: var(--md-sys-color-surface-container-highest);
+  --ydw-hero-ink: var(--md-sys-color-on-surface);
+}
+.ydw-hero-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ydw-hero-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: 1.125rem; /* 18px: between title-medium and title-large, no token fits */
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+}
+.ydw-hero-meta,
+.ydw-hero-foot,
+.ydw-hero-pair-label {
+  color: var(--ydw-hero-quiet);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+.ydw-hero-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ydw-hero-ink);
+  color: var(--ydw-hero-bg);
+}
+.ydw-hero-figure,
+.ydw-hero-pair-figure {
+  font-family: var(--md-sys-typescale-display-large-font);
+  line-height: 1;
+  font-weight: var(--md-sys-typescale-display-large-weight-emphasized);
+  font-variant-numeric: tabular-nums;
+}
+.ydw-hero-figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-size: clamp(3rem, 0.5rem + 8.3cqi, 4rem);
+  letter-spacing: -1.2px;
+}
+/* An upward trend takes the card's ink, so it reads on every tone; a downward one stays error. */
+.ydw-hero .ydw-tag-positive {
+  --ydw-tag-solid: var(--ydw-hero-ink);
+  --ydw-tag-on-solid: var(--ydw-hero-bg);
+}
+.ydw-hero-sentence {
+  margin: 0;
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  font-weight: var(--md-sys-typescale-body-large-weight-emphasized);
+}
+.ydw-hero-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ydw-hero-pair > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ydw-hero-pair-label {
+  font-weight: var(--md-sys-typescale-body-medium-weight-emphasized);
+}
+.ydw-hero-pair-figure {
+  font-size: clamp(2.25rem, 0.5rem + 8cqi, 3.375rem);
+  letter-spacing: -1px;
+}
+.ydw-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 8px;
+  margin: 0;
+}
+.ydw-hero-stats > div {
+  display: flex;
+  flex-direction: column-reverse; /* the value reads first, though the term comes first in the markup */
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 18px;
+  /* Tinted with the card's own ink, not white, so the figures stay legible in every scheme. */
+  background: color-mix(in srgb, var(--ydw-hero-ink) 12%, transparent);
+}
+.ydw-hero-stats dt {
+  overflow: hidden;
+  color: var(--ydw-hero-quiet);
+  font-family: var(--md-sys-typescale-body-small-font);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ydw-hero-stats dd {
+  margin: 0;
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  font-weight: var(--md-sys-typescale-title-large-weight-emphasized);
+  font-variant-numeric: tabular-nums;
+}
+.ydw-hero-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  --ydw-icon-size: 18px;
+}
+.ydw-hero-compact {
+  gap: 8px;
+  padding: 20px 24px;
+  border-radius: 24px;
+}
+.ydw-hero-compact .ydw-hero-icon {
+  width: 36px;
+  height: 36px;
+}
+.ydw-hero-compact .ydw-hero-figure {
+  font-size: 2.75rem;
+}
+}
