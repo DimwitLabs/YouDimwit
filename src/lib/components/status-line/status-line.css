@@ -1,0 +1,32 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  font-weight: var(--md-sys-typescale-body-medium-weight);
+}
+.ydw-status-line::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--md-sys-color-outline);
+}
+.ydw-status-line-success::before {
+  background: var(--md-sys-color-primary);
+}
+.ydw-status-line-error::before {
+  background: var(--md-sys-color-error);
+}
+/* Mixed from the warning pair, whose container alone is too pale to see at this size. */
+.ydw-status-line-warning::before {
+  background: color-mix(in oklab, var(--ydw-color-warning-container) 55%, var(--ydw-color-on-warning-container));
+}
+}

@@ -1,0 +1,45 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+/* Asks for 280px before the actions may share its line, so a short title never leaves them squeezed. */
+.ydw-page-header-main {
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.ydw-page-header-text {
+  min-width: 0;
+}
+.ydw-page-header-title {
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+  text-wrap: balance;
+  font-family: var(--md-sys-typescale-headline-medium-font);
+  font-size: var(--md-sys-typescale-headline-medium-size);
+  line-height: var(--md-sys-typescale-headline-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-headline-medium-tracking);
+  font-weight: var(--md-sys-typescale-headline-medium-weight);
+}
+.ydw-page-header-subtitle {
+  margin: 4px 0 0;
+  color: var(--md-sys-color-on-surface-variant);
+  text-wrap: pretty;
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  font-weight: var(--md-sys-typescale-body-large-weight);
+}
+.ydw-page-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+}
