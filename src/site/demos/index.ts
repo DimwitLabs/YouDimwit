@@ -24,6 +24,8 @@ import { AvatarDemo, FoldCardDemo, HeroCardDemo, KbdDemo, LinkDemo, RoundCheckbo
 import { SecretFieldDemo } from './MoreOptions';
 import { BannerDemo, ChatDemo, ColourPickerDemo, DotGridDemo, DropZoneDemo, EmptyStateDemo, MiddleTruncateDemo, StatsDemo } from './Beyond';
 
+import { leads } from './Fitted';
+
 export const demos: Record<string, ComponentType> = {
   tables: TablesDemo,
   'sentence-filter': SentenceFilterDemo,
@@ -43,6 +45,7 @@ export const demos: Record<string, ComponentType> = {
   'round-checkbox': RoundCheckboxDemo,
   avatar: AvatarDemo,
   'secret-field': SecretFieldDemo,
+  ...leads,
   kbd: KbdDemo,
   link: LinkDemo,
   buttons: ButtonsDemo,

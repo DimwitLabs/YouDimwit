@@ -1699,4 +1699,70 @@ function Trips() {
 </SentenceFilter>`,
     },
   ],
+
+  'top-navigation': [
+    {
+      code: `import { TopNavigation, TopNavigationItem } from '@dimwitlabs/youdimwit';
+
+<TopNavigation aria-label="Pages" brand={<Logo />} brandHref="/" brandLabel="Home" trailing={<AccountMenu />}>
+  <TopNavigationItem label="Home" href="/" supporting="Your recent courses" active />
+  <TopNavigationItem label="Notebook" href="/notebook" supporting="All your courses" />
+</TopNavigation>`,
+    },
+  ],
+
+  'settings-layout': [
+    {
+      code: `import { useState } from 'react';
+import { SettingsLayout, Icon } from '@dimwitlabs/youdimwit';
+
+const sections = [
+  { id: 'general', label: 'General', icon: <Icon name="tune" /> },
+  { id: 'people', label: 'People', icon: <Icon name="group" /> },
+];
+
+function Settings() {
+  const [at, setAt] = useState('general');
+  return (
+    <SettingsLayout aria-label="Settings" sections={sections} value={at} onChange={setAt}>
+      {at === 'general' ? <General /> : <People />}
+    </SettingsLayout>
+  );
+}`,
+    },
+  ],
+
+  'page-header': [
+    {
+      code: `import { PageHeader, Button } from '@dimwitlabs/youdimwit';
+
+<PageHeader title="Your courses" subtitle="Pick up where you left off." actions={<Button>New course</Button>} />`,
+    },
+  ],
+
+  'field-group': [
+    {
+      code: `import { FieldGroup, WeekdayPicker } from '@dimwitlabs/youdimwit';
+
+<FieldGroup label="Repeat on" hint="Pick at least one day" error={days.length ? undefined : 'Pick at least one day'}>
+  <WeekdayPicker aria-label="Repeat on" value={days} onChange={setDays} />
+</FieldGroup>`,
+    },
+  ],
+
+
+  'weekday-picker': [
+    {
+      code: `import { useState } from 'react';
+import { WeekdayPicker } from '@dimwitlabs/youdimwit';
+
+const [days, setDays] = useState([1, 3]); // Monday and Wednesday; Sunday is 0
+
+<WeekdayPicker aria-label="Repeat on" value={days} onChange={setDays} />
+<WeekdayPicker aria-label="Repeat on" firstDayOfWeek={0} locale="hi-IN" value={days} onChange={setDays} />`,
+    },
+  ],
+
+
+
 };

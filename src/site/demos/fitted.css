@@ -1,0 +1,39 @@
+.fit-wide {
+  width: 100%;
+  max-width: none;
+}
+.fit-narrow {
+  max-width: 260px;
+}
+.fit-card {
+  width: 200px;
+  padding: 20px;
+}
+.fit-account {
+  display: flex;
+  flex-direction: column;
+}
+.fit-account strong {
+  color: var(--md-sys-color-on-surface);
+}
+.fit-account span {
+  color: var(--md-sys-color-on-surface-variant);
+}
+/* A window in miniature: the bar's menu covers it and nothing else. */
+.fit-window {
+  position: relative;
+  width: 100%;
+  min-height: 160px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--md-sys-color-surface);
+}
+.fit-window[data-phone] {
+  max-width: 343px;
+  min-height: 400px;
+}
+.fit-window > p {
+  margin: 0;
+  padding: 12px 24px;
+  font-size: 24px;
+}

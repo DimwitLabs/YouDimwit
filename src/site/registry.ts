@@ -104,6 +104,11 @@ export const extras: { id: string; name: string; icon: string; note: string }[] 
   { id: 'round-checkbox', icon: 'check_circle', name: 'Round checkbox', note: 'A softer checkbox and radio, alone or as a whole row' },
   { id: 'avatar', icon: 'account_circle', name: 'Avatar', note: 'A person as a picture or their initials' },
   { id: 'secret-field', icon: 'key', name: 'Secret field', note: 'A stored key that can be replaced or removed, never read back' },
+  { id: 'top-navigation', icon: 'web_asset', name: 'Top navigation', note: 'The app\'s name, its pages and the account in one bar' },
+  { id: 'settings-layout', icon: 'settings', name: 'Settings layout', note: 'Sections down the side, or as tabs when there is less room' },
+  { id: 'page-header', icon: 'title', name: 'Page header', note: 'A page\'s title, a line about it and its actions' },
+  { id: 'field-group', icon: 'ballot', name: 'Field group', note: 'A label, a hint and an error around any control' },
+  { id: 'weekday-picker', icon: 'date_range', name: 'Weekday picker', note: 'Seven round toggles, any number on' },
   { id: 'kbd', icon: 'keyboard', name: 'Key cap', note: 'A keyboard key, for shortcuts in a sentence' },
   { id: 'link', icon: 'link', name: 'Link', note: 'A text link with the kit\'s focus ring' },
 ];

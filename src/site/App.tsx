@@ -12,6 +12,7 @@ import { href, useRoute } from './router';
 import { demos } from './demos';
 import { foundationPages } from './pages/foundations';
 import { Coverage } from './pages/Coverage';
+import { Fitted } from './demos/Fitted';
 import { GetStarted } from './pages/GetStarted';
 import { Agents } from './pages/Agents';
 import { Credits } from './pages/Credits';
@@ -505,7 +506,7 @@ function resolve(route: string): ResolvedPage {
   const extra = extras.find((x) => x.id === route);
   if (extra && demos[extra.id]) {
     const D = demos[extra.id];
-    return { title: extra.name, overline: 'Beyond M3', render: () => <D /> };
+    return { title: extra.name, overline: 'Beyond M3', render: () => <><D /><Fitted id={route} /></> };
   }
   const example = examples.find((x) => x.id === route);
   if (example) {
@@ -515,12 +516,12 @@ function resolve(route: string): ResolvedPage {
   const foundation = foundations.find((f) => f.id === route);
   if (foundation) {
     const F = foundationPages[foundation.id];
-    return { title: foundation.name, overline: 'Foundation', entry: foundation, render: (theme) => <F theme={theme} /> };
+    return { title: foundation.name, overline: 'Foundation', entry: foundation, render: (theme) => <><F theme={theme} /><Fitted id={route} /></> };
   }
   const entry = components.find((c) => c.id === route);
   if (entry && demos[entry.id]) {
     const D = demos[entry.id];
-    return { title: entry.name, overline: groupOf(entry.id).name, entry, render: () => <D /> };
+    return { title: entry.name, overline: groupOf(entry.id).name, entry, render: () => <><D /><Fitted id={route} /></> };
   }
   return {
     title: 'Not found',
