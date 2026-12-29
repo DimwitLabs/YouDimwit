@@ -85,6 +85,9 @@
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
 .ydw-table-head[data-selecting] {
+  position: sticky;
+  top: var(--ydw-table-bar-top, 0px);
+  z-index: 2;
   padding-inline-start: 4px;
   background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
@@ -214,7 +217,7 @@
   color: var(--md-sys-color-on-secondary-container);
 }
 /* Controls assume a surface; on the selected fill, mid-tone at higher contrast, they take its ink. */
-.ydw-table tbody tr[data-selected] :is(.ydw-checkbox, .ydw-radio) {
+:is(.ydw-table tbody tr, .ydw-table-card)[data-selected] :is(.ydw-checkbox, .ydw-radio) {
   --md-sys-color-primary: var(--md-sys-color-on-secondary-container);
   --md-sys-color-on-primary: var(--md-sys-color-secondary-container);
   --md-sys-color-on-surface: var(--md-sys-color-on-secondary-container);
@@ -224,7 +227,7 @@
   --md-sys-color-primary: var(--md-sys-color-on-secondary-container);
   --md-sys-color-secondary-container: rgb(from var(--md-sys-color-on-secondary-container) r g b / 0.16);
 }
-.ydw-table-head[data-selecting] .ydw-icon-button-standard {
+.ydw-table-head[data-selecting] :is(.ydw-icon-button-standard, .ydw-button-text) {
   color: inherit;
 }
 .ydw-table tbody tr[data-clickable] {
@@ -253,5 +256,130 @@
   color: var(--md-sys-color-on-surface-variant);
   font: var(--md-sys-typescale-body-small-weight) var(--md-sys-typescale-body-small-size) / var(--md-sys-typescale-body-small-line-height)
     var(--md-sys-typescale-body-small-font);
+}
+
+.ydw-table-card-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ydw-table-outlined .ydw-table-card-list {
+  padding: 4px;
+}
+.ydw-table-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-lowest);
+  transition: background-color var(--ydw-default-effects), color var(--ydw-default-effects);
+}
+.ydw-table-card[data-selected] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.ydw-table-card > .ydw-checkbox {
+  flex: none;
+  margin-inline: 4px -8px;
+}
+.ydw-table-card-face {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 10px 12px 10px 16px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  text-align: start;
+}
+/* The details show it is open; a state layer left on would read as pressed. */
+.ydw-table-card-face[aria-expanded='true']:not(:hover, :focus-visible, :active)::before {
+  opacity: 0;
+}
+button.ydw-table-card-face {
+  cursor: pointer;
+}
+.ydw-table-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.ydw-table-card-title,
+.ydw-table-card-value {
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  font-weight: var(--md-sys-typescale-body-large-weight-emphasized);
+}
+.ydw-table-card-title {
+  overflow-wrap: anywhere;
+}
+.ydw-table-card-value {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.ydw-table-card-meta,
+.ydw-table-card-details {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  font-weight: var(--md-sys-typescale-body-medium-weight);
+}
+.ydw-table-card-mark {
+  --ydw-icon-size: 20px;
+  transition: rotate var(--ydw-fast-spatial);
+}
+[aria-expanded='true'] > .ydw-table-card-mark {
+  rotate: 180deg;
+}
+.ydw-table-card-details {
+  display: grid;
+  flex-basis: 100%;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 4px 16px 16px;
+}
+.ydw-table-card:has(> .ydw-checkbox) .ydw-table-card-details {
+  padding-inline-start: 52px;
+}
+.ydw-table-card-details dd {
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+}
+.ydw-table-card[data-selected] :is(.ydw-table-card-meta, .ydw-table-card-details, dd) {
+  color: inherit;
+}
+.ydw-table-card-empty {
+  padding: 40px 16px;
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+}
+/* A different tint from the selected cards it floats over. */
+.ydw-table-cards .ydw-table-head.ydw-table-bar {
+  top: auto;
+  bottom: var(--ydw-table-bar-bottom, max(8px, env(safe-area-inset-bottom)));
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 56px;
+  margin-block: 8px 0;
+  border: 0;
+  border-radius: 28px;
+  background: var(--md-sys-color-primary-container);
+  box-shadow: var(--md-sys-elevation-level2);
+  color: var(--md-sys-color-on-primary-container);
+}
+.ydw-table-bar .ydw-table-count {
+  white-space: nowrap;
 }
 }

@@ -63,3 +63,27 @@ test('Enter on a clickable row opens it', () => {
   fireEvent.keyDown(row, { key: 'Enter' });
   expect(open).toHaveBeenCalledWith(rows[1]);
 });
+
+test('the selection bar selects the rest', () => {
+  const onChange = vi.fn();
+  render(<DataTable label="Fruit" rows={rows} columns={columns} rowKey={(r) => r.id} selected={new Set(['a'])} onSelectedChange={onChange} selectionActions={<span />} />);
+  expect(screen.getByRole('button', { name: 'Select all 3' }).textContent).toBe('All 3');
+  fireEvent.click(screen.getByRole('button', { name: 'Select all 3' }));
+  expect([...onChange.mock.calls[0][0]].sort()).toEqual(['a', 'b', 'c']);
+});
+
+test('narrow cards open to their details, or go to the row when it can be clicked', () => {
+  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+  const open = vi.fn();
+  const table = (onRowClick?: (r: Row) => void) => <DataTable narrow="cards" label="Fruit" rows={rows} columns={columns} rowKey={(r) => r.id} onRowClick={onRowClick} />;
+  const { rerender } = render(table());
+  expect(screen.queryByRole('table')).toBeNull();
+  const pear = screen.getByRole('button', { name: /Pear/ });
+  fireEvent.click(pear);
+  expect(pear.getAttribute('aria-expanded')).toBe('true');
+  expect(screen.getByRole('definition').textContent).toBe('3');
+  rerender(table(open));
+  fireEvent.click(screen.getByRole('button', { name: /Fig/ }));
+  expect(open).toHaveBeenCalledWith(rows[2]);
+  vi.unstubAllGlobals();
+});

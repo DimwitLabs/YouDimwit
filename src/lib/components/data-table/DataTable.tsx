@@ -1,11 +1,14 @@
-import { useId, useMemo, useState, type HTMLAttributes, type ReactNode } from 'react';
-import { cx } from '../../internal/interaction';
+import { useId, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
+import { cx, useRipple } from '../../internal/interaction';
+import { useWidthAtLeast } from '../../internal/useWidthAtLeast';
+import { Button } from '../button/Button';
 import { Checkbox } from '../checkbox/Checkbox';
 import { Icon } from '../icon/Icon';
 import { IconButton } from '../icon-button/IconButton';
 import './data-table.css';
 
 export interface Column<T> {
+  /** Unique, and the field of the row to show unless `cell` is set. */
   key: string;
   header: ReactNode;
   /** What the cell shows; defaults to `row[key]`. */
@@ -14,7 +17,10 @@ export interface Column<T> {
   sortBy?: (row: T) => string | number;
   /** Right-aligns the column with tabular figures. */
   numeric?: boolean;
+  /** Any CSS width. */
   width?: string;
+  /** Where the column goes on a card (`narrow="cards"`): `title` (the first column, unless another says so), `meta` under it, `value` at the end, or `detail` (the rest), shown when the card opens. The first three sit inside a button, so keep them to text and icons. */
+  role?: 'title' | 'meta' | 'value' | 'detail';
 }
 
 export interface SortState {
@@ -25,6 +31,7 @@ export interface SortState {
 export interface DataTableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect' | 'title'> {
   rows: T[];
   columns: Column<T>[];
+  /** A unique, stable key for a row. */
   rowKey: (row: T) => string;
   /** Names the table for assistive tech. */
   label: string;
@@ -36,17 +43,22 @@ export interface DataTableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 
   /** Controlled sort, for callers that page or filter: sort everything with `sortRows` first, then pass the page. */
   sort?: SortState | null;
   onSortChange?: (next: SortState | null) => void;
+  /** On a card this takes the place of opening the details. */
   onRowClick?: (row: T) => void;
+  /** `compact` rows are 40px high. @default 'comfortable' */
   density?: 'comfortable' | 'compact';
-  /** Segmented rows sit as rounded segments in a container, like Expressive segmented lists; outlined is a flat bordered grid. */
+  /** Segmented rows sit as rounded segments in a container, like Expressive segmented lists; outlined is a flat bordered grid. @default 'segmented' */
   variant?: 'segmented' | 'outlined';
+  /** `cards`: under 600px wide each row is a card, and the selection bar stays at the bottom of the screen. Cards have no headers to sort by. Unset, a narrow table scrolls sideways. */
+  narrow?: 'cards';
   title?: ReactNode;
   /** Hidden while rows are selected, when `selectionActions` takes their place. */
   actions?: ReactNode;
-  /** Replaces the title row while rows are selected. */
+  /** Replaces the title row while rows are selected, with a button to select the rest. The bar stays in view as the page scrolls: set `--ydw-table-bar-top` or `--ydw-table-bar-bottom` to clear an app bar or navigation bar. */
   selectionActions?: ReactNode;
   /** Shown in place of rows when `rows` is empty. */
   empty?: ReactNode;
+  /** Below the rows: a total, paging. */
   footer?: ReactNode;
 }
 
@@ -64,6 +76,8 @@ export function sortRows<T>(rows: T[], columns: Column<T>[], sort: SortState | n
   });
 }
 
+const unmeasured = { current: null };
+
 /** A sortable, selectable table built from M3 colour, type and shape tokens; M3 publishes no table component. */
 export function DataTable<T>({
   rows,
@@ -78,6 +92,7 @@ export function DataTable<T>({
   onRowClick,
   density = 'comfortable',
   variant = 'segmented',
+  narrow,
   title,
   actions,
   selectionActions,
@@ -90,6 +105,9 @@ export function DataTable<T>({
   const sort = controlledSort === undefined ? ownSort : controlledSort;
   const selectable = !!selected && !!onSelectedChange;
   const id = useId();
+  const root = useRef<HTMLDivElement>(null);
+  const wide = useWidthAtLeast(narrow ? root : unmeasured, 600);
+  const cards = !!narrow && !wide;
 
   const sorted = useMemo(() => sortRows(rows, columns, sort), [rows, columns, sort]);
 
@@ -110,21 +128,27 @@ export function DataTable<T>({
   };
 
   const cellOf = (row: T, c: Column<T>) => (c.cell ? c.cell(row) : String((row as Record<string, unknown>)[c.key] ?? ''));
-  const bar = count > 0 && selectionActions && (
+  const selecting = count > 0 && !!selectionActions;
+  const bar = selecting && (
     <>
       <IconButton icon={<Icon name="close" />} aria-label="Clear selection" onClick={() => onSelectedChange?.(new Set())} />
       <span className="ydw-table-title ydw-table-count" aria-live="polite">
         {count} selected
       </span>
-      <span className="ydw-table-actions">{selectionActions}</span>
+      <span className="ydw-table-actions">
+        {count < keys.length && <Button variant="text" aria-label={`Select all ${keys.length}`} onClick={toggleAll}>{`All ${keys.length}`}</Button>}
+        {selectionActions}
+      </span>
     </>
   );
 
   return (
-    <div className={cx('ydw-table', `ydw-table-${variant}`, density === 'compact' && 'ydw-table-compact', className)} {...rest}>
-      {(title || actions || (selectable && selectionActions)) && (
-        <div className="ydw-table-head" data-selecting={!!bar || undefined}>
-          {bar || (
+    <div ref={root} className={cx('ydw-table', `ydw-table-${variant}`, density === 'compact' && 'ydw-table-compact', cards && 'ydw-table-cards', className)} {...rest}>
+      {(title || actions || (!cards && selectable && selectionActions)) && (
+        <div className="ydw-table-head" data-selecting={(selecting && !cards) || undefined}>
+          {bar && !cards ? (
+            bar
+          ) : (
             <>
               <span className="ydw-table-title">{title}</span>
               <span className="ydw-table-actions">{actions}</span>
@@ -132,91 +156,154 @@ export function DataTable<T>({
           )}
         </div>
       )}
-      <div className="ydw-table-scroll" tabIndex={0} role="region" aria-label={label}>
-        <table>
-          <colgroup>
-            {selectable && <col className="ydw-table-select-col" />}
-            {columns.map((c) => (
-              <col key={c.key} style={c.width ? { width: c.width } : undefined} />
+      {cards ? (
+        <>
+          <ul className="ydw-table-card-list" aria-label={label}>
+            {sorted.map((row, i) => (
+              <RowCard
+                key={keys[i]}
+                row={row}
+                columns={columns}
+                cellOf={cellOf}
+                onRowClick={onRowClick}
+                selected={selectable ? selected.has(keys[i]) : undefined}
+                onToggle={() => toggle(keys[i])}
+              />
             ))}
-          </colgroup>
-          <thead>
-            <tr>
-              {selectable && (
-                <th scope="col" className="ydw-table-select">
-                  <span id={`${id}-select`} hidden>
-                    Select
-                  </span>
-                  <Checkbox
-                    aria-label="Select all rows"
-                    checked={keys.length > 0 && count === keys.length}
-                    indeterminate={count > 0 && count < keys.length}
-                    onChange={toggleAll}
-                    disabled={!keys.length}
-                  />
-                </th>
-              )}
-              {columns.map((c) => {
-                const active = sort?.key === c.key;
-                return (
-                  <th
-                    key={c.key}
-                    scope="col"
-                    aria-sort={active ? sort.direction : undefined}
-                    className={cx(c.numeric && 'ydw-table-numeric', active && 'ydw-table-sorted')}
-                  >
-                    {c.sortBy ? (
-                      <button type="button" className="ydw-table-sort ydw-state ydw-focus" onClick={() => cycle(c.key)}>
-                        <span>{c.header}</span>
-                        <Icon name="arrow_upward" className={cx('ydw-table-arrow', active && sort.direction === 'descending' && 'ydw-table-arrow-down')} />
-                      </button>
-                    ) : (
-                      c.header
-                    )}
+            {!sorted.length && <li className="ydw-table-card-empty">{empty ?? 'Nothing here yet'}</li>}
+          </ul>
+          {bar && <div className="ydw-table-head ydw-table-bar" data-selecting="">{bar}</div>}
+        </>
+      ) : (
+        <div className="ydw-table-scroll" tabIndex={0} role="region" aria-label={label}>
+          <table>
+            <colgroup>
+              {selectable && <col className="ydw-table-select-col" />}
+              {columns.map((c) => (
+                <col key={c.key} style={c.width ? { width: c.width } : undefined} />
+              ))}
+            </colgroup>
+            <thead>
+              <tr>
+                {selectable && (
+                  <th scope="col" className="ydw-table-select">
+                    <span id={`${id}-select`} hidden>
+                      Select
+                    </span>
+                    <Checkbox
+                      aria-label="Select all rows"
+                      checked={keys.length > 0 && count === keys.length}
+                      indeterminate={count > 0 && count < keys.length}
+                      onChange={toggleAll}
+                      disabled={!keys.length}
+                    />
                   </th>
+                )}
+                {columns.map((c) => {
+                  const active = sort?.key === c.key;
+                  return (
+                    <th
+                      key={c.key}
+                      scope="col"
+                      aria-sort={active ? sort.direction : undefined}
+                      className={cx(c.numeric && 'ydw-table-numeric', active && 'ydw-table-sorted')}
+                    >
+                      {c.sortBy ? (
+                        <button type="button" className="ydw-table-sort ydw-state ydw-focus" onClick={() => cycle(c.key)}>
+                          <span>{c.header}</span>
+                          <Icon name="arrow_upward" className={cx('ydw-table-arrow', active && sort.direction === 'descending' && 'ydw-table-arrow-down')} />
+                        </button>
+                      ) : (
+                        c.header
+                      )}
+                    </th>
+                  );
+                })}
+              </tr>
+            </thead>
+            <tbody>
+              {sorted.map((row, i) => {
+                const key = keys[i];
+                const on = selectable && selected.has(key);
+                return (
+                  <tr
+                    key={key}
+                    data-selected={on || undefined}
+                    className={onRowClick ? 'ydw-focus' : undefined}
+                    data-clickable={onRowClick ? '' : undefined}
+                    tabIndex={onRowClick ? 0 : undefined}
+                    onClick={onRowClick && ((e) => !(e.target as Element).closest('input, button, a') && onRowClick(row))}
+                    onKeyDown={onRowClick && ((e) => e.key === 'Enter' && e.target === e.currentTarget && onRowClick(row))}
+                  >
+                    {selectable && (
+                      <td className="ydw-table-select">
+                        <Checkbox aria-labelledby={`${id}-select ${id}-${i}`} checked={on} onChange={() => toggle(key)} />
+                      </td>
+                    )}
+                    {columns.map((c, j) => {
+                      const Cell = j === 0 ? 'th' : 'td';
+                      return (
+                        <Cell key={c.key} id={j === 0 ? `${id}-${i}` : undefined} scope={j === 0 ? 'row' : undefined} className={cx(c.numeric && 'ydw-table-numeric')}>
+                          {cellOf(row, c)}
+                        </Cell>
+                      );
+                    })}
+                  </tr>
                 );
               })}
-            </tr>
-          </thead>
-          <tbody>
-            {sorted.map((row, i) => {
-              const key = keys[i];
-              const on = selectable && selected.has(key);
-              return (
-                <tr
-                  key={key}
-                  data-selected={on || undefined}
-                  className={onRowClick ? 'ydw-focus' : undefined}
-                  data-clickable={onRowClick ? '' : undefined}
-                  tabIndex={onRowClick ? 0 : undefined}
-                  onClick={onRowClick && ((e) => !(e.target as Element).closest('input, button, a') && onRowClick(row))}
-                  onKeyDown={onRowClick && ((e) => e.key === 'Enter' && e.target === e.currentTarget && onRowClick(row))}
-                >
-                  {selectable && (
-                    <td className="ydw-table-select">
-                      <Checkbox aria-labelledby={`${id}-select ${id}-${i}`} checked={on} onChange={() => toggle(key)} />
-                    </td>
-                  )}
-                  {columns.map((c, j) => {
-                    const Cell = j === 0 ? 'th' : 'td';
-                    return (
-                      <Cell key={c.key} id={j === 0 ? `${id}-${i}` : undefined} scope={j === 0 ? 'row' : undefined} className={cx(c.numeric && 'ydw-table-numeric')}>
-                        {cellOf(row, c)}
-                      </Cell>
-                    );
-                  })}
+              {!sorted.length && (
+                <tr className="ydw-table-empty-row">
+                  <td colSpan={columns.length + (selectable ? 1 : 0)}>{empty ?? 'Nothing here yet'}</td>
                 </tr>
-              );
-            })}
-            {!sorted.length && (
-              <tr className="ydw-table-empty-row">
-                <td colSpan={columns.length + (selectable ? 1 : 0)}>{empty ?? 'Nothing here yet'}</td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
       {footer && <div className="ydw-table-footer">{footer}</div>}
     </div>
+  );
+}
+
+function RowCard<T>({ row, columns, cellOf, onRowClick, selected, onToggle }: { row: T; columns: Column<T>[]; cellOf: (row: T, c: Column<T>) => ReactNode; onRowClick?: (row: T) => void; selected?: boolean; onToggle: () => void }) {
+  const id = useId();
+  const ripple = useRipple<HTMLElement>();
+  const [open, setOpen] = useState(false);
+  const title = columns.find((c) => c.role === 'title') ?? columns.find((c) => !c.role);
+  const pick = (role: Column<T>['role']) => columns.filter((c) => c !== title && (c.role ?? 'detail') === role);
+  const [metas, values, details] = [pick('meta'), pick('value'), pick('detail')];
+  const opens = !onRowClick && details.length > 0;
+  const Face = opens || onRowClick ? 'button' : 'div';
+  return (
+    <li className="ydw-table-card" data-selected={selected || undefined}>
+      {selected !== undefined && <Checkbox aria-labelledby={`${id}-select ${id}-title`} checked={selected} onChange={onToggle} />}
+      <span id={`${id}-select`} hidden>
+        Select
+      </span>
+      <Face
+        className={cx('ydw-table-card-face', Face === 'button' && 'ydw-state ydw-focus')}
+        {...(Face === 'button' && { type: 'button' as const, onPointerDown: ripple.handlers.onPointerDown, onClick: () => (onRowClick ? onRowClick(row) : setOpen(!open)) })}
+        aria-expanded={opens ? open : undefined}
+        aria-controls={opens && open ? `${id}-details` : undefined}
+      >
+        {ripple.ripples}
+        <span className="ydw-table-card-text">
+          {title && <span id={`${id}-title`} className="ydw-table-card-title">{cellOf(row, title)}</span>}
+          {metas.map((c) => <span key={c.key} className="ydw-table-card-meta">{cellOf(row, c)}</span>)}
+        </span>
+        {values.map((c) => <span key={c.key} className="ydw-table-card-value">{cellOf(row, c)}</span>)}
+        {(opens || onRowClick) && <Icon name={onRowClick ? 'chevron_right' : 'expand_more'} className="ydw-table-card-mark" />}
+      </Face>
+      {opens && open && (
+        <dl id={`${id}-details`} className="ydw-table-card-details">
+          {details.map((c) => (
+            <div key={c.key}>
+              <dt>{c.header}</dt>
+              <dd>{cellOf(row, c)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </li>
   );
 }
