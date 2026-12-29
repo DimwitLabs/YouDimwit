@@ -1,12 +1,19 @@
+import type { ReactNode } from 'react';
 import { Button } from '../button/Button';
+import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
 import './step-progress.css';
 
 export interface StepProgressStep {
   label: string;
+  /** `blocked` has stopped and needs a person. */
   state: 'pending' | 'active' | 'done' | 'blocked';
   /** A second line: what it is doing, or why it stopped. */
   note?: string;
+  /** A blocked step's look: `warning` for a problem (default), `ask` for a plain question. */
+  tone?: 'ask' | 'warning';
+  /** A blocked step's own buttons, in place of the list's proceed and cancel. Use `xs` ones. */
+  actions?: ReactNode;
 }
 
 export interface StepProgressProps {
@@ -15,12 +22,13 @@ export interface StepProgressProps {
   onProceed?: () => void;
   /** Shows the cancel button on a blocked step. */
   onCancel?: () => void;
+  /** @default 'Go on anyway' */
   proceedLabel?: string;
+  /** @default 'Cancel' */
   cancelLabel?: string;
   'aria-label'?: string;
 }
 
-const marks = { done: 'check', blocked: 'warning' } as const;
 const spoken = { pending: 'Not started', active: 'In progress', done: 'Done', blocked: 'Needs attention' } as const;
 
 /** The steps of a running job, in order; a blocked step asks whether to go on. */
@@ -28,19 +36,24 @@ export function StepProgress({ steps, onProceed, onCancel, proceedLabel = 'Go on
   return (
     <ol className="ydw-steps" aria-label={ariaLabel}>
       {steps.map((s) => (
-        <li key={s.label} className={`ydw-step ydw-step-${s.state}`} aria-current={s.state === 'active' ? 'step' : undefined}>
+        <li key={s.label} className={cx('ydw-step', `ydw-step-${s.state}`, s.state === 'blocked' && s.tone === 'ask' && 'ydw-step-ask')} aria-current={s.state === 'active' ? 'step' : undefined}>
           <span className="ydw-step-mark" role="img" aria-label={spoken[s.state]}>
             {s.state === 'active' && <span className="ydw-step-spinner" />}
-            {(s.state === 'done' || s.state === 'blocked') && <Icon name={marks[s.state]} />}
+            {s.state === 'done' && <Icon name="check" />}
+            {s.state === 'blocked' && <Icon name={s.tone === 'ask' ? 'help' : 'warning'} />}
           </span>
           <span className="ydw-step-text">
             <span className="ydw-step-label">{s.label}</span>
             {s.note && <span className="ydw-step-note">{s.note}</span>}
           </span>
-          {s.state === 'blocked' && (onProceed || onCancel) && (
+          {s.state === 'blocked' && (s.actions || onProceed || onCancel) && (
             <span className="ydw-step-actions">
-              {onCancel && <Button size="xs" variant="outlined" onClick={onCancel}>{cancelLabel}</Button>}
-              {onProceed && <Button size="xs" onClick={onProceed}>{proceedLabel}</Button>}
+              {s.actions ?? (
+                <>
+                  {onCancel && <Button size="xs" variant="outlined" onClick={onCancel}>{cancelLabel}</Button>}
+                  {onProceed && <Button size="xs" onClick={onProceed}>{proceedLabel}</Button>}
+                </>
+              )}
             </span>
           )}
         </li>

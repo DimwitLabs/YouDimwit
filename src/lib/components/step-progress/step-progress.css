@@ -81,6 +81,10 @@
   background: var(--ydw-color-warning-container);
   color: var(--ydw-color-on-warning-container);
 }
+.ydw-step-ask {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
 .ydw-step-actions {
   display: flex;
   flex-wrap: wrap;
@@ -88,12 +92,12 @@
   gap: 8px;
   padding-block: 4px;
 }
-/* The buttons take the warning pair, so they read on the pill in every scheme. */
+/* The buttons take the pill's own colours, so they read on it in every scheme. */
 .ydw-step-actions .ydw-button-outlined {
   color: inherit;
   box-shadow: inset 0 0 0 1px currentColor;
 }
-.ydw-step-actions .ydw-button-filled {
+.ydw-step:not(.ydw-step-ask) > .ydw-step-actions .ydw-button-filled {
   background: var(--ydw-color-on-warning-container);
   color: var(--ydw-color-warning-container);
 }

@@ -25,3 +25,8 @@ it('offers the actions only on a blocked step, and only those with a handler', (
   rerender(<StepProgress steps={steps.filter((s) => s.state !== 'blocked')} onProceed={onProceed} onCancel={() => {}} />);
   expect(screen.queryByRole('button')).toBeNull();
 });
+
+it("shows a blocked step's own actions in place of the list's", () => {
+  render(<StepProgress steps={[{ ...steps[1], tone: 'ask', actions: <button>Open it</button> }]} onProceed={() => {}} />);
+  expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Open it']);
+});
