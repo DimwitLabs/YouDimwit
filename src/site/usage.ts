@@ -1750,6 +1750,13 @@ function Settings() {
     },
   ],
 
+  'stepper': [
+    {
+      code: `import { Stepper } from '@dimwitlabs/youdimwit';
+
+<Stepper steps={['Details', 'Accounts', 'Review']} step={step} onStep={setStep} />`,
+    },
+  ],
 
   'weekday-picker': [
     {
@@ -1763,6 +1770,33 @@ const [days, setDays] = useState([1, 3]); // Monday and Wednesday; Sunday is 0
     },
   ],
 
+  'icon-picker': [
+    {
+      code: `import { IconPicker } from '@dimwitlabs/youdimwit';
 
+<IconPicker
+  aria-label="Section icon"
+  icons={['home', 'savings', { value: 'spark', label: 'Sparkle', icon: <Spark /> }]}
+  value={icon}
+  onChange={setIcon}
+/>`,
+    },
+  ],
 
+  'copy-button': [
+    {
+      code: `import { CopyButton, TextField } from '@dimwitlabs/youdimwit';
+
+<TextField variant="soft" label="Address" readOnly value={url} trailing={<CopyButton value={url} aria-label="Copy address" />} />`,
+    },
+  ],
+
+  'status-line': [
+    {
+      code: `import { StatusLine } from '@dimwitlabs/youdimwit';
+
+<StatusLine tone="success">Running, up to date</StatusLine>
+<StatusLine tone="error">Stopped</StatusLine>`,
+    },
+  ],
 };

@@ -108,7 +108,11 @@ export const extras: { id: string; name: string; icon: string; note: string }[] 
   { id: 'settings-layout', icon: 'settings', name: 'Settings layout', note: 'Sections down the side, or as tabs when there is less room' },
   { id: 'page-header', icon: 'title', name: 'Page header', note: 'A page\'s title, a line about it and its actions' },
   { id: 'field-group', icon: 'ballot', name: 'Field group', note: 'A label, a hint and an error around any control' },
+  { id: 'stepper', icon: 'format_list_numbered', name: 'Stepper', note: 'Numbered steps across the top of a form' },
   { id: 'weekday-picker', icon: 'date_range', name: 'Weekday picker', note: 'Seven round toggles, any number on' },
+  { id: 'icon-picker', icon: 'add_reaction', name: 'Icon picker', note: 'A grid of icons to pick one from' },
+  { id: 'copy-button', icon: 'content_copy', name: 'Copy button', note: 'Copies text and says it did' },
+  { id: 'status-line', icon: 'circle', name: 'Status line', note: 'A dot and a few words: whether a thing is up' },
   { id: 'kbd', icon: 'keyboard', name: 'Key cap', note: 'A keyboard key, for shortcuts in a sentence' },
   { id: 'link', icon: 'link', name: 'Link', note: 'A text link with the kit\'s focus ring' },
 ];
