@@ -1,0 +1,7 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-copy {
+  position: relative;
+  display: inline-flex;
+}
+}

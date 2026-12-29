@@ -1,0 +1,31 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-icon-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 48px);
+  gap: 4px;
+}
+.ydw-icon-choice {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border-radius: var(--md-sys-shape-corner-large);
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  transition: background-color var(--ydw-fast-effects), color var(--ydw-fast-effects);
+}
+.ydw-icon-choice > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.ydw-icon-choice:has(:checked) {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.ydw-icon-choice:has(:disabled) {
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+  cursor: default;
+}
+}
