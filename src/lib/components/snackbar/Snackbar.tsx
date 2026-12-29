@@ -46,11 +46,24 @@ export function SnackbarHost({ children }: { children: ReactNode }) {
   }, []);
   const current = queue[0];
   const dismiss = useCallback(() => setQueue((q) => q.slice(1)), []);
+  const region = useRef<HTMLDivElement>(null);
+  const id = current?.id;
+
+  // Shown again for each snackbar so it sits above a dialog that opened in between; the top layer goes by who came last.
+  useEffect(() => {
+    const el = region.current;
+    // A region an app has placed inside a container stays there: the top layer would lift it out to the window.
+    if (id === undefined || !el?.showPopover || getComputedStyle(el).position !== 'fixed') return;
+    // Set here, not in the markup, so a browser without popovers keeps the plain fixed region.
+    el.popover = 'manual';
+    el.showPopover();
+    return () => el.hidePopover();
+  }, [id]);
 
   return (
     <SnackbarContext.Provider value={show}>
       {children}
-      <div className="ydw-snackbar-region" role="status" aria-live="polite">
+      <div ref={region} className="ydw-snackbar-region" role="status" aria-live="polite">
         {current && <Snackbar key={current.id} item={current} onDone={dismiss} />}
       </div>
     </SnackbarContext.Provider>

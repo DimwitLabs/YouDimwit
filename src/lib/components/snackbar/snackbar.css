@@ -3,12 +3,18 @@
 @layer ydw.components {
 .ydw-snackbar-region {
   position: fixed;
-  inset-inline: 0;
-  bottom: var(--ydw-snackbar-bottom, 16px);
+  inset: auto 0 var(--ydw-snackbar-bottom, 16px);
   z-index: 1000;
+  /* It is a popover, to reach the top layer; these undo the browser's popover box. */
+  width: auto;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
   display: flex;
   justify-content: var(--ydw-snackbar-justify, center);
-  padding-inline: 16px;
+  padding: 0 16px;
   pointer-events: none;
 }
 .ydw-snackbar {
