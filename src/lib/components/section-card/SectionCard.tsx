@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { Anchor } from '../../internal/link';
 import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
@@ -6,23 +6,72 @@ import './section-card.css';
 
 export type TileTone = 'primary' | 'secondary' | 'tertiary';
 
+export interface SectionCardProps {
+  /** A Material Symbols name or your own icon. */
+  icon?: ReactNode;
+  title: ReactNode;
+  /** A quiet figure after the title: how many things are inside. */
+  count?: ReactNode;
+  /** Buttons at the end of the header, beside the title and never part of its toggle. */
+  actions?: ReactNode;
+  /** Makes the title a button that folds the content away. */
+  collapsible?: boolean;
+  /** @default true */
+  defaultOpen?: boolean;
+  /** Controls it; pair with `onToggle`. */
+  open?: boolean;
+  onToggle?: (open: boolean) => void;
+  children: ReactNode;
+  className?: string;
+}
+
 /** A titled group of related content on a low surface; children stack 16px apart. */
-export function SectionCard({ icon, title, children, className }: { icon: string; title: ReactNode; children: ReactNode; className?: string }) {
+export function SectionCard({ icon, title, count, actions, collapsible, defaultOpen = true, open, onToggle, children, className }: SectionCardProps) {
+  const id = useId();
+  const [ownOpen, setOwnOpen] = useState(defaultOpen);
+  const shown = !collapsible || (open ?? ownOpen);
+  const toggle = () => {
+    setOwnOpen(!shown);
+    onToggle?.(!shown);
+  };
+  const heading = (
+    <>
+      {icon && <Icon>{icon}</Icon>}
+      <span>{title}</span>
+      {count != null && <span className="ydw-section-card-count">{count}</span>}
+    </>
+  );
   return (
     <section className={cx('ydw-section-card', className)}>
-      <h3 className="ydw-section-card-head">
-        <Icon name={icon} />
-        {title}
-      </h3>
-      {children}
+      <div className="ydw-section-card-bar">
+        <h3 className="ydw-section-card-head">
+          {collapsible ? (
+            <button type="button" className="ydw-section-card-toggle ydw-state ydw-focus" aria-expanded={shown} aria-controls={id} onClick={toggle}>
+              {heading}
+              <Icon name="expand_more" className="ydw-section-card-chevron" />
+            </button>
+          ) : (
+            heading
+          )}
+        </h3>
+        {actions && <div className="ydw-section-card-actions">{actions}</div>}
+      </div>
+      {collapsible ? (
+        <div id={id} hidden={!shown} className="ydw-section-card-body">
+          {children}
+        </div>
+      ) : (
+        children
+      )}
     </section>
   );
 }
 
 export interface TileRowProps {
-  icon: string;
+  icon: ReactNode;
   title: ReactNode;
   note?: ReactNode;
+  /** @default 'secondary' */
   tone?: TileTone;
   /** A small action at the end, such as an extra-small Button. */
   trailing?: ReactNode;
@@ -34,7 +83,7 @@ export function TileRow({ icon, title, note, tone = 'secondary', trailing, class
   return (
     <div className={cx('ydw-tile-row', className)}>
       <span className={`ydw-tile ydw-tile-${tone}`}>
-        <Icon name={icon} />
+        <Icon>{icon}</Icon>
       </span>
       <span className="ydw-row-text">
         <span className="ydw-row-title">{title}</span>
@@ -46,7 +95,7 @@ export function TileRow({ icon, title, note, tone = 'secondary', trailing, class
 }
 
 export interface ActionRowProps {
-  icon: string;
+  icon: ReactNode;
   title: ReactNode;
   note?: ReactNode;
   /** Renders a link; otherwise a button. */
@@ -60,7 +109,7 @@ export function ActionRow({ icon, title, note, href, onClick, className }: Actio
   const content = (
     <>
       <span className="ydw-action-row-icon">
-        <Icon name={icon} />
+        <Icon>{icon}</Icon>
       </span>
       <span className="ydw-row-text">
         <span className="ydw-row-title">{title}</span>
