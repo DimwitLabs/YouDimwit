@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-30
+
+### Fixed
+
+- **Choice card:** A disabled card's hidden radio button or checkbox stays inside the card; it could make the page scroll past its end.
+- **Text field:** The same for a label hidden with `hideLabel`.
+
 ## [0.4.0] - 2026-12-30
 
 ### Added
