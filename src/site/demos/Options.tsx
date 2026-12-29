@@ -12,6 +12,22 @@ import { TextField } from '../../lib/components/text-field/TextField';
 import './pieces.css';
 
 /** Sections for options that go beyond M3, each shown at the end of the page of the component it belongs to. */
+export function LinkButtons() {
+  return (
+    <>
+      <h2>As a link</h2>
+      <p>With <code>href</code> a button is a real link, so it can open in a new tab or be copied. A disabled one goes back to being a button, since a link cannot be disabled.</p>
+      <div className="stage">
+        <div className="stage-row">
+          <Button href="/get-started">Get started</Button>
+          <Button href="https://github.com/DimwitLabs/YouDimwit" target="_blank" rel="noreferrer" variant="outlined" icon={<Icon name="open_in_new" />} trailingIcon>GitHub</Button>
+          <Button href="/get-started" variant="tonal" disabled>Not yet</Button>
+        </div>
+      </div>
+    </>
+  );
+}
+
 export function DangerButtons() {
   return (
     <>
@@ -95,6 +111,10 @@ export function SoftAndStickerFields() {
 
 const range: Segment[] = [{ value: 'past', label: 'Past' }, { value: 'present', label: 'Present' }, { value: 'future', label: 'Future' }];
 const counted: Segment[] = [{ value: 'past', label: 'Past', count: 12 }, { value: 'present', label: 'Present', count: 4 }, { value: 'future', label: 'Future', count: 7 }];
+const views: Segment[] = [
+  { value: 'grid', icon: <Icon name="grid_view" />, 'aria-label': 'Grid' },
+  { value: 'list', icon: <Icon name="view_list" />, 'aria-label': 'List' },
+];
 
 function Track(props: { segments: Segment[]; label: string; thumb?: 'flush' | 'inset' | 'raised'; size?: 's' | 'm' }) {
   const [v, setV] = useState(props.segments[0].value);
@@ -115,6 +135,8 @@ export function SegmentedTracks() {
         <span className="stage-label">Inset and raised</span>
         <div><Track label="Range, inset" thumb="inset" segments={range} /></div>
         <div><Track label="Theme" thumb="raised" segments={['Auto', 'Light', 'Dark'].map((value) => ({ value, label: value }))} /></div>
+        <span className="stage-label">Icons only, each with its own aria-label</span>
+        <div><Track label="View" segments={views} /></div>
 </div>
       </div>
     </>
@@ -191,6 +213,12 @@ export function ChoiceTiles() {
       <ChoiceGroup columns={3} aria-label="Learning style, no stroke">
         {tiles.map(([icon, t]) => (
           <ChoiceCard key={t} layout="stacked" stroke={false} leading={<Icon name={icon} />} title={t} name="style-flat" selected={style === t} onSelect={() => setStyle(t)} />
+        ))}
+      </ChoiceGroup>
+      <h3 className="ex-question">Disabled, such as while a choice is being saved</h3>
+      <ChoiceGroup columns={3} aria-label="Learning style, disabled">
+        {tiles.map(([icon, t]) => (
+          <ChoiceCard key={t} layout="stacked" disabled leading={<Icon name={icon} />} title={t} name="style-disabled" selected={t === 'Visual'} />
         ))}
       </ChoiceGroup>
       <h3 className="ex-question">Pick any that apply</h3>
