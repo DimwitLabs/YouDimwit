@@ -59,14 +59,14 @@ export function HeroCard({ icon, title, meta, figure, pair, trend, trendDirectio
         </div>
       )}
       {figure != null && (
-        <p className="ydw-hero-figure">
+        <div className="ydw-hero-figure">
           {figure}
           {trend && (
             <Tag solid tone={down ? 'negative' : 'positive'} size="l" icon={down ? 'south_east' : 'north_east'}>
               {trend}
             </Tag>
           )}
-        </p>
+        </div>
       )}
       {sentence && <p className="ydw-hero-sentence">{sentence}</p>}
       {stats && (
