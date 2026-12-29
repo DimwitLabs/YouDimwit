@@ -194,10 +194,12 @@ export interface MenuItemProps {
   disabled?: boolean;
   /** Overrides whether choosing the item closes the menu. */
   keepOpen?: boolean;
+  /** `danger` turns the item red, for destructive actions. */
+  tone?: 'danger';
   onSelect?: () => void;
 }
 
-export function MenuItem({ label, icon, supporting, trailingText, trailingIcon, badge, selected, single, disabled, keepOpen, onSelect }: MenuItemProps) {
+export function MenuItem({ label, icon, supporting, trailingText, trailingIcon, badge, selected, single, disabled, keepOpen, tone, onSelect }: MenuItemProps) {
   const ripple = useRipple<HTMLButtonElement>(disabled);
   const stays = keepOpen ?? (selected !== undefined && !single);
   const select = useCallback(
@@ -216,7 +218,7 @@ export function MenuItem({ label, icon, supporting, trailingText, trailingIcon, 
       aria-disabled={disabled || undefined}
       tabIndex={-1}
       data-selected={selected || undefined}
-      className="ydw-menu-item ydw-state ydw-focus"
+      className={cx('ydw-menu-item ydw-state ydw-focus', tone && `ydw-tone-${tone}`)}
       onPointerDown={ripple.handlers.onPointerDown}
       onClick={(e) => select(e.currentTarget)}
     >

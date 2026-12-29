@@ -16,6 +16,8 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
   shape?: 'round' | 'square';
   /** Makes it a toggle: sets aria-pressed and swaps round and square when selected. */
   selected?: boolean;
+  /** `danger` turns any variant red, for destructive actions. */
+  tone?: 'danger';
   /** Renders a link that looks like an icon button. */
   href?: string;
   target?: string;
@@ -23,11 +25,11 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
 }
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  { icon, variant = 'standard', size = 's', width = 'default', shape = 'round', selected, className, onPointerDown, type = 'button', href, target, rel, ...rest },
+  { icon, variant = 'standard', size = 's', width = 'default', shape = 'round', selected, tone, className, onPointerDown, type = 'button', href, target, rel, ...rest },
   ref,
 ) {
   const ripple = useRipple<HTMLElement>(rest.disabled);
-  const classes = cx('ydw-icon-button ydw-state ydw-focus ydw-target', `ydw-icon-button-${variant}`, `ydw-size-${size}`, `ydw-width-${width}`, `ydw-shape-${shape}`, className);
+  const classes = cx('ydw-icon-button ydw-state ydw-focus ydw-target', `ydw-icon-button-${variant}`, `ydw-size-${size}`, `ydw-width-${width}`, `ydw-shape-${shape}`, tone && `ydw-tone-${tone}`, className);
   if (href)
     return (
       <a

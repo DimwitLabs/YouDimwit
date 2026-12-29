@@ -15,10 +15,12 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   trailingIcon?: boolean;
   /** Makes it a toggle button: sets aria-pressed and swaps round and square when selected. M3 has no text toggle. */
   selected?: boolean;
+  /** `danger` turns any variant red, for destructive actions. */
+  tone?: 'danger';
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = 'filled', size = 's', shape = 'round', icon, trailingIcon, selected, className, children, onPointerDown, type = 'button', ...rest },
+  { variant = 'filled', size = 's', shape = 'round', icon, trailingIcon, selected, tone, className, children, onPointerDown, type = 'button', ...rest },
   ref,
 ) {
   const ripple = useRipple<HTMLButtonElement>(rest.disabled);
@@ -30,7 +32,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       data-selected={selected || undefined}
       {...rest}
       onPointerDown={chain(ripple.handlers.onPointerDown, onPointerDown)}
-      className={cx('ydw-button ydw-state ydw-focus ydw-target', `ydw-button-${variant}`, `ydw-size-${size}`, `ydw-shape-${shape}`, trailingIcon && 'ydw-button-trailing', className)}
+      className={cx('ydw-button ydw-state ydw-focus ydw-target', `ydw-button-${variant}`, `ydw-size-${size}`, `ydw-shape-${shape}`, trailingIcon && 'ydw-button-trailing', tone && `ydw-tone-${tone}`, className)}
     >
       {ripple.ripples}
       {icon && <span className="ydw-button-icon">{icon}</span>}
