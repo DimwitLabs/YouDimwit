@@ -15,13 +15,46 @@ YouDimwit is a React kit for Material 3 Expressive: components, Material You col
 
 ## Rules the kit follows, and you must too
 
-- **Colour:** only `--md-sys-color-*` roles. No hex values, and pair each surface with its matching `on-` role.
+- **Colour:** only `--md-sys-color-*` roles. No hex values in components, and pair each surface with its matching `on-` role. For a warning use `--ydw-color-warning-container` with `--ydw-color-on-warning-container`: M3 has no warning role.
+- **Brand colours:** an app with hand-picked colours gives them to `ThemeProvider` once, as `palette` (role by role, a `#rrggbb` or a `[light, dark]` pair); roles left out stay generated from the seed. Never colour one component by hand to match a brand. Run `paletteContrast` on the palette and fix any pair it lists.
+- **Fonts:** set `typeface` (`brand`, `plain`) on `ThemeProvider`. Text weight and size come from the typescale tokens; to make every label bolder, override the token once, not each component.
 - **Shape, type, space:** the `--md-sys-shape-*`, `--md-sys-typescale-*` and `--md-sys-measurement-*` tokens.
 - **Motion:** the spring tokens (`--ydw-fast-spatial`, `--ydw-default-effects` and the rest) or `animateSpring`. No hand-written durations or easings. Motion answers a press, a drag or a state change; nothing moves on hover.
 - **States:** hover, focus and press show as a state layer, not a colour change. Keep the focus ring and 48px touch targets.
 - **Windows:** lay out for the window class. Wide windows add panes (`ListDetail`, `SupportingPane`) and swap the navigation bar for a rail; they do not stretch a phone layout.
 - **Themes:** scope a different scheme to a section with a nested `ThemeProvider`, not with overrides.
 - **Density:** for a denser screen or region set `density` (`0` to `-3`) on `ThemeProvider`. Do not shrink heights by hand.
+- **Sizes:** buttons come in M3's fixed heights. When an app's size falls between two, use the smaller; do not invent one.
+
+## Beyond M3
+
+The kit has pieces M3 does not publish. Use them before writing your own:
+
+| Need | Component |
+|---|---|
+| The one number a screen is about, on a card | `HeroCard` |
+| Figures in a row or grid | `StatGroup` with `Stat`; looks `box`, `tile` and `plain` put the value first |
+| A status or category label that is not a button | `Tag` (a `Chip` is for things you press) |
+| A running job, step by step, that can stop and ask | `StepProgress` (a `Timeline` is for steps a person walks through) |
+| A card that opens, with a summary when closed | `FoldCard` |
+| One whole split into parts, with a legend | `SegmentedBar` |
+| A person's picture or initials | `Avatar` |
+| A keyboard key in a sentence | `Kbd` |
+| A text link | `Link` |
+| A softer checkbox or radio, or one that is a whole row | `RoundCheckbox`, `RoundRadio` |
+| A tinted note inside a page | `Banner`, tones `neutral`, `info`, `success`, `warning`, `error`, `tertiary` |
+| Why a space is empty | `EmptyState` |
+
+Options that go beyond M3 on standard components:
+
+- **Destructive actions:** `tone="danger"` on `Button`, `IconButton` and menu items. Do not restyle a button red by hand.
+- **Text fields:** `variant="soft"` (label above a rounded box) and `variant="sticker"` (one bold field a screen is about); `reveal` adds show and hide to a password; `trailing` holds a button inside the field.
+- **Choices:** `ChoiceCard` with `layout="stacked"` for icon tiles, `mark="checkbox"` to pick several, `stroke={false}` for fill-only cards, inside a `ChoiceGroup`.
+- **Segmented control in a track:** `SegmentedButton` with `variant="track"`, a `thumb` of `flush`, `inset` or `raised`, and a `count` on a segment.
+- **Snackbars:** `tone` of `success`, `error` or `loading`, and `shape="pill"`. Error and loading stay until closed or replaced.
+- **Progress with text:** `label` and `valueText` on `LinearProgress`; children inside a large `CircularProgress`.
+- **A divider with a word in it:** `label` on `Divider`.
+- **Smaller labels:** `labelSize="medium"` on `Checkbox`, `Radio` and their round versions.
 
 ## Audit levels
 
@@ -29,7 +62,7 @@ Everything after the level word is what to audit: a path, a branch, or nothing f
 
 | Level | What it does | Changes code |
 |---|---|---|
-| **look** (default) | Lists hand-built UI that maps to a kit component, hard-coded colours, radii and easings, and missing state layers, focus rings, touch targets and contrast | No |
+| **look** (default) | Lists hand-built UI that maps to a kit component (the Beyond M3 ones included), hard-coded colours, radii and easings, brand colours that belong in the theme's `palette`, and missing state layers, focus rings, touch targets and contrast | No |
 | **swap** | Replaces what `look` found with kit components and tokens. Leaves motion alone | Yes |
 | **spring** | Moves every transition onto the spring tokens and the motion M3 specifies | Yes |
 | **remake** | Rethinks screens for M3 Expressive and for wide windows. Write the plan first and wait for a yes | Yes, after approval |
