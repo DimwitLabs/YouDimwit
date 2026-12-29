@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { ButtonVariantContext } from '../../internal/buttonVariant';
 import { cx } from '../../internal/interaction';
 import { animateSpring, type SpringAnimation } from '../../motion/animate';
 import { motionSchemes } from '../../motion/tokens';
@@ -18,7 +19,7 @@ export interface BottomSheetProps {
   variant?: 'modal' | 'standard';
   /** Modal only: from the expanded breakpoint (840px) it shows as a modal side sheet, as M3 recommends on desktop. Default true. */
   adaptive?: boolean;
-  /** Standard only: the height left showing when collapsed. */
+  /** Standard only: the height left showing when collapsed. @default 56 */
   peekHeight?: number;
   children: ReactNode;
   className?: string;
@@ -185,7 +186,7 @@ function BottomSheetBody({ open, onClose, variant = 'modal', peekHeight = 56, ch
         <span />
       </button>
       <div className="ydw-bottom-sheet-body">
-        {children}
+        <ButtonVariantContext value="filled">{children}</ButtonVariantContext>
       </div>
     </>
   );

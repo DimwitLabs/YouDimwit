@@ -7,12 +7,16 @@
   color: var(--md-sys-color-on-surface);
 }
 .ydw-banner-info {
-  background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  --ydw-banner-fill: var(--md-sys-color-secondary-container);
+  --ydw-banner-ink: var(--md-sys-color-on-secondary-container);
+  background: var(--ydw-banner-fill);
+  color: var(--ydw-banner-ink);
 }
 .ydw-banner-error {
-  background: var(--md-sys-color-error-container);
-  color: var(--md-sys-color-on-error-container);
+  --ydw-banner-fill: var(--md-sys-color-error-container);
+  --ydw-banner-ink: var(--md-sys-color-on-error-container);
+  background: var(--ydw-banner-fill);
+  color: var(--ydw-banner-ink);
 }
 .ydw-banner-inner {
   display: grid;
@@ -52,9 +56,14 @@
   display: flex;
   gap: 8px;
 }
-/* Primary clashes on a tinted container, mid-tone at higher contrast, so text buttons there take the banner's ink. */
-.ydw-banner:is(.ydw-banner-info, .ydw-banner-error) .ydw-banner-action .ydw-button-text {
-  color: inherit;
+/* Primary clashes on a tint, so buttons there swap to the banner's own pair: its ink, and its fill as the text of a solid one. A dialog opened from the banner keeps its own. */
+.ydw-banner:not(.ydw-banner-neutral) .ydw-banner-action .ydw-button:not(.ydw-banner dialog *) {
+  --md-sys-color-primary: var(--ydw-banner-ink);
+  --md-sys-color-on-primary: var(--ydw-banner-fill);
+  --md-sys-color-on-surface-variant: var(--ydw-banner-ink);
+}
+.ydw-banner-action .ydw-button-outlined:not(.ydw-banner dialog *) {
+  --md-sys-color-outline-variant: currentColor;
 }
 @container (width < 480px) {
   .ydw-banner-inner {
@@ -72,22 +81,35 @@
 }
 @layer ydw.components {
 .ydw-banner-success {
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
+  --ydw-banner-fill: var(--md-sys-color-primary-container);
+  --ydw-banner-ink: var(--md-sys-color-on-primary-container);
+  background: var(--ydw-banner-fill);
+  color: var(--ydw-banner-ink);
 }
 .ydw-banner-warning {
-  background: var(--ydw-color-warning-container);
-  color: var(--ydw-color-on-warning-container);
+  --ydw-banner-fill: var(--ydw-color-warning-container);
+  --ydw-banner-ink: var(--ydw-color-on-warning-container);
+  background: var(--ydw-banner-fill);
+  color: var(--ydw-banner-ink);
 }
 .ydw-banner-tertiary {
-  background: var(--md-sys-color-tertiary-container);
-  color: var(--md-sys-color-on-tertiary-container);
-}
-.ydw-banner:is(.ydw-banner-success, .ydw-banner-warning, .ydw-banner-tertiary) .ydw-banner-action .ydw-button-text {
-  color: inherit;
+  --ydw-banner-fill: var(--md-sys-color-tertiary-container);
+  --ydw-banner-ink: var(--md-sys-color-on-tertiary-container);
+  background: var(--ydw-banner-fill);
+  color: var(--ydw-banner-ink);
 }
 .ydw-banner-icon-center .ydw-banner-icon {
   align-self: center;
   margin-top: 0;
+}
+}
+@layer ydw.components {
+.ydw-banner-plain .ydw-banner-inner {
+  grid-template-columns: 1fr auto;
+}
+@container (width < 480px) {
+  .ydw-banner-plain .ydw-banner-action {
+    grid-column: 1;
+  }
 }
 }
