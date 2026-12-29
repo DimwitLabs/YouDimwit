@@ -52,3 +52,71 @@
   border-color: rgb(from var(--md-sys-color-on-surface) r g b / 0.12);
 }
 }
+@layer ydw.components {
+.ydw-segment-count {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  text-align: center;
+  font-family: var(--md-sys-typescale-label-small-font);
+  font-size: var(--md-sys-typescale-label-small-size);
+  line-height: var(--md-sys-typescale-label-small-line-height);
+  letter-spacing: var(--md-sys-typescale-label-small-tracking);
+  font-weight: var(--md-sys-typescale-label-small-weight);
+}
+
+.ydw-segmented-track {
+  --h: 48px;
+  --pad: 0px;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: var(--pad);
+  border-radius: calc(var(--h) / 2);
+  background: var(--md-sys-color-surface-container-high);
+}
+.ydw-segmented-track.ydw-segmented-s {
+  --h: 34px;
+}
+.ydw-segmented-track:is(.ydw-segmented-inset, .ydw-segmented-raised) {
+  --pad: 4px;
+  gap: 2px;
+}
+.ydw-segmented-s:is(.ydw-segmented-inset, .ydw-segmented-raised) {
+  --pad: 3px;
+}
+.ydw-segmented-track .ydw-segment {
+  height: calc(var(--h) - 2 * var(--pad));
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: calc(var(--h) / 2 - var(--pad));
+  color: var(--md-sys-color-on-surface-variant);
+}
+.ydw-segmented-s .ydw-segment {
+  padding: 0 12px;
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+}
+.ydw-segmented-flush .ydw-segment[aria-pressed='true'] {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.ydw-segmented-inset .ydw-segment[aria-pressed='true'] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.ydw-segmented-raised .ydw-segment[aria-pressed='true'] {
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-primary);
+  box-shadow: var(--md-sys-elevation-level1);
+}
+.ydw-segmented-track .ydw-segment:disabled {
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+}
+}

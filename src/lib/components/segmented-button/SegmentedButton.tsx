@@ -8,11 +8,19 @@ export interface Segment {
   label?: string;
   icon?: ReactNode;
   disabled?: boolean;
+  /** A small count chip after the label. */
+  count?: number;
 }
 
 interface Common {
   segments: Segment[];
   'aria-label': string;
+  /** `track` sets the options in a rounded track, equal in width and with no check icon. */
+  variant?: 'outlined' | 'track';
+  /** Track only: `flush` fills the picked option edge to edge in primary, `inset` is a tonal pill inside the track, `raised` a light pill with a shadow. */
+  thumb?: 'flush' | 'inset' | 'raised';
+  /** Track only. */
+  size?: 's' | 'm';
   className?: string;
 }
 
@@ -27,24 +35,25 @@ export type SegmentedButtonProps = Common &
  * a selected segment shows a check in place of its icon.
  */
 export function SegmentedButton(props: SegmentedButtonProps) {
-  const { segments, className } = props;
+  const { segments, variant = 'outlined', thumb = 'flush', size = 'm', className } = props;
+  const track = variant === 'track';
   const isOn = (v: string) => (props.multiple ? props.value.includes(v) : props.value === v);
   const toggle = (v: string) => {
     if (props.multiple) props.onChange(isOn(v) ? props.value.filter((x) => x !== v) : [...props.value, v]);
     else props.onChange(v);
   };
   return (
-    <div role="group" aria-label={props['aria-label']} className={cx('ydw-segmented', className)}>
+    <div role="group" aria-label={props['aria-label']} className={cx('ydw-segmented', track && `ydw-segmented-track ydw-segmented-${thumb} ydw-segmented-${size}`, className)}>
       {segments.map((s) => (
-        <SegmentButton key={s.value} segment={s} on={isOn(s.value)} onClick={() => toggle(s.value)} />
+        <SegmentButton key={s.value} segment={s} on={isOn(s.value)} check={!track} onClick={() => toggle(s.value)} />
       ))}
     </div>
   );
 }
 
-function SegmentButton({ segment, on, onClick }: { segment: Segment; on: boolean; onClick: () => void }) {
+function SegmentButton({ segment, on, check, onClick }: { segment: Segment; on: boolean; check: boolean; onClick: () => void }) {
   const ripple = useRipple<HTMLButtonElement>(segment.disabled);
-  const icon = on ? <Icon name="check" /> : segment.icon;
+  const icon = on && check ? <Icon name="check" /> : segment.icon;
   return (
     <button
       type="button"
@@ -58,6 +67,7 @@ function SegmentButton({ segment, on, onClick }: { segment: Segment; on: boolean
       {ripple.ripples}
       {icon && <span className="ydw-segment-icon">{icon}</span>}
       {segment.label && <span>{segment.label}</span>}
+      {segment.count != null && <span className="ydw-segment-count">{segment.count}</span>}
     </button>
   );
 }
