@@ -164,6 +164,36 @@
   white-space: nowrap;
 }
 
+/* The label and note of a checkbox, radio or switch (internal/controlText.tsx). */
+.ydw-control-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding-block: 8px;
+}
+.ydw-control-note {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: var(--md-sys-typescale-body-medium-weight);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+:is(label:has(:disabled), .ydw-round-check-row) > .ydw-control-text > .ydw-control-note {
+  color: inherit;
+}
+/* The control stays level with the label's first line. */
+label:has(> .ydw-control-text) {
+  align-items: flex-start !important;
+}
+
+/* The copy that plays a dropped dialog's exit (internal/modal.tsx) starts fully open. */
+.ydw-ghost,
+.ydw-ghost::backdrop {
+  transition: none !important;
+}
+
 /* Drawn by contained modals (internal/modal.tsx), which have no ::backdrop; 40 clears sticky app bars, sheets and search in the region. */
 .ydw-scrim {
   position: absolute;
