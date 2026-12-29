@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
+import { useScroll } from '../../internal/useScroll';
 import { useWidthAtLeast } from '../../internal/useWidthAtLeast';
 import { breakpoints } from '../../tokens/static';
 import { IconButton } from '../icon-button/IconButton';
@@ -22,6 +23,7 @@ export interface TopAppBarProps {
   /**
    * Medium and large are the flexible app bars: they collapse to small as the page scrolls.
    * Search puts a search bar in place of the headline, for home pages where search is key.
+   * @default 'small'
    */
   variant?: 'small' | 'medium' | 'large' | 'search';
   /** Centres the headline and subtitle, or the search hint. */
@@ -44,21 +46,6 @@ export interface TopAppBarProps {
   /** The element that scrolls under the bar; the window when omitted. */
   scrollTarget?: HTMLElement | null;
   className?: string;
-}
-
-function useScroll(target: HTMLElement | null | undefined): { y: number; down: boolean } {
-  const [state, setState] = useState({ y: 0, down: false });
-  useEffect(() => {
-    const el: HTMLElement | Window = target ?? window;
-    const read = () => {
-      const y = target ? target.scrollTop : window.scrollY;
-      setState((s) => (y === s.y ? s : { y, down: y > s.y }));
-    };
-    read();
-    el.addEventListener('scroll', read, { passive: true });
-    return () => el.removeEventListener('scroll', read);
-  }, [target]);
-  return state;
 }
 
 // Container heights from the AppBar*Tokens: one line, then with a subtitle.
