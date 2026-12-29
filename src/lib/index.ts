@@ -1,5 +1,6 @@
 // Everything the package exports. index.test.ts fails when a component file is missing here.
 export * from './components/app-bar/TopAppBar';
+export * from './components/avatar/Avatar';
 export * from './components/badge/Badge';
 export * from './components/banner/Banner';
 export * from './components/bottom-app-bar/BottomAppBar';
@@ -28,6 +29,8 @@ export * from './components/fold-card/FoldCard';
 export * from './components/hero-card/HeroCard';
 export * from './components/icon-button/IconButton';
 export * from './components/icon/Icon';
+export * from './components/kbd/Kbd';
+export * from './components/link/Link';
 export * from './components/list/List';
 export * from './components/loading-indicator/LoadingIndicator';
 export * from './components/menu/Menu';
