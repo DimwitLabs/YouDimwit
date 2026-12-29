@@ -1,6 +1,7 @@
 @layer ydw.base, ydw.components, ydw.composites;
 @layer ydw.components {
 .ydw-choice-card.ydw-card {
+  position: relative; /* holds the hidden input: a disabled card has no .ydw-state to do it */
   flex-direction: row;
   align-items: center;
   gap: var(--md-sys-measurement-space200);
