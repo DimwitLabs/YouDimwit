@@ -8,29 +8,33 @@ export interface StatProps {
   value: ReactNode;
   /** A line under the value: a comparison, a unit or a date range. */
   sub?: ReactNode;
-  /** Colours the sub line and adds a trend arrow: positive in primary, negative in error. */
-  tone?: 'positive' | 'negative';
-  /** A Material Symbols name beside the label; tiles only. */
-  icon?: string;
+  /** Colours the sub line and adds a trend arrow: up in primary for `success`, down in error for `error`. `positive` and `negative` are their older names. */
+  tone?: 'success' | 'error' | 'positive' | 'negative';
+  /** A Material Symbols name or your own icon beside the label; tiles only. */
+  icon?: ReactNode;
   /** Colours the value itself. */
-  valueTone?: 'primary' | 'error';
+  valueTone?: 'primary' | 'secondary' | 'tertiary' | 'error';
+  /** A small control in the figure's top corner, such as an icon button. */
+  action?: ReactNode;
 }
 
 /** One figure. Use it inside a StatGroup, which supplies the list it belongs to. */
-export function Stat({ label, value, sub, tone, icon, valueTone }: StatProps) {
+export function Stat({ label, value, sub, tone, icon, valueTone, action }: StatProps) {
+  const up = tone === 'success' || tone === 'positive';
   return (
-    <div className={cx('ydw-stat', tone && `ydw-stat-${tone}`, valueTone && `ydw-stat-value-${valueTone}`)}>
+    <div className={cx('ydw-stat', tone && `ydw-stat-${up ? 'positive' : 'negative'}`, !!action && 'ydw-stat-has-action', valueTone && `ydw-stat-value-${valueTone}`)}>
       <dt className="ydw-stat-label">
-        {icon && <Icon name={icon} />}
+        {icon && <Icon>{icon}</Icon>}
         {label}
       </dt>
       <dd className="ydw-stat-value">{value}</dd>
       {sub && (
         <dd className="ydw-stat-sub">
-          {tone && <Icon name={tone === 'positive' ? 'trending_up' : 'trending_down'} />}
+          {tone && <Icon name={up ? 'trending_up' : 'trending_down'} />}
           {sub}
         </dd>
       )}
+      {action && <dd className="ydw-stat-action">{action}</dd>}
     </div>
   );
 }
@@ -43,6 +47,7 @@ export interface StatGroupProps {
    * `box`: the value over its label in a padded tonal box.
    * `tile`: as `box` with a larger figure, on a raised light surface.
    * `plain`: a small label over a medium value, with no box.
+   * @default 'tiles'
    */
   look?: 'hero' | 'tiles' | 'inline' | 'box' | 'tile' | 'plain';
   /** Lays the figures out in this many equal columns, with rows of equal height. */

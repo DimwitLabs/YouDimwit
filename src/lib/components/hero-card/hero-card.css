@@ -27,8 +27,17 @@
 }
 .ydw-hero-head {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+/* Moves to its own line, whole, when the note at the end needs the room. */
+.ydw-hero-lead {
+  display: flex;
+  flex: 1 1 auto;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 .ydw-hero-title {
   flex: 1;
@@ -107,7 +116,7 @@
 }
 .ydw-hero-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   grid-auto-rows: 1fr;
   gap: 8px;
   margin: 0;
@@ -131,8 +140,7 @@
   font-weight: var(--md-sys-typescale-body-small-weight);
   line-height: var(--md-sys-typescale-body-small-line-height);
   letter-spacing: var(--md-sys-typescale-body-small-tracking);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .ydw-hero-stats dd {
   margin: 0;
@@ -160,5 +168,26 @@
 }
 .ydw-hero-compact .ydw-hero-figure {
   font-size: 2.75rem;
+}
+}
+@layer ydw.components {
+.ydw-hero-stats dt small {
+  display: block;
+  font-size: inherit;
+}
+.ydw-hero-stats > div[data-tone='error'],
+.ydw-hero-stats > div[data-tone='error'] dt {
+  color: var(--md-sys-color-on-error-container);
+}
+.ydw-hero-stats > div[data-tone='error'] {
+  background: var(--md-sys-color-error-container);
+}
+@container (width < 400px) {
+  .ydw-hero-stats > div {
+    padding: 12px;
+  }
+  .ydw-hero-foot-wide {
+    display: none;
+  }
 }
 }

@@ -207,3 +207,22 @@
   color: var(--md-sys-color-error);
 }
 }
+@layer ydw.components {
+.ydw-stat-value-secondary .ydw-stat-value {
+  color: var(--md-sys-color-secondary);
+}
+.ydw-stat-value-tertiary .ydw-stat-value {
+  color: var(--md-sys-color-tertiary);
+}
+.ydw-stat-has-action {
+  position: relative;
+}
+.ydw-stat-has-action:is(.ydw-stat) > :is(.ydw-stat-label, .ydw-stat-value):first-of-type {
+  padding-inline-end: 32px;
+}
+.ydw-stat-action {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 4px;
+}
+}
