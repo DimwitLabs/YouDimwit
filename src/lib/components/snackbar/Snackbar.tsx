@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
+import { CircularProgress } from '../progress/Progress';
 import './snackbar.css';
 
 export interface SnackbarOptions {
@@ -18,6 +19,12 @@ export interface SnackbarOptions {
   duration?: number;
   /** Replaces the snackbar on screen at once, for an update that makes it outdated, instead of queueing. */
   replace?: boolean;
+  /** `success` and `error` colour the snackbar and add an icon; `error` stays until dismissed by default. `loading` shows a spinner and stays until the next snackbar replaces it. */
+  tone?: 'success' | 'error' | 'loading';
+  /** A Material Symbols name replacing the tone's icon, or false for none. */
+  icon?: string | false;
+  /** `pill` is fully rounded and hugs its text. */
+  shape?: 'bar' | 'pill';
 }
 
 interface Item extends SnackbarOptions {
@@ -53,8 +60,9 @@ export function SnackbarHost({ children }: { children: ReactNode }) {
 function Snackbar({ item, onDone }: { item: Item; onDone: () => void }) {
   const [leaving, setLeaving] = useState(false);
   const leave = useCallback(() => setLeaving(true), []);
-  const duration = item.duration ?? (item.action ? 0 : 4000);
+  const duration = item.duration ?? (item.action || item.tone === 'error' || item.tone === 'loading' ? 0 : 4000);
   const dismissible = item.dismissible ?? duration === 0;
+  const icon = item.icon ?? (item.tone === 'success' ? 'check_circle' : item.tone === 'error' ? 'error' : undefined);
 
   useEffect(() => {
     if (!duration) return;
@@ -63,7 +71,12 @@ function Snackbar({ item, onDone }: { item: Item; onDone: () => void }) {
   }, [duration, leave]);
 
   return (
-    <div className={cx('ydw-snackbar', item.actionOnNewLine && 'ydw-snackbar-stacked')} data-leaving={leaving || undefined} onAnimationEnd={() => leaving && onDone()} onTransitionEnd={() => leaving && onDone()}>
+    <div className={cx('ydw-snackbar', item.tone && `ydw-snackbar-${item.tone}`, item.shape === 'pill' && 'ydw-snackbar-pill', item.actionOnNewLine && 'ydw-snackbar-stacked')} data-leaving={leaving || undefined} onAnimationEnd={() => leaving && onDone()} onTransitionEnd={() => leaving && onDone()}>
+      {icon ? (
+        <Icon name={icon} filled className="ydw-snackbar-icon" />
+      ) : (
+        item.tone === 'loading' && icon !== false && <CircularProgress size={20} thickness={2.5} track={false} aria-label="Loading" className="ydw-snackbar-icon" />
+      )}
       <span className="ydw-snackbar-text">{item.message}</span>
       {item.action && (
         <button

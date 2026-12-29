@@ -89,3 +89,30 @@
   cursor: pointer;
 }
 }
+@layer ydw.components {
+.ydw-snackbar-icon {
+  flex: none;
+  margin-inline-end: 6px;
+  --ydw-icon-size: 20px;
+}
+.ydw-snackbar-success {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.ydw-snackbar-error {
+  background: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error);
+}
+/* Inverse primary only reads on the inverse surface. */
+:is(.ydw-snackbar-success, .ydw-snackbar-error) .ydw-snackbar-action {
+  color: inherit;
+}
+.ydw-snackbar-pill {
+  min-width: 0;
+  padding-inline: 24px;
+  border-radius: 24px;
+}
+.ydw-snackbar-pill:has(.ydw-snackbar-close) {
+  padding-inline-end: 8px;
+}
+}
