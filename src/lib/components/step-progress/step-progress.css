@@ -1,0 +1,99 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ydw-step {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 22px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.ydw-step-mark {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  --ydw-icon-size: 18px;
+}
+.ydw-step-pending .ydw-step-mark::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--md-sys-color-outline-variant);
+}
+.ydw-step-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: ydw-step-spin 0.7s linear infinite;
+}
+@keyframes ydw-step-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ydw-step-spinner {
+    animation-duration: 3s; /* slowed, not stopped: it is the only sign the step is running */
+  }
+}
+.ydw-step-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ydw-step-label {
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-weight: var(--md-sys-typescale-label-large-weight-emphasized);
+}
+.ydw-step-note {
+  font-family: var(--md-sys-typescale-body-small-font);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+}
+.ydw-step-active {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.ydw-step-done .ydw-step-mark {
+  color: var(--md-sys-color-primary);
+}
+.ydw-step-blocked {
+  border-radius: var(--md-sys-shape-corner-large-increased);
+  background: var(--ydw-color-warning-container);
+  color: var(--ydw-color-on-warning-container);
+}
+.ydw-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  gap: 8px;
+  padding-block: 4px;
+}
+/* The buttons take the warning pair, so they read on the pill in every scheme. */
+.ydw-step-actions .ydw-button-outlined {
+  color: inherit;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.ydw-step-actions .ydw-button-filled {
+  background: var(--ydw-color-on-warning-container);
+  color: var(--ydw-color-warning-container);
+}
+}
