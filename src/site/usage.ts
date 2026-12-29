@@ -406,9 +406,48 @@ function DiscardDraft() {
 </Dialog>`,
     },
     {
+      title: 'Set width, no headline',
+      code: `<Dialog open={open} onClose={close} width={800} aria-label="Knowledge graph">
+  <Graph />
+</Dialog>`,
+    },
+    {
       title: 'Full screen on phones',
       code: `<Dialog fullScreen open={open} onClose={close} headline="New event" actions={<Button variant="text" onClick={save}>Save</Button>}>
   <EventForm />
+</Dialog>`,
+    },
+    {
+      title: 'Steps and a footer, beyond M3',
+      code: `<Dialog
+  fullScreen
+  open={open}
+  onClose={close}
+  headline="Add a deposit"
+  steps={['Kind', 'Details', 'Check']}
+  step={1}
+  footer={
+    <>
+      <Button variant="text" tone="danger" style={{ marginInlineEnd: 'auto' }} onClick={remove}>Remove</Button>
+      <Button variant="text" onClick={back}>Back</Button>
+      <Button onClick={next}>Next</Button>
+    </>
+  }
+>
+  <DepositForm />
+</Dialog>`,
+    },
+    {
+      title: 'Deleting something',
+      code: `<Dialog
+  open={open}
+  onClose={close}
+  tone="danger"
+  icon={<Icon name="delete" />}
+  headline="Delete this account?"
+  actions={<><Button variant="text" autoFocus onClick={close}>Keep it</Button><Button tone="danger" onClick={remove}>Delete</Button></>}
+>
+  This cannot be undone.
 </Dialog>`,
     },
   ],
@@ -471,6 +510,29 @@ function Country() {
   const [country, setCountry] = useState<string | null>(null);
   return <Select label="Country" options={countries} value={country} onChange={setCountry} supporting="Where we deliver" />;
 }`,
+    },
+    {
+      title: 'Soft select, search and badges, beyond M3',
+      code: `const models: SelectOption[] = [
+  { value: 'large', label: 'Large', group: 'Recommended', badge: 'Best' },
+  { value: 'oak', label: 'Oak', group: 'Everything else' },
+];
+
+// The search box appears by itself past 12 options.
+<Select variant="soft" search label="Model" options={models} value={model} onChange={setModel} groupTone={{ Recommended: 'primary' }} />`,
+    },
+    {
+      title: 'An account menu',
+      code: `<Menu
+  aria-label="Account"
+  width={272}
+  header={<strong>Ada Lovelace</strong>}
+  footer={<ThemeSwitch />}
+  trigger={(props) => <Avatar {...props} name="Ada Lovelace" aria-label="Account" />}
+>
+  <MenuItem label="Settings" href="/settings" />
+  <MenuItem label="Log out" tone="danger" onSelect={logOut} />
+</Menu>`,
     },
   ],
 
@@ -1388,6 +1450,27 @@ function PagedOrders({ page }: { page: number }) {
 <RoundCheckbox row label="Retain my notes" checked={keep} onChange={(e) => setKeep(e.target.checked)} />
 <RoundRadio name="size" label="Small" defaultChecked />
 <RoundRadio name="size" label="Large" />`,
+    },
+  ],
+
+  'secret-field': [
+    {
+      code: `import { useState } from 'react';
+import { SecretField, Button } from '@dimwitlabs/youdimwit';
+
+function ApiKey({ saved }: { saved: boolean }) {
+  const [value, setValue] = useState('');
+  const save = async () => {
+    await saveKey(value);
+    setValue(''); // closes the field again
+  };
+  return (
+    <>
+      <SecretField label="API key" saved={saved} value={value} onChange={setValue} onRemove={removeKey} supporting="Never shown again once saved" />
+      <Button disabled={!value} onClick={save}>Save</Button>
+    </>
+  );
+}`,
     },
   ],
 

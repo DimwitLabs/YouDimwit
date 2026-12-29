@@ -1,3 +1,4 @@
+import { DialogWithSteps, SoftAndSearchableSelects } from './MoreOptions';
 import { useState } from 'react';
 import './menus.css';
 import { Dialog } from '../../lib/components/dialog/Dialog';
@@ -177,12 +178,19 @@ export function DialogsDemo() {
         <Button variant="outlined" onClick={() => setWhich('list')}>Scrolling choice</Button>
         <Button variant="text" onClick={() => setWhich('persistent')}>Ignores the scrim</Button>
       </div>
+      <h2>Width</h2>
+      <p>A basic dialog is as wide as its content, up to 560px. <code>width</code> sets it, for a short confirmation or a wide chart; it never grows past the window.</p>
+      <div className="stage stage-row">
+        <Button variant="outlined" onClick={() => setWhich('w440')}>440px</Button>
+        <Button variant="outlined" onClick={() => setWhich('w800')}>800px</Button>
+      </div>
       <h2>Full-screen</h2>
       <div className="stage stage-row">
         <Button icon={<Icon name="add" />} onClick={() => setWhich('full')}>New event</Button>
         <span className="ydw-type-body-medium">Full-screen below 600px wide; a floating dialog above it. Close it with text typed to see the discard check.</span>
       </div>
 
+      <DialogWithSteps />
       <Dialog
         open={which === 'basic'}
         onClose={close}
@@ -196,6 +204,11 @@ export function DialogsDemo() {
       >
         <p>Nearby results get better when the app knows roughly where you are. You can turn this off in settings at any time.</p>
       </Dialog>
+      {[440, 800].map((w) => (
+        <Dialog key={w} open={which === `w${w}`} onClose={close} width={w} headline={`${w}px wide`} actions={<Button variant="text" onClick={close}>Close</Button>}>
+          <p>The same dialog at a set width.</p>
+        </Dialog>
+      ))}
       <Dialog
         open={which === 'icon'}
         onClose={close}
@@ -314,6 +327,7 @@ export function MenusDemo() {
         as M3 asks for menus under text fields.
       </p>
       <CheckoutForm />
+      <SoftAndSearchableSelects />
       <h2>Standard and vibrant</h2>
       <div className="stage stage-row">
         <Menu aria-label="File actions" trigger={(p) => <IconButton {...p} icon={<Icon name="more_vert" />} aria-label="File actions" />}>

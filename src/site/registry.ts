@@ -103,6 +103,7 @@ export const extras: { id: string; name: string; icon: string; note: string }[] 
   { id: 'segmented-bar', icon: 'data_usage', name: 'Segmented bar', note: 'One whole split into parts, with a legend' },
   { id: 'round-checkbox', icon: 'check_circle', name: 'Round checkbox', note: 'A softer checkbox and radio, alone or as a whole row' },
   { id: 'avatar', icon: 'account_circle', name: 'Avatar', note: 'A person as a picture or their initials' },
+  { id: 'secret-field', icon: 'key', name: 'Secret field', note: 'A stored key that can be replaced or removed, never read back' },
   { id: 'kbd', icon: 'keyboard', name: 'Key cap', note: 'A keyboard key, for shortcuts in a sentence' },
   { id: 'link', icon: 'link', name: 'Link', note: 'A text link with the kit\'s focus ring' },
 ];
