@@ -1,0 +1,36 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 40px));
+  gap: 8px;
+}
+.ydw-weekday {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  transition: background-color var(--ydw-fast-effects), color var(--ydw-fast-effects);
+}
+.ydw-weekday[aria-pressed='true'] {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.ydw-weekday:disabled {
+  background: rgb(from var(--md-sys-color-on-surface) r g b / 0.1);
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+  cursor: default;
+}
+.ydw-weekday[aria-pressed='true']:disabled {
+  background: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+  color: var(--md-sys-color-surface);
+}
+}

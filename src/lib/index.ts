@@ -25,6 +25,7 @@ export * from './components/drop-zone/DropZone';
 export * from './components/empty-state/EmptyState';
 export * from './components/fab-menu/FabMenu';
 export * from './components/fab/Fab';
+export * from './components/field-group/FieldGroup';
 export * from './components/fold-card/FoldCard';
 export * from './components/hero-card/HeroCard';
 export * from './components/icon-button/IconButton';
@@ -72,6 +73,7 @@ export * from './components/timeline/Timeline';
 export * from './components/toolbar/Toolbar';
 export * from './components/tooltip/Tooltip';
 export * from './components/top-navigation/TopNavigation';
+export * from './components/weekday-picker/WeekdayPicker';
 export * from './shapes/index';
 // Named, not `export *`: these files also hold helpers that are not part of the package.
 export { ThemeProvider, paletteContrast, paletteGaps, themeVars, useTheme } from './theme/ThemeProvider';
