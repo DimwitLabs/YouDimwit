@@ -1,6 +1,8 @@
 export interface Snippet {
   title?: string;
   code: string;
+  /** Wraps long lines and scrolls inside a fixed height, for a whole document. */
+  markdown?: boolean;
 }
 
 /** Code to copy for each component page, keyed by registry id. The first snippet carries the imports; later ones import only what they add. */

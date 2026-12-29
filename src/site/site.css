@@ -980,6 +980,9 @@ a.coverage-name:focus-visible {
   margin: 0 0 var(--md-sys-measurement-space300);
   min-width: 0;
 }
+.ydw-fold .usage {
+  margin-bottom: 0;
+}
 .usage-title {
   margin-bottom: var(--md-sys-measurement-space100);
   color: var(--md-sys-color-on-surface-variant);
@@ -991,6 +994,7 @@ a.coverage-name:focus-visible {
 /* 28px corner = the 40px copy button's 20px radius + its 8px inset, so the two curves are concentric. */
 .usage-block {
   position: relative;
+  display: flow-root;
   border-radius: var(--md-sys-shape-corner-extra-large);
   background: var(--md-sys-color-surface-container-high);
   color: var(--md-sys-color-on-surface);
@@ -1008,6 +1012,20 @@ a.coverage-name:focus-visible {
 /* Phones: code starts under the copy button rather than scrolling beneath it. */
 .site[data-window='compact'] .usage-code {
   padding-block-start: var(--md-sys-measurement-space600);
+}
+/* Room is kept outside the scroll, so the text never runs under the copy button. */
+.usage-markdown {
+  max-height: 480px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-inline-end: var(--md-sys-measurement-space300);
+  margin-inline-end: var(--md-sys-measurement-space700);
+}
+.site[data-window='compact'] .usage-markdown {
+  padding-block-start: 0;
+  margin-block-start: var(--md-sys-measurement-space700);
+  margin-inline-end: 0;
 }
 .usage-copy {
   position: absolute;

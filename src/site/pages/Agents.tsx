@@ -1,4 +1,6 @@
 import { DataTable, type Column } from '../../lib/components/data-table/DataTable';
+import { FoldCard } from '../../lib/components/fold-card/FoldCard';
+import skill from '../../../skill/SKILL.md?raw';
 import { Usage } from '../CodeBlocks';
 
 const skillInstall = `/plugin marketplace add DimwitLabs/Dimwittery
@@ -46,8 +48,11 @@ export function Agents() {
 
       <h2>Without Dimwittery</h2>
       <p>
-        For any other agent, copy the <a href="https://github.com/DimwitLabs/YouDimwit/tree/main/skill">skill folder</a> from the repository into its skills folder as <code>you-dimwit</code>.
+        For any other agent, save this as <code>you-dimwit/SKILL.md</code> in its skills folder. It is the <a href="https://github.com/DimwitLabs/YouDimwit/blob/main/skill/SKILL.md">same file</a> Dimwittery installs, and you will need to copy it again when it changes.
       </p>
+      <FoldCard title="SKILL.md" summary="The whole skill, ready to copy">
+        <Usage heading={null} snippets={[{ code: skill, markdown: true }]} />
+      </FoldCard>
     </>
   );
 }
