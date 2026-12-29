@@ -1,8 +1,11 @@
+import { Button } from '../../lib/components/button/Button';
 import { useState } from 'react';
 import { Avatar } from '../../lib/components/avatar/Avatar';
 import { Checkbox } from '../../lib/components/checkbox/Checkbox';
 import { FoldCard } from '../../lib/components/fold-card/FoldCard';
 import { HeroCard } from '../../lib/components/hero-card/HeroCard';
+import { Menu, MenuItem } from '../../lib/components/menu/Menu';
+import { Tooltip } from '../../lib/components/tooltip/Tooltip';
 import { Kbd } from '../../lib/components/kbd/Kbd';
 import { Link } from '../../lib/components/link/Link';
 import { LinearProgress } from '../../lib/components/progress/Progress';
@@ -41,6 +44,13 @@ export function TagDemo() {
           <Tag size="l" solid tone="negative" icon="south_east">3.1%</Tag>
         </div>
       </div>
+      <h2>With a tooltip</h2>
+      <p>A tag takes any attribute a span does, so a tooltip can explain it. <code>tabIndex</code> lets a keyboard reach it too.</p>
+      <div className="stage">
+        <div className="stage-row">
+          <Tooltip text="Replies come back as structured data"><Tag tone="info" tabIndex={0}>JSON mode</Tag></Tooltip>
+        </div>
+      </div>
     </>
   );
 }
@@ -55,6 +65,17 @@ export function AvatarDemo() {
           <Avatar name="Alan Turing" />
           <Avatar name="Grace" size={32} />
           <Avatar name="Katherine Johnson" size={24} />
+        </div>
+      </div>
+      <h2>As a button or a link</h2>
+      <p>Give it <code>onClick</code> to open something, such as an account menu, or <code>href</code> to go to the person. Say what it does with <code>aria-label</code>.</p>
+      <div className="stage">
+        <div className="stage-row">
+          <Menu aria-label="Account" trigger={(props) => <Avatar {...props} name="Ada Lovelace" aria-label="Account menu, Ada Lovelace" />}>
+            <MenuItem label="Settings" />
+            <MenuItem label="Sign out" />
+          </Menu>
+          <Avatar name="Alan Turing" aria-label="About avatars" href="#top" />
         </div>
       </div>
     </>
@@ -97,6 +118,7 @@ const run: StepProgressStep[] = [
 
 export function StepProgressDemo() {
   const [blocked, setBlocked] = useState(true);
+  const [answer, setAnswer] = useState('');
   return (
     <>
       <p className="lead">
@@ -114,6 +136,31 @@ export function StepProgressDemo() {
           steps={[run[0], blocked ? { label: 'This video is very long', state: 'blocked', note: 'It may take ten minutes.' } : { ...run[1], note: undefined }, run[2]]}
           onProceed={() => setBlocked(false)}
           onCancel={() => setBlocked(false)}
+        />
+      </div>
+      <h2>A question of its own</h2>
+      <p>Each blocked step can bring its own buttons. <code>tone="ask"</code> is for a plain question, so nothing looks wrong when nothing is.</p>
+      <div className="stage pc-narrow">
+        <StepProgress
+          aria-label="Making another course"
+          steps={[
+            run[0],
+            answer
+              ? { label: answer, state: 'done' }
+              : {
+                  label: 'You have this course',
+                  state: 'blocked',
+                  tone: 'ask',
+                  note: 'Make it again, or open the one you have?',
+                  actions: (
+                    <>
+                      <Button size="xs" variant="outlined" onClick={() => setAnswer('Opened')}>Open it</Button>
+                      <Button size="xs" onClick={() => setAnswer('Making it again')}>Make again</Button>
+                    </>
+                  ),
+                },
+            run[2],
+          ]}
         />
       </div>
     </>

@@ -186,22 +186,22 @@ export function BannerDemo() {
     <>
       <p className="lead">
         A tinted strip inside a form, card or section: an icon, a bold line, a sentence and at most one action. Tones come from container roles: neutral for context,
-        info on the secondary container, and error for warnings and errors. Use a snackbar for passing news instead; a banner stays until its cause goes.
+        info on the secondary container, warning for what needs care, and error for what failed. Use a snackbar for passing news instead; a banner stays until its cause goes.
       </p>
       <Window label="Billing settings" title="Billing" leading={<IconButton icon={<Icon name="arrow_back" />} aria-label="Back" />}>
         <div className="by-form">
-          <Banner tone="error" icon="credit_card_off" title="Your card expires this month" action={<Button variant="text">Update card</Button>}>
+          <Banner tone="error" icon="credit_card_off" title="Your card expires this month" action={<Button>Update card</Button>}>
             Update it before 31 December so the plan keeps renewing.
           </Banner>
           <div className="by-form-row">
             <TextField label="Billing email" defaultValue="accounts@hearth.shop" />
             <TextField label="VAT number" defaultValue="GB 123 4567 89" />
           </div>
-          <Banner tone="info" icon="receipt_long" title="Invoices now come as PDF" action={<Button variant="text">See one</Button>}>
+          <Banner tone="info" icon="receipt_long" title="Invoices now come as PDF" action={<Button>See one</Button>}>
             They go to the billing email on the first of each month.
           </Banner>
           {offline && (
-            <Banner tone="neutral" icon="cloud_off" title="You're offline" action={<Button variant="text" onClick={() => setOffline(false)}>Retry</Button>}>
+            <Banner tone="neutral" icon="cloud_off" title="You're offline" action={<Button onClick={() => setOffline(false)}>Retry</Button>}>
               Changes save on this device and sync when you reconnect.
             </Banner>
           )}
@@ -214,7 +214,7 @@ export function BannerDemo() {
           <div className="phone-scroll">
             <TopAppBar title="Billing" leading={<IconButton icon={<Icon name="arrow_back" />} aria-label="Back" />} />
             <div className="by-form">
-              <Banner tone="error" icon="credit_card_off" title="Your card expires this month" action={<Button variant="text">Update card</Button>}>
+              <Banner tone="error" icon="credit_card_off" title="Your card expires this month" action={<Button>Update card</Button>}>
                 Update it before 31 December so the plan keeps renewing.
               </Banner>
               <Banner tone="info" icon="receipt_long" title="Invoices now come as PDF">
@@ -290,6 +290,12 @@ const labelColours = [
 
 const calendarColours = labelColours.slice(1, 7);
 
+const cardFaces = [
+  { value: 'metal', swatch: 'linear-gradient(135deg, #d7dade, #8d939b)', name: 'Metal' },
+  { value: 'rose', swatch: 'linear-gradient(135deg, #f2cfc2, #b9806c)', name: 'Rose gold' },
+  { value: '#1b1b1f', name: 'Black' },
+];
+
 function LabelPreview({ seed, name }: { seed: string; name: string }) {
   const site = useTheme();
   return (
@@ -306,6 +312,7 @@ function LabelPreview({ seed, name }: { seed: string; name: string }) {
 export function ColourPickerDemo() {
   const [colour, setColour] = useState('#006a6a');
   const [name, setName] = useState('Suppliers');
+  const [face, setFace] = useState('metal');
   const [calendar, setCalendar] = useState('#0061a4');
   return (
     <>
@@ -337,6 +344,11 @@ export function ColourPickerDemo() {
             </div>
           </div>
         </Phone>
+      </div>
+      <h2>Swatches that are not a plain colour</h2>
+      <p>Give a colour a <code>swatch</code> to draw any CSS background in place of its value, such as a metal finish.</p>
+      <div className="stage">
+        <ColourPicker label="Card face" colours={cardFaces} value={face} onChange={setFace} />
       </div>
       <p>The site's theme sheet, behind the paint icon in the top bar, uses the same picker for seed colours, with the custom swatch.</p>
     </>

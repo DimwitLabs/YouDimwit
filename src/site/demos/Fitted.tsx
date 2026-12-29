@@ -6,6 +6,7 @@ import { Card } from '../../lib/components/card/Card';
 import { Checkbox } from '../../lib/components/checkbox/Checkbox';
 import { Chip } from '../../lib/components/chip/Chip';
 import { CopyButton } from '../../lib/components/copy-button/CopyButton';
+import { Dialog } from '../../lib/components/dialog/Dialog';
 import { DropZone } from '../../lib/components/drop-zone/DropZone';
 import { EmptyState } from '../../lib/components/empty-state/EmptyState';
 import { FieldGroup } from '../../lib/components/field-group/FieldGroup';
@@ -15,17 +16,22 @@ import { Icon } from '../../lib/components/icon/Icon';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
 import { IconPicker } from '../../lib/components/icon-picker/IconPicker';
 import { Link } from '../../lib/components/link/Link';
+import { ListItem } from '../../lib/components/list/List';
 import { LoadingIndicator } from '../../lib/components/loading-indicator/LoadingIndicator';
 import { Menu, MenuItem } from '../../lib/components/menu/Menu';
 import { PageHeader } from '../../lib/components/page-header/PageHeader';
 import { Radio } from '../../lib/components/radio/Radio';
 import { SegmentedButton } from '../../lib/components/segmented-button/SegmentedButton';
 import { SettingsLayout } from '../../lib/components/settings-layout/SettingsLayout';
+import { SideSheet } from '../../lib/components/side-sheet/SideSheet';
 import { Stat, StatGroup } from '../../lib/components/stat/Stat';
 import { StatusLine } from '../../lib/components/status-line/StatusLine';
 import { Stepper } from '../../lib/components/stepper/Stepper';
 import { Switch } from '../../lib/components/switch/Switch';
+import { Tabs } from '../../lib/components/tabs/Tabs';
+import { Tag } from '../../lib/components/tag/Tag';
 import { TextField } from '../../lib/components/text-field/TextField';
+import { Tooltip } from '../../lib/components/tooltip/Tooltip';
 import { TopNavigation, TopNavigationItem } from '../../lib/components/top-navigation/TopNavigation';
 import { WeekdayPicker } from '../../lib/components/weekday-picker/WeekdayPicker';
 import './fitted.css';
@@ -181,6 +187,47 @@ function OneFile() {
   return <DropZone title={name || 'Drop your statement'} hint="One CSV file" accept=".csv" onFile={(f) => setName(f.name)} />;
 }
 
+function DangerDialog() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="tonal" tone="danger" onClick={() => setOpen(true)}>Delete account</Button>
+      {/* Dropped, not closed: the exit still plays and focus still returns. */}
+      {open && (
+        <Dialog
+          open
+          tone="danger"
+          icon={<Icon name="delete" />}
+          headline="Delete this account?"
+          onClose={() => setOpen(false)}
+          actions={
+            <>
+              <Button variant="text" autoFocus onClick={() => setOpen(false)}>Keep it</Button>
+              <Button tone="danger" onClick={() => setOpen(false)}>Delete</Button>
+            </>
+          }
+        >
+          Its entries and files go with it. This cannot be undone.
+        </Dialog>
+      )}
+    </>
+  );
+}
+
+function TooltipTargets() {
+  return (
+    <div className="stage-row">
+      <Tooltip text="Add an entry first" wrap>
+        <Button disabled>Export</Button>
+      </Tooltip>
+      <Tooltip text="The model replies in a fixed shape" wrap>
+        <Tag tone="info">JSON mode</Tag>
+      </Tooltip>
+      <Tooltip text="12 June 2026, 14:05">2 hours ago</Tooltip>
+    </div>
+  );
+}
+
 function AccountMenu({ size = 40 }: { size?: number }) {
   const [mode, setMode] = useState('light');
   return (
@@ -202,11 +249,37 @@ function AccountMenu({ size = 40 }: { size?: number }) {
   );
 }
 
+function NotesSheet() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="tonal" onClick={() => setOpen(true)}>Open notes</Button>
+      <SideSheet open={open} onClose={() => setOpen(false)} title="Notes" subtitle="Linear algebra, 4 pages" headerActions={<IconButton icon={<Icon name="download" />} aria-label="Export notes" />}>
+        <p>A vector space is closed under addition and scaling.</p>
+      </SideSheet>
+    </>
+  );
+}
+
 const sections = [
   { id: 'general', label: 'General', icon: <Icon name="tune" /> },
   { id: 'people', label: 'People', icon: <Icon name="group" /> },
   { id: 'billing', label: 'Billing', icon: <Icon name="credit_card" /> },
 ];
+function TabOptions() {
+  const [tab, setTab] = useState('general');
+  return (
+    <div className="stage-col fit-wide">
+      <Tabs idBase="fit-beside" aria-label="Icons beside labels" tabs={sections} value={tab} onChange={setTab} iconPosition="beside" scrollable flush />
+      <Tabs idBase="fit-side" aria-label="Down the side" tabs={sections} value={tab} onChange={setTab} vertical />
+    </div>
+  );
+}
+
+function LoneRow() {
+  return <ListItem as="div" leading={<Icon name="description" />} headline="June statement" supporting="PDF, 240 KB" href="/logo.svg" download trailing={<Icon name="download" />} />;
+}
+
 function SmallLoading() {
   return (
     <div className="stage-row">
@@ -222,6 +295,27 @@ function CardTokens() {
     <div className="stage-row" style={{ ['--ydw-card-corner' as string]: '28px', ['--ydw-card-shadow' as string]: '0 8px 24px rgb(from var(--md-sys-color-shadow) r g b / 0.12)' }}>
       <Card variant="elevated" className="fit-card">Rounder, with a softer lift</Card>
       <Card variant="filled" className="fit-card">The same corner, filled</Card>
+    </div>
+  );
+}
+
+function ExtraColours() {
+  return (
+    <div className="fit-colours">
+      <div>
+        <h3>Warning</h3>
+        <p>For what needs care but has not failed. M3 only has error.</p>
+        <p className="fit-warning">Your card expires this month.</p>
+      </div>
+      <div>
+        <h3>Faint text</h3>
+        <p>A third, quieter level, for small print.</p>
+        <p className="fit-levels">
+          <span>₹18,240</span>
+          <span>Card bill</span>
+          <span>Updated 2 hours ago</span>
+        </p>
+      </div>
     </div>
   );
 }
@@ -343,7 +437,14 @@ export const fitted: Record<string, FittedSection[]> = {
   'fold-card': [{ title: 'Full width, two lines, a link', text: 'flush gives a form the whole width, lazy draws the body only when open, and href makes a card that leads somewhere.', Sample: FoldOptions }],
   'empty-state': [{ title: 'Two actions', text: 'Pass both in a fragment, the main one first.', Sample: TwoActions }],
   'drop-zone': [{ title: 'One file', text: 'onFile hands over a single file, with no list to unwrap.', Sample: OneFile }],
+  dialogs: [{ title: 'Deleting something', text: 'tone="danger" turns the icon red. This dialog is dropped by its parent rather than closed, and still leaves properly.', Sample: DangerDialog }],
+  tooltips: [{ title: 'On things that cannot take focus', text: 'Plain text gets a wrapper that can. Add wrap for a tag, or for a button that may be disabled.', Sample: TooltipTargets }],
+  menus: [{ title: 'An account menu', text: 'A header and a footer around the items, a set width, and items that are links.', Sample: AccountMenu }],
+  'side-sheets': [{ title: 'Two-line title and header buttons', text: 'The title is any content, with a quieter line under it.', Sample: NotesSheet }],
+  tabs: [{ title: 'Icons beside labels, and down the side', text: 'flush drops the 52px indent. Tabs with an href become links to pages.', Sample: TabOptions }],
+  lists: [{ title: 'One row on its own', text: 'as="div" lets a row stand outside a list, and download saves its file.', Sample: LoneRow }],
   'loading-indicator': [{ title: 'Small', text: '16 and 20px, for inside a row or a field.', Sample: SmallLoading }],
+  color: [{ title: 'Two colours M3 does not have', text: 'M3 names a colour for each job, such as primary for the main button and error for a failure. Two jobs have no name there, so the kit adds them.', Sample: ExtraColours }],
   cards: [{ title: 'Your own corner and shadow', text: 'Set --ydw-card-corner and --ydw-card-shadow once, on the theme or a section.', Sample: CardTokens }],
 };
 
