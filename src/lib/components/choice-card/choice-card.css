@@ -70,6 +70,7 @@ label.ydw-choice-card {
 @layer ydw.components {
 .ydw-choice-group {
   display: grid;
+  grid-template-columns: repeat(var(--compact), minmax(0, 1fr));
   grid-auto-rows: 1fr;
   gap: 8px;
 }
@@ -110,5 +111,62 @@ label.ydw-choice-card {
 .ydw-choice-card-flat.ydw-card[data-selected] {
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
+}
+.ydw-choice-card-small.ydw-card {
+  gap: 14px;
+  min-height: 68px;
+  padding: 12px 16px;
+  border-radius: var(--md-sys-shape-corner-large-increased);
+}
+.ydw-choice-card-small .ydw-choice-card-title {
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  font-weight: var(--md-sys-typescale-title-medium-weight-emphasized);
+}
+/* The border takes 2px of the padding, so the card matches its solid siblings. */
+.ydw-choice-card-add.ydw-card {
+  --outline: transparent;
+  border: 2px dashed var(--md-sys-color-outline-variant);
+  padding: 14px 22px 14px 14px;
+  background: transparent;
+}
+.ydw-choice-card-add.ydw-choice-card-small.ydw-card {
+  padding: 10px 14px;
+}
+.ydw-choice-card-add.ydw-choice-card-stacked.ydw-card {
+  padding: 14px 10px;
+}
+.ydw-choice-card-add:not([data-disabled]) > .ydw-icon {
+  color: var(--md-sys-color-primary);
+}
+/* Card's own disabled colours, restated to outweigh the choice card's. */
+.ydw-choice-card.ydw-card[data-disabled] {
+  --outline: rgb(from var(--md-sys-color-outline) r g b / 0.12);
+  cursor: default;
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+}
+.ydw-choice-card.ydw-card[data-disabled][data-selected] {
+  background: rgb(from var(--md-sys-color-on-surface) r g b / 0.1);
+}
+.ydw-choice-card[data-disabled] .ydw-choice-card-note,
+.ydw-choice-card[data-disabled] > .ydw-choice-card-trailing {
+  color: inherit;
+}
+.ydw-choice-card[data-disabled] > .ydw-shape-badge {
+  opacity: 0.38;
+}
+}
+@layer ydw.components {
+@media (width >= 600px) {
+  .ydw-choice-group {
+    grid-template-columns: repeat(var(--medium), minmax(0, 1fr));
+  }
+}
+@media (width >= 840px) {
+  .ydw-choice-group {
+    grid-template-columns: repeat(var(--expanded), minmax(0, 1fr));
+  }
 }
 }
