@@ -1,9 +1,14 @@
 import { useState } from 'react';
+import { Avatar } from '../../lib/components/avatar/Avatar';
 import { Button } from '../../lib/components/button/Button';
 import { ChoiceCard, ChoiceGroup } from '../../lib/components/choice-card/ChoiceCard';
+import { DataTable, type Column } from '../../lib/components/data-table/DataTable';
 import { Dialog } from '../../lib/components/dialog/Dialog';
 import { Icon } from '../../lib/components/icon/Icon';
+import { IconButton } from '../../lib/components/icon-button/IconButton';
+import { List, ListItem } from '../../lib/components/list/List';
 import { Select, type SelectOption } from '../../lib/components/menu/Select';
+import { NavigationRail, NavigationRailItem } from '../../lib/components/navigation-rail/NavigationRail';
 import { SecretField } from '../../lib/components/secret-field/SecretField';
 import { ShapeBadge } from '../../lib/components/shape-badge/ShapeBadge';
 import { snackbar } from '../../lib/components/snackbar/Snackbar';
@@ -112,3 +117,102 @@ export function DialogWithSteps() {
   );
 }
 
+export function SnackbarFromAnywhere() {
+  const make = () => {
+    const s = snackbar('Reading the video', { tone: 'loading' });
+    setTimeout(() => s.update('Course ready', { tone: 'success' }), 2000);
+  };
+  return (
+    <>
+      <h2>From anywhere</h2>
+      <p>
+        <code>snackbar()</code> is a plain function, so a fetch helper can call it without a hook. It returns a handle that updates or closes that message. These show in this site's own host, at the bottom of the window.
+      </p>
+      <div className="stage stage-row">
+        <Button variant="tonal" onClick={make}>One that updates</Button>
+        <Button variant="tonal" onClick={() => snackbar('Copied to your notebook', { tone: 'info' })}>Info</Button>
+        <Button variant="tonal" onClick={() => snackbar('You are offline', { tone: 'warning' })}>Warning</Button>
+        <Button variant="tonal" onClick={() => snackbar('The key was refused', { tone: 'error', action: { label: 'Get started', href: '/get-started' } })}>With a link</Button>
+      </div>
+    </>
+  );
+}
+
+export function ListValues() {
+  return (
+    <>
+      <h2>Two-line values and new tabs</h2>
+      <p>Not in M3: <code>trailingSupporting</code> puts a second line under the trailing text, for an amount and its change. <code>target</code> opens a linked item in a new tab.</p>
+      <div className="stage">
+        <List segmented aria-label="Holdings">
+          <ListItem headline="Index fund" supporting="412 units" leading={<Icon name="show_chart" />} trailingText="£3,200" trailingSupporting="+21%" href="/lists" />
+          <ListItem headline="Gold bonds" supporting="18 grams" leading={<Icon name="savings" />} trailingText="£1,100" trailingSupporting="+9%" href="/lists" />
+          <ListItem headline="The kit's code" supporting="Opens in a new tab" leading={<Icon name="code" />} trailing={<Icon name="open_in_new" />} href="https://github.com/DimwitLabs/YouDimwit" target="_blank" rel="noreferrer" />
+        </List>
+      </div>
+    </>
+  );
+}
+
+export function RailWithBrand() {
+  const [at, setAt] = useState('Assets');
+  const [expanded, setExpanded] = useState(true);
+  return (
+    <>
+      <h2>Brand and footer</h2>
+      <p>Not in M3: <code>brand</code> sits above everything, and <code>footer</code> stays at the foot of the rail, for an account or a status. Give a collapsed rail the short form of each.</p>
+      <div className="stage" style={{ display: 'flex', height: 480, padding: 0, overflow: 'hidden' }}>
+        <NavigationRail
+          aria-label="Example with a brand"
+          expanded={expanded}
+          brand={<><Icon name="savings" filled />{expanded && 'Ledger'}</>}
+          footer={<><Avatar name="Ada Lovelace" size={32} />{expanded && 'Ada Lovelace'}</>}
+        >
+          {[['home', 'Home'], ['pie_chart', 'Assets'], ['receipt_long', 'Expenses']].map(([icon, label]) => (
+            <NavigationRailItem key={label} icon={<Icon name={icon} />} label={label} active={at === label} onClick={() => setAt(label)} />
+          ))}
+        </NavigationRail>
+        <div style={{ padding: 24 }}>
+          <Button variant="tonal" onClick={() => setExpanded(!expanded)}>{expanded ? 'Collapse' : 'Expand'}</Button>
+        </div>
+      </div>
+    </>
+  );
+}
+
+const payments = [
+  { id: 'a', payee: 'Bakery', on: '12 Dec', amount: '£4.20', from: 'Travel card', kind: 'Food' },
+  { id: 'b', payee: 'Train ticket', on: '11 Dec', amount: '£31.50', from: 'Current account', kind: 'Travel' },
+  { id: 'c', payee: 'Books', on: '9 Dec', amount: '£18.60', from: 'Travel card', kind: 'Leisure' },
+];
+const paymentColumns: Column<(typeof payments)[number]>[] = [
+  { key: 'payee', header: 'Payee', role: 'title' },
+  { key: 'on', header: 'Date', role: 'meta' },
+  { key: 'from', header: 'Paid from' },
+  { key: 'kind', header: 'Kind' },
+  { key: 'amount', header: 'Amount', numeric: true, role: 'value' },
+];
+export function TableAsCards() {
+  const [picked, setPicked] = useState<ReadonlySet<string>>(new Set(['a']));
+  return (
+    <>
+      <h2>Cards on a phone</h2>
+      <p>With <code>narrow="cards"</code>, a table under 600px wide turns each row into a card that opens to show the rest, and the selection bar stays at the bottom of the screen. The first table here is held to a phone's width.</p>
+      {[360, undefined].map((maxWidth) => (
+        <div key={maxWidth ?? 'wide'} className="stage stage-plain" style={{ maxWidth }}>
+          <DataTable
+            narrow="cards"
+            label={maxWidth ? 'Payments, on a phone' : 'Payments'}
+            title="Payments"
+            rows={payments}
+            columns={paymentColumns}
+            rowKey={(p) => p.id}
+            selected={picked}
+            onSelectedChange={setPicked}
+            selectionActions={<IconButton icon={<Icon name="delete" />} aria-label="Delete" onClick={() => snackbar(`${picked.size} deleted`)} />}
+          />
+        </div>
+      ))}
+    </>
+  );
+}

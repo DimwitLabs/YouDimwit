@@ -1,3 +1,4 @@
+import { TableAsCards } from './MoreOptions';
 import { useState } from 'react';
 import './tables.css';
 import { DataTable, sortRows, type Column, type SortState } from '../../lib/components/data-table/DataTable';
@@ -197,6 +198,8 @@ export function TablesDemo() {
           }
         />
       </div>
+
+      <TableAsCards />
 
       <h2>Empty</h2>
       <div className="stage stage-plain">

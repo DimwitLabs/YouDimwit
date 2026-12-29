@@ -1,3 +1,4 @@
+import { ListValues } from './MoreOptions';
 import { useState } from 'react';
 import { List, ListGroup, ListItem } from '../../lib/components/list/List';
 import { Icon } from '../../lib/components/icon/Icon';
@@ -154,6 +155,8 @@ export function ListsDemo() {
           />
         </List>
       </div>
+
+      <ListValues />
 
       <h2>Selection modes</h2>
       <p>A list uses one mode at a time. In selection lists the whole item is the label, so a tap anywhere on it toggles the control.</p>

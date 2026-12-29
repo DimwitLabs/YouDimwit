@@ -1,3 +1,4 @@
+import { RailWithBrand } from './MoreOptions';
 import { useState, type ReactNode } from 'react';
 import { NavigationRail, NavigationRailItem, NavigationRailSection } from '../../lib/components/navigation-rail/NavigationRail';
 import { NavigationBar, NavigationBarItem } from '../../lib/components/navigation-bar/NavigationBar';
@@ -232,6 +233,7 @@ export function NavigationRailDemo() {
       <h3>Hidden for immersive views</h3>
       <p>For reading or editing, the rail can stay hidden until the menu button brings it back; the content takes the room.</p>
       <ReaderWindow />
+      <RailWithBrand />
       <h2>On a phone</h2>
       <p>Compact windows always use a navigation bar, never a standard rail. The modal rail can still open from a menu button to reach everything else.</p>
       <div className="phone-grid">

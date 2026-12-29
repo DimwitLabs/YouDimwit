@@ -37,6 +37,7 @@ code:not(pre code) {
   flex: none;
 }
 .site-body {
+  --ydw-table-bar-top: 72px; /* clears the app bar */
   flex: 1;
   min-width: 0;
 }

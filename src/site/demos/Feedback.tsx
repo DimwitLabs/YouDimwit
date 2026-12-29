@@ -1,3 +1,4 @@
+import { SnackbarFromAnywhere } from './MoreOptions';
 import { useState, type ReactNode } from 'react';
 import { Button } from '../../lib/components/button/Button';
 import { IconButton } from '../../lib/components/icon-button/IconButton';
@@ -249,6 +250,7 @@ export function SnackbarDemo() {
           <Tones />
         </Phone>
       </div>
+      <SnackbarFromAnywhere />
     </>
   );
 }

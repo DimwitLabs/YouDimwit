@@ -267,6 +267,15 @@ function WifiRow() {
   </ListGroup>
 </List>`,
     },
+    {
+      title: 'Two-line value, new tab',
+      code: `<ListItem headline="Index fund" supporting="412 units" trailingText="£3,200" trailingSupporting="+21%" href="/holdings/index" />
+<ListItem headline="Annual filing" trailing={<Icon name="open_in_new" />} href="https://example.com/filing" target="_blank" rel="noreferrer" />`,
+    },
+    {
+      title: 'One row on its own',
+      code: `<ListItem as="div" headline="June statement" supporting="PDF, 240 KB" href="/june.pdf" download />`,
+    },
   ],
 
   'text-fields': [
@@ -567,6 +576,21 @@ function ArchiveButton() {
 show('Could not save', { tone: 'error' }); // stays until closed
 show('Saving your notes', { tone: 'loading', shape: 'pill' });`,
     },
+    {
+      title: 'From outside a component',
+      code: `import { snackbar } from '@dimwitlabs/youdimwit';
+
+// Shows in the app's SnackbarHost.
+async function makeCourse(url: string) {
+  const s = snackbar('Reading the video', { tone: 'loading' });
+  try {
+    await post('/courses', { url });
+    s.update('Course ready', { tone: 'success' });
+  } catch {
+    s.update('The key was refused', { tone: 'error', action: { label: 'Settings', href: '/settings' } });
+  }
+}`,
+    },
   ],
 
   tooltips: [
@@ -730,6 +754,17 @@ function Rail() {
   </NavigationRail>
   <main style={{ flex: 1 }}>{content}</main>
 </div>`,
+    },
+    {
+      title: 'Brand and footer',
+      code: `<NavigationRail
+  aria-label="Main"
+  expanded={expanded}
+  brand={<><Logo />{expanded && 'Ledger'}</>}
+  footer={<><Avatar name="Ada Lovelace" size={32} />{expanded && 'Ada Lovelace'}</>}
+>
+  <NavigationRailItem icon={<Icon name="home" />} label="Home" href="/" active />
+</NavigationRail>`,
     },
   ],
 
@@ -1302,6 +1337,17 @@ function PagedOrders({ page }: { page: number }) {
   const shown = sortRows(orders, columns, sort).slice(page * 20, page * 20 + 20);
   return <DataTable label="Orders" rows={shown} columns={columns} rowKey={(o) => o.id} sort={sort} onSortChange={setSort} />;
 }`,
+    },
+    {
+      title: 'Cards on a phone',
+      code: `const columns: Column<Payment>[] = [
+  { key: 'payee', header: 'Payee', role: 'title' },
+  { key: 'date', header: 'Date', role: 'meta' },
+  { key: 'from', header: 'Paid from' }, // a detail: shown when the card opens
+  { key: 'amount', header: 'Amount', numeric: true, role: 'value' },
+];
+
+<DataTable narrow="cards" label="Payments" rows={payments} columns={columns} rowKey={(p) => p.id} />`,
     },
   ],
 
