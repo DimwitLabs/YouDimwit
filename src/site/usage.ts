@@ -67,6 +67,12 @@ function SaveToggle() {
 <Button size="xl" icon={<Icon name="call" />}>Call</Button>
 <Button variant="outlined" icon={<Icon name="expand_more" />} trailingIcon>Sort by</Button>`,
     },
+    {
+      title: 'Danger tone, beyond M3',
+      code: `<Button tone="danger">Delete course</Button>
+<Button tone="danger" variant="text">Remove</Button>
+<IconButton tone="danger" icon={<Icon name="delete" />} aria-label="Delete" />`,
+    },
   ],
 
   'icon-buttons': [
@@ -288,6 +294,12 @@ function Name() {
       title: 'Multiline',
       code: `<TextField multiline label="Message" />
 <TextField multiline textArea rows={6} label="Feedback" variant="outlined" />`,
+    },
+    {
+      title: 'Soft, sticker and password reveal, beyond M3',
+      code: `<TextField variant="soft" label="Display name" supporting="Shown on your notes" />
+<TextField variant="sticker" label="Paste a video link" trailing={<Button>Start</Button>} />
+<TextField label="Password" type="password" reveal />`,
     },
   ],
 
@@ -1102,6 +1114,17 @@ function Units() {
   );
 }`,
     },
+    {
+      title: 'Track, beyond M3',
+      code: `<SegmentedButton
+  variant="track"
+  thumb="flush"
+  aria-label="Range"
+  segments={[{ value: 'past', label: 'Past', count: 12 }, { value: 'present', label: 'Present' }]}
+  value={range}
+  onChange={setRange}
+/>`,
+    },
   ],
 
   'bottom-app-bar': [
@@ -1241,6 +1264,14 @@ function PagedOrders({ page }: { page: number }) {
 <StatGroup look="inline" label="Trip">
   <Stat label="Distance" value="412 km" />
   <Stat label="Time" value="4 h 50" />
+</StatGroup>`,
+    },
+    {
+      title: 'Value first: box, tile and plain',
+      code: `<StatGroup look="box" columns={3} label="Returns">
+  <Stat label="XIRR" value="14.2%" valueTone="primary" />
+  <Stat label="Invested" value="₹8.1L" />
+  <Stat label="Loss" value="₹0.4L" valueTone="error" />
 </StatGroup>`,
     },
   ],

@@ -1,3 +1,4 @@
+import { DangerButtons } from './Options';
 import { useState } from 'react';
 import { Button, type ButtonSize, type ButtonVariant } from '../../lib/components/button/Button';
 import { Icon } from '../../lib/components/icon/Icon';
@@ -80,6 +81,7 @@ export function ButtonsDemo() {
 
       <h2>Not recommended</h2>
       <p>Small buttons used to have 24dp side padding. Expressive moves them to 16dp to line up with the other sizes, and that is the only padding offered here.</p>
+      <DangerButtons />
     </>
   );
 }

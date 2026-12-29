@@ -1,3 +1,4 @@
+import { SoftAndStickerFields } from './Options';
 import { useState } from 'react';
 import { TextField } from '../../lib/components/text-field/TextField';
 import { Icon } from '../../lib/components/icon/Icon';
@@ -124,6 +125,7 @@ export function TextFieldsDemo() {
           </div>
         </section>
       ))}
+      <SoftAndStickerFields />
     </>
   );
 }

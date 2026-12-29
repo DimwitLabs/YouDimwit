@@ -1,3 +1,4 @@
+import { SegmentedTracks } from './Options';
 import { useState } from 'react';
 import { SegmentedButton } from '../../lib/components/segmented-button/SegmentedButton';
 import { BottomAppBar } from '../../lib/components/bottom-app-bar/BottomAppBar';
@@ -78,6 +79,7 @@ export function SegmentedButtonsDemo() {
           segments={['xs', 's', 'm', 'l', 'xl'].map((v) => ({ value: v, label: v.toUpperCase(), disabled: v === 'xs' }))}
         />
       </div>
+      <SegmentedTracks />
     </>
   );
 }
