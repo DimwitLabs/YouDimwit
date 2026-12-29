@@ -77,6 +77,7 @@ export * from './components/tooltip/Tooltip';
 export * from './components/top-navigation/TopNavigation';
 export * from './components/weekday-picker/WeekdayPicker';
 export * from './shapes/index';
+export { kitIcons } from './icons';
 // Named, not `export *`: these files also hold helpers that are not part of the package.
 export { ThemeProvider, paletteContrast, paletteGaps, themeVars, useTheme } from './theme/ThemeProvider';
 export type { LinkComponent, LinkComponentProps } from './internal/link';
