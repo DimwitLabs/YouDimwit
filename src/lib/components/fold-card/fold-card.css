@@ -78,3 +78,18 @@
   padding-inline-start: 76px;
 }
 }
+@layer ydw.components {
+.ydw-fold-link {
+  text-decoration: none;
+}
+.ydw-fold-summary-two {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+}
+.ydw-fold.ydw-fold-flush > .ydw-fold-body {
+  padding-inline: 20px;
+  color: var(--md-sys-color-on-surface);
+}
+}

@@ -1,46 +1,72 @@
-import type { ReactNode } from 'react';
+import { useState, type HTMLAttributes, type ReactNode } from 'react';
+import { Anchor } from '../../internal/link';
 import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
 import './fold-card.css';
 
-export interface FoldCardProps {
-  /** A Material Symbols name for the leading circle. */
-  icon?: string;
+export interface FoldCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'onToggle'> {
+  /** A Material Symbols name, or your own icon, for the leading circle. */
+  icon?: ReactNode;
   /** A step number for the leading circle, when there is no icon. */
   step?: number;
   /** Swaps the leading circle for a check. */
   done?: boolean;
   title: ReactNode;
-  /** One line under the title; it truncates. */
+  /** Text under the title; it truncates. */
   summary?: ReactNode;
+  /** How many lines the summary may take: one by default. */
+  summaryLines?: 1 | 2;
   /** Sits before the chevron: usually a Tag. */
   badge?: ReactNode;
   defaultOpen?: boolean;
   /** Controls it; pair with `onToggle`. */
   open?: boolean;
   onToggle?: (open: boolean) => void;
-  children: ReactNode;
-  className?: string;
+  /** Makes the card a link that looks like its folding siblings, with no body. */
+  href?: string;
+  /** Gives the body the card's full width and full-strength text, for a form or a list. */
+  flush?: boolean;
+  /** Draws the body only while the card is open, for one that is slow to draw. */
+  lazy?: boolean;
+  children?: ReactNode;
 }
 
-/** A card whose header opens its body. */
-export function FoldCard({ icon, step, done, title, summary, badge, defaultOpen, open, onToggle, children, className }: FoldCardProps) {
-  return (
-    <details className={cx('ydw-fold', className)} open={open ?? defaultOpen} onToggle={(e) => onToggle?.(e.currentTarget.open)}>
-      <summary className="ydw-fold-head ydw-state ydw-focus">
-        {(done || icon || step != null) && (
-          <span className="ydw-fold-lead" data-done={done || undefined}>
-            {done ? <Icon name="check" /> : icon ? <Icon name={icon} /> : step}
-          </span>
-        )}
-        <span className="ydw-fold-text">
-          <span className="ydw-fold-title">{title}</span>
-          {summary && <span className="ydw-fold-summary">{summary}</span>}
+/** A card whose header opens its body, or leads to another page. */
+export function FoldCard({ icon, step, done, title, summary, summaryLines = 1, badge, defaultOpen, open, onToggle, href, flush, lazy, children, className, ...rest }: FoldCardProps) {
+  const [ownOpen, setOwnOpen] = useState(!!defaultOpen);
+  const head = (
+    <>
+      {(done || icon || step != null) && (
+        <span className="ydw-fold-lead" data-done={done || undefined}>
+          {done ? <Icon name="check" /> : icon ? <Icon>{icon}</Icon> : step}
         </span>
-        {badge}
-        <Icon name="expand_more" className="ydw-fold-chevron" />
-      </summary>
-      <div className="ydw-fold-body">{children}</div>
+      )}
+      <span className="ydw-fold-text">
+        <span className="ydw-fold-title">{title}</span>
+        {summary && <span className={cx('ydw-fold-summary', summaryLines === 2 && 'ydw-fold-summary-two')}>{summary}</span>}
+      </span>
+      {badge}
+      <Icon name={href ? 'chevron_right' : 'expand_more'} className="ydw-fold-chevron" />
+    </>
+  );
+  if (href)
+    return (
+      <Anchor {...rest} href={href} className={cx('ydw-fold ydw-fold-link ydw-fold-head ydw-state ydw-focus', className)}>
+        {head}
+      </Anchor>
+    );
+  return (
+    <details
+      {...rest}
+      className={cx('ydw-fold', flush && 'ydw-fold-flush', className)}
+      open={open ?? defaultOpen}
+      onToggle={(e) => {
+        setOwnOpen(e.currentTarget.open);
+        onToggle?.(e.currentTarget.open);
+      }}
+    >
+      <summary className="ydw-fold-head ydw-state ydw-focus">{head}</summary>
+      <div className="ydw-fold-body">{(!lazy || (open ?? ownOpen)) && children}</div>
     </details>
   );
 }
