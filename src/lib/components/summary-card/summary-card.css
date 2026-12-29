@@ -39,6 +39,7 @@
   gap: var(--md-sys-measurement-space150);
   font-family: var(--md-sys-typescale-body-large-font);
   font-size: var(--md-sys-typescale-body-large-size);
+  font-weight: var(--md-sys-typescale-body-large-weight);
   line-height: var(--md-sys-typescale-body-large-line-height);
 }
 .ydw-summary-card-facts li {

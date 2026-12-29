@@ -58,6 +58,7 @@
   place-items: center;
   font-family: var(--md-sys-typescale-body-large-font);
   font-size: var(--md-sys-typescale-body-large-size);
+  font-weight: var(--md-sys-typescale-body-large-weight);
 }
 .ydw-calendar-cell {
   height: 48px;
@@ -84,6 +85,7 @@
   cursor: pointer;
   font-family: var(--md-sys-typescale-body-large-font);
   font-size: var(--md-sys-typescale-body-large-size);
+  font-weight: var(--md-sys-typescale-body-large-weight);
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
   transition:
     background-color var(--ydw-default-effects),
@@ -128,6 +130,7 @@
   cursor: pointer;
   font-family: var(--md-sys-typescale-body-large-font);
   font-size: var(--md-sys-typescale-body-large-size);
+  font-weight: var(--md-sys-typescale-body-large-weight);
 }
 .ydw-calendar-year[aria-selected='true'] {
   background: var(--md-sys-color-primary);
@@ -168,6 +171,7 @@
   text-align: start;
   font-family: var(--md-sys-typescale-body-large-font);
   font-size: var(--md-sys-typescale-body-large-size);
+  font-weight: var(--md-sys-typescale-body-large-weight);
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
 }
 .ydw-calendar-check {
