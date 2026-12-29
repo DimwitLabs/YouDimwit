@@ -14,6 +14,7 @@ import { foundationPages } from './pages/foundations';
 import { Coverage } from './pages/Coverage';
 import { Fitted } from './demos/Fitted';
 import { GetStarted } from './pages/GetStarted';
+import { MoveAnApp } from './pages/MoveAnApp';
 import { Agents } from './pages/Agents';
 import { Credits } from './pages/Credits';
 import { Home } from './pages/Home';
@@ -85,7 +86,7 @@ const githubMark = (
 );
 
 const footerLinks: [heading: string, links: [label: string, to: string][]][] = [
-  ['Docs', [['Get started', href('get-started')], ['Agents', href('agents')], ['Foundations', href('foundations')], ['Components', href('components')]]],
+  ['Docs', [['Get started', href('get-started')], ['Move an app', href('move-an-app')], ['Agents', href('agents')], ['Foundations', href('foundations')], ['Components', href('components')]]],
   ['Project', [['GitHub', repo], ['npm', 'https://www.npmjs.com/package/@dimwitlabs/youdimwit'], ['Changelog', `${repo}/blob/main/CHANGELOG.md`], ['Credits', href('credits')]]],
   ['Elsewhere', [['Dimwit Labs', 'https://dimwit.me'], ['Dimwittery', 'https://dimwit.me/dimwittery'], ['Ebenezer', 'https://github.com/DimwitLabs/Ebenezer'], ['Parcourse', 'https://parcourse.study']]],
 ];
@@ -252,6 +253,7 @@ export function App() {
     <>
       <NavigationRailItem href={href('home')} icon={<Icon name="home" />} label="Overview" active={route === 'home'} />
       <NavigationRailItem href={href('get-started')} icon={<Icon name="rocket_launch" />} label="Get started" active={route === 'get-started'} />
+      <NavigationRailItem href={href('move-an-app')} icon={<Icon name="move_up" />} label="Move an app" active={route === 'move-an-app'} />
       <NavigationRailItem href={href('agents')} icon={<Icon name="robot_2" />} label="Agents" active={route === 'agents'} />
       <NavigationRailItem href={href('coverage')} icon={<Icon name="checklist" />} label="Coverage" active={route === 'coverage'} />
       {sections.map((sec) => (
@@ -451,6 +453,7 @@ interface ResolvedPage {
 
 function resolve(route: string): ResolvedPage {
   if (route === 'home') return { title: 'YouDimwit', overline: 'Material 3 Expressive in React', render: () => <Home /> };
+  if (route === 'move-an-app') return { title: fixedTitle[route], overline: 'From your own styles', render: () => <MoveAnApp /> };
   if (route === 'get-started') return { title: fixedTitle[route], overline: 'Install and set up', render: () => <GetStarted /> };
   if (route === 'agents') return { title: fixedTitle[route], overline: 'The you-dimwit skill', render: () => <Agents /> };
   if (route === 'credits') return { title: fixedTitle[route], overline: 'With thanks', render: () => <Credits /> };

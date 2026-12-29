@@ -135,6 +135,7 @@ export const allEntries = [...foundations, ...components];
 /** The pages that are not a registry entry. The build writes an address for each, and the app takes their titles from here. */
 export const fixedPages: [route: string, title: string, description: string][] = [
   ['get-started', 'Get started', 'Install YouDimwit and set up the theme and fonts.'],
+  ['move-an-app', 'Move an app', 'How to bring an app that already has its own styles onto YouDimwit, one part at a time.'],
   ['agents', 'Agents', 'The you-dimwit skill: install it with Dimwittery, then have a coding agent build with the kit and audit an app against it.'],
   ['foundations', 'Foundations', 'Colour roles, type, shape, elevation, motion springs, layout and interaction states.'],
   ['components', 'Components', 'Every Material 3 Expressive component, with each variant and state live.'],
