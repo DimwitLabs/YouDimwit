@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-29
+
 ### Added
 
 - **Agents page:** The `you-dimwit` skill is on the page in full, in a card that opens, with a copy button, for agents without Dimwittery.
