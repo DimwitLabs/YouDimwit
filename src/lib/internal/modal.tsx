@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 
 /**
  * Opens and closes a <dialog> with `open`: as a modal over the window, or, when `contained`, in place over its nearest positioned ancestor.
@@ -6,16 +6,29 @@ import { useEffect, useRef, type RefObject } from 'react';
  */
 export function useDialog(ref: RefObject<HTMLElement | null>, open: boolean, contained: boolean | undefined, onClose: (() => void) | undefined) {
   const close = useRef(onClose);
+  const opener = useRef<Element | null>(null);
   useEffect(() => {
     close.current = onClose;
     const d = ref.current;
     if (!(d instanceof HTMLDialogElement)) return;
     if (open && !d.open) {
+      opener.current = document.activeElement;
       if (contained) d.show();
       else d.showModal();
     }
     if (!open && d.open) d.close();
   });
+  useLayoutEffect(() => {
+    const d = ref.current;
+    if (!open || !(d instanceof HTMLDialogElement)) return;
+    const parent = d.parentElement;
+    return () => {
+      // Wait a moment: the effect also ends when `open` turns false, and then the dialog is still there to close itself.
+      queueMicrotask(() => {
+        if (!d.isConnected && parent) leave(d, parent, contained, opener.current);
+      });
+    };
+  }, [ref, open, contained]);
   useEffect(() => {
     const d = ref.current;
     if (!open || !contained || !d?.parentElement) return;
@@ -32,6 +45,34 @@ export function useDialog(ref: RefObject<HTMLElement | null>, open: boolean, con
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [ref, open, contained]);
+}
+
+/**
+ * A parent often drops a dialog instead of closing it (`{item && <Dialog open />}`), which leaves no element to animate and no focus to give back.
+ * So a lifeless copy plays the exit, and focus returns to what opened the dialog.
+ */
+function leave(d: HTMLDialogElement, parent: ParentNode, contained: boolean | undefined, opener: Element | null) {
+  if (opener instanceof HTMLElement && opener.isConnected && (!document.activeElement || document.activeElement === document.body)) opener.focus();
+  if (!parent.isConnected || typeof matchMedia !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ghost = d.cloneNode(true) as HTMLDialogElement;
+  const typed = d.querySelectorAll<HTMLInputElement>('input, textarea, select');
+  ghost.querySelectorAll<HTMLInputElement>('input, textarea, select').forEach((el, i) => el.type !== 'file' && (el.value = typed[i].value));
+  for (const el of [ghost, ...ghost.querySelectorAll('[id], [name]')]) {
+    el.removeAttribute('id');
+    el.removeAttribute('name');
+  }
+  ghost.removeAttribute('open');
+  ghost.setAttribute('aria-hidden', 'true');
+  ghost.classList.add('ydw-ghost');
+  parent.append(ghost);
+  const focused = document.activeElement;
+  if (contained) ghost.show();
+  else ghost.showModal();
+  void ghost.offsetWidth;
+  ghost.classList.remove('ydw-ghost');
+  ghost.close();
+  if (focused instanceof HTMLElement) focused.focus();
+  setTimeout(() => ghost.remove(), 500);
 }
 
 export function Scrim({ open, onClick }: { open: boolean; onClick?: () => void }) {

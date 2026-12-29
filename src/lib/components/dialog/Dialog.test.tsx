@@ -77,3 +77,35 @@ test('lifts inert on unmount', () => {
   unmount();
   expect(content.hasAttribute('inert')).toBe(false);
 });
+
+test('takes a name of its own when it shows no headline', () => {
+  render(<Dialog open onClose={() => {}} aria-label="Graph" width={640}>Nodes</Dialog>);
+  const d = screen.getByRole('dialog', { name: 'Graph' });
+  expect(d.style.getPropertyValue('--ydw-dialog-width')).toBe('640px');
+});
+
+test('a full-screen dialog marks the current step and keeps its footer', () => {
+  render(<Dialog open fullScreen onClose={() => {}} headline="Add" steps={['Kind', 'Details', 'Check']} step={1} footer={<button>Next</button>}>Form</Dialog>);
+  const items = [...document.querySelectorAll('.ydw-dialog-steps li')];
+  expect(items.map((li) => li.getAttribute('aria-current'))).toEqual([null, 'step', null]);
+  expect(items[0].textContent).toContain('done');
+  expect(document.querySelector('.ydw-dialog-footer button')?.textContent).toBe('Next');
+});
+
+test('a dialog dropped by its parent gives focus back to what opened it', async () => {
+  const view = (open: boolean) => <><button>Open</button>{open && <Dialog open onClose={() => {}} headline="Gone"><input name="code" /></Dialog>}</>;
+  const { rerender } = render(view(false));
+  screen.getByText('Open').focus();
+  rerender(view(true));
+  (document.activeElement as HTMLElement).blur();
+  vi.useFakeTimers();
+  rerender(view(false));
+  await Promise.resolve();
+  expect(document.activeElement).toBe(screen.getByText('Open'));
+  const copy = document.querySelector('dialog')!;
+  expect(copy.getAttribute('aria-hidden')).toBe('true');
+  expect([copy, ...copy.querySelectorAll('*')].filter((el) => el.id || el.hasAttribute('name'))).toEqual([]);
+  vi.advanceTimersByTime(500);
+  vi.useRealTimers();
+  expect(document.querySelector('dialog')).toBeNull();
+});
