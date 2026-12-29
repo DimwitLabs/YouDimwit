@@ -14,7 +14,7 @@ const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-r
 export interface LoadingIndicatorProps {
   /** Sits the shape on a primary-container circle, for use over content and in pull-to-refresh. */
   contained?: boolean;
-  /** Diameter in px: 48 by default, 24 to 240 in M3. The shape keeps its 38/48 ratio. */
+  /** Diameter in px: 48 by default, 24 to 240 in M3; 16 to 20 also reads, for inside a row or a field. The shape keeps its 38/48 ratio. */
   size?: number;
   'aria-label': string;
   className?: string;
@@ -64,10 +64,10 @@ export function LoadingIndicator({ contained, size = 48, className, ...rest }: L
   }, [morphs, fit]);
 
   return (
-    <div role="progressbar" aria-label={rest['aria-label']} className={cx('ydw-loading', contained && 'ydw-loading-contained', className)} style={{ width: size, height: size }}>
+    <span role="progressbar" aria-label={rest['aria-label']} className={cx('ydw-loading', contained && 'ydw-loading-contained', className)} style={{ width: size, height: size }}>
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <path ref={path} d={morphToSvgPath(morphs[0], 0, 100)} style={{ scale: String(fit[0]) }} />
       </svg>
-    </div>
+    </span>
   );
 }

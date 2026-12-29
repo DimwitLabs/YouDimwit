@@ -184,3 +184,26 @@
   --md-sys-color-on-surface-variant: var(--md-sys-color-error);
 }
 }
+@layer ydw.components {
+.ydw-button-full {
+  width: 100%;
+}
+.ydw-button-loading {
+  cursor: default;
+}
+/* Hidden, not removed, so the button keeps its width. */
+.ydw-button-loading > :is(.ydw-button-icon, .ydw-button-label) {
+  opacity: 0;
+}
+.ydw-button-spinner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.ydw-button-spinner > .ydw-loading {
+  width: calc(var(--icon) + 4px) !important;
+  height: calc(var(--icon) + 4px) !important;
+  color: inherit;
+}
+}
