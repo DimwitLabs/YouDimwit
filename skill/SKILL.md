@@ -1,6 +1,6 @@
 ---
 name: you-dimwit
-description: Builds and audits React UI with YouDimwit (@dimwitlabs/youdimwit), DimwitLabs' Material 3 Expressive kit. Use when the user runs /you-dimwit, asks to build a screen or component "with YouDimwit" or "in Material 3 Expressive", or asks to audit, migrate or restyle an app to YouDimwit. The first word after /you-dimwit picks the audit level: look (report only, the default), swap, spring or remake.
+description: "Builds and audits React UI with YouDimwit (@dimwitlabs/youdimwit), DimwitLabs' Material 3 Expressive kit. Use when the user runs /you-dimwit, asks to build a screen or component \"with YouDimwit\" or \"in Material 3 Expressive\", or asks to audit, migrate or restyle an app to YouDimwit. The first word after /you-dimwit picks the audit level: look (report only, the default), swap, spring or remake."
 ---
 
 # YouDimwit
