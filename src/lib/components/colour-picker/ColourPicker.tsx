@@ -5,7 +5,7 @@ import { Icon } from '../icon/Icon';
 import './colour-picker.css';
 
 export interface Colour {
-  /** A #rrggbb hex. */
+  /** A #rrggbb hex, or any CSS background such as a gradient. */
   value: string;
   /** Read out and shown on hover, since a swatch has no text. */
   name: string;
@@ -22,7 +22,9 @@ export interface ColourPickerProps {
   className?: string;
 }
 
-const onColour = (hex: string) => (Hct.fromInt(argbFromHex(hex)).tone > 60 ? '#000' : '#fff');
+// A value that is not a hex (a gradient, a colour name) still draws; only the tick's colour is left to the stylesheet.
+const isHex = (v: string) => /^#[0-9a-f]{6}$/i.test(v);
+const onColour = (v: string) => (isHex(v) ? (Hct.fromInt(argbFromHex(v)).tone > 60 ? '#000' : '#fff') : undefined);
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 
 /** Colour swatches as one radio group: arrow keys move the choice, Tab leaves the group. */
@@ -73,7 +75,7 @@ export function ColourPicker({ label, colours, value, onChange, custom, classNam
           tabbable={checked === colours.length}
           onClick={openChooser}
         />
-        <input ref={input} type="color" tabIndex={-1} aria-hidden="true" className="ydw-visually-hidden" value={value} onChange={(e) => onChange(e.target.value)} />
+        <input ref={input} type="color" tabIndex={-1} aria-hidden="true" className="ydw-visually-hidden" value={isHex(value) ? value : '#000000'} onChange={(e) => onChange(e.target.value)} />
         </>
       )}
     </div>

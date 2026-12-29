@@ -31,3 +31,9 @@ test('arrow keys move the choice round the group, and only the checked swatch is
   fireEvent.keyDown(blue, { key: 'ArrowRight' });
   expect(screen.getByRole('radio', { name: 'Red' }).getAttribute('aria-checked')).toBe('true');
 });
+
+test('a value that is not a hex, such as a gradient, draws instead of throwing', () => {
+  const metal = 'linear-gradient(#ccc, #888)';
+  render(<ColourPicker label="Card face" colours={[...colours, { value: metal, name: 'Metal' }]} value={metal} onChange={() => {}} custom />);
+  expect(screen.getByRole('radio', { name: 'Metal' }).getAttribute('aria-checked')).toBe('true');
+});
