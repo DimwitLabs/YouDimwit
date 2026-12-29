@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
 import './progress.css';
 
@@ -49,9 +50,13 @@ export interface LinearProgressProps extends ProgressProps {
    * has at least 3:1 contrast with the surface behind it.
    */
   stop?: boolean;
+  /** Text before the bar. With `label` or `valueText` the bar becomes a row; `--ydw-meter-label` sets the label width so rows line up. */
+  label?: ReactNode;
+  /** Text after the bar, such as "3/5"; a string is also read out as the value. */
+  valueText?: ReactNode;
 }
 
-export function LinearProgress({ value, wavy, thick, thickness = thick ? 8 : 4, stop = true, className, ...rest }: LinearProgressProps) {
+export function LinearProgress({ value, wavy, thick, thickness = thick ? 8 : 4, stop = true, label, valueText, className, ...rest }: LinearProgressProps) {
   const indeterminate = value == null;
   const height = wavy ? thickness + LINEAR_AMPLITUDE * 2 : thickness;
   const wavelength = indeterminate ? LINEAR_INDETERMINATE_WAVELENGTH : LINEAR_WAVELENGTH;
@@ -66,9 +71,10 @@ export function LinearProgress({ value, wavy, thick, thickness = thick ? 8 : 4, 
       )}
     </div>
   );
-  return (
+  const bar = (
     <div
       {...aria(value, rest['aria-label'])}
+      aria-valuetext={typeof valueText === 'string' ? valueText : undefined}
       className={cx('ydw-linear', wavy && 'ydw-linear-wavy', indeterminate && 'ydw-linear-indeterminate', className)}
       style={{
         ['--p' as string]: indeterminate ? undefined : clamp(value),
@@ -85,6 +91,14 @@ export function LinearProgress({ value, wavy, thick, thickness = thick ? 8 : 4, 
       {!indeterminate && stop && <span className="ydw-linear-stop" />}
     </div>
   );
+  if (label == null && valueText == null) return bar;
+  return (
+    <div className="ydw-meter">
+      {label != null && <span className="ydw-meter-label">{label}</span>}
+      {bar}
+      {valueText != null && <span className="ydw-meter-value">{valueText}</span>}
+    </div>
+  );
 }
 
 export interface CircularProgressProps extends ProgressProps {
@@ -92,9 +106,11 @@ export interface CircularProgressProps extends ProgressProps {
   size?: number;
   /** Hides the track and takes the surrounding text colour, for indicators inside buttons. */
   track?: boolean;
+  /** Content centred inside the ring, such as the figure it shows; for sizes large enough to hold it. */
+  children?: ReactNode;
 }
 
-export function CircularProgress({ value, wavy, size = 40, thickness = 4, track = true, className, ...rest }: CircularProgressProps) {
+export function CircularProgress({ value, wavy, size = 40, thickness = 4, track = true, children, className, ...rest }: CircularProgressProps) {
   const indeterminate = value == null;
   // The wave keeps the token proportions at 40 and 48 and scales up with larger indicators.
   const scale = Math.max(1, size / 48);
@@ -124,6 +140,7 @@ export function CircularProgress({ value, wavy, size = 40, thickness = 4, track 
           <circle className="ydw-circular-active" cx={size / 2} cy={size / 2} r={r} {...shape} strokeDasharray={`${active} 100`} strokeDashoffset={indeterminate ? 0 : -gap / 2} />
         )}
       </svg>
+      {children != null && <span className="ydw-circular-content">{children}</span>}
     </div>
   );
 }
