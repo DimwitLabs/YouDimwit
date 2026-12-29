@@ -8,8 +8,11 @@ import './carousel.css';
 export type CarouselLayout = 'multi-browse' | 'hero' | 'centered-hero' | 'uncontained' | 'full-screen';
 
 export interface CarouselItem {
+  /** Unique among the items. */
   key: string;
+  /** Names the item for assistive tech. */
   label: string;
+  /** What fills the item: usually an image that covers it. */
   content: ReactNode;
   /** Uncontained only: this item's own width, for the multi-aspect ratio layout. */
   width?: number;
@@ -19,14 +22,17 @@ export interface CarouselProps {
   'aria-label': string;
   /** Each item's content fills it and is masked to the item's current width. */
   items: CarouselItem[];
+  /** @default 'multi-browse' */
   layout?: CarouselLayout;
   /** Largest width in px for large items; uncontained items use it as their width. */
   itemWidth?: number;
+  /** In px. */
   height?: number;
   /** Dots under the carousel, one per scroll position, for pointer users who cannot swipe. Shown for 2 to 12 positions. */
   pagination?: boolean;
   /** Adds a text button beside the controls, for opening every item as a list or grid. */
   onShowAll?: () => void;
+  /** The label of the button that opens every item in a grid. */
   showAllLabel?: string;
   className?: string;
 }
@@ -153,11 +159,13 @@ interface ControlsProps {
   atStart: boolean;
   atEnd: boolean;
   vertical?: boolean;
-  /** Scroll positions and the current one, for the dots. */
+  /** Scroll positions and the current one, for the dots. @default 0 */
   count?: number;
+  /** @default 0 */
   current?: number;
   onJump?: (index: number) => void;
   onShowAll?: () => void;
+  /** @default 'Show all' */
   showAllLabel?: string;
 }
 

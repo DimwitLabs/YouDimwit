@@ -12,6 +12,7 @@ export interface SentenceFilterProps {
   children: ReactNode;
   /** Shows a go button; pressing Enter in an editor's text field submits too. */
   onApply?: () => void;
+  /** @default 'Show results' */
   applyLabel?: string;
   /** Shows a reset button that puts the sentence back to its starting state. */
   onReset?: () => void;

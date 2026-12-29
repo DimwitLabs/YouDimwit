@@ -32,6 +32,7 @@ export function Chat({ label, children, className }: ChatProps) {
 }
 
 export interface ChatMessageProps {
+  /** Whose side the bubble sits on. */
   from: 'mine' | 'theirs';
   children: ReactNode;
   /** Theirs only: a 32px avatar, shown beside the last message of a run. */

@@ -13,11 +13,15 @@ export interface SplitButtonProps {
   icon?: ReactNode;
   /** Shows only the icon in the leading button. */
   iconOnly?: boolean;
+  /** Called for the main button. */
   onClick?: () => void;
   /** MenuItems for the trailing button. */
   menu: ReactNode;
+  /** Names the button that opens the menu. */
   menuLabel?: string;
+  /** @default 'filled' */
   variant?: 'filled' | 'tonal' | 'elevated' | 'outlined';
+  /** @default 's' */
   size?: ButtonSize;
   disabled?: boolean;
   className?: string;

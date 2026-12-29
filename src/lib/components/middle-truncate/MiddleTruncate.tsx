@@ -3,7 +3,7 @@ import './middle-truncate.css';
 
 export interface MiddleTruncateProps {
   text: string;
-  /** Characters always kept at the end, such as a file's extension and a few before it. */
+  /** Characters always kept at the end, such as a file's extension and a few before it. @default 8 */
   tail?: number;
   className?: string;
 }

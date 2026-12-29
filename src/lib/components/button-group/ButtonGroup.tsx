@@ -5,7 +5,7 @@ import './button-group.css';
 export interface ButtonGroupProps {
   /** Connected groups replace segmented buttons: 2px apart, filling their container, only the pressed button changes shape. */
   connected?: boolean;
-  /** Connected groups only: the outer corners. Round is fully rounded; square uses the size's corner. */
+  /** Connected groups only: the outer corners. Round is fully rounded; square uses the size's corner. @default 'round' */
   shape?: 'round' | 'square';
   'aria-label': string;
   children: ReactNode;

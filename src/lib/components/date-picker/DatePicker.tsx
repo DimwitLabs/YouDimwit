@@ -19,10 +19,13 @@ const iso = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
 const pickRange = ([start, end]: DateRange, d: Date): DateRange => (!start || end || d < start ? [d, null] : [start, d]);
 
 interface CalendarProps {
+  /** A BCP 47 tag such as `en-IN`; the browser's language when omitted. */
   locale?: string;
-  /** Monday is 1, as Intl numbers weekdays; Sunday is 0. */
+  /** Monday is 1, as Intl numbers weekdays; Sunday is 0. @default 1 */
   firstDayOfWeek?: number;
+  /** The first day that can be picked. */
   min?: Date;
+  /** The last day that can be picked. */
   max?: Date;
 }
 
@@ -359,6 +362,7 @@ function DateField({ label, value, onChange, locale, min, max, trailing, autoFoc
 export interface DockedDatePickerProps extends CalendarProps {
   value: Date | null;
   onChange: (d: Date | null) => void;
+  /** @default 'Date' */
   label?: string;
 }
 
@@ -484,6 +488,7 @@ export interface DateRangePickerDialogProps extends CalendarProps {
   value: DateRange;
   onClose: () => void;
   onConfirm: (r: DateRange) => void;
+  /** @default 'Select dates' */
   headline?: string;
 }
 

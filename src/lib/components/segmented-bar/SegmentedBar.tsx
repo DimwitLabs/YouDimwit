@@ -3,6 +3,7 @@ import './segmented-bar.css';
 
 export interface SegmentedBarPart {
   label: string;
+  /** Any unit; the parts are drawn as shares of their sum. */
   value: number;
   /** Any CSS colour; defaults to the next colour in the kit's series. */
   color?: string;
@@ -10,7 +11,7 @@ export interface SegmentedBarPart {
 
 export interface SegmentedBarProps {
   parts: SegmentedBarPart[];
-  /** The swatch, label and percentage of each part under the bar. */
+  /** The swatch, label and percentage of each part under the bar. @default true */
   legend?: boolean;
   /** What the whole bar measures; read out before the shares. */
   'aria-label': string;

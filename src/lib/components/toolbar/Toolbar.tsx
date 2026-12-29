@@ -4,7 +4,7 @@ import './toolbar.css';
 
 export interface ToolbarProps {
   'aria-label': string;
-  /** Docked toolbars span the bottom edge and replace the bottom app bar; floating ones are pills over content. */
+  /** Docked toolbars span the bottom edge and replace the bottom app bar; floating ones are pills over content. @default 'floating' */
   type?: 'docked' | 'floating';
   /** Vibrant uses primary container, for toolbars that should draw the eye or signal a mode such as editing. */
   vibrant?: boolean;
@@ -12,7 +12,7 @@ export interface ToolbarProps {
   vertical?: boolean;
   /** Floating only: a FAB beside the toolbar. Use a secondary-container FAB with standard colours and tertiary-container with vibrant. */
   fab?: ReactNode;
-  /** Floating with a FAB only: false collapses the toolbar away, leaving the FAB. */
+  /** Floating with a FAB only: false collapses the toolbar away, leaving the FAB. @default true */
   expanded?: boolean;
   /** Slides the toolbar off the bottom edge while scrolling down and back while scrolling up. */
   hideOnScroll?: boolean;

@@ -35,7 +35,9 @@ export interface AgendaItemProps {
   place?: ReactNode;
   /** Usually a ShapeBadge with tone="surface". */
   leading?: ReactNode;
+  /** Makes the entry a link. */
   href?: string;
+  /** Makes the entry a button. */
   onClick?: () => void;
   className?: string;
 }

@@ -48,6 +48,7 @@ export interface LinearProgressProps extends ProgressProps {
   /**
    * The 4dp dot marking the end of a determinate track. Only turn it off when the track
    * has at least 3:1 contrast with the surface behind it.
+   * @default true
    */
   stop?: boolean;
   /** Text before the bar. With `label` or `valueText` the bar becomes a row; `--ydw-meter-label` sets the label width so rows line up. */
@@ -104,7 +105,7 @@ export function LinearProgress({ value, wavy, thick, thickness = thick ? 8 : 4, 
 export interface CircularProgressProps extends ProgressProps {
   /** Diameter in px: 40 by default, 48 for the large token size; M3 allows 24 to 240. */
   size?: number;
-  /** Hides the track and takes the surrounding text colour, for indicators inside buttons. */
+  /** Hides the track and takes the surrounding text colour, for indicators inside buttons. @default true */
   track?: boolean;
   /** Content centred inside the ring, such as the figure it shows; for sizes large enough to hold it. */
   children?: ReactNode;

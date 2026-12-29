@@ -15,9 +15,9 @@ export interface FabMenuProps {
   'aria-label': string;
   /** Two to six closely related actions. */
   items: FabMenuItem[];
-  /** The FAB's colour; the menu uses the matching primary, secondary or tertiary set. */
+  /** The FAB's colour; the menu uses the matching primary, secondary or tertiary set. @default 'primary-container' */
   color?: FabColor;
-  /** The FAB's size; whatever the size, it becomes a 56px close button anchored at its top trailing corner. */
+  /** The FAB's size; whatever the size, it becomes a 56px close button anchored at its top trailing corner. @default 's' */
   size?: FabSize;
   className?: string;
 }

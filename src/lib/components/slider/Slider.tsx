@@ -7,11 +7,13 @@ export type SliderSize = 'xs' | 's' | 'm' | 'l' | 'xl';
 interface Common {
   min?: number;
   max?: number;
+  /** The size of one step. */
   step?: number;
   /** Shows a dot at each step: the stops configuration. */
   stops?: boolean;
   /** Shows the value beside the handle while it is dragged or focused. */
   valueLabel?: boolean;
+  /** How the value reads in the bubble and to a screen reader. */
   format?: (v: number) => string;
   /** Values grow upwards when vertical. */
   orientation?: 'horizontal' | 'vertical';

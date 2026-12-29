@@ -11,11 +11,13 @@ export type FabSize = 'xs' | 's' | 'm' | 'l';
 export interface FabProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Required unless it is an extended FAB, which may be label-only. */
   icon?: ReactNode;
+  /** The container colour; the `-container` ones are quieter. @default 'primary-container' */
   color?: FabColor;
+  /** 56, 80 or 96px. @default 's' */
   size?: FabSize;
   /** Makes it an extended FAB; the label is also its accessible name. */
   label?: string;
-  /** Extended FABs only: false collapses it to an icon-only FAB, keeping the label as its name. `auto` shows the label from the expanded window size (840px) up. */
+  /** Extended FABs only: false collapses it to an icon-only FAB, keeping the label as its name. `auto` shows the label from the expanded window size (840px) up. @default true */
   expanded?: boolean | 'auto';
   /** Drops the shadow, for FABs placed on a surface such as a toolbar. */
   lowered?: boolean;

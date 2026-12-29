@@ -4,7 +4,7 @@ import './divider.css';
 
 export interface DividerProps {
   vertical?: boolean;
-  /** `start` indents the leading edge by 16px; `both` indents both edges. Override `margin-inline-start` to line up with text after a leading avatar or icon. */
+  /** `start` indents the leading edge by 16px; `both` indents both edges. Override `margin-inline-start` to line up with text after a leading avatar or icon. @default 'none' */
   inset?: 'none' | 'start' | 'both';
   /** Text centred between two lines, such as "or"; horizontal only. */
   label?: ReactNode;

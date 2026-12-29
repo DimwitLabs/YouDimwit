@@ -17,13 +17,14 @@ export interface TimePickerProps {
   onChange: (t: Time) => void;
   /** 24-hour clock: no AM/PM selector, and an inner ring on the dial for 12 to 23. */
   hour24?: boolean;
-  /** The picker the keyboard toggle swaps with. Dial belongs in a modal; scroll suits inline use. */
+  /** The picker the keyboard toggle swaps with. Dial belongs in a modal; scroll suits inline use. @default 'dial' */
   variant?: 'dial' | 'scroll';
   /** Starts in keyboard input mode. */
   input?: boolean;
   /**
    * Dial layout: fields above the dial, or beside it for wide, short windows. Horizontal stacks anyway in compact
    * windows, where it cannot fit; auto goes beside from the expanded breakpoint (840px), as M3 advises.
+   * @default 'vertical'
    */
   orientation?: 'vertical' | 'horizontal' | 'auto';
   /** Shown at the end of the bottom row, beside the input toggle. */
@@ -357,7 +358,7 @@ export interface TimePickerDialogProps extends Omit<TimePickerProps, 'value' | '
   value: Time;
   onClose: () => void;
   onConfirm: (t: Time) => void;
-  /** Read by assistive tech only: the Expressive picker shows no headline. */
+  /** Read by assistive tech only: the Expressive picker shows no headline. @default 'Select time' */
   headline?: string;
 }
 

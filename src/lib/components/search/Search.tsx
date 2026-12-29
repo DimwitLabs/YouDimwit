@@ -20,12 +20,13 @@ export interface SearchProps {
   onChange: (value: string) => void;
   /** Suggestions before typing, then suggestions or results as the query changes. */
   results: SearchResult[];
+  /** Called with the result a person picks. */
   onSelect: (result: SearchResult) => void;
   /** Enter with no result highlighted. */
   onSubmit?: (value: string) => void;
   /** Contained (Expressive, default) keeps the bar a filled pill above a separate results container; divided joins them with a divider. */
   variant?: 'contained' | 'divided';
-  /** Where results open. Auto is full-screen in compact windows and docked from 600px up. */
+  /** Where results open. Auto is full-screen in compact windows and docked from 600px up. @default 'auto' */
   layout?: 'auto' | 'docked' | 'full-screen';
   /** Replaces the decorative search icon while unfocused, such as a menu button. */
   leading?: ReactNode;

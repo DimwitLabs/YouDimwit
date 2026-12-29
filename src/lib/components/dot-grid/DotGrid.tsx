@@ -3,7 +3,7 @@ import { cx } from '../../internal/interaction';
 import './dot-grid.css';
 
 export interface DotGridProps extends HTMLAttributes<HTMLDivElement> {
-  /** Pixels between dots. */
+  /** Pixels between dots. @default 24 */
   spacing?: number;
   /** `faint` behind text, `default` for a canvas, `strong` where the grid is something to snap to. */
   tone?: 'faint' | 'default' | 'strong';
