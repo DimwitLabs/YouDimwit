@@ -1,7 +1,7 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import { act, cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useEffect } from 'react';
-import { SnackbarHost, useSnackbar, type SnackbarOptions } from './Snackbar';
+import { SnackbarHost, snackbar, useSnackbar, type SnackbarOptions } from './Snackbar';
 
 afterEach(() => {
   cleanup();
@@ -38,4 +38,47 @@ test('a loading snackbar stays until it is replaced', () => {
 
 test('icon: false removes the tone icon', () => {
   expect(mount({ tone: 'success', icon: false }).querySelector('.ydw-snackbar-icon')).toBeNull();
+});
+
+const bars = () => [...document.querySelectorAll<HTMLElement>('.ydw-snackbar')].map((b) => b.querySelector('.ydw-snackbar-text')!.textContent);
+
+test('snackbar() works outside React, waits for a host, and updates in place', () => {
+  vi.useFakeTimers();
+  const s = snackbar('Reading', { tone: 'loading' });
+  render(<SnackbarHost><SnackbarHost><span /></SnackbarHost></SnackbarHost>);
+  expect(bars()).toEqual(['Reading']);
+  act(() => void vi.advanceTimersByTime(10_000));
+  act(() => s.update('Ready', { tone: 'success' }));
+  expect(bars()).toEqual(['Ready']);
+  act(() => void vi.advanceTimersByTime(4000));
+  const bar = document.querySelector<HTMLElement>('.ydw-snackbar')!;
+  expect(bar.dataset.leaving).toBe('true');
+  fireEvent.transitionEnd(bar);
+  expect(bars()).toEqual([]);
+  act(() => s.update('Back again'));
+  expect(bars()).toEqual(['Back again']);
+});
+
+test('closing one that waits in the queue leaves the one on screen', () => {
+  render(<SnackbarHost><span /></SnackbarHost>);
+  let second: ReturnType<typeof snackbar>;
+  act(() => { snackbar('First'); second = snackbar('Second'); });
+  act(() => second.close());
+  expect(document.querySelector<HTMLElement>('.ydw-snackbar')!.dataset.leaving).toBeUndefined();
+  fireEvent.transitionEnd(document.querySelector('.ydw-snackbar')!);
+  expect(bars()).toEqual(['First']);
+});
+
+test('an action with an address is a link', () => {
+  render(<SnackbarHost><span /></SnackbarHost>);
+  act(() => void snackbar('Refused', { action: { label: 'Settings', href: '/settings' } }));
+  expect(screen.getByRole('link', { name: 'Settings' }).getAttribute('href')).toBe('/settings');
+});
+
+test('on a server nothing is kept for a host that never comes', () => {
+  vi.stubGlobal('window', undefined);
+  snackbar('From the server');
+  vi.unstubAllGlobals();
+  render(<SnackbarHost><p>Page</p></SnackbarHost>);
+  expect(screen.queryByText('From the server')).toBeNull();
 });

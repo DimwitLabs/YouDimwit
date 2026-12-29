@@ -110,8 +110,18 @@
   background: var(--md-sys-color-error);
   color: var(--md-sys-color-on-error);
 }
+.ydw-snackbar-warning {
+  background: var(--ydw-color-warning-container);
+  color: var(--ydw-color-on-warning-container);
+}
+a.ydw-snackbar-action {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 /* Inverse primary only reads on the inverse surface. */
-:is(.ydw-snackbar-success, .ydw-snackbar-error) .ydw-snackbar-action {
+:is(.ydw-snackbar-success, .ydw-snackbar-warning, .ydw-snackbar-error) .ydw-snackbar-action {
   color: inherit;
 }
 .ydw-snackbar-pill {
