@@ -7,12 +7,14 @@ import { motionSchemes, springTokens, springVarBase, type MotionSchemeName } fro
 import { springToCss } from '../motion/spring';
 import { typeScale } from '../tokens/static';
 import { typefaceOf } from '../tokens/staticCss';
+import { IconContext } from '../internal/icons';
 import { LinkContext, type LinkComponent } from '../internal/link';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/prose.css';
 
-export type ThemeMode = 'light' | 'dark' | 'system';
+/** `inherit` sets no color-scheme, so the theme follows the one the app's own CSS sets. */
+export type ThemeMode = 'light' | 'dark' | 'system' | 'inherit';
 
 export type Density = 0 | -1 | -2 | -3;
 
@@ -34,6 +36,8 @@ export interface ThemeOptions {
   typeface?: { brand?: string; plain?: string };
   /** Hand-picked colours that replace generated ones, set once here; roles left out stay generated. Check them with paletteContrast. */
   palette?: Palette;
+  /** Icon buttons and FABs draw filled icons, as M3 asks, or outlined ones. Icons that show a state, such as the current page or a toggle that is on, stay filled either way. */
+  icons?: 'filled' | 'outlined';
 }
 
 type ResolvedTheme = Required<Omit<ThemeOptions, 'typeface' | 'palette'>> & Pick<ThemeOptions, 'typeface' | 'palette'>;
@@ -51,6 +55,7 @@ const ThemeContext = createContext<ResolvedTheme>({
   contrast: 'standard',
   motion: 'expressive',
   density: 0,
+  icons: 'filled',
 });
 
 export const useTheme = () => useContext(ThemeContext);
@@ -81,14 +86,16 @@ export function themeVars({
   contrast = 'standard',
   motion = 'expressive',
   density = 0,
+  icons = 'filled',
   typeface,
   palette,
 }: ThemeOptions): Record<string, string> {
   const light = colorScheme({ seed, variant, contrast, dark: false });
   const dark = colorScheme({ seed, variant, contrast, dark: true });
   const vars: Record<string, string> = {
-    'color-scheme': mode === 'system' ? 'light dark' : mode,
+    ...(mode !== 'inherit' && { 'color-scheme': mode === 'system' ? 'light dark' : mode }),
     '--ydw-dense': `${density * 4}px`,
+    '--ydw-icon-resting': icons === 'outlined' ? '0' : '1',
   };
   for (const role of colorRoles) vars[cssVarName(role)] = `light-dark(${light[role]}, ${dark[role]})`;
   for (const [role, c] of Object.entries(palette ?? {})) {
@@ -127,14 +134,17 @@ export interface ThemeProviderProps extends ThemeOptions {
   children?: ReactNode;
   /** Your router's link, so every `href` in the kit changes page without a reload. It gets an anchor's props. Nested providers share it. */
   link?: LinkComponent;
+  /** Your own drawings for Material Symbols names. With one for each name in `kitIcons`, the kit needs no icon font. Nested providers share it. */
+  iconSet?: Record<string, ReactNode>;
   /** Themes <html> instead of rendering a wrapper, so page background and top-layer UI match. */
   global?: boolean;
   className?: string;
   style?: CSSProperties;
 }
 
-export function ThemeProvider({ children, link, global, className, style, ...options }: ThemeProviderProps) {
+export function ThemeProvider({ children, link, iconSet, global, className, style, ...options }: ThemeProviderProps) {
   const inheritedLink = useContext(LinkContext);
+  const inheritedIcons = useContext(IconContext);
   const value = useMemo(
     () => ({
       seed: options.seed ?? defaultSeed,
@@ -143,11 +153,12 @@ export function ThemeProvider({ children, link, global, className, style, ...opt
       contrast: options.contrast ?? 'standard',
       motion: options.motion ?? 'expressive',
       density: options.density ?? 0,
+      icons: options.icons ?? 'filled',
       typeface: options.typeface,
       palette: options.palette,
     }),
     // The palette is compared by content: callers pass a fresh object each render.
-    [options.seed, options.mode, options.variant, options.contrast, options.motion, options.density, options.typeface?.brand, options.typeface?.plain, JSON.stringify(options.palette)],
+    [options.seed, options.mode, options.variant, options.contrast, options.motion, options.density, options.icons, options.typeface?.brand, options.typeface?.plain, JSON.stringify(options.palette)],
   );
   const vars = useMemo(() => themeVars(value), [value]);
   const inline = useMemo(() => {
@@ -169,13 +180,15 @@ export function ThemeProvider({ children, link, global, className, style, ...opt
   return (
     <ThemeContext.Provider value={value}>
       <LinkContext.Provider value={link ?? inheritedLink}>
-        {global ? (
-          children
-        ) : (
-          <div className={['ydw-theme', className].filter(Boolean).join(' ')} style={{ ...inline, ...style }}>
-            {children}
-          </div>
-        )}
+        <IconContext.Provider value={iconSet ?? inheritedIcons}>
+          {global ? (
+            children
+          ) : (
+            <div className={['ydw-theme', className].filter(Boolean).join(' ')} style={{ ...inline, ...style }}>
+              {children}
+            </div>
+          )}
+        </IconContext.Provider>
       </LinkContext.Provider>
     </ThemeContext.Provider>
   );

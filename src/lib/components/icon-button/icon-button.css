@@ -100,7 +100,10 @@
   box-shadow: none;
 }
 /* M3: default icon buttons use filled glyphs; toggles go from outlined to filled. */
-.ydw-icon-button:not([aria-pressed='false']) {
+.ydw-icon-button:not([aria-pressed]) {
+  --ydw-icon-fill: var(--ydw-icon-resting, 1);
+}
+.ydw-icon-button[aria-pressed='true'] {
   --ydw-icon-fill: 1;
 }
 

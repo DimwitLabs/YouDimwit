@@ -14,6 +14,16 @@ test('each density step takes 4px off, and the default takes none', () => {
   expect(themeVars({ density: -2 })['--ydw-dense']).toBe('-8px');
 });
 
+test('icons sets the resting fill, and a nested theme sets it back', () => {
+  expect(themeVars({ icons: 'outlined' })['--ydw-icon-resting']).toBe('0');
+  expect(themeVars({})['--ydw-icon-resting']).toBe('1');
+});
+
+test('inherit leaves color-scheme to the app', () => {
+  expect(themeVars({})['color-scheme']).toBe('light dark');
+  expect('color-scheme' in themeVars({ mode: 'inherit' })).toBe(false);
+});
+
 test('a palette replaces the roles it names, per mode, and leaves the rest generated', () => {
   const plain = themeVars({});
   const vars = themeVars({ palette: { primary: '#4c6546', error: ['#a13d3d', '#ffb4ab'], warningContainer: '#fef6ec' } });
