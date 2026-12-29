@@ -109,19 +109,22 @@ export function DataTable<T>({
     onSortChange?.(next);
   };
 
+  const cellOf = (row: T, c: Column<T>) => (c.cell ? c.cell(row) : String((row as Record<string, unknown>)[c.key] ?? ''));
+  const bar = count > 0 && selectionActions && (
+    <>
+      <IconButton icon={<Icon name="close" />} aria-label="Clear selection" onClick={() => onSelectedChange?.(new Set())} />
+      <span className="ydw-table-title ydw-table-count" aria-live="polite">
+        {count} selected
+      </span>
+      <span className="ydw-table-actions">{selectionActions}</span>
+    </>
+  );
+
   return (
     <div className={cx('ydw-table', `ydw-table-${variant}`, density === 'compact' && 'ydw-table-compact', className)} {...rest}>
       {(title || actions || (selectable && selectionActions)) && (
-        <div className="ydw-table-head" data-selecting={(count > 0 && !!selectionActions) || undefined}>
-          {count > 0 && selectionActions ? (
-            <>
-              <IconButton icon={<Icon name="close" />} aria-label="Clear selection" onClick={() => onSelectedChange?.(new Set())} />
-              <span className="ydw-table-title ydw-table-count" aria-live="polite">
-                {count} selected
-              </span>
-              <span className="ydw-table-actions">{selectionActions}</span>
-            </>
-          ) : (
+        <div className="ydw-table-head" data-selecting={!!bar || undefined}>
+          {bar || (
             <>
               <span className="ydw-table-title">{title}</span>
               <span className="ydw-table-actions">{actions}</span>
@@ -195,11 +198,10 @@ export function DataTable<T>({
                     </td>
                   )}
                   {columns.map((c, j) => {
-                    const content = c.cell ? c.cell(row) : String((row as Record<string, unknown>)[c.key] ?? '');
                     const Cell = j === 0 ? 'th' : 'td';
                     return (
                       <Cell key={c.key} id={j === 0 ? `${id}-${i}` : undefined} scope={j === 0 ? 'row' : undefined} className={cx(c.numeric && 'ydw-table-numeric')}>
-                        {content}
+                        {cellOf(row, c)}
                       </Cell>
                     );
                   })}
