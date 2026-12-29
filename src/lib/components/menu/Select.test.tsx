@@ -80,3 +80,44 @@ test('arrow keys follow the order on screen when a group is split', () => {
   fireEvent.keyDown(box, { key: 'ArrowDown' });
   expect(activeOf(box)).toContain('Tokyo');
 });
+
+test('search filters the options, keeps focus rules and picks with Enter', () => {
+  const picked: string[] = [];
+  render(<Select search label="Country" options={options} value="gb" onChange={(v) => picked.push(v)} />);
+  const box = screen.getByRole('combobox', { name: 'Country' });
+  fireEvent.click(box);
+  const search = screen.getByRole('combobox', { name: 'Search Country', hidden: true }) as HTMLInputElement;
+  fireEvent.change(search, { target: { value: 'can' } });
+  expect(screen.getAllByRole('option', { hidden: true }).map((o) => o.textContent)).toEqual(['Canada']);
+  fireEvent.change(search, { target: { value: 'zzz' } });
+  expect(screen.getByRole('status', { hidden: true }).textContent).toBe('No matches');
+  fireEvent.keyDown(search, { key: 'Enter' });
+  expect(picked).toEqual([]);
+  fireEvent.change(search, { target: { value: 'fra' } });
+  fireEvent.keyDown(search, { key: 'Enter' });
+  expect(picked).toEqual(['fr']);
+  expect(document.activeElement).toBe(box);
+  expect(screen.queryByRole('combobox', { name: 'Search Country', hidden: true })).toBeNull();
+});
+
+test('the search box appears by itself past 12 options', () => {
+  const many = Array.from({ length: 13 }, (_, i) => ({ value: `${i}`, label: `Option ${i}` }));
+  const { rerender } = render(<Select label="Many" options={many.slice(1)} value={null} onChange={() => {}} />);
+  fireEvent.click(screen.getByRole('combobox'));
+  expect(screen.queryByRole('combobox', { name: 'Search Many', hidden: true })).toBeNull();
+  rerender(<Select label="Many" options={many} value={null} onChange={() => {}} />);
+  expect(screen.getByRole('combobox', { name: 'Search Many', hidden: true })).toBeTruthy();
+});
+
+test('an abandoned search does not decide where the next opening starts', () => {
+  const picked: string[] = [];
+  render(<Select search label="Country" options={options} value={null} onChange={(v) => picked.push(v)} />);
+  const box = screen.getByRole('combobox', { name: 'Country' });
+  const search = () => screen.getByRole('combobox', { name: 'Search Country', hidden: true });
+  fireEvent.click(box);
+  fireEvent.change(search(), { target: { value: 'can' } });
+  fireEvent.keyDown(search(), { key: 'Escape' });
+  fireEvent.keyDown(box, { key: 'ArrowDown' });
+  fireEvent.keyDown(search(), { key: 'Enter' });
+  expect(picked).toEqual([options.find((o) => !o.disabled)!.value]);
+});

@@ -25,7 +25,7 @@
   color: var(--accent);
 }
 
-.ydw-select[data-filled] .ydw-field-label {
+.ydw-select:not(.ydw-field-soft)[data-filled] .ydw-field-label {
   translate: 0 -8px;
   scale: 0.75;
 }
@@ -53,6 +53,50 @@
 
 .ydw-select-menu {
   max-width: min(100vw - 16px, 560px);
+}
+.ydw-select-options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ydw-menu-group-label[data-tone='primary'] {
+  color: var(--md-sys-color-primary);
+}
+.ydw-select-search {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-bottom: 4px;
+  padding-inline: 12px;
+  border-radius: 20px;
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  --ydw-icon-size: 20px;
+}
+.ydw-select-search:focus-within {
+  box-shadow: inset 0 0 0 2px var(--md-sys-color-primary);
+}
+.ydw-select-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: max(16px, var(--md-sys-typescale-body-medium-size)); /* iOS zooms into anything smaller */
+  font-weight: var(--md-sys-typescale-body-medium-weight);
+}
+.ydw-select-none:not(:empty) {
+  padding: 16px;
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
 }
 .ydw-select-group {
   display: flex;

@@ -2,6 +2,7 @@ import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type 
 import { cx, useRipple } from '../../internal/interaction';
 import { useAnchor } from '../../internal/anchor';
 import { Icon } from '../icon/Icon';
+import { Tag } from '../tag/Tag';
 import './menu.css';
 import '../text-field/text-field.css';
 import './select.css';
@@ -10,9 +11,12 @@ export interface SelectOption {
   value: string;
   label: string;
   icon?: ReactNode;
+  /** A second line in the menu. */
   supporting?: string;
   /** Consecutive options with the same group sit under it as a heading; options keep the order given. */
   group?: string;
+  /** A short label at the end of the row, such as "Best". */
+  badge?: string;
   disabled?: boolean;
 }
 
@@ -22,23 +26,32 @@ export interface SelectProps {
   /** The chosen option's value; null shows the field empty. */
   value: string | null;
   onChange(value: string): void;
-  variant?: 'filled' | 'outlined';
+  /** `soft`: a static label above a rounded filled box, like the soft text field. @default 'filled' */
+  variant?: 'filled' | 'outlined' | 'soft';
+  /** A search box over the options, matching their label and supporting text. Unset, it appears past 12 options. */
+  search?: boolean;
+  /** Colours a group's heading, by group name. */
+  groupTone?: Record<string, 'primary'>;
   supporting?: ReactNode;
   disabled?: boolean;
   className?: string;
 }
 
 const TYPEAHEAD_MS = 500;
+const SEARCH_PAST = 12;
 
 /**
  * A text field that opens a menu of options: M3's select (text field dropdown) menu, as the
- * select-only combobox pattern. Focus stays on the field; the active option is aria-activedescendant.
+ * select-only combobox pattern. Focus stays on the field, or moves to the search box when there is one;
+ * the active option is aria-activedescendant.
  */
-export function Select({ label, options, value, onChange, variant = 'filled', supporting, disabled, className }: SelectProps) {
+export function Select({ label, options, value, onChange, variant = 'filled', search = options.length > SEARCH_PAST, groupTone, supporting, disabled, className }: SelectProps) {
   const id = useId();
   const boxRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
   const [active, setActive] = useState(-1);
   const [viaKeys, setViaKeys] = useState(false);
   const typed = useRef({ text: '', at: 0 });
@@ -46,11 +59,18 @@ export function Select({ label, options, value, onChange, variant = 'filled', su
 
   const chosen = options.findIndex((o) => o.value === value);
   const selected = options[chosen];
-  const enabled = options.flatMap((o, i) => (o.disabled ? [] : [i]));
+  const matching = (q: string) => {
+    const needle = q.trim().toLowerCase();
+    return options.flatMap((o, i) => (`${o.label}\n${o.supporting ?? ''}`.toLowerCase().includes(needle) ? [i] : []));
+  };
+  const enabledIn = (list: number[]) => list.filter((i) => !options[i].disabled);
+  const found = matching(open ? query : ''); // the last search must not decide where the next opening starts
+  const enabled = enabledIn(found);
   const optionId = (i: number) => `${id}-option-${i}`;
 
   const groups: { name?: string; items: number[] }[] = [];
-  options.forEach((o, i) => {
+  found.forEach((i) => {
+    const o = options[i];
     const last = groups[groups.length - 1];
     if (last && last.name === o.group) last.items.push(i);
     else groups.push({ name: o.group, items: [i] });
@@ -64,6 +84,9 @@ export function Select({ label, options, value, onChange, variant = 'filled', su
     if (open && !shown) {
       list.style.minWidth = `${boxRef.current?.offsetWidth ?? 0}px`;
       list.showPopover();
+      // Held at its opening width, so it does not shrink as the search narrows the options.
+      if (searchRef.current) list.style.minWidth = `${list.offsetWidth}px`;
+      searchRef.current?.focus();
     } else if (!open && shown) list.hidePopover();
   }, [open]);
 
@@ -72,12 +95,21 @@ export function Select({ label, options, value, onChange, variant = 'filled', su
   }, [open, active]);
 
   const show = (at: number) => {
+    setQuery('');
     setActive(at);
     setOpen(true);
   };
+  const close = () => {
+    setOpen(false);
+    if (search) boxRef.current?.focus();
+  };
   const pick = (i: number) => {
     if (options[i] && !options[i].disabled) onChange(options[i].value);
-    setOpen(false);
+    close();
+  };
+  const find = (q: string) => {
+    setQuery(q);
+    setActive(enabledIn(matching(q))[0] ?? -1);
   };
   const step = (from: number, by: 1 | -1) => {
     const at = enabled.indexOf(from);
@@ -100,28 +132,36 @@ export function Select({ label, options, value, onChange, variant = 'filled', su
     return order.find((i) => options[i].label.toLowerCase().startsWith(needle));
   };
 
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (disabled) return;
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+    if (disabled || e.nativeEvent.isComposing) return;
     const k = e.key;
+    // In the search box, letters, Space, Home and End belong to the text.
+    const inSearch = e.target === searchRef.current;
+    if (inSearch && !['ArrowDown', 'ArrowUp', 'Enter', 'Escape'].includes(k)) return;
     let handled = true;
     if (!open) {
       if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Enter' || k === ' ') show(startAt);
       else if (k === 'Home') show(enabled[0]);
       else if (k === 'End') show(enabled[enabled.length - 1]);
       else if (k.length === 1 && /\S/.test(k) && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const hit = typeahead(k);
-        if (hit !== undefined) show(hit);
+        if (search) {
+          show(-1);
+          find(k);
+        } else {
+          const hit = typeahead(k);
+          if (hit !== undefined) show(hit);
+        }
       } else handled = false;
     } else if (k === 'ArrowDown') setActive(step(active, 1));
     else if (k === 'ArrowUp' && e.altKey) pick(active);
     else if (k === 'ArrowUp') setActive(step(active, -1));
     else if (k === 'Home') setActive(enabled[0]);
     else if (k === 'End') setActive(enabled[enabled.length - 1]);
-    else if (k === 'Enter') pick(active);
+    else if (k === 'Enter') active >= 0 && pick(active);
     else if (k === ' ') {
       if (Date.now() - typed.current.at < TYPEAHEAD_MS) setActive(typeahead(k) ?? active);
       else pick(active);
-    } else if (k === 'Escape') setOpen(false);
+    } else if (k === 'Escape') close();
     else if (k.length === 1 && /\S/.test(k) && !e.ctrlKey && !e.metaKey && !e.altKey) setActive(typeahead(k) ?? active);
     else handled = false;
     if (handled) {
@@ -133,6 +173,12 @@ export function Select({ label, options, value, onChange, variant = 'filled', su
   const labelId = `${id}-label`;
   const helpId = `${id}-help`;
   const listId = `${id}-list`;
+  const activeId = open && active >= 0 ? optionId(active) : undefined;
+  const labelEl = (
+    <span id={labelId} className="ydw-field-label" aria-hidden="true">
+      {label}
+    </span>
+  );
 
   return (
     <div
@@ -146,6 +192,7 @@ export function Select({ label, options, value, onChange, variant = 'filled', su
       data-filled={selected ? '' : undefined}
       data-open={open ? '' : undefined}
     >
+      {variant === 'soft' && labelEl}
       <div
         ref={boxRef}
         role="combobox"
@@ -155,7 +202,7 @@ export function Select({ label, options, value, onChange, variant = 'filled', su
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
-        aria-activedescendant={open && active >= 0 ? optionId(active) : undefined}
+        aria-activedescendant={activeId}
         aria-disabled={disabled || undefined}
         className="ydw-field-box ydw-select-box"
         style={triggerStyle}
@@ -166,14 +213,12 @@ export function Select({ label, options, value, onChange, variant = 'filled', su
           else show(startAt);
         }}
         onKeyDown={onKeyDown}
-        onBlur={() => setOpen(false)}
+        onBlur={(e) => !listRef.current?.contains(e.relatedTarget) && setOpen(false)}
       >
         {selected?.icon && <span className="ydw-field-leading">{selected.icon}</span>}
         <span className="ydw-field-main">
           <span className="ydw-field-input ydw-select-value">{selected?.label}</span>
-          <span id={labelId} className="ydw-field-label" aria-hidden="true">
-            {label}
-          </span>
+          {variant !== 'soft' && labelEl}
         </span>
         <span className="ydw-field-trailing ydw-select-arrow">
           <Icon name="arrow_drop_down" />
@@ -193,31 +238,51 @@ export function Select({ label, options, value, onChange, variant = 'filled', su
       )}
       <div
         ref={listRef}
-        id={listId}
-        role="listbox"
-        aria-labelledby={labelId}
         popover="manual"
         className="ydw-menu ydw-popover ydw-anchored ydw-select-menu"
         style={popoverStyle}
         data-keys={viaKeys || undefined}
         // Keeps focus on the field, so choosing with the pointer doesn't blur and close it first.
-        onMouseDown={(e) => e.preventDefault()}
+        onMouseDown={(e) => e.target !== searchRef.current && e.preventDefault()}
       >
-        {groups.map((g, gi) => {
-          const items = g.items.map((i) => (
-            <Option key={i} id={optionId(i)} option={options[i]} selected={i === chosen} active={open && i === active} onPick={() => pick(i)} />
-          ));
-          if (!g.name) return <Fragment key={`none-${gi}`}>{items}</Fragment>;
-          return (
-            <div key={g.name} role="group" aria-labelledby={`${id}-group-${gi}`} className="ydw-select-group">
-              {gi > 0 && <div role="separator" className="ydw-menu-divider" />}
-              <div id={`${id}-group-${gi}`} className="ydw-menu-group-label">
-                {g.name}
+        {search && open && (
+          <label className="ydw-select-search">
+            <Icon name="search" />
+            <input
+              ref={searchRef}
+              role="combobox"
+              aria-label={`Search ${label}`}
+              aria-expanded
+              aria-controls={listId}
+              aria-activedescendant={activeId}
+              aria-autocomplete="list"
+              autoComplete="off"
+              placeholder="Search"
+              value={query}
+              onChange={(e) => find(e.target.value)}
+              onKeyDown={onKeyDown}
+              onBlur={(e) => !boxRef.current?.contains(e.relatedTarget) && setOpen(false)}
+            />
+          </label>
+        )}
+        <div id={listId} role="listbox" aria-labelledby={labelId} className="ydw-select-options">
+          {groups.map((g, gi) => {
+            const items = g.items.map((i) => (
+              <Option key={i} id={optionId(i)} option={options[i]} selected={i === chosen} active={open && i === active} onPick={() => pick(i)} />
+            ));
+            if (!g.name) return <Fragment key={`none-${gi}`}>{items}</Fragment>;
+            return (
+              <div key={g.name} role="group" aria-labelledby={`${id}-group-${gi}`} className="ydw-select-group">
+                {gi > 0 && <div role="separator" className="ydw-menu-divider" />}
+                <div id={`${id}-group-${gi}`} className="ydw-menu-group-label" data-tone={groupTone?.[g.name]}>
+                  {g.name}
+                </div>
+                {items}
               </div>
-              {items}
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
+        {search && <div role="status" className="ydw-select-none">{open && !found.length && 'No matches'}</div>}
       </div>
     </div>
   );
@@ -243,6 +308,7 @@ function Option({ id, option, selected, active, onPick }: { id: string; option: 
         <span className="ydw-menu-label">{option.label}</span>
         {option.supporting && <span className="ydw-menu-supporting">{option.supporting}</span>}
       </span>
+      {option.badge && <Tag size="s" tone="positive">{option.badge}</Tag>}
       {selected && (
         <span className="ydw-menu-icon">
           <Icon name="check" />
