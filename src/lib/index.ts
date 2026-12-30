@@ -58,6 +58,7 @@ export * from './components/sentence-filter/SentenceFilter';
 export * from './components/settings-layout/SettingsLayout';
 export * from './components/shape-badge/ShapeBadge';
 export * from './components/side-sheet/SideSheet';
+export * from './components/pullout/Pullout';
 export * from './components/slider/Slider';
 export * from './components/snackbar/Snackbar';
 export * from './components/split-button/SplitButton';

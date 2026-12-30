@@ -1,0 +1,91 @@
+@layer ydw.base, ydw.components, ydw.composites;
+@layer ydw.components {
+.ydw-pullout {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 32px;
+  height: fit-content;
+  min-height: 96px;
+  margin-block: auto;
+  padding: 12px 0;
+  border: 0;
+  border-start-start-radius: var(--md-sys-shape-corner-medium);
+  border-end-start-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  box-shadow: var(--md-sys-elevation-level1);
+  cursor: pointer;
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+}
+.ydw-pullout-contained {
+  position: absolute;
+}
+/* A 48px touch target that grows inwards, as there is nothing to press past the edge. */
+.ydw-pullout::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -16px 0;
+}
+.ydw-pullout-label {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+.ydw-pullout-grip {
+  width: 8px;
+  height: 14px;
+  opacity: 0.6;
+  background: radial-gradient(currentColor 1px, transparent 1.5px) 0 0 / 4px 4.67px;
+}
+/* Out of the way of what people read, and in reach of a thumb. */
+.ydw-pullout-compact {
+  inset-block: auto 88px;
+}
+/* It has become the sheet, so it leaves the edge. It stays in the page, for focus to come back to. */
+.ydw-pullout[aria-expanded='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ydw-pullout {
+    transition:
+      translate var(--ydw-default-spatial),
+      opacity var(--ydw-default-effects);
+  }
+  .ydw-pullout[aria-expanded='true'] {
+    translate: 100% 0;
+  }
+  .ydw-pullout[aria-expanded='true']:dir(rtl) {
+    translate: -100% 0;
+  }
+}
+}
+/* Over the side sheet's own size, whichever stylesheet loads last. */
+@layer ydw.composites {
+.ydw-pullout-panel-compact {
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* The page would show in the gap a phone can leave above its keyboard. */
+.ydw-pullout-panel-compact::backdrop {
+  background: var(--md-sys-color-surface-container-low);
+}
+/* With the keyboard up, the room goes to what is being typed. */
+@media (pointer: coarse) {
+  .ydw-pullout-panel-compact:has(:read-write:focus) > .ydw-side-sheet-actions {
+    display: none;
+  }
+}
+}
