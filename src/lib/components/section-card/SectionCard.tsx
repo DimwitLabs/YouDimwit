@@ -10,6 +10,8 @@ export interface SectionCardProps extends Omit<ComponentProps<'section'>, 'title
   /** A Material Symbols name or your own icon. */
   icon?: ReactNode;
   title: ReactNode;
+  /** The title's heading level: one below the heading it sits under. @default 3 */
+  level?: 2 | 3 | 4;
   /** A quiet figure after the title: how many things are inside. */
   count?: ReactNode;
   /** A quiet line under the title. */
@@ -30,7 +32,7 @@ export interface SectionCardProps extends Omit<ComponentProps<'section'>, 'title
 }
 
 /** A titled group of related content on a low surface; children stack 16px apart. */
-export function SectionCard({ icon, title, count, note, actions, collapsible, toggle: hold = 'title', defaultOpen = true, open, onToggle, children, className, ...rest }: SectionCardProps) {
+export function SectionCard({ icon, title, level = 3, count, note, actions, collapsible, toggle: hold = 'title', defaultOpen = true, open, onToggle, children, className, ...rest }: SectionCardProps) {
   const id = useId();
   const [ownOpen, setOwnOpen] = useState(defaultOpen);
   const shown = !collapsible || (open ?? ownOpen);
@@ -38,6 +40,7 @@ export function SectionCard({ icon, title, count, note, actions, collapsible, to
     setOwnOpen(!shown);
     onToggle?.(!shown);
   };
+  const Heading = `h${level}` as const;
   const chevron = <Icon name="expand_more" className="ydw-section-card-chevron" />;
   const heading = (
     <>
@@ -49,7 +52,7 @@ export function SectionCard({ icon, title, count, note, actions, collapsible, to
   return (
     <section {...rest} className={cx('ydw-section-card', className)}>
       <div className="ydw-section-card-bar">
-        <h3 className="ydw-section-card-head">
+        <Heading className="ydw-section-card-head">
           {collapsible ? (
             <button type="button" className={cx('ydw-section-card-toggle ydw-state ydw-focus', hold === 'header' && 'ydw-section-card-toggle-header')} aria-expanded={shown} aria-controls={id} onClick={toggle}>
               {hold === 'header' && chevron}
@@ -59,7 +62,7 @@ export function SectionCard({ icon, title, count, note, actions, collapsible, to
           ) : (
             heading
           )}
-        </h3>
+        </Heading>
         {actions && <div className="ydw-section-card-actions">{actions}</div>}
       </div>
       {note && <div className="ydw-section-card-note">{note}</div>}

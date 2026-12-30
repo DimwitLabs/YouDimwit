@@ -11,6 +11,8 @@ export interface SummaryFact {
 export interface SummaryCardProps {
   facts: SummaryFact[];
   title?: ReactNode;
+  /** The title's heading level: one below the heading it sits under. @default 3 */
+  level?: 2 | 3 | 4;
   /** Usually a ShapeBadge, in the top corner: beside the title, or beside the facts when there is no title. */
   badge?: ReactNode;
   /** Buttons, stacked full width: one filled, then tonal, then outlined. */
@@ -20,7 +22,8 @@ export interface SummaryCardProps {
 }
 
 /** The essentials of one thing at a glance, with what you can do about it. */
-export function SummaryCard({ facts, title, badge, actions, children, className }: SummaryCardProps) {
+export function SummaryCard({ facts, title, level = 3, badge, actions, children, className }: SummaryCardProps) {
+  const Heading = `h${level}` as const;
   const list = (
     <ul className="ydw-summary-card-facts">
       {facts.map((f, i) => (
@@ -36,7 +39,7 @@ export function SummaryCard({ facts, title, badge, actions, children, className 
       {title ? (
         <>
           <div className="ydw-summary-card-head">
-            <h3 className="ydw-summary-card-title">{title}</h3>
+            <Heading className="ydw-summary-card-title">{title}</Heading>
             {badge}
           </div>
           {list}

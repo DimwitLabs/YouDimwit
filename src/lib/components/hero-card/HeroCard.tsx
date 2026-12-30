@@ -8,6 +8,8 @@ export interface HeroCardProps {
   /** A Material Symbols name or your own icon. */
   icon?: ReactNode;
   title: ReactNode;
+  /** The title's heading level: one below the heading it sits under. @default 3 */
+  level?: 2 | 3 | 4;
   /** A quiet note at the end of the header: a period, a count. */
   meta?: ReactNode;
   /** The one big number. */
@@ -42,7 +44,8 @@ export interface HeroCardProps {
 }
 
 /** The one big number a screen is about, on a container colour. */
-export function HeroCard({ icon, title, meta, figure, pair, trend, trendDirection = 'up', trendIcon, trendTone, sentence, stats, statColumns = stats?.length === 2 ? 2 : 3, foot, footIcon, hideFootWhenNarrow, tone = 'primary', compact, className }: HeroCardProps) {
+export function HeroCard({ icon, title, level = 3, meta, figure, pair, trend, trendDirection = 'up', trendIcon, trendTone, sentence, stats, statColumns = stats?.length === 2 ? 2 : 3, foot, footIcon, hideFootWhenNarrow, tone = 'primary', compact, className }: HeroCardProps) {
+  const Heading = `h${level}` as const;
   const down = trendDirection === 'down';
   return (
     <section className={cx('ydw-hero', `ydw-hero-${tone}`, compact && 'ydw-hero-compact', className)}>
@@ -53,7 +56,7 @@ export function HeroCard({ icon, title, meta, figure, pair, trend, trendDirectio
               <Icon filled>{icon}</Icon>
             </span>
           )}
-          <h3 className="ydw-hero-title">{title}</h3>
+          <Heading className="ydw-hero-title">{title}</Heading>
         </div>
         {meta && <span className="ydw-hero-meta">{meta}</span>}
       </header>
