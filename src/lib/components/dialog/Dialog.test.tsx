@@ -89,6 +89,20 @@ test('Esc and the scrim leave a locked contained dialog open', () => {
   expect(onClose).not.toHaveBeenCalled();
 });
 
+test('content that arrives later counts as scrolling', async () => {
+  vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockImplementation(function (this: Element) { return this.querySelector('p') ? 900 : 100; });
+  vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(500);
+  const Late = () => {
+    const [rows, load] = useState(false);
+    return <>{rows && <p>Rows</p>}<button type="button" onClick={() => load(true)}>Load</button></>;
+  };
+  render(<Dialog open onClose={() => {}} headline="Import"><Late /></Dialog>);
+  expect(dialog().dataset.scrolls).toBeUndefined();
+  fireEvent.click(screen.getByText('Load'));
+  await vi.waitFor(() => expect(dialog().dataset.scrolls).toBeDefined());
+  vi.restoreAllMocks();
+});
+
 test('Esc still closes it after focus falls to the body', () => {
   render(<App persistent />);
   fireEvent.keyDown(document.body, { key: 'Escape' });
@@ -198,6 +212,23 @@ test('a dialog whose parent closes it a moment later does not come back first', 
 test.each([false, true])('Esc in a contained dialog is spent there, so a modal around it stays (locked: %s)', (locked) => {
   render(<div><Dialog contained open locked={locked} onClose={() => {}} headline="Inner"><button type="button">Deep</button></Dialog></div>);
   expect(fireEvent.keyDown(screen.getByText('Deep'), { key: 'Escape' })).toBe(false);
+});
+
+test('a body that arrives after opening is measured, and a new one starts unscrolled', () => {
+  vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockReturnValue(900);
+  vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(500);
+  const at = (body?: string) => <Dialog open onClose={() => {}} headline="Import">{body}</Dialog>;
+  const { rerender } = render(at());
+  rerender(at('Rows'));
+  expect(dialog().dataset.scrolls).toBe('true');
+  const body = document.querySelector('.ydw-dialog-body')!;
+  body.scrollTop = 50;
+  fireEvent.scroll(body);
+  expect(dialog().dataset.scrolled).toBe('true');
+  rerender(at());
+  rerender(at('Others'));
+  expect(dialog().dataset.scrolled).toBeUndefined();
+  vi.restoreAllMocks();
 });
 
 test('a contained dialog puts the scroll back after autoFocus moved it', () => {

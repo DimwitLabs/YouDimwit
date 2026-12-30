@@ -71,6 +71,7 @@ export function Dialog({ open, onClose, headline, icon, children, actions, stack
   const ref = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const titleId = useId();
   const bodyId = useId();
   const [, redraw] = useReducer((n: number) => n + 1, 0);
@@ -84,12 +85,25 @@ export function Dialog({ open, onClose, headline, icon, children, actions, stack
   useEffect(() => {
     const b = body.current;
     if (!open || !b) return;
-    const measure = () => setScrolls(b.scrollHeight > b.clientHeight);
+    const measure = () => {
+      setScrolls(b.scrollHeight > b.clientHeight);
+      setScrolled(b.scrollTop > 0);
+    };
     const ro = new ResizeObserver(measure);
-    ro.observe(b);
-    measure();
-    return () => ro.disconnect();
-  }, [open]);
+    // The body's own box stops growing at its limit, so what is inside it is watched too.
+    const watch = () => {
+      ro.disconnect();
+      for (const el of [b, ...b.children]) ro.observe(el);
+      measure();
+    };
+    const added = new MutationObserver(watch);
+    added.observe(b, { childList: true });
+    watch();
+    return () => {
+      added.disconnect();
+      ro.disconnect();
+    };
+  }, [open, !!children]);
 
   const closeButton = <IconButton icon={<Icon name="close" />} aria-label="Close" onClick={onClose} disabled={locked} />;
   const title = headline && <h1 id={titleId} className="ydw-dialog-headline">{headline}</h1>;
@@ -115,6 +129,7 @@ export function Dialog({ open, onClose, headline, icon, children, actions, stack
         aria-labelledby={label ? undefined : headline ? titleId : bodyId}
         aria-describedby={(headline || label) && children ? bodyId : undefined}
         data-scrolls={scrolls || undefined}
+        data-scrolled={(scrolls && scrolled) || undefined}
         onCancel={own((e) => locked && e.preventDefault())}
         // A browser can close a locked one on a second Esc whatever we say, and drawing again reopens it.
         onClose={closedByBrowser(open, locked ? redraw : onClose)}
@@ -141,7 +156,7 @@ export function Dialog({ open, onClose, headline, icon, children, actions, stack
           {fullScreen && steps && (
             <Stepper steps={steps} step={step} onStep={onStep} className="ydw-dialog-steps" />
           )}
-          {children && <div ref={body} id={bodyId} className="ydw-dialog-body">{children}</div>}
+          {children && <div ref={body} id={bodyId} className="ydw-dialog-body" onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 0)}>{children}</div>}
           {actions && !fullScreen && <div className={cx('ydw-dialog-actions', stackedActions && 'ydw-dialog-actions-stacked')}>{actions}</div>}
           {fullScreen && footer && <div className="ydw-dialog-footer">{footer}</div>}
         </ButtonVariantContext>

@@ -52,13 +52,18 @@
   line-height: var(--md-sys-typescale-body-medium-line-height);
   letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 }
-.ydw-dialog-body > :first-child {
+/* Room for a touch target or focus ring past the content's edge, which would otherwise make it scroll. */
+.ydw-dialog:not(.ydw-dialog-fullscreen, [data-scrolls]) > .ydw-dialog-body {
+  margin: -4px;
+  padding: 4px;
+}
+.ydw-dialog-body > :first-child:not(dialog) {
   margin-top: 0;
 }
-.ydw-dialog-body > :last-child {
+.ydw-dialog-body > :last-child:not(dialog) { /* a dialog centres itself by its margins */
   margin-bottom: 0;
 }
-.ydw-dialog[data-scrolls] .ydw-dialog-body {
+.ydw-dialog[data-scrolls] > .ydw-dialog-body {
   margin-inline: -24px;
   padding-inline: 24px;
   border-block: 1px solid var(--md-sys-color-outline-variant);
@@ -80,6 +85,7 @@
 }
 .ydw-dialog-header {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 8px;
   min-height: 56px;
