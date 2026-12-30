@@ -228,6 +228,13 @@ function TooltipTargets() {
   );
 }
 
+const InstantTooltips = () => (
+  <div className="stage-row">
+    <Tooltip instant text="Archive"><IconButton icon={<Icon name="archive" />} aria-label="Archive" /></Tooltip>
+    <Tooltip instant text="Delete"><IconButton icon={<Icon name="delete" />} aria-label="Delete" /></Tooltip>
+  </div>
+);
+
 function AccountMenu({ size = 40 }: { size?: number }) {
   const [mode, setMode] = useState('light');
   return (
@@ -266,6 +273,65 @@ const sections = [
   { id: 'people', label: 'People', icon: <Icon name="group" /> },
   { id: 'billing', label: 'Billing', icon: <Icon name="credit_card" /> },
 ];
+function QuestionDialog() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="tonal" onClick={() => setOpen(true)}>Leave the page</Button>
+      <Dialog
+        open={open}
+        close="end"
+        icon={<Icon name="edit" />}
+        headline="Leave without saving?"
+        onClose={() => setOpen(false)}
+        actions={
+          <>
+            <Button variant="text" onClick={() => setOpen(false)}>Stay</Button>
+            <Button onClick={() => setOpen(false)}>Leave</Button>
+          </>
+        }
+      >
+        Your changes to this page are lost.
+      </Dialog>
+    </>
+  );
+}
+
+const states = ['Draft', 'In review', 'Published'];
+
+function PressableTag() {
+  const [state, setState] = useState(states[0]);
+  return (
+    <div className="stage-row">
+      <Menu aria-label="State" trigger={(p) => <Tag {...p} tone="info">{state}</Tag>}>
+        {states.map((s) => <MenuItem key={s} label={s} selected={s === state} onSelect={() => setState(s)} />)}
+      </Menu>
+      <Tag href="/tag" shape="square">Release notes</Tag>
+    </div>
+  );
+}
+
+function PlainBadges() {
+  return (
+    <div className="stage-col">
+      <EmptyState badge="tile" icon="receipt_long" title="No entries yet" line="A rounded square." />
+      <EmptyState badge="none" icon="receipt_long" title="No entries yet" line="Only the icon." />
+    </div>
+  );
+}
+
+const manyTabs = ['Overview', 'Spending', 'Income', 'Savings', 'Budgets', 'Statements', 'Reports', 'Settings'].map((label) => ({ id: label, label }));
+
+function ManualTabs() {
+  const [tab, setTab] = useState('Overview');
+  return <div className="fit-narrow"><Tabs idBase="fit-manual" aria-label="Money" tabs={manyTabs} value={tab} onChange={setTab} activation="manual" scrollable flush fade /></div>;
+}
+
+function EdgeTabs() {
+  const [tab, setTab] = useState('Overview');
+  return <div className="fit-narrow"><Tabs idBase="fit-edges" aria-label="Money, with buttons" tabs={manyTabs} value={tab} onChange={setTab} scrollable="auto" arrows /></div>;
+}
+
 function TabOptions() {
   const [tab, setTab] = useState('general');
   return (
@@ -435,13 +501,14 @@ export const fitted: Record<string, FittedSection[]> = {
   stats: [{ title: 'With an action', text: 'A figure can hold a small button, and take one of four colours.', Sample: StatActions }],
   'hero-card': [{ title: 'A pill that is not a trend', text: 'trendIcon and trendTone make it a due date, or a rise that is bad news. Boxes take a second line.', Sample: HeroOptions }],
   'fold-card': [{ title: 'Full width, two lines, a link', text: 'flush gives a form the whole width, lazy draws the body only when open, and href makes a card that leads somewhere.', Sample: FoldOptions }],
-  'empty-state': [{ title: 'Two actions', text: 'Pass both in a fragment, the main one first.', Sample: TwoActions }],
+  'empty-state': [{ title: 'Two actions', text: 'Pass both in a fragment, the main one first.', Sample: TwoActions }, { title: 'Without the shape', text: 'badge is a rounded square with tile, or the bare icon with none. A drop zone takes it too.', Sample: PlainBadges }],
   'drop-zone': [{ title: 'One file', text: 'onFile hands over a single file, with no list to unwrap.', Sample: OneFile }],
-  dialogs: [{ title: 'Deleting something', text: 'tone="danger" turns the icon red. This dialog is dropped by its parent rather than closed, and still leaves properly.', Sample: DangerDialog }],
-  tooltips: [{ title: 'On things that cannot take focus', text: 'Plain text gets a wrapper that can. Add wrap for a tag, or for a button that may be disabled.', Sample: TooltipTargets }],
+  dialogs: [{ title: 'Deleting something', text: 'tone="danger" turns the icon red. This dialog is dropped by its parent rather than closed, and still leaves properly.', Sample: DangerDialog }, { title: 'A close button', text: 'close="end" puts the icon, the headline and a close button on one line.', Sample: QuestionDialog }],
+  tooltips: [{ title: 'On things that cannot take focus', text: 'Plain text gets a wrapper that can. Add wrap for a tag, or for a button that may be disabled.', Sample: TooltipTargets }, { title: 'Without the wait', text: 'M3 waits half a second before showing one. instant shows and hides it with the pointer.', Sample: InstantTooltips }],
   menus: [{ title: 'An account menu', text: 'A header and a footer around the items, a set width, and items that are links.', Sample: AccountMenu }],
   'side-sheets': [{ title: 'Two-line title and header buttons', text: 'The title is any content, with a quieter line under it.', Sample: NotesSheet }],
-  tabs: [{ title: 'Icons beside labels, and down the side', text: 'flush drops the 52px indent. Tabs with an href become links to pages.', Sample: TabOptions }],
+  tabs: [{ title: 'Icons beside labels, and down the side', text: 'flush drops the 52px indent. Tabs with an href become links to pages.', Sample: TabOptions }, { title: 'Many tabs, opened by Enter', text: 'fade shows that a scrolling edge has more behind it. With activation="manual", arrow keys only move, and Enter opens.', Sample: ManualTabs }, { title: 'Buttons at the edges', text: 'arrows adds a button where more tabs are hidden, for a mouse with no sideways wheel. With scrollable="auto" the tabs share the width until they stop fitting.', Sample: EdgeTabs }],
+  tag: [{ title: 'Pressable', text: 'With onClick, an href or a menu’s trigger props, a tag is a button or a link.', Sample: PressableTag }],
   lists: [{ title: 'One row on its own', text: 'as="div" lets a row stand outside a list, and download saves its file.', Sample: LoneRow }],
   'loading-indicator': [{ title: 'Small', text: '16 and 20px, for inside a row or a field.', Sample: SmallLoading }],
   color: [{ title: 'Two colours M3 does not have', text: 'M3 names a colour for each job, such as primary for the main button and error for a failure. Two jobs have no name there, so the kit adds them.', Sample: ExtraColours }],

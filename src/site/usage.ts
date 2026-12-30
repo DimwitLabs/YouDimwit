@@ -499,6 +499,14 @@ function DiscardDraft() {
   This cannot be undone.
 </Dialog>`,
     },
+    {
+      title: 'A close button, and where focus starts',
+      code: `const name = useRef<HTMLInputElement>(null);
+
+<Dialog open={open} onClose={close} close="end" headline="Rename" initialFocus={name} actions={<Button onClick={save}>Save</Button>}>
+  <TextField ref={name} label="Name" />
+</Dialog>`,
+    },
   ],
 
   menus: [
@@ -531,6 +539,10 @@ function ViewMenu() {
     </Menu>
   );
 }`,
+    },
+    {
+      title: 'The check at the end',
+      code: `<MenuItem label="Savings" icon={<Icon name="savings" />} check="end" single selected={account === 'savings'} onSelect={() => setAccount('savings')} />`,
     },
     {
       title: 'Submenus and context menus',
@@ -568,7 +580,9 @@ function Country() {
 ];
 
 // The search box appears by itself past 12 options.
-<Select variant="soft" search label="Model" options={models} value={model} onChange={setModel} groupTone={{ Recommended: 'primary' }} />`,
+<Select variant="soft" search label="Model" options={models} value={model} onChange={setModel} groupTone={{ Recommended: 'primary' }} />
+<Select variant="soft" compact label="Sort by" options={orders} value={order} onChange={setOrder} />
+<Select variant="soft" compact hideLabel label="Sort by" options={orders} value={order} onChange={setOrder} />`,
     },
     {
       title: 'An account menu',
@@ -631,6 +645,12 @@ async function makeCourse(url: string) {
   }
 }`,
     },
+    {
+      title: 'Several at once, beyond M3',
+      code: `<SnackbarHost max={3}>
+  <App />
+</SnackbarHost>`,
+    },
   ],
 
   tooltips: [
@@ -665,6 +685,10 @@ async function makeCourse(url: string) {
       code: `<Tooltip text="Add an entry first" wrap><Button disabled={!entries.length}>Export</Button></Tooltip>
 <Tooltip text="Replies in a fixed shape" wrap><Tag>JSON mode</Tag></Tooltip>
 <Tooltip text="12 June 2026, 14:05">2 hours ago</Tooltip>`,
+    },
+    {
+      title: 'Without the wait',
+      code: `<Tooltip instant text="Delete"><IconButton icon={<Icon name="delete" />} aria-label="Delete" /></Tooltip>`,
     },
   ],
 
@@ -705,6 +729,7 @@ async function makeCourse(url: string) {
     {
       title: 'Wavy and thick',
       code: `<LinearProgress wavy value={0.7} aria-label="Downloading" />
+<LinearProgress wavy wavelength={20} amplitude={2} value={0.7} aria-label="Downloading" />
 <LinearProgress thick aria-label="Syncing" />
 <CircularProgress wavy value={0.25} size={48} aria-label="Exporting" />`,
     },
@@ -910,6 +935,14 @@ function Travel() {
       code: `<Tabs iconPosition="beside" scrollable flush tabs={tabs} value={tab} onChange={setTab} idBase="page" aria-label="Page" />
 <Tabs vertical tabs={tabs} value={tab} onChange={setTab} idBase="side" aria-label="Sections" />
 <Tabs tabs={[{ id: 'open', label: 'Open', href: '/open' }, { id: 'closed', label: 'Closed', href: '/closed' }]} value="open" idBase="nav" aria-label="Issues" />`,
+    },
+    {
+      title: 'Many tabs, opened by Enter',
+      code: `<Tabs scrollable flush fade activation="manual" tabs={tabs} value={tab} onChange={setTab} idBase="money" aria-label="Money" />`,
+    },
+    {
+      title: 'Scroll only when they must, with buttons at the edges',
+      code: `<Tabs scrollable="auto" arrows tabs={tabs} value={tab} onChange={setTab} idBase="year" aria-label="Year" />`,
     },
   ],
 
@@ -1427,10 +1460,15 @@ function PagedOrders({ page }: { page: number }) {
   { key: 'payee', header: 'Payee', role: 'title' },
   { key: 'date', header: 'Date', role: 'meta' },
   { key: 'from', header: 'Paid from' }, // a detail: shown when the card opens
-  { key: 'amount', header: 'Amount', numeric: true, role: 'value' },
+  { key: 'amount', header: 'Amount', numeric: true, role: 'value', card: (p) => <>{p.amount}<br />{p.quantity} units</> },
+  { key: 'edit', header: '', role: 'actions', cell: (p) => <Button size="xs" variant="text" onClick={() => edit(p)}>Edit</Button> },
 ];
 
 <DataTable narrow="cards" label="Payments" rows={payments} columns={columns} rowKey={(p) => p.id} />`,
+    },
+    {
+      title: 'Selecting more than the page',
+      code: `<DataTable allKeys={all.map((p) => p.id)} selectAllLabel={(n) => \`Select all \${n}\`} rows={all.slice(0, 50)} selected={picked} onSelectedChange={setPicked} selectionActions={actions} label="Payments" columns={columns} rowKey={(p) => p.id} />`,
     },
   ],
 
@@ -1453,6 +1491,11 @@ function PagedOrders({ page }: { page: number }) {
     {
       title: 'Two actions',
       code: `<EmptyState icon="receipt_long" title="No entries yet" action={<><Button>Add entry</Button><Button variant="outlined">Import</Button></>} />`,
+    },
+    {
+      title: 'Without the shape',
+      code: `<EmptyState badge="tile" icon="receipt_long" title="No entries yet" />
+<EmptyState badge="none" icon="receipt_long" title="No entries yet" />`,
     },
   ],
 
@@ -1529,6 +1572,13 @@ function PagedOrders({ page }: { page: number }) {
 <Tag tone="info" size="s" caps>Skipped</Tag>
 <Tag tone="positive" size="l" solid icon="north_east">12.4%</Tag>
 <Tag tone="positive" dot>Live</Tag>`,
+    },
+    {
+      title: 'Pressable',
+      code: `<Menu aria-label="State" trigger={(p) => <Tag {...p} tone="info">Draft</Tag>}>
+  <MenuItem label="Published" onSelect={publish} />
+</Menu>
+<Tag href="/notes">Release notes</Tag>`,
     },
   ],
 
@@ -1679,6 +1729,7 @@ function ApiKey({ saved }: { saved: boolean }) {
 
 <Avatar name="Ada Lovelace" />
 <Avatar name="Alan Turing" src="/people/alan.jpg" size={56} />
+<Avatar name="Ada Lovelace" initials="AK" />
 <Avatar name="Ada Lovelace" aria-label="Open your account" onClick={openAccount} />`,
     },
   ],
@@ -1900,6 +1951,10 @@ function Settings() {
   );
 }`,
     },
+    {
+      title: 'Fold at your own width',
+      code: `<SettingsLayout foldBelow={600} aria-label="Settings" sections={sections} value={at} onChange={setAt}>{page}</SettingsLayout>`,
+    },
   ],
 
   'page-header': [
@@ -1958,6 +2013,10 @@ const [days, setDays] = useState([1, 3]); // Monday and Wednesday; Sunday is 0
       code: `import { CopyButton, TextField } from '@dimwitlabs/youdimwit';
 
 <TextField variant="soft" label="Address" readOnly value={url} trailing={<CopyButton value={url} aria-label="Copy address" />} />`,
+    },
+    {
+      title: 'Say when it fails',
+      code: `<CopyButton value={key} aria-label="Copy key" onFailed={() => snackbar('Could not copy. Select the key and copy it yourself.')} />`,
     },
   ],
 

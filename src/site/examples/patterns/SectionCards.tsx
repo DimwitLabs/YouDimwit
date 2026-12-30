@@ -25,7 +25,7 @@ export function SectionCardsDemo() {
         <ActionRow icon="chat" title="Chat with support" note="Usually replies within 5 minutes" onClick={() => show('Opening chat')} />
         <ActionRow icon="menu_book" title="Read the guides" note="Setup, billing and sharing" onClick={() => show('Opening guides')} />
       </SectionCard>
-      <SectionCard icon="lock" title="Privacy" collapsible>
+      <SectionCard icon="lock" title="Privacy" note="Who sees what you do here" collapsible toggle="header">
         <TileRow icon="download" title="Export your data" note="A copy of everything, as a zip" tone="tertiary" />
         <TileRow icon="visibility_off" title="Private profile" note="Only people you invite can find you" tone="tertiary" />
       </SectionCard>

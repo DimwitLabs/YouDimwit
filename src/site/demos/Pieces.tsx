@@ -23,7 +23,7 @@ const tones = ['neutral', 'positive', 'negative', 'info', 'tertiary', 'warning']
 export function TagDemo() {
   return (
     <>
-      <p className="lead">A short label on a thing: a status, a category, a result. It is not a button; for something to press or remove, use a chip.</p>
+      <p className="lead">A short label on a thing: a status, a category, a result. It can open a menu or a page about itself; for a choice, a filter or something to remove, use a chip.</p>
       <h2>Tones</h2>
       <div className="stage">
         <span className="stage-label">Tinted</span>
@@ -65,6 +65,14 @@ export function AvatarDemo() {
           <Avatar name="Alan Turing" />
           <Avatar name="Grace" size={32} />
           <Avatar name="Katherine Johnson" size={24} />
+        </div>
+      </div>
+      <h2>Your own letters</h2>
+      <p>Letters come from the first two words of the name. <code>initials</code> replaces them, and a picture that fails to load gives way to them.</p>
+      <div className="stage">
+        <div className="stage-row">
+          <Avatar name="Ada Lovelace" initials="AK" />
+          <Avatar name="Alan Turing" src="/missing.jpg" />
         </div>
       </div>
       <h2>As a button or a link</h2>

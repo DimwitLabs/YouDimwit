@@ -126,7 +126,7 @@ export function SnackbarFromAnywhere() {
     <>
       <h2>From anywhere</h2>
       <p>
-        <code>snackbar()</code> is a plain function, so a fetch helper can call it without a hook. It returns a handle that updates or closes that message. These show in this site's own host, at the bottom of the window.
+        <code>snackbar()</code> is a plain function, so a fetch helper can call it without a hook. It returns a handle that updates or closes that message. These show in this site's own host, at the bottom of the window, or inside a modal dialog while one is open, so their buttons keep working. One shows at a time; <code>max</code> on the host lets more show together.
       </p>
       <div className="stage stage-row">
         <Button variant="tonal" onClick={make}>One that updates</Button>
@@ -191,13 +191,14 @@ const paymentColumns: Column<(typeof payments)[number]>[] = [
   { key: 'from', header: 'Paid from' },
   { key: 'kind', header: 'Kind' },
   { key: 'amount', header: 'Amount', numeric: true, role: 'value' },
+  { key: 'edit', header: 'Edit', role: 'actions', cell: (p) => <Button size="xs" variant="text" onClick={() => snackbar(`Editing ${p.payee}`)}>Edit</Button> },
 ];
 export function TableAsCards() {
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set(['a']));
   return (
     <>
       <h2>Cards on a phone</h2>
-      <p>With <code>narrow="cards"</code>, a table under 600px wide turns each row into a card that opens to show the rest, and the selection bar stays at the bottom of the screen. The first table here is held to a phone's width.</p>
+      <p>With <code>narrow="cards"</code>, a table under 600px wide turns each row into a card that opens to show the rest and its buttons, and the selection bar stays at the bottom of the screen. The first table here is held to a phone's width.</p>
       {[360, undefined].map((maxWidth) => (
         <div key={maxWidth ?? 'wide'} className="stage stage-plain" style={{ maxWidth }}>
           <DataTable
