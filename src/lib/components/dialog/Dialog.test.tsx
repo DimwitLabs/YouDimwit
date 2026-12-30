@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { useState } from 'react';
+import { createRef, useState } from 'react';
 import { Button } from '../button/Button';
 import { DateRangePickerDialog } from '../date-picker/DatePicker';
 import { NavigationDrawer } from '../navigation-drawer/NavigationDrawer';
@@ -66,6 +66,27 @@ test('a scrolling body hands focus to its first control', () => {
   render(<Dialog open onClose={() => {}} headline="Add user"><input aria-label="Name" /></Dialog>);
   expect(document.activeElement).toBe(screen.getByLabelText('Name'));
   show.mockRestore();
+});
+
+test('nothing closes a locked dialog', () => {
+  const onClose = vi.fn();
+  render(<Dialog open locked close="end" onClose={onClose} headline="Deleting">Wait</Dialog>);
+  const d = dialog();
+  expect(fireEvent(d, new Event('cancel', { cancelable: true }))).toBe(false);
+  fireEvent.click(d);
+  expect(screen.getByLabelText<HTMLButtonElement>('Close').disabled).toBe(true);
+  d.open = false; // a second Esc, which the browser does not let us cancel
+  fireEvent(d, new Event('close'));
+  expect(d.open).toBe(true);
+  expect(onClose).not.toHaveBeenCalled();
+});
+
+test('Esc and the scrim leave a locked contained dialog open', () => {
+  const onClose = vi.fn();
+  render(<div><Dialog contained open locked onClose={onClose} headline="Deleting">Wait</Dialog></div>);
+  fireEvent.keyDown(document.body, { key: 'Escape' });
+  fireEvent.click(scrim());
+  expect(onClose).not.toHaveBeenCalled();
 });
 
 test('Esc still closes it after focus falls to the body', () => {
@@ -153,6 +174,17 @@ test('closing a dialog opened from inside another leaves the outer one open', ()
   expect(outer).not.toHaveBeenCalled();
 });
 
+test('close puts a button in the header of a basic dialog, and initialFocus takes focus', () => {
+  const field = createRef<HTMLInputElement>();
+  const close = vi.fn();
+  render(<Dialog open onClose={close} close="end" headline="Delete?" initialFocus={field}><input ref={field} /></Dialog>);
+  expect(document.activeElement).toBe(field.current);
+  const header = document.querySelector('.ydw-dialog-header')!;
+  expect(header.lastElementChild).toBe(screen.getByRole('button', { name: 'Close' }));
+  fireEvent.click(header.lastElementChild!);
+  expect(close).toHaveBeenCalledOnce();
+});
+
 test('a dialog whose parent closes it a moment later does not come back first', () => {
   const onClose = vi.fn();
   render(<Dialog open onClose={onClose} headline="Draft">Text</Dialog>);
@@ -161,6 +193,11 @@ test('a dialog whose parent closes it a moment later does not come back first', 
   fireEvent(d, new Event('close'));
   expect(onClose).toHaveBeenCalledOnce();
   expect(d.open).toBe(false);
+});
+
+test.each([false, true])('Esc in a contained dialog is spent there, so a modal around it stays (locked: %s)', (locked) => {
+  render(<div><Dialog contained open locked={locked} onClose={() => {}} headline="Inner"><button type="button">Deep</button></Dialog></div>);
+  expect(fireEvent.keyDown(screen.getByText('Deep'), { key: 'Escape' })).toBe(false);
 });
 
 test('a contained dialog puts the scroll back after autoFocus moved it', () => {

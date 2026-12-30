@@ -1,9 +1,9 @@
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useReducer, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { ButtonVariantContext } from '../../internal/buttonVariant';
 import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
 import { IconButton } from '../icon-button/IconButton';
-import { Scrim, useDialog, closedByBrowser } from '../../internal/modal';
+import { Scrim, useDialog, closedByBrowser, own } from '../../internal/modal';
 import { useWidthAtLeast } from '../../internal/useWidthAtLeast';
 import { breakpoints } from '../../tokens/static';
 import { Stepper } from '../stepper/Stepper';
@@ -44,8 +44,17 @@ export interface DialogProps {
   step?: number;
   /** Lets a person go back by pressing a finished step. */
   onStep?: (step: number) => void;
+  /**
+   * Which end of the header the close button sits at. Full-screen dialogs have it at the start.
+   * On a basic dialog it adds one, and the icon, headline and button then share a line. @default 'start' on full-screen dialogs, none on basic ones
+   */
+  close?: 'start' | 'end';
+  /** What takes focus when the dialog opens. Unset, it is the `Button` or `TextField` with autoFocus, or else the first control in view. */
+  initialFocus?: RefObject<HTMLElement | null>;
   /** Ignores scrim clicks; Esc still closes, as the platform expects. */
   persistent?: boolean;
+  /** Esc, the back gesture, the scrim and the close button do nothing. Only for while something runs, such as a delete: a person has no other way out. */
+  locked?: boolean;
   /**
    * Centres the dialog over its nearest positioned ancestor instead of the window, for an app that lives in one region of a larger page;
    * a full-screen one fills the region while it is under 600px wide. Esc and the scrim still close it, but focus is not trapped.
@@ -58,13 +67,17 @@ export interface DialogProps {
  * An M3 dialog on a native modal <dialog>: focus, Esc, inertness and stacking come from the browser.
  * Unless `contained`: then Esc comes from a document listener and inertness from `useDialog`.
  */
-export function Dialog({ open, onClose, headline, icon, children, actions, stackedActions, fullScreen, footer, steps, step = 0, onStep, tone, persistent, contained, width, className, 'aria-label': label }: DialogProps) {
+export function Dialog({ open, onClose, headline, icon, children, actions, stackedActions, fullScreen, footer, steps, step = 0, onStep, tone, close, initialFocus, persistent, locked, contained, width, className, 'aria-label': label }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = useState(false);
   const titleId = useId();
   const bodyId = useId();
-  useDialog(ref, open, contained, onClose);
+  const [, redraw] = useReducer((n: number) => n + 1, 0);
+  useDialog(ref, open, contained, locked ? undefined : onClose);
+  useEffect(() => {
+    if (open) initialFocus?.current?.focus();
+  }, [open]);
 
   const narrow = !useWidthAtLeast(ref, breakpoints.medium, { parent: true });
 
@@ -78,40 +91,46 @@ export function Dialog({ open, onClose, headline, icon, children, actions, stack
     return () => ro.disconnect();
   }, [open]);
 
+  const closeButton = <IconButton icon={<Icon name="close" />} aria-label="Close" onClick={onClose} disabled={locked} />;
   const title = headline && <h1 id={titleId} className="ydw-dialog-headline">{headline}</h1>;
 
   return (
     <>
-      {contained && <Scrim open={open} onClick={persistent ? undefined : onClose} />}
+      {contained && <Scrim open={open} onClick={persistent || locked ? undefined : onClose} />}
       <dialog
         ref={ref}
         className={cx(
           'ydw-dialog',
           fullScreen && 'ydw-dialog-fullscreen',
-          icon && !fullScreen && 'ydw-dialog-has-icon',
+          icon && !fullScreen && !close && 'ydw-dialog-has-icon',
           tone && `ydw-dialog-${tone}`,
           contained && 'ydw-dialog-contained',
           contained && fullScreen && narrow && 'ydw-dialog-fill',
           className,
         )}
         style={width ? ({ '--ydw-dialog-width': `${width}px` } as CSSProperties) : undefined}
+        // Refuses a second Esc too, where the browser knows it; onCancel and onClose cover the rest.
+        closedby={locked ? 'none' : undefined}
         aria-label={label}
         aria-labelledby={label ? undefined : headline ? titleId : bodyId}
         aria-describedby={(headline || label) && children ? bodyId : undefined}
         data-scrolls={scrolls || undefined}
-        onClose={closedByBrowser(open, onClose)}
+        onCancel={own((e) => locked && e.preventDefault())}
+        // A browser can close a locked one on a second Esc whatever we say, and drawing again reopens it.
+        onClose={closedByBrowser(open, locked ? redraw : onClose)}
         onClick={(e) => {
-          if (!persistent && !contained && e.target === e.currentTarget) onClose();
+          if (!persistent && !locked && !contained && e.target === e.currentTarget) onClose();
         }}
       >
         {/* Opened from a Banner, it must not take on the banner's buttons. */}
         <ButtonVariantContext value="filled">
-          {fullScreen ? (
-            <div className="ydw-dialog-header">
-              <IconButton icon={<Icon name="close" />} aria-label="Close" onClick={onClose} />
+          {fullScreen || close ? (
+            <div className={cx('ydw-dialog-header', close === 'end' && 'ydw-dialog-header-end')}>
+              {close !== 'end' && closeButton}
               {icon && <span className="ydw-dialog-header-icon">{icon}</span>}
               {title}
-              {actions && <div className="ydw-dialog-header-actions">{actions}</div>}
+              {fullScreen && actions && <div className="ydw-dialog-header-actions">{actions}</div>}
+              {close === 'end' && closeButton}
             </div>
           ) : (
             <>

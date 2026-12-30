@@ -41,7 +41,7 @@
   letter-spacing: var(--md-sys-typescale-headline-small-tracking);
   font-weight: var(--md-sys-typescale-headline-small-weight);
 }
-.ydw-dialog-has-icon .ydw-dialog-headline {
+.ydw-dialog-has-icon > .ydw-dialog-headline {
   text-align: center;
 }
 .ydw-dialog-body {
@@ -86,7 +86,7 @@
   padding-inline: 8px 16px; /* 8px in, the 40px close button is concentric with the 28px corner */
   color: var(--md-sys-color-on-surface);
 }
-.ydw-dialog-fullscreen .ydw-dialog-headline {
+.ydw-dialog-fullscreen > .ydw-dialog-header > .ydw-dialog-headline {
   flex: 1;
   min-width: 0;
   margin: 0;
@@ -104,11 +104,11 @@
   gap: 8px;
   margin-inline-start: auto;
 }
-.ydw-dialog-fullscreen .ydw-dialog-body {
+.ydw-dialog-fullscreen > .ydw-dialog-body {
   flex: 1;
   padding: 8px 24px 24px;
 }
-.ydw-dialog-fullscreen[data-scrolls] .ydw-dialog-body {
+.ydw-dialog-fullscreen[data-scrolls] > .ydw-dialog-body {
   margin-inline: 0;
   border-bottom: 0;
 }
@@ -220,7 +220,8 @@
   display: flex;
   color: var(--md-sys-color-secondary);
 }
-.ydw-dialog-danger :is(.ydw-dialog-icon, .ydw-dialog-header-icon) {
+.ydw-dialog-danger > .ydw-dialog-icon,
+.ydw-dialog-danger > .ydw-dialog-header > .ydw-dialog-header-icon {
   color: var(--md-sys-color-error);
 }
 }
@@ -229,5 +230,29 @@
 .ydw-dialog-steps {
   flex: none;
   padding: 4px 24px 12px;
+}
+}
+@layer ydw.components {
+/* The icon, or the headline without one, lines up with the body; the close button sits as far from its corner as at the start. */
+.ydw-dialog-header-end {
+  gap: 12px;
+  padding-inline: 24px 8px;
+}
+.ydw-dialog-header-end > .ydw-icon-button:last-child:not(.ydw-dialog-header-actions + *) {
+  margin-inline-start: auto;
+}
+/* A basic dialog has its own padding. */
+.ydw-dialog:not(.ydw-dialog-fullscreen) > .ydw-dialog-header {
+  min-height: 40px;
+  margin: -8px -8px 16px;
+  padding-inline: 0;
+}
+.ydw-dialog:not(.ydw-dialog-fullscreen) > .ydw-dialog-header-end {
+  margin-inline: 0 -8px;
+}
+.ydw-dialog-header > .ydw-dialog-headline {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
 }
 }

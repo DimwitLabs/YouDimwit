@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { kitIcons } from './icons';
 
 // Quoted words that share a line with an icon but are not one.
-const others = ['ask', 'blocked', 'checkbox', 'copied', 'danger', 'descending', 'dial', 'dialog', 'done', 'failed', 'filled', 'hidden', 'kept', 'l', 'loading', 'm', 'negative', 'none', 'positive', 'replacing', 'string', 'submit', 'success', 'suggestion', 'xs'];
+const others = ['ask', 'blocked', 'checkbox', 'copied', 'danger', 'descending', 'dial', 'dialog', 'done', 'end', 'failed', 'filled', 'hidden', 'kept', 'l', 'loading', 'm', 'negative', 'none', 'positive', 'replacing', 'string', 'submit', 'success', 'suggestion', 'xs'];
 
 test('kitIcons lists every icon the components name', () => {
   const used = new Set<string>();
