@@ -162,3 +162,85 @@ a.ydw-tab {
   color: var(--md-sys-color-on-secondary-container);
 }
 }
+@layer ydw.components {
+/* Fades the end that has more tabs behind it. Both fades come from the scroll position itself; a browser without scroll timelines shows none. */
+@supports (animation-timeline: scroll()) {
+  .ydw-tabs-fade {
+    mask-image: linear-gradient(to right, transparent, #000 var(--ydw-tabs-start), #000 calc(100% - var(--ydw-tabs-end)), transparent);
+    animation: ydw-tabs-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+  .ydw-tabs-fade:dir(rtl) {
+    mask-image: linear-gradient(to left, transparent, #000 var(--ydw-tabs-start), #000 calc(100% - var(--ydw-tabs-end)), transparent);
+  }
+}
+}
+@property --ydw-tabs-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --ydw-tabs-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes ydw-tabs-fade {
+  from {
+    --ydw-tabs-end: 32px;
+  }
+  10% {
+    --ydw-tabs-start: 32px;
+  }
+  90% {
+    --ydw-tabs-end: 32px;
+  }
+  to {
+    --ydw-tabs-start: 32px;
+    --ydw-tabs-end: 0px;
+  }
+}
+@layer ydw.components {
+.ydw-tabs-auto {
+  padding-inline-start: 0;
+  scroll-padding-inline: 16px;
+}
+.ydw-tabs-auto .ydw-tab {
+  flex: 1 0 0;
+  min-width: max-content;
+}
+}
+@layer ydw.components {
+/* Keeps the picked tab clear of an arrow or a fade. */
+.ydw-tabs-frame > .ydw-tabs,
+.ydw-tabs-fade {
+  scroll-padding-inline: 48px;
+}
+.ydw-tabs-frame {
+  position: relative;
+  min-width: 0;
+}
+.ydw-tabs-arrow {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 4px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-block: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  --ydw-icon-size: 20px;
+}
+.ydw-tabs-arrow-back {
+  inset-inline: 4px auto;
+}
+.ydw-tabs-arrow:dir(rtl) > .ydw-icon {
+  scale: -1 1;
+}
+}

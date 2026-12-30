@@ -14,15 +14,17 @@ export interface SettingsLayoutProps {
   value: string;
   /** Sections with an `href` may leave it out. */
   onChange?: (id: string) => void;
+  /** The layout's own width in px under which the list becomes tabs across the top; 840 unless set. */
+  foldBelow?: number;
   /** The current section's content. */
   children: ReactNode;
   className?: string;
 }
 
-/** Settings in sections: a list down the side when there is room, tabs that scroll across the top under 840px. */
-export function SettingsLayout({ sections, value, onChange, children, className, 'aria-label': label }: SettingsLayoutProps) {
+/** Settings in sections: a list down the side when there is room, tabs that scroll across the top when there is not. */
+export function SettingsLayout({ sections, value, onChange, foldBelow = breakpoints.expanded, children, className, 'aria-label': label }: SettingsLayoutProps) {
   const root = useRef<HTMLDivElement>(null);
-  const wide = useWidthAtLeast(root, breakpoints.expanded);
+  const wide = useWidthAtLeast(root, foldBelow);
   const idBase = useId();
   const links = sections.some((s) => s.href);
   return (

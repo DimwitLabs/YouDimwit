@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx, useRipple } from '../../internal/interaction';
 import { Anchor } from '../../internal/link';
+import { Icon } from '../icon/Icon';
 import './tabs.css';
 
 export interface TabItem {
@@ -21,10 +22,14 @@ export interface TabsProps {
   onChange?: (id: string) => void;
   /** Secondary tabs sit inside content, below primary tabs or an app bar. @default 'primary' */
   variant?: 'primary' | 'secondary';
-  /** Scrollable tabs size to their labels and scroll sideways; fixed tabs share the width equally. */
-  scrollable?: boolean;
+  /** Scrollable tabs size to their labels and scroll sideways; fixed tabs share the width equally. `auto` shares the width while every label fits, and scrolls when they do not. */
+  scrollable?: boolean | 'auto';
   /** Scrollable tabs only: starts the first tab at the edge, without M3's 52px indent. */
   flush?: boolean;
+  /** Scrollable tabs only: fades an edge that has more tabs behind it. */
+  fade?: boolean;
+  /** Scrollable tabs only: a round button at each edge that has more tabs behind it, for a mouse without a sideways wheel. */
+  arrows?: boolean;
   /** Primary tabs only: where an icon sits. @default 'above' */
   iconPosition?: 'above' | 'beside';
   /** Lists the tabs down the side, for the navigation of a wide page. */
@@ -34,6 +39,8 @@ export interface TabsProps {
    * every tab takes the widest tab's width and the group sits in the middle or at the leading edge.
    */
   align?: 'stretch' | 'center' | 'start';
+  /** `manual`: arrow keys only move between tabs, and Enter or Space opens one, for tabs whose panels are slow to load. @default 'auto' */
+  activation?: 'auto' | 'manual';
   /** Shows only the icons; use globally recognised ones. */
   iconOnly?: boolean;
   'aria-label': string;
@@ -44,7 +51,7 @@ export interface TabsProps {
 
 const MIN_INDICATOR = 24;
 
-export function Tabs({ tabs, value, onChange, variant = 'primary', scrollable, flush, iconPosition = 'above', vertical, align = 'stretch', iconOnly, idBase, className, ...rest }: TabsProps) {
+export function Tabs({ tabs, value, onChange, variant = 'primary', scrollable, flush, fade, arrows, iconPosition = 'above', vertical, align = 'stretch', activation = 'auto', iconOnly, idBase, className, ...rest }: TabsProps) {
   const links = tabs.some((t) => t.href);
   const list = useRef<HTMLDivElement>(null);
   const [indicator, setIndicator] = useState({ left: 0, width: 0 });
@@ -61,31 +68,61 @@ export function Tabs({ tabs, value, onChange, variant = 'primary', scrollable, f
       setIndicator({ left: r.left - b.left + box.scrollLeft + (r.width - width) / 2, width });
     };
     measure();
-    if (scrollable) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     const ro = new ResizeObserver(measure);
     ro.observe(box);
     return () => ro.disconnect();
   }, [value, variant, tabs, scrollable, vertical]);
 
+  // Apart from the measuring: a parent may pass a new `tabs` array on every render, and that must not scroll the page back here.
+  useLayoutEffect(() => {
+    if (!scrollable || vertical) return;
+    list.current?.querySelector('[aria-selected="true"], [aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [value, scrollable, vertical, tabs.length]);
+
+  const [more, setMore] = useState({ back: false, on: false });
+  useEffect(() => {
+    const box = list.current;
+    if (!box || !arrows || !scrollable) return;
+    const measure = () => {
+      const at = Math.abs(box.scrollLeft); // negative in right-to-left
+      setMore({ back: at > 1, on: at < box.scrollWidth - box.clientWidth - 1 });
+    };
+    measure();
+    box.addEventListener('scroll', measure, { passive: true });
+    const ro = new ResizeObserver(measure);
+    ro.observe(box);
+    ro.observe(box.firstElementChild!);
+    return () => {
+      box.removeEventListener('scroll', measure);
+      ro.disconnect();
+    };
+  }, [arrows, scrollable, vertical]);
+  const page = (way: 1 | -1) => {
+    const box = list.current!;
+    const rtl = getComputedStyle(box).direction === 'rtl';
+    box.scrollBy({ left: way * (rtl ? -1 : 1) * box.clientWidth * 0.7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    const i = tabs.findIndex((t) => t.id === value);
+    const at = activation === 'manual' ? tabs.findIndex((t) => document.activeElement?.id === `${idBase}-tab-${t.id}`) : -1;
+    const i = at < 0 ? tabs.findIndex((t) => t.id === value) : at;
     const step = getComputedStyle(e.currentTarget).direction === 'rtl' && !vertical ? -1 : 1;
     const [back, on] = vertical ? ['ArrowUp', 'ArrowDown'] : ['ArrowLeft', 'ArrowRight'];
     const next = e.key === on ? i + step : e.key === back ? i - step : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
     if (next == null) return;
     e.preventDefault();
     const t = tabs[(next + tabs.length) % tabs.length];
-    onChange?.(t.id);
+    if (activation === 'auto') onChange?.(t.id);
     list.current?.querySelector<HTMLElement>(`#${CSS.escape(`${idBase}-tab-${t.id}`)}`)?.focus();
   };
 
-  return (
+  const bar = (
     <div
       ref={list}
       role={links ? 'navigation' : 'tablist'}
       aria-orientation={vertical && !links ? 'vertical' : undefined}
       aria-label={rest['aria-label']}
-      className={cx('ydw-tabs', `ydw-tabs-${variant}`, vertical ? 'ydw-tabs-vertical' : scrollable ? 'ydw-tabs-scrollable' : 'ydw-tabs-fixed', flush && 'ydw-tabs-flush', !vertical && !scrollable && align !== 'stretch' && `ydw-tabs-${align}`, iconOnly && 'ydw-tabs-icon-only', className)}
+      className={cx('ydw-tabs', `ydw-tabs-${variant}`, vertical ? 'ydw-tabs-vertical' : scrollable ? cx('ydw-tabs-scrollable', scrollable === 'auto' && 'ydw-tabs-auto') : 'ydw-tabs-fixed', flush && 'ydw-tabs-flush', fade && 'ydw-tabs-fade', !vertical && !scrollable && align !== 'stretch' && `ydw-tabs-${align}`, iconOnly && 'ydw-tabs-icon-only', !(arrows && scrollable && !vertical) && className)}
       onKeyDown={links ? undefined : onKey}
     >
       <div className="ydw-tabs-row">
@@ -94,6 +131,19 @@ export function Tabs({ tabs, value, onChange, variant = 'primary', scrollable, f
         ))}
       </div>
       {!vertical && <span className="ydw-tabs-indicator" style={{ translate: `${indicator.left}px 0`, width: indicator.width }} />}
+    </div>
+  );
+  if (!arrows || !scrollable || vertical) return bar;
+  // Hidden from assistive tech and the Tab key: the arrow keys already reach every tab.
+  return (
+    <div className={cx('ydw-tabs-frame', className)}>
+      {bar}
+      {more.back && <button type="button" tabIndex={-1} aria-hidden="true" className="ydw-tabs-arrow ydw-tabs-arrow-back ydw-state" onClick={() => page(-1)}>
+        <Icon name="chevron_left" />
+      </button>}
+      {more.on && <button type="button" tabIndex={-1} aria-hidden="true" className="ydw-tabs-arrow ydw-state" onClick={() => page(1)}>
+        <Icon name="chevron_right" />
+      </button>}
     </div>
   );
 }
