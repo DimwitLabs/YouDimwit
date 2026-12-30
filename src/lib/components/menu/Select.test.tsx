@@ -121,3 +121,14 @@ test('an abandoned search does not decide where the next opening starts', () => 
   fireEvent.keyDown(search(), { key: 'Enter' });
   expect(picked).toEqual([options.find((o) => !o.disabled)!.value]);
 });
+
+test('aria-label names a select whose label holds a button', () => {
+  render(<Select variant="soft" aria-label="Model" label={<>Model <button>More about this</button></>} options={options} value={null} onChange={() => {}} />);
+  expect(screen.getByRole('combobox', { name: 'Model' })).toBeTruthy();
+});
+
+test('a hidden label still names the select', () => {
+  const { container } = render(<Select hideLabel variant="outlined" label="Country" options={options} value={null} onChange={() => {}} />);
+  expect(screen.getByRole('combobox', { name: 'Country' })).toBeTruthy();
+  expect(container.querySelector('.ydw-field-label, legend')).toBeNull();
+});

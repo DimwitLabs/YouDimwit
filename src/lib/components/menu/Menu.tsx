@@ -224,6 +224,8 @@ export interface MenuItemProps {
    * Multi-select (menuitemcheckbox) stays open; with `single` it is a menuitemradio and closes the menu.
    */
   selected?: boolean;
+  /** Where a selected item shows its check: in place of the icon, or at the `end` with the icon kept. @default 'start' */
+  check?: 'start' | 'end';
   /** With `selected`: one item of the group at a time, like a radio button. */
   single?: boolean;
   disabled?: boolean;
@@ -240,7 +242,7 @@ export interface MenuItemProps {
   onSelect?: () => void;
 }
 
-export function MenuItem({ label, icon, supporting, trailingText, trailingIcon, badge, selected, single, disabled, keepOpen, tone, href, target, rel, download, onSelect }: MenuItemProps) {
+export function MenuItem({ label, icon, supporting, trailingText, trailingIcon, badge, selected, check = 'start', single, disabled, keepOpen, tone, href, target, rel, download, onSelect }: MenuItemProps) {
   const ripple = useRipple<HTMLElement>(disabled);
   const link = !!href && !disabled;
   const Tag = link ? Anchor : 'button';
@@ -266,7 +268,7 @@ export function MenuItem({ label, icon, supporting, trailingText, trailingIcon, 
       onClick={(e: MouseEvent<HTMLElement>) => select(e.currentTarget)}
     >
       {ripple.ripples}
-      {(icon || selected !== undefined) && <span className="ydw-menu-icon">{selected ? <Icon name="check" /> : icon}</span>}
+      {(icon || (selected !== undefined && check === 'start')) && <span className="ydw-menu-icon">{selected && check === 'start' ? <Icon name="check" /> : icon}</span>}
       <span className="ydw-menu-text">
         <span className="ydw-menu-label">{label}</span>
         {supporting && <span className="ydw-menu-supporting">{supporting}</span>}
@@ -274,6 +276,7 @@ export function MenuItem({ label, icon, supporting, trailingText, trailingIcon, 
       {badge && <span className="ydw-menu-badge">{badge}</span>}
       {trailingText && <span className="ydw-menu-trailing">{trailingText}</span>}
       {trailingIcon && <span className="ydw-menu-icon">{trailingIcon}</span>}
+      {selected && check === 'end' && <span className="ydw-menu-icon"><Icon name="check" /></span>}
     </Tag>
   );
 }

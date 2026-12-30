@@ -33,3 +33,10 @@ test('focus leaving a menu with a footer closes it, but not on its way to the tr
   fireEvent.blur(screen.getByText('Dark'), { relatedTarget: screen.getByText('Next') });
   expect(surface.hidePopover).toHaveBeenCalledOnce();
 });
+
+test('check="end" keeps the icon of a selected item', () => {
+  render(<MenuItem label="Card" icon={<i data-testid="own" />} selected check="end" />);
+  const item = screen.getByRole('menuitemcheckbox', { hidden: true });
+  expect(item.contains(screen.getByTestId('own'))).toBe(true);
+  expect(item.lastElementChild?.textContent).toBe('check');
+});

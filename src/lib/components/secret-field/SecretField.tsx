@@ -7,7 +7,8 @@ import { TextField } from '../text-field/TextField';
 import './secret-field.css';
 
 export interface SecretFieldProps {
-  label: string;
+  /** Text, or text with a small button beside it. */
+  label: ReactNode;
   /** Whether a secret is stored already. The stored one never reaches this component. */
   saved: boolean;
   /** The new secret being typed. Set it back to '' once it is saved, and the field closes. */
@@ -29,6 +30,7 @@ export interface SecretFieldProps {
 /** A key or token that can be replaced or removed, but never read back. */
 export function SecretField({ label, saved, value, onChange, onRemove, supporting, error, placeholder, name, disabled, className }: SecretFieldProps) {
   const id = useId();
+  const named = (verb: string) => (typeof label === 'string' ? `${verb} ${label}` : verb);
   const [mode, setMode] = useState<'idle' | 'replacing' | 'kept'>('idle');
   const typed = useRef('');
 
@@ -48,8 +50,8 @@ export function SecretField({ label, saved, value, onChange, onRemove, supportin
           <span className="ydw-field-leading"><Icon name="key" size={20} /></span>
           <span className="ydw-secret-text">Saved, hidden</span>
           <span className="ydw-field-trailing">
-            <IconButton size="xs" icon={<Icon name="edit" />} aria-label={`Replace ${label}`} disabled={disabled} autoFocus={mode === 'kept'} onClick={() => setMode('replacing')} />
-            {onRemove && <IconButton size="xs" tone="danger" icon={<Icon name="delete" />} aria-label={`Remove ${label}`} disabled={disabled} onClick={onRemove} />}
+            <IconButton size="xs" icon={<Icon name="edit" />} aria-label={named('Replace')} disabled={disabled} autoFocus={mode === 'kept'} onClick={() => setMode('replacing')} />
+            {onRemove && <IconButton size="xs" tone="danger" icon={<Icon name="delete" />} aria-label={named('Remove')} disabled={disabled} onClick={onRemove} />}
           </span>
         </div>
       </div>

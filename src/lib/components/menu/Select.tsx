@@ -21,15 +21,24 @@ export interface SelectOption {
 }
 
 export interface SelectProps {
-  label: string;
+  /** Text, or text with a small button beside it on a `soft` select. */
+  label: ReactNode;
+  /** Keeps the label for screen readers only. */
+  hideLabel?: boolean;
+  /** The name a screen reader hears, for a label that holds more than its words. */
+  'aria-label'?: string;
   options: SelectOption[];
   /** The chosen option's value; null shows the field empty. */
   value: string | null;
   onChange(value: string): void;
   /** `soft`: a static label above a rounded filled box, like the soft text field. @default 'filled' */
   variant?: 'filled' | 'outlined' | 'soft';
+  /** 40px high instead of 48 or 56. A filled one stays 48px, to fit both lines. */
+  compact?: boolean;
   /** A search box over the options, matching their label and supporting text. Unset, it appears past 12 options. */
   search?: boolean;
+  /** The hint in the search box. @default 'Search' */
+  searchPlaceholder?: string;
   /** Colours a group's heading, by group name. */
   groupTone?: Record<string, 'primary'>;
   supporting?: ReactNode;
@@ -45,7 +54,7 @@ const SEARCH_PAST = 12;
  * select-only combobox pattern. Focus stays on the field, or moves to the search box when there is one;
  * the active option is aria-activedescendant.
  */
-export function Select({ label, options, value, onChange, variant = 'filled', search = options.length > SEARCH_PAST, groupTone, supporting, disabled, className }: SelectProps) {
+export function Select({ label, hideLabel, options, value, onChange, variant = 'filled', compact, search = options.length > SEARCH_PAST, searchPlaceholder = 'Search', groupTone, supporting, disabled, className, 'aria-label': name = typeof label === 'string' ? label : undefined }: SelectProps) {
   const id = useId();
   const boxRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -175,7 +184,7 @@ export function Select({ label, options, value, onChange, variant = 'filled', se
   const listId = `${id}-list`;
   const activeId = open && active >= 0 ? optionId(active) : undefined;
   const labelEl = (
-    <span id={labelId} className="ydw-field-label" aria-hidden="true">
+    <span id={labelId} className={hideLabel ? 'ydw-visually-hidden' : 'ydw-field-label'} aria-hidden={variant !== 'soft' || undefined}>
       {label}
     </span>
   );
@@ -186,6 +195,8 @@ export function Select({ label, options, value, onChange, variant = 'filled', se
         'ydw-field ydw-select',
         `ydw-field-${variant}`,
         disabled && 'ydw-field-disabled',
+        compact && 'ydw-field-compact',
+        hideLabel && 'ydw-field-bare',
         selected?.icon && 'ydw-field-has-leading',
         className,
       )}
@@ -197,7 +208,8 @@ export function Select({ label, options, value, onChange, variant = 'filled', se
         ref={boxRef}
         role="combobox"
         tabIndex={disabled ? -1 : 0}
-        aria-labelledby={labelId}
+        aria-label={name}
+        aria-labelledby={name ? undefined : labelId}
         aria-describedby={supporting ? helpId : undefined}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -225,9 +237,11 @@ export function Select({ label, options, value, onChange, variant = 'filled', se
         </span>
         {variant === 'outlined' && (
           <fieldset className="ydw-field-outline" aria-hidden="true">
-            <legend>
-              <span>{label}</span>
-            </legend>
+            {!hideLabel && (
+              <legend>
+                <span>{label}</span>
+              </legend>
+            )}
           </fieldset>
         )}
       </div>
@@ -251,13 +265,13 @@ export function Select({ label, options, value, onChange, variant = 'filled', se
             <input
               ref={searchRef}
               role="combobox"
-              aria-label={`Search ${label}`}
+              aria-label={name ? `Search ${name}` : 'Search'}
               aria-expanded
               aria-controls={listId}
               aria-activedescendant={activeId}
               aria-autocomplete="list"
               autoComplete="off"
-              placeholder="Search"
+              placeholder={searchPlaceholder}
               value={query}
               onChange={(e) => find(e.target.value)}
               onKeyDown={onKeyDown}
@@ -265,7 +279,7 @@ export function Select({ label, options, value, onChange, variant = 'filled', se
             />
           </label>
         )}
-        <div id={listId} role="listbox" aria-labelledby={labelId} className="ydw-select-options">
+        <div id={listId} role="listbox" aria-label={name} aria-labelledby={name ? undefined : labelId} className="ydw-select-options">
           {groups.map((g, gi) => {
             const items = g.items.map((i) => (
               <Option key={i} id={optionId(i)} option={options[i]} selected={i === chosen} active={open && i === active} onPick={() => pick(i)} />
