@@ -95,6 +95,7 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
     id: inputId,
     className: 'ydw-field-input',
     placeholder: rest.placeholder ?? ' ',
+    'data-autofocus': rest.autoFocus || undefined,
     'aria-invalid': error ? true : undefined,
     'aria-describedby': help || counts ? helpId : undefined,
     onFocus: (e: never) => {

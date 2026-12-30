@@ -9,6 +9,30 @@ export const own = (fn: ((e: SyntheticEvent) => void) | undefined) => (e: Synthe
 export const closedByBrowser = (open: boolean | undefined, onClose: (() => void) | undefined) =>
   own((e) => open && !(e.currentTarget as HTMLDialogElement).open && onClose?.());
 
+const CONTROLS = 'a[href], button:enabled, input:enabled, select:enabled, textarea:enabled, [tabindex]:not([tabindex="-1"])';
+
+/**
+ * React's autoFocus runs while the dialog is still closed, so the kit's controls mark themselves with `data-autofocus` for here.
+ * Without one, the browser may focus a scrolling body instead of the control inside it. That is right only when no control is in view.
+ */
+function focusFirst(d: HTMLDialogElement) {
+  const wanted = [...d.querySelectorAll<HTMLElement>('[data-autofocus]')].find((el) => el.closest('dialog') === d);
+  if (wanted) return wanted.focus();
+  const box = document.activeElement;
+  if (!(box instanceof HTMLElement) || box === d || !d.contains(box) || box.matches(CONTROLS)) return;
+  const first = box.querySelector<HTMLElement>(CONTROLS);
+  if (first && first.getBoundingClientRect().bottom <= box.getBoundingClientRect().bottom) first.focus();
+}
+
+/** The browser focuses a control as it shows the dialog, and scrolls the region sideways to one that is still sliding in. */
+function showInPlace(d: HTMLDialogElement) {
+  const at: [Element, number][] = [];
+  for (let el = d.parentElement; el; el = el.parentElement) at.push([el, el.scrollLeft]);
+  d.show();
+  focusFirst(d);
+  for (const [el, left] of at) if (el.scrollLeft !== left) el.scrollLeft = left;
+}
+
 /**
  * Opens and closes a <dialog> with `open`: as a modal over the window, or, when `contained`, in place over its nearest positioned ancestor.
  * A contained dialog is not modal, so the caller draws a `Scrim`; while it is open its siblings other than the scrim are inert and Esc closes it.
@@ -22,8 +46,11 @@ export function useDialog(ref: RefObject<HTMLElement | null>, open: boolean, con
     if (!(d instanceof HTMLDialogElement)) return;
     if (open && !d.open) {
       opener.current = document.activeElement;
-      if (contained) d.show();
-      else d.showModal();
+      if (contained) showInPlace(d);
+      else {
+        d.showModal();
+        focusFirst(d);
+      }
     }
     if (!open && d.open) d.close();
   });

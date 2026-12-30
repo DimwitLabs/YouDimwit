@@ -60,6 +60,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       )}
     </>
   );
+  const wantsFocus = rest.autoFocus || undefined;
   const busy = loading && { 'aria-busy': true, 'aria-disabled': true, onClick: ignore };
   if (href && !rest.disabled) {
     const { disabled: _, ...link } = rest;
@@ -68,6 +69,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         ref={ref as Ref<HTMLAnchorElement>}
         {...(link as AnchorHTMLAttributes<HTMLAnchorElement>)}
         {...busy}
+        data-autofocus={wantsFocus}
         href={href}
         target={target}
         rel={rel}
@@ -87,6 +89,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       data-selected={selected || undefined}
       {...rest}
       {...busy}
+      data-autofocus={wantsFocus}
       onPointerDown={chain(ripple.handlers.onPointerDown, onPointerDown)}
       className={classes}
     >

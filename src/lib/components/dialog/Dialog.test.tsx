@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
+import { Button } from '../button/Button';
 import { DateRangePickerDialog } from '../date-picker/DatePicker';
 import { NavigationDrawer } from '../navigation-drawer/NavigationDrawer';
 import { NavigationRail } from '../navigation-rail/NavigationRail';
@@ -45,6 +46,26 @@ test('Esc in a dialog opened from a contained one leaves the contained one open'
   render(<div><Dialog contained open onClose={outer} headline="Outer"><Dialog open onClose={() => {}} headline="Inner"><button type="button">Deep</button></Dialog></Dialog></div>);
   fireEvent.keyDown(screen.getByText('Deep'), { key: 'Escape' });
   expect(outer).not.toHaveBeenCalled();
+});
+
+test('autoFocus picks the button, though the dialog was closed as it mounted', () => {
+  const at = (open: boolean) => <Dialog open={open} onClose={() => {}} headline="Delete?" actions={<><Button>Delete</Button><Button autoFocus>Keep</Button></>}>Sure?</Dialog>;
+  const { rerender } = render(at(false));
+  (document.activeElement as HTMLElement).blur();
+  rerender(at(true));
+  expect(document.activeElement?.textContent).toBe('Keep');
+});
+
+test('a scrolling body hands focus to its first control', () => {
+  const show = vi.spyOn(HTMLDialogElement.prototype, 'showModal').mockImplementation(function (this: HTMLDialogElement) {
+    this.open = true;
+    const body = this.querySelector<HTMLElement>('.ydw-dialog-body')!;
+    body.tabIndex = -1; // Chrome focuses it as a scroller, which jsdom has no notion of
+    body.focus();
+  });
+  render(<Dialog open onClose={() => {}} headline="Add user"><input aria-label="Name" /></Dialog>);
+  expect(document.activeElement).toBe(screen.getByLabelText('Name'));
+  show.mockRestore();
 });
 
 test('Esc still closes it after focus falls to the body', () => {
@@ -140,6 +161,17 @@ test('a dialog whose parent closes it a moment later does not come back first', 
   fireEvent(d, new Event('close'));
   expect(onClose).toHaveBeenCalledOnce();
   expect(d.open).toBe(false);
+});
+
+test('a contained dialog puts the scroll back after autoFocus moved it', () => {
+  const at = (open: boolean) => <div data-testid="region"><Dialog contained open={open} onClose={() => {}} headline="Note" actions={<Button autoFocus>Keep</Button>} /></div>;
+  const { rerender } = render(at(false));
+  const region = screen.getByTestId('region');
+  const focus = vi.spyOn(HTMLElement.prototype, 'focus').mockImplementation(() => void (region.scrollLeft = 285));
+  rerender(at(true));
+  expect(focus).toHaveBeenCalled();
+  expect(region.scrollLeft).toBe(0);
+  focus.mockRestore();
 });
 
 test.each([
