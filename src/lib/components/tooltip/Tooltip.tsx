@@ -1,4 +1,4 @@
-import { cloneElement, useEffect, useId, useRef, type ReactElement, type ReactNode } from 'react';
+import { cloneElement, useCallback, useEffect, useId, useRef, type CSSProperties, type ReactElement, type ReactNode, type Ref } from 'react';
 import { cx } from '../../internal/interaction';
 import { useAnchor } from '../../internal/anchor';
 import './tooltip.css';
@@ -24,6 +24,8 @@ export interface TooltipProps {
   text?: string;
   /** Plain tooltips sit above by default; use below for controls in a top app bar. */
   placement?: 'above' | 'below';
+  /** Plain tooltips: comes and goes with the pointer, without the half-second wait or the 1.5 seconds it stays on. */
+  instant?: boolean;
   /** Rich tooltips: a subhead, supporting text and up to two text buttons; they stay open while hovered or focused. */
   subhead?: string;
   supporting?: ReactNode;
@@ -32,7 +34,7 @@ export interface TooltipProps {
   persistent?: boolean;
 }
 
-export function Tooltip({ children: child, wrap, text, placement = 'above', subhead, supporting, actions, persistent }: TooltipProps) {
+export function Tooltip({ children: child, wrap, text, placement = 'above', instant, subhead, supporting, actions, persistent }: TooltipProps) {
   const id = useId();
   const wrapped = wrap || typeof child === 'string';
   // A control that is enabled for now takes focus itself; a second stop on the wrapper would be in the way.
@@ -48,8 +50,19 @@ export function Tooltip({ children: child, wrap, text, placement = 'above', subh
   const tip = useRef<HTMLDivElement>(null);
   const rich = !text;
   const sticky = rich && persistent;
+  const atOnce = !rich && instant;
   const { triggerStyle, popoverStyle } = useAnchor(trigger, tip, rich ? 'below' : placement);
   const timer = useRef(0);
+  const own = children.props as { ref?: Ref<HTMLElement>; style?: CSSProperties };
+  const ownRef = own.ref;
+  const setTrigger = useCallback(
+    (el: HTMLElement | null) => {
+      trigger.current = el;
+      if (typeof ownRef === 'function') return ownRef(el);
+      if (ownRef) ownRef.current = el;
+    },
+    [ownRef],
+  );
 
   useEffect(() => {
     const t = trigger.current;
@@ -67,8 +80,8 @@ export function Tooltip({ children: child, wrap, text, placement = 'above', subh
       clearTimeout(timer.current);
       timer.current = window.setTimeout(fn, ms);
     };
-    const show = () => schedule(showNow, SHOW_DELAY_MS);
-    const hide = () => schedule(() => open() && p.hidePopover(), HIDE_DELAY_MS);
+    const show = () => (atOnce ? showNow() : schedule(showNow, SHOW_DELAY_MS));
+    const hide = () => schedule(() => open() && p.hidePopover(), atOnce ? 0 : HIDE_DELAY_MS);
     const keepOpen = () => clearTimeout(timer.current);
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && open() && p.hidePopover();
     let pressTimer = 0;
@@ -104,14 +117,15 @@ export function Tooltip({ children: child, wrap, text, placement = 'above', subh
       clearTimeout(pressTimer);
       for (const [target, type, fn] of on) target.removeEventListener(type, fn);
     };
-  }, [sticky, wrapped]);
+  }, [sticky, atOnce, wrapped]);
 
   return (
     <>
       {cloneElement(children as ReactElement<Record<string, unknown>>, {
-        ref: trigger,
+        ref: setTrigger,
         'aria-describedby': id,
-        style: { ...((children.props as { style?: object }).style), ...triggerStyle },
+        // A menu's button is already the menu's anchor, so it carries both names.
+        style: { ...own.style, anchorName: [own.style?.anchorName, triggerStyle.anchorName].filter(Boolean).join(', ') },
       })}
       <div
         ref={tip}
