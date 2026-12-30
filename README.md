@@ -45,6 +45,8 @@ Fonts are yours to load. The components expect Roboto (the variable one with a w
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
 ```
 
+The few words the components bring themselves, such as "Cancel" in a date picker, are in English. Dates follow the `locale` you give.
+
 ## Use it with a coding agent
 
 [`skill/SKILL.md`](skill/SKILL.md) teaches an agent to build with YouDimwit and to audit an app against it. It comes with [Dimwittery](https://github.com/DimwitLabs/Dimwittery) as `/dimwittery:you-dimwit`; for any other agent, copy the `skill` folder from this repository into its skills folder as `you-dimwit`.
