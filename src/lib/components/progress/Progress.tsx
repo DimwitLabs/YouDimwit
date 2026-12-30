@@ -43,6 +43,10 @@ function wavePath(width: number, mid: number, wavelength: number, amplitude: num
 }
 
 export interface LinearProgressProps extends ProgressProps {
+  /** With `wavy`: px from one crest to the next. @default 40, or 20 with no `value` */
+  wavelength?: number;
+  /** With `wavy`: px each crest rises above the middle. @default 3 */
+  amplitude?: number;
   /** Shorthand for an 8px thickness. */
   thick?: boolean;
   /**
@@ -57,15 +61,15 @@ export interface LinearProgressProps extends ProgressProps {
   valueText?: ReactNode;
 }
 
-export function LinearProgress({ value, wavy, thick, thickness = thick ? 8 : 4, stop = true, label, valueText, className, ...rest }: LinearProgressProps) {
+export function LinearProgress({ value, wavy, thick, thickness = thick ? 8 : 4, stop = true, wavelength: length, amplitude = LINEAR_AMPLITUDE, label, valueText, className, ...rest }: LinearProgressProps) {
   const indeterminate = value == null;
-  const height = wavy ? thickness + LINEAR_AMPLITUDE * 2 : thickness;
-  const wavelength = indeterminate ? LINEAR_INDETERMINATE_WAVELENGTH : LINEAR_WAVELENGTH;
+  const height = wavy ? thickness + amplitude * 2 : thickness;
+  const wavelength = length ?? (indeterminate ? LINEAR_INDETERMINATE_WAVELENGTH : LINEAR_WAVELENGTH);
   const active = (
     <div className="ydw-linear-active">
       {wavy ? (
         <svg className="ydw-linear-wave" height={height} aria-hidden="true" style={{ ['--wavelength' as string]: `${wavelength}px` }}>
-          <path d={wavePath(2400, height / 2, wavelength, LINEAR_AMPLITUDE)} />
+          <path d={wavePath(2400, height / 2, wavelength, amplitude)} />
         </svg>
       ) : (
         <span className="ydw-linear-bar" />

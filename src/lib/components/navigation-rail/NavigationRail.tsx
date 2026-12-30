@@ -90,9 +90,11 @@ export interface NavigationRailItemProps {
   /** A Badge on the icon. */
   badge?: ReactNode;
   onClick?: (e: MouseEvent<HTMLElement>) => void;
+  /** The browser's own tooltip, such as a keyboard shortcut. */
+  title?: string;
 }
 
-export function NavigationRailItem({ icon, label, href, active, badge, onClick }: NavigationRailItemProps) {
+export function NavigationRailItem({ icon, label, href, active, badge, onClick, title }: NavigationRailItemProps) {
   const ripple = useRipple<HTMLElement>();
   const content = (
     <>
@@ -111,6 +113,7 @@ export function NavigationRailItem({ icon, label, href, active, badge, onClick }
     'aria-current': active ? ('page' as const) : undefined,
     'data-active': active || undefined,
     onClick,
+    title,
     onPointerDown: ripple.handlers.onPointerDown,
   };
   return href ? (

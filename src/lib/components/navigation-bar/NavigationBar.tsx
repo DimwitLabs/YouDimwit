@@ -66,9 +66,11 @@ export interface NavigationBarItemProps {
   /** A Badge; it overlaps the top end of the icon. */
   badge?: ReactNode;
   onClick?: (e: MouseEvent<HTMLElement>) => void;
+  /** The browser's own tooltip, such as a keyboard shortcut. */
+  title?: string;
 }
 
-export function NavigationBarItem({ icon, label, href, active, badge, onClick }: NavigationBarItemProps) {
+export function NavigationBarItem({ icon, label, href, active, badge, onClick, title }: NavigationBarItemProps) {
   const ripple = useRipple<HTMLElement>();
   const content = (
     <>
@@ -88,6 +90,7 @@ export function NavigationBarItem({ icon, label, href, active, badge, onClick }:
     'aria-current': active ? ('page' as const) : undefined,
     'data-active': active || undefined,
     onClick,
+    title,
     onPointerDown: ripple.handlers.onPointerDown,
   };
   return href ? <Anchor href={href} {...props}>{content}</Anchor> : <button type="button" {...props}>{content}</button>;

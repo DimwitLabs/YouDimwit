@@ -10,11 +10,13 @@ export interface ChatProps {
   label: string;
   /** ChatMessage, ChatTyping and ChatSuggestions, oldest first. */
   children: ReactNode;
+  /** Turn off when replies are typed out piece by piece, and announce each whole one yourself. @default true */
+  live?: boolean;
   className?: string;
 }
 
 /** A scrolling conversation that keeps to its newest message and announces new ones politely. */
-export function Chat({ label, children, className }: ChatProps) {
+export function Chat({ label, children, live = true, className }: ChatProps) {
   const log = useRef<HTMLDivElement>(null);
   const height = useRef(0);
   useLayoutEffect(() => {
@@ -25,7 +27,7 @@ export function Chat({ label, children, className }: ChatProps) {
     el.scrollTop = el.scrollHeight;
   });
   return (
-    <div ref={log} role="log" aria-label={label} className={cx('ydw-chat', className)}>
+    <div ref={log} role="log" aria-live={live ? undefined : 'off'} aria-label={label} className={cx('ydw-chat', className)}>
       {children}
     </div>
   );
@@ -37,7 +39,7 @@ export interface ChatMessageProps {
   children: ReactNode;
   /** Theirs only: a 32px avatar, shown beside the last message of a run. */
   avatar?: ReactNode;
-  /** A short line under the bubble, such as the time or "Read". */
+  /** A short line under the bubble, such as the time or "Read", or small buttons. */
   meta?: ReactNode;
 }
 

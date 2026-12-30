@@ -24,7 +24,7 @@ export function PageHeader({ title, subtitle, leading, actions, level = 1, class
         {leading}
         <div className="ydw-page-header-text">
           <Heading className="ydw-page-header-title">{title}</Heading>
-          {subtitle && <p className="ydw-page-header-subtitle">{subtitle}</p>}
+          {subtitle && <div className="ydw-page-header-subtitle">{subtitle}</div>}
         </div>
       </div>
       {actions && <div className="ydw-page-header-actions">{actions}</div>}

@@ -93,12 +93,18 @@
   padding-block: 4px;
 }
 /* The buttons take the pill's own colours, so they read on it in every scheme. */
-.ydw-step-actions .ydw-button-outlined {
+.ydw-step-blocked > .ydw-step-actions .ydw-button-outlined {
   color: inherit;
   box-shadow: inset 0 0 0 1px currentColor;
 }
-.ydw-step:not(.ydw-step-ask) > .ydw-step-actions .ydw-button-filled {
+.ydw-step-blocked:not(.ydw-step-ask) > .ydw-step-actions .ydw-button-filled {
   background: var(--ydw-color-on-warning-container);
   color: var(--ydw-color-warning-container);
+}
+}
+@layer ydw.components {
+/* The bar's own track is the colour of the running step. */
+.ydw-step-note .ydw-linear-track {
+  background: rgb(from currentColor r g b / 0.24);
 }
 }

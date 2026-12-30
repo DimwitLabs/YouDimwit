@@ -1,6 +1,7 @@
 import { useId, useState, type DragEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
 import type { MaterialShapeName } from '../../shapes';
+import { Icon } from '../icon/Icon';
 import { LoadingIndicator } from '../loading-indicator/LoadingIndicator';
 import { ShapeBadge } from '../shape-badge/ShapeBadge';
 import './drop-zone.css';
@@ -10,6 +11,8 @@ export interface DropZoneProps {
   icon?: ReactNode;
   /** The shape behind the icon. @default 'cookie9Sided' */
   shape?: MaterialShapeName;
+  /** What sits behind the icon: a Material shape, a rounded square, or nothing. @default 'shape' */
+  badge?: 'shape' | 'tile' | 'none';
   title: ReactNode;
   /** What it takes, such as "CSV or OFX, up to 10 MB". */
   hint?: ReactNode;
@@ -30,7 +33,7 @@ export interface DropZoneProps {
 }
 
 /** A dashed area that takes dropped files, or opens the file chooser through a real file input. */
-export function DropZone({ icon = 'upload_file', shape = 'cookie9Sided', title, hint, accept, multiple, busy, busyLabel = 'Working', disabled, onFiles, onFile, className }: DropZoneProps) {
+export function DropZone({ icon = 'upload_file', shape = 'cookie9Sided', badge = 'shape', title, hint, accept, multiple, busy, busyLabel = 'Working', disabled, onFiles, onFile, className }: DropZoneProps) {
   const id = useId();
   const [over, setOver] = useState(false);
   const off = busy || disabled;
@@ -82,7 +85,7 @@ export function DropZone({ icon = 'upload_file', shape = 'cookie9Sided', title, 
         }}
       />
       <span className="ydw-drop-zone-badge">
-        {busy ? <LoadingIndicator size={56} aria-label={busyLabel} /> : <ShapeBadge shape={shape} icon={over ? 'download' : icon} size={56} />}
+        {busy ? <LoadingIndicator size={56} aria-label={busyLabel} /> : badge === 'shape' ? <ShapeBadge shape={shape} icon={over ? 'download' : icon} size={56} /> : <span className={`ydw-drop-zone-${badge === 'tile' ? 'tile' : 'icon'}`}><Icon>{over ? 'download' : icon}</Icon></span>}
       </span>
       <span className="ydw-drop-zone-title">{busy ? busyLabel : title}</span>
       {hint && (

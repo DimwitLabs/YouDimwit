@@ -57,3 +57,20 @@
   letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 }
 }
+@layer ydw.components {
+.ydw-drop-zone-tile,
+.ydw-drop-zone-icon {
+  display: grid;
+  place-items: center;
+  color: var(--md-sys-color-on-surface-variant);
+  --ydw-icon-size: 32px;
+}
+.ydw-drop-zone-tile {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  --ydw-icon-size: 28px;
+}
+}

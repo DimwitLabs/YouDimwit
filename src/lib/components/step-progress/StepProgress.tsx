@@ -8,11 +8,11 @@ export interface StepProgressStep {
   label: string;
   /** `blocked` has stopped and needs a person. */
   state: 'pending' | 'active' | 'done' | 'blocked';
-  /** A second line: what it is doing, or why it stopped. */
-  note?: string;
+  /** A second line: what it is doing, or why it stopped. Takes a LinearProgress too. */
+  note?: ReactNode;
   /** A blocked step's look: `warning` for a problem (default), `ask` for a plain question. */
   tone?: 'ask' | 'warning';
-  /** A blocked step's own buttons, in place of the list's proceed and cancel. Use `xs` ones. */
+  /** The step's own buttons, in any state; on a blocked step they replace the list's proceed and cancel. Use `xs` ones. */
   actions?: ReactNode;
 }
 
@@ -42,11 +42,11 @@ export function StepProgress({ steps, onProceed, onCancel, proceedLabel = 'Go on
             {s.state === 'done' && <Icon name="check" />}
             {s.state === 'blocked' && <Icon name={s.tone === 'ask' ? 'help' : 'warning'} />}
           </span>
-          <span className="ydw-step-text">
+          <div className="ydw-step-text">
             <span className="ydw-step-label">{s.label}</span>
-            {s.note && <span className="ydw-step-note">{s.note}</span>}
-          </span>
-          {s.state === 'blocked' && (s.actions || onProceed || onCancel) && (
+            {s.note && <div className="ydw-step-note">{s.note}</div>}
+          </div>
+          {(s.actions || (s.state === 'blocked' && (onProceed || onCancel))) && (
             <span className="ydw-step-actions">
               {s.actions ?? (
                 <>
