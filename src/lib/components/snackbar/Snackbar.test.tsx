@@ -1,6 +1,8 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
+import { Dialog } from '../dialog/Dialog';
+import { BottomSheet } from '../bottom-sheet/BottomSheet';
 import { SnackbarHost, snackbar, useSnackbar, type SnackbarOptions } from './Snackbar';
 
 afterEach(() => {
@@ -17,7 +19,7 @@ function Show({ options }: { options?: SnackbarOptions }) {
 const mount = (options?: SnackbarOptions) => {
   vi.useFakeTimers();
   render(<SnackbarHost><Show options={options} /></SnackbarHost>);
-  act(() => void vi.advanceTimersByTime(10_000));
+  act(() => void vi.advanceTimersByTime(4_000));
   return document.querySelector<HTMLElement>('.ydw-snackbar')!;
 };
 
@@ -81,4 +83,71 @@ test('on a server nothing is kept for a host that never comes', () => {
   vi.unstubAllGlobals();
   render(<SnackbarHost><p>Page</p></SnackbarHost>);
   expect(screen.queryByText('From the server')).toBeNull();
+});
+
+const none = () => {};
+const inDialog = () => !!document.querySelector('.ydw-snackbar-region')!.closest('dialog');
+
+/** jsdom has neither modals nor popovers, so these stand in for them. */
+function withTopLayer() {
+  HTMLDialogElement.prototype.showModal ??= none;
+  HTMLDialogElement.prototype.close ??= none;
+  HTMLElement.prototype.showPopover ??= none;
+  HTMLElement.prototype.hidePopover ??= none;
+  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+  vi.spyOn(HTMLDialogElement.prototype, 'showModal').mockImplementation(function (this: HTMLDialogElement) { this.open = true; });
+  vi.spyOn(HTMLDialogElement.prototype, 'close').mockImplementation(function (this: HTMLDialogElement) { this.open = false; this.dispatchEvent(new Event('close')); });
+  const css = document.createElement('style');
+  css.textContent = '.ydw-snackbar-region { position: fixed }';
+  document.head.append(css);
+  return () => { css.remove(); vi.restoreAllMocks(); vi.unstubAllGlobals(); };
+}
+
+test('snackbars sit in the top modal while one is open, and come back when it closes or is dropped', async () => {
+  const undo = withTopLayer();
+  const page = (one: boolean, two: boolean | null, more?: ReactNode) => (
+    <SnackbarHost>
+      <Dialog open={one} onClose={none} headline="One" />
+      {two !== null && <Dialog open={two} onClose={none} headline="Two" />}
+      {more}
+    </SnackbarHost>
+  );
+  const { rerender } = render(page(false, false));
+  act(() => void snackbar('Refused', { tone: 'error' }));
+  const bar = document.querySelector('.ydw-snackbar')!;
+  const heading = () => document.querySelector('.ydw-snackbar-region')!.closest('dialog')?.querySelector('h1')?.textContent;
+  expect(heading()).toBeUndefined();
+  rerender(page(true, false));
+  expect(heading()).toBe('One');
+  rerender(page(true, true));
+  expect(heading()).toBe('Two');
+  rerender(page(true, null));
+  expect(heading()).toBe('One');
+  // Raised in the same step as the close, the message must still be there after it.
+  act(() => { snackbar('Saved'); rerender(page(false, null)); });
+  expect(inDialog()).toBe(false);
+  expect(document.querySelector('.ydw-snackbar')).toBe(bar);
+  fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+  fireEvent.transitionEnd(bar);
+  expect(bars()).toEqual(['Saved']);
+  await act(async () => {});
+  undo();
+});
+
+test('a bottom sheet holds them too', () => {
+  const undo = withTopLayer();
+  const page = (open: boolean) => <SnackbarHost><BottomSheet open={open} onClose={none} aria-label="Sheet">Body</BottomSheet></SnackbarHost>;
+  const { rerender } = render(page(true));
+  expect(inDialog()).toBe(true);
+  rerender(page(false));
+  expect(inDialog()).toBe(false);
+  undo();
+});
+
+test('a fade that never ends still lets the next one through', () => {
+  vi.useFakeTimers();
+  render(<SnackbarHost><span /></SnackbarHost>);
+  act(() => { snackbar('First').close(); snackbar('Second'); });
+  act(() => void vi.advanceTimersByTime(1000));
+  expect(bars()).toEqual(['Second']);
 });

@@ -1,6 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Anchor } from '../../internal/link';
 import { cx } from '../../internal/interaction';
+import { topModal, watchModals } from '../../internal/modal';
 import { Icon } from '../icon/Icon';
 import { CircularProgress } from '../progress/Progress';
 import './snackbar.css';
@@ -65,8 +67,7 @@ export function snackbar(message: string, options: SnackbarOptions = {}): Snackb
       const now = item;
       edit((q) => (q.some((i) => i.id === now.id) ? q.map((i) => (i.id === now.id ? now : i)) : [...q, now]));
     },
-    // The one on screen fades out; one still waiting just goes.
-    close: () => edit((q) => q.flatMap((i, at) => (i.id !== item.id ? [i] : at === 0 ? [{ ...i, closing: true }] : []))),
+    close: () => edit((q) => q.map((i) => (i.id === item.id ? { ...i, closing: true } : i))),
   };
 }
 
@@ -76,48 +77,74 @@ const nowhere = () => {};
 /** Shows one snackbar at a time and queues the rest, as M3 specifies. Shows in the nearest SnackbarHost; for a handle to update or close one, use `snackbar`. */
 export const useSnackbar = () => useContext(SnackbarContext) ?? nowhere;
 
+/** Where snackbars show. While a modal dialog or sheet is open they sit inside it, so their buttons keep working, and they go back to the page when it closes. */
 export function SnackbarHost({ children }: { children: ReactNode }) {
   const [queue, setQueue] = useState<Item[]>([]);
   const nested = useContext(SnackbarContext) !== null;
-  const show = useCallback((message: string, options: SnackbarOptions = {}) => setQueue(add({ id: nextId++, message, ...options })), []);
-  const current = queue[0];
-  const dismiss = useCallback(() => setQueue((q) => q.slice(1)), []);
-  const region = useRef<HTMLDivElement>(null);
-  const id = current?.id;
+  // One on screen fades out when closed; one still waiting just goes.
+  const change = useCallback<Edit>((by) => setQueue((q) => by(q).filter((i, at) => !i.closing || at === 0)), []);
+  const show = useCallback((message: string, options: SnackbarOptions = {}) => change(add({ id: nextId++, message, ...options })), [change]);
+  const dismiss = useCallback((id: number) => setQueue((q) => q.filter((i) => i.id !== id)), []);
+  const home = useRef<HTMLDivElement>(null);
+  // An element of our own, so it can move between the page and a dialog without React starting its snackbars over.
+  const [region, setRegion] = useState<HTMLElement | null>(null);
+  const shown = queue.slice(0, 1);
+  const latest = shown.at(-1)?.id;
 
   useEffect(() => {
     if (nested) return;
-    hosts.push(setQueue);
+    hosts.push(change);
     const waiting = early.filter((i) => !i.closing);
     early = [];
-    if (waiting.length) setQueue((q) => [...q, ...waiting]);
-    return () => void hosts.splice(hosts.indexOf(setQueue), 1);
-  }, [nested]);
+    if (waiting.length) change((q) => [...q, ...waiting]);
+    return () => void hosts.splice(hosts.indexOf(change), 1);
+  }, [nested, change]);
 
-  // Shown again for each snackbar so it sits above a dialog that opened in between; the top layer goes by who came last.
+  useLayoutEffect(() => {
+    const el = document.createElement('div');
+    el.className = 'ydw-snackbar-region';
+    home.current!.append(el);
+    setRegion(el);
+    return () => el.remove();
+  }, []);
+
+  // Shown again for each snackbar and each modal, since the top layer goes by who came last.
   useEffect(() => {
-    const el = region.current;
-    // A region an app has placed inside a container stays there: the top layer would lift it out to the window.
-    if (id === undefined || !el?.showPopover || getComputedStyle(el).position !== 'fixed') return;
-    // Set here, not in the markup, so a browser without popovers keeps the plain fixed region.
-    el.popover = 'manual';
-    el.showPopover();
-    return () => el.hidePopover();
-  }, [id]);
+    if (!region) return;
+    const place = () => {
+      if (!home.current?.isConnected) return;
+      // A dialog dropped by its parent took the region with it.
+      if (!region.isConnected) home.current.append(region);
+      // A region an app has placed inside a container stays there: the top layer would lift it out to the window.
+      if (!region.showPopover || getComputedStyle(region).position !== 'fixed') return;
+      const parent = topModal() ?? home.current;
+      if (region.parentElement !== parent) parent.append(region);
+      // Set here, not in the markup, so a browser without popovers keeps the plain fixed region.
+      region.popover = 'manual';
+      region.hidePopover();
+      if (latest !== undefined) region.showPopover();
+    };
+    place();
+    return watchModals(place);
+  }, [region, latest]);
 
   return (
     <SnackbarContext.Provider value={show}>
       {children}
-      <div ref={region} className="ydw-snackbar-region" role="status" aria-live="polite">
-        {current && <Snackbar key={current.id} item={current} onDone={dismiss} />}
-      </div>
+      <div ref={home} className="ydw-snackbar-home" />
+      {region &&
+        createPortal(
+          // Stays on the page while empty, so the first message is read out too.
+          <div className="ydw-snackbar-stack" role="status">{shown.map((i) => <Snackbar key={i.id} item={i} onDone={dismiss} />)}</div>,
+          region,
+        )}
     </SnackbarContext.Provider>
   );
 }
 
 const toneIcons = { info: 'info', success: 'check_circle', warning: 'warning', error: 'error' } as const;
 
-function Snackbar({ item, onDone }: { item: Item; onDone: () => void }) {
+function Snackbar({ item, onDone }: { item: Item; onDone: (id: number) => void }) {
   const [leaving, setLeaving] = useState(false);
   const leave = useCallback(() => setLeaving(true), []);
   const duration = item.duration ?? (item.action || item.tone === 'error' || item.tone === 'loading' ? 0 : 4000);
@@ -134,6 +161,13 @@ function Snackbar({ item, onDone }: { item: Item; onDone: () => void }) {
     return () => clearTimeout(t);
   }, [duration, leave, item]);
 
+  // Moving into or out of a dialog cancels the fade, and then no event says it ended.
+  useEffect(() => {
+    if (!leaving) return;
+    const t = setTimeout(() => onDone(item.id), 1000);
+    return () => clearTimeout(t);
+  }, [leaving, item.id, onDone]);
+
   const actionClass = 'ydw-snackbar-action ydw-state ydw-focus';
   const act = () => {
     item.onAction?.();
@@ -141,7 +175,7 @@ function Snackbar({ item, onDone }: { item: Item; onDone: () => void }) {
   };
 
   return (
-    <div className={cx('ydw-snackbar', item.tone && `ydw-snackbar-${item.tone}`, item.shape === 'pill' && 'ydw-snackbar-pill', item.actionOnNewLine && 'ydw-snackbar-stacked')} data-leaving={leaving || undefined} onAnimationEnd={() => leaving && onDone()} onTransitionEnd={() => leaving && onDone()}>
+    <div className={cx('ydw-snackbar', item.tone && `ydw-snackbar-${item.tone}`, item.shape === 'pill' && 'ydw-snackbar-pill', item.actionOnNewLine && 'ydw-snackbar-stacked')} data-leaving={leaving || undefined} onTransitionEnd={(e) => leaving && e.target === e.currentTarget && onDone(item.id)}>
       {icon ? (
         <Icon filled className="ydw-snackbar-icon">{icon}</Icon>
       ) : (

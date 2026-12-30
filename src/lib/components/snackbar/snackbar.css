@@ -12,10 +12,17 @@
   background: none;
   color: inherit;
   overflow: visible;
-  display: flex;
-  justify-content: var(--ydw-snackbar-justify, center);
+  display: block;
   padding: 0 16px;
   pointer-events: none;
+}
+.ydw-snackbar-home {
+  display: contents;
+}
+.ydw-snackbar-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--ydw-snackbar-justify, center);
 }
 .ydw-snackbar {
   pointer-events: auto;
