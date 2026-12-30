@@ -1,4 +1,4 @@
-import { useId, useRef, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from 'react';
 import { ButtonVariantContext } from '../../internal/buttonVariant';
 import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
@@ -47,6 +47,25 @@ export function SideSheet({ open, onClose, title, subtitle, headerActions, child
   const titleId = useId();
 
   useDialog(ref, open && modal, contained, onClose);
+
+  // A phone lays its keyboard over the page without resizing it, so the sheet follows the area still in view.
+  useEffect(() => {
+    const area = window.visualViewport;
+    const sheet = ref.current;
+    if (!open || !modal || contained || !area || !sheet) return;
+    const fit = () => {
+      const zoomed = Math.abs(area.scale - 1) > 0.01;
+      sheet.style.setProperty('--ydw-visible-top', zoomed ? null : `${area.offsetTop}px`);
+      sheet.style.setProperty('--ydw-visible-height', zoomed ? null : `${area.height}px`);
+    };
+    fit();
+    area.addEventListener('resize', fit);
+    area.addEventListener('scroll', fit);
+    return () => {
+      area.removeEventListener('resize', fit);
+      area.removeEventListener('scroll', fit);
+    };
+  }, [open, modal, contained]);
 
   const content = (
     <ButtonVariantContext value="filled">

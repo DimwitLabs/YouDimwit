@@ -5,8 +5,8 @@
   position: fixed;
   inset-block: 0;
   inset-inline: auto 0;
-  margin: 0;
-  height: 100dvh;
+  margin: var(--ydw-visible-top, 0px) 0 0;
+  height: var(--ydw-visible-height, 100dvh);
   max-height: none;
   width: min(400px, calc(100vw - 56px));
   max-width: none;
@@ -27,7 +27,7 @@
 .ydw-side-sheet-detached {
   inset: 16px;
   inset-inline-start: auto;
-  height: calc(100dvh - 32px);
+  height: calc(var(--ydw-visible-height, 100dvh) - 32px);
   width: min(400px, calc(100vw - 72px));
   border-radius: var(--md-sys-shape-corner-large);
 }
