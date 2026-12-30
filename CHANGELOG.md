@@ -57,6 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Theme icons:** A line icon in `iconSet`, one with `fill="none"`, stays a line. It was filled in.
 - **Tooltip:** A menu's button inside one opens its menu beside the button, not in the corner of the window.
 - **Avatar:** A picture that fails to load gives way to the initials.
+- **Text field, secret field:** The button that shows what you typed is named by the field's label. It said "Show password" on every field.
 - **Text field:** A small button in a soft field's label no longer makes the label taller.
 - **Menus, fold cards, date picker, sentence filter:** Opening or closing something inside them no longer counts as opening or closing them.
 

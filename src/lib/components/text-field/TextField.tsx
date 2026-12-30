@@ -75,11 +75,12 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
       }}
     />
   );
+  const verb = shown ? 'Hide' : 'Show';
   const end =
     reveal && !multiline && type === 'password' ? (
       <>
         {trailing}
-        <IconButton icon={<Icon name={shown ? 'visibility_off' : 'visibility'} />} aria-label={shown ? 'Hide password' : 'Show password'} disabled={rest.disabled} onClick={() => setShown(!shown)} />
+        <IconButton icon={<Icon name={shown ? 'visibility_off' : 'visibility'} />} aria-label={typeof label === 'string' ? `${verb} ${label}` : verb} disabled={rest.disabled} onClick={() => setShown(!shown)} />
       </>
     ) : (
       (clear || trailing) ?? (error && <Icon name="error" />)
