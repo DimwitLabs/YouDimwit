@@ -1,7 +1,7 @@
-import { useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { ButtonVariantContext } from '../../internal/buttonVariant';
 import { cx } from '../../internal/interaction';
-import { own } from '../../internal/modal';
+import { modalOpened, own } from '../../internal/modal';
 import { animateSpring, type SpringAnimation } from '../../motion/animate';
 import { motionSchemes } from '../../motion/tokens';
 import { atLeast, useBreakpoint } from '../../internal/breakpoint';
@@ -106,6 +106,9 @@ function BottomSheetBody({ open, onClose, variant = 'modal', peekHeight = 56, ch
       });
     }
     return () => anim.current?.stop();
+  }, [open, mounted]);
+  useEffect(() => {
+    if (open && mounted && ref.current instanceof HTMLDialogElement) return modalOpened(ref.current);
   }, [open, mounted]);
 
   const detentNow = useRef(detent);

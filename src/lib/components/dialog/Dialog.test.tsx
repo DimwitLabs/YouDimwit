@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createRef, useState } from 'react';
+import { topModal } from '../../internal/modal';
 import { Button } from '../button/Button';
 import { DateRangePickerDialog } from '../date-picker/DatePicker';
 import { NavigationDrawer } from '../navigation-drawer/NavigationDrawer';
@@ -46,6 +47,20 @@ test('Esc in a dialog opened from a contained one leaves the contained one open'
   render(<div><Dialog contained open onClose={outer} headline="Outer"><Dialog open onClose={() => {}} headline="Inner"><button type="button">Deep</button></Dialog></Dialog></div>);
   fireEvent.keyDown(screen.getByText('Deep'), { key: 'Escape' });
   expect(outer).not.toHaveBeenCalled();
+});
+
+test('a dialog that refuses to close is on top again', () => {
+  const App = () => {
+    const [asked, ask] = useState(0);
+    return <Dialog open onClose={() => ask(asked + 1)} headline="Draft">{asked ? 'Discard changes?' : 'Text'}</Dialog>;
+  };
+  render(<App />);
+  const d = dialog();
+  d.open = false; // what Esc does
+  expect(topModal()).toBeUndefined();
+  fireEvent(d, new Event('close'));
+  expect(d.open).toBe(true);
+  expect(topModal()).toBe(d);
 });
 
 test('autoFocus picks the button, though the dialog was closed as it mounted', () => {

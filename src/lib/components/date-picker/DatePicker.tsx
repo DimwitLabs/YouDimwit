@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
-import { closedByBrowser } from '../../internal/modal';
+import { closedByBrowser, modalOpened } from '../../internal/modal';
 import { useAnchor } from '../../internal/anchor';
 import { Icon } from '../icon/Icon';
 import { IconButton } from '../icon-button/IconButton';
@@ -521,6 +521,7 @@ export function DateRangePickerDialog({ open, value, onClose, onConfirm, headlin
       d.showModal();
     }
     if (!open && d.open) d.close();
+    if (open) return modalOpened(d);
   }, [open]);
 
   useLayoutEffect(() => {

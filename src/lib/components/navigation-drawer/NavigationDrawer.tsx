@@ -1,7 +1,7 @@
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { Anchor } from '../../internal/link';
 import { cx, useRipple } from '../../internal/interaction';
-import { closedByBrowser } from '../../internal/modal';
+import { closedByBrowser, modalOpened } from '../../internal/modal';
 import './navigation-drawer.css';
 
 export interface NavigationDrawerProps {
@@ -24,6 +24,7 @@ export function NavigationDrawer({ modal, open, onClose, headline, children, cla
     if (!d) return;
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();
+    if (open) return modalOpened(d);
   }, [open]);
 
   const body = (

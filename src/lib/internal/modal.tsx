@@ -9,6 +9,35 @@ export const own = (fn: ((e: SyntheticEvent) => void) | undefined) => (e: Synthe
 export const closedByBrowser = (open: boolean | undefined, onClose: (() => void) | undefined) =>
   own((e) => open && !(e.currentTarget as HTMLDialogElement).open && onClose?.());
 
+let modals: HTMLDialogElement[] = [];
+const watchers = new Set<() => void>();
+const tell = () => watchers.forEach((watch) => watch());
+
+/** The modal on top. It makes the rest of the page inert, popovers included, so whatever must stay usable has to sit inside it. */
+export const topModal = () => modals.findLast((d) => d.isConnected && d.open);
+
+/** Runs `watch` whenever a modal opens or closes; returns the way to stop. */
+export function watchModals(watch: () => void) {
+  watchers.add(watch);
+  return () => void watchers.delete(watch);
+}
+
+const raise = (d: HTMLDialogElement) => {
+  modals = [...modals.filter((m) => m !== d), d];
+  tell();
+};
+
+/** Call from an effect once `d` is showing as a modal, and return the result as the effect's cleanup. */
+export function modalOpened(d: HTMLDialogElement) {
+  raise(d);
+  d.addEventListener('close', tell);
+  return () => {
+    d.removeEventListener('close', tell);
+    modals = modals.filter((m) => m !== d);
+    tell();
+  };
+}
+
 const CONTROLS = 'a[href], button:enabled, input:enabled, select:enabled, textarea:enabled, [tabindex]:not([tabindex="-1"])';
 
 /**
@@ -49,11 +78,15 @@ export function useDialog(ref: RefObject<HTMLElement | null>, open: boolean, con
       if (contained) showInPlace(d);
       else {
         d.showModal();
+        raise(d); // again when `onClose` kept it open, as Esc had closed it by then
         focusFirst(d);
       }
     }
     if (!open && d.open) d.close();
   });
+  useEffect(() => {
+    if (open && !contained && ref.current instanceof HTMLDialogElement) return modalOpened(ref.current);
+  }, [ref, open, contained]);
   useLayoutEffect(() => {
     const d = ref.current;
     if (!open || !(d instanceof HTMLDialogElement)) return;
@@ -99,6 +132,8 @@ function leave(d: HTMLDialogElement, parent: ParentNode, contained: boolean | un
     el.removeAttribute('id');
     el.removeAttribute('name');
   }
+  // A snackbar may be sitting in the dialog; the real one is on its way back to the page.
+  ghost.querySelector('.ydw-snackbar-region')?.remove();
   ghost.removeAttribute('open');
   ghost.setAttribute('aria-hidden', 'true');
   ghost.classList.add('ydw-ghost');
@@ -110,6 +145,7 @@ function leave(d: HTMLDialogElement, parent: ParentNode, contained: boolean | un
   ghost.classList.remove('ydw-ghost');
   ghost.close();
   if (focused instanceof HTMLElement) focused.focus();
+  tell(); // the copy went on top of everything
   setTimeout(() => ghost.remove(), 500);
 }
 
