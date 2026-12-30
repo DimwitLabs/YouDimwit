@@ -143,7 +143,7 @@ function StatActions() {
   return (
     <StatGroup look="box" columns={2}>
       <Stat label="Saved" value="₹42,000" sub="8% more than May" tone="success" valueTone="tertiary" />
-      <Stat label="Spent" value="₹61,300" sub="12% over budget" tone="error" action={<IconButton size="xs" icon={<Icon name="edit" />} aria-label="Edit budget" />} />
+      <Stat label="Spent" value="₹61,300" sub="12% over budget" tone="error" trend="up" action={<IconButton size="xs" icon={<Icon name="edit" />} aria-label="Edit budget" />} />
     </StatGroup>
   );
 }

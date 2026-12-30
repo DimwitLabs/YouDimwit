@@ -1506,7 +1506,7 @@ function PagedOrders({ page }: { page: number }) {
 <StatGroup label="This month">
   <Stat icon="payments" label="Revenue" value="£12,400" sub="12% on last month" tone="positive" />
   <Stat icon="shopping_cart" label="Orders" value="318" />
-  <Stat icon="undo" label="Returns" value="9" sub="3 more than usual" tone="negative" />
+  <Stat icon="undo" label="Returns" value="9" sub="3 more than usual" tone="negative" trend="up" />
 </StatGroup>`,
     },
     {
@@ -1531,7 +1531,7 @@ function PagedOrders({ page }: { page: number }) {
     },
     {
       title: 'With an action',
-      code: `<Stat label="Spent" value="₹61,300" tone="error" sub="12% over" action={<IconButton size="xs" icon={<Icon name="edit" />} aria-label="Edit budget" />} />`,
+      code: `<Stat label="Spent" value="₹61,300" tone="error" trend="up" sub="12% over" action={<IconButton size="xs" icon={<Icon name="edit" />} aria-label="Edit budget" />} />`,
     },
   ],
 

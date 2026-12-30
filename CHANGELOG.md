@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Dialog, `data-scrolled`:** Set while its body is scrolled from the top, for your own styles.
 - **Linear progress:** `wavelength` and `amplitude` shape the wave.
 - **Navigation rail and bar items:** `title`.
+- **Stat:** `trend` points the arrow by itself, for a fall that is good news or a rise that is not.
 - **Hero, section and summary cards:** `level` sets the title's heading level.
 - **Your own look:** The `ydw-` class names are now yours to restyle, and a change to one is listed here. Move an app shows how.
 

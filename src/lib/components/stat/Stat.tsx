@@ -10,6 +10,8 @@ export interface StatProps {
   sub?: ReactNode;
   /** Colours the sub line and adds a trend arrow: up in primary for `success`, down in error for `error`. `positive` and `negative` are their older names. */
   tone?: 'success' | 'error' | 'positive' | 'negative';
+  /** Which way the arrow points, when that is not what `tone` says: a falling error rate is a `success`. On its own it adds an arrow with no colour. */
+  trend?: 'up' | 'down';
   /** A Material Symbols name or your own icon beside the label; tiles only. */
   icon?: ReactNode;
   /** Colours the value itself. */
@@ -19,10 +21,11 @@ export interface StatProps {
 }
 
 /** One figure. Use it inside a StatGroup, which supplies the list it belongs to. */
-export function Stat({ label, value, sub, tone, icon, valueTone, action }: StatProps) {
-  const up = tone === 'success' || tone === 'positive';
+export function Stat({ label, value, sub, tone, trend, icon, valueTone, action }: StatProps) {
+  const good = tone === 'success' || tone === 'positive';
+  const way = trend ?? (tone && (good ? 'up' : 'down'));
   return (
-    <div className={cx('ydw-stat', tone && `ydw-stat-${up ? 'positive' : 'negative'}`, !!action && 'ydw-stat-has-action', valueTone && `ydw-stat-value-${valueTone}`)}>
+    <div className={cx('ydw-stat', tone && `ydw-stat-${good ? 'positive' : 'negative'}`, !!action && 'ydw-stat-has-action', valueTone && `ydw-stat-value-${valueTone}`)}>
       <dt className="ydw-stat-label">
         {icon && <Icon>{icon}</Icon>}
         {label}
@@ -30,7 +33,7 @@ export function Stat({ label, value, sub, tone, icon, valueTone, action }: StatP
       <dd className="ydw-stat-value">{value}</dd>
       {sub && (
         <dd className="ydw-stat-sub">
-          {tone && <Icon name={up ? 'trending_up' : 'trending_down'} />}
+          {way && <Icon name={way === 'up' ? 'trending_up' : 'trending_down'} />}
           {sub}
         </dd>
       )}
