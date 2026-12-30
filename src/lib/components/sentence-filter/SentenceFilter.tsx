@@ -60,6 +60,7 @@ export function FilterToken({ label, value, placeholder, children }: FilterToken
   const empty = value === undefined || value === null || value === '';
 
   const onToggle = (e: ToggleEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return;
     const open = e.newState === 'open';
     trigger.current?.setAttribute('aria-expanded', String(open));
     if (open) editor.current?.querySelector<HTMLElement>(focusable)?.focus();

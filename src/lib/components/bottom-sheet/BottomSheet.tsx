@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { ButtonVariantContext } from '../../internal/buttonVariant';
 import { cx } from '../../internal/interaction';
+import { own } from '../../internal/modal';
 import { animateSpring, type SpringAnimation } from '../../motion/animate';
 import { motionSchemes } from '../../motion/tokens';
 import { atLeast, useBreakpoint } from '../../internal/breakpoint';
@@ -204,10 +205,10 @@ function BottomSheetBody({ open, onClose, variant = 'modal', peekHeight = 56, ch
       aria-label={rest['aria-label']}
       data-detent={detent}
       className={cx('ydw-bottom-sheet', className)}
-      onCancel={(e) => {
+      onCancel={own((e) => {
         e.preventDefault();
         onClose?.();
-      }}
+      })}
       onClick={(e) => e.target === e.currentTarget && onClose?.()}
     >
       {body}

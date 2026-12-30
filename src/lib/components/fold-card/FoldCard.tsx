@@ -61,6 +61,7 @@ export function FoldCard({ icon, step, done, title, summary, summaryLines = 1, b
       className={cx('ydw-fold', flush && 'ydw-fold-flush', className)}
       open={open ?? defaultOpen}
       onToggle={(e) => {
+        if (e.target !== e.currentTarget) return; // a menu's or another fold's, inside this one
         setOwnOpen(e.currentTarget.open);
         onToggle?.(e.currentTarget.open);
       }}

@@ -1,7 +1,7 @@
 import { useRef, type MouseEvent, type ReactNode } from 'react';
 import { Anchor } from '../../internal/link';
 import { cx, useRipple } from '../../internal/interaction';
-import { Scrim, useDialog } from '../../internal/modal';
+import { Scrim, useDialog, closedByBrowser } from '../../internal/modal';
 import './navigation-rail.css';
 
 export interface NavigationRailProps {
@@ -60,7 +60,7 @@ export function NavigationRail({ expanded, modal, open, onClose, contained, bran
         <dialog
           ref={dialog}
           className={cx('ydw-rail ydw-rail-expanded ydw-rail-modal', contained && 'ydw-rail-contained', className)}
-          onClose={onClose}
+          onClose={closedByBrowser(open, onClose)}
           onClick={onBackdrop}
           aria-label={rest['aria-label']}
         >

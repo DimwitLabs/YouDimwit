@@ -1,6 +1,10 @@
 import { afterEach, beforeAll, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
+import { DateRangePickerDialog } from '../date-picker/DatePicker';
+import { NavigationDrawer } from '../navigation-drawer/NavigationDrawer';
+import { NavigationRail } from '../navigation-rail/NavigationRail';
+import { SideSheet } from '../side-sheet/SideSheet';
 import { Dialog } from './Dialog';
 
 afterEach(cleanup);
@@ -34,6 +38,13 @@ test('Esc closes a contained dialog', () => {
   expect(dialog().open).toBe(true);
   fireEvent.keyDown(screen.getByText('Inside'), { key: 'Escape' });
   expect(dialog().open).toBe(false);
+});
+
+test('Esc in a dialog opened from a contained one leaves the contained one open', () => {
+  const outer = vi.fn();
+  render(<div><Dialog contained open onClose={outer} headline="Outer"><Dialog open onClose={() => {}} headline="Inner"><button type="button">Deep</button></Dialog></Dialog></div>);
+  fireEvent.keyDown(screen.getByText('Deep'), { key: 'Escape' });
+  expect(outer).not.toHaveBeenCalled();
 });
 
 test('Esc still closes it after focus falls to the body', () => {
@@ -108,4 +119,46 @@ test('a dialog dropped by its parent gives focus back to what opened it', async 
   vi.advanceTimersByTime(500);
   vi.useRealTimers();
   expect(document.querySelector('dialog')).toBeNull();
+});
+
+test('closing a dialog opened from inside another leaves the outer one open', () => {
+  const outer = vi.fn();
+  const inner = vi.fn();
+  render(<Dialog open onClose={outer} headline="Outer"><Dialog open onClose={inner} headline="Inner" /></Dialog>);
+  const d = document.querySelectorAll('dialog')[1];
+  d.open = false; // what Esc does
+  fireEvent(d, new Event('close'));
+  expect(inner).toHaveBeenCalledOnce();
+  expect(outer).not.toHaveBeenCalled();
+});
+
+test('a dialog whose parent closes it a moment later does not come back first', () => {
+  const onClose = vi.fn();
+  render(<Dialog open onClose={onClose} headline="Draft">Text</Dialog>);
+  const d = dialog();
+  d.open = false; // what Esc does
+  fireEvent(d, new Event('close'));
+  expect(onClose).toHaveBeenCalledOnce();
+  expect(d.open).toBe(false);
+});
+
+test.each([
+  ['Dialog', (open: boolean, onClose: () => void) => <Dialog open={open} onClose={onClose} headline="x">x</Dialog>],
+  ['SideSheet', (open: boolean, onClose: () => void) => <SideSheet open={open} onClose={onClose} title="x">x</SideSheet>],
+  ['NavigationDrawer', (open: boolean, onClose: () => void) => <NavigationDrawer modal open={open} onClose={onClose} aria-label="x">x</NavigationDrawer>],
+  ['NavigationRail', (open: boolean, onClose: () => void) => <NavigationRail modal open={open} onClose={onClose} aria-label="x">x</NavigationRail>],
+  ['DateRangePickerDialog', (open: boolean, onClose: () => void) => <DateRangePickerDialog open={open} onClose={onClose} onConfirm={() => {}} value={[null, null]} />],
+])('%s calls onClose when the browser closes it, not when its parent did', (_, draw) => {
+  Element.prototype.scrollIntoView ??= () => {};
+  const onClose = vi.fn();
+  const { rerender } = render(draw(true, onClose));
+  const d = dialog();
+  rerender(draw(false, onClose));
+  expect(d.open).toBe(false);
+  fireEvent(d, new Event('close'));
+  expect(onClose).not.toHaveBeenCalled();
+  rerender(draw(true, onClose));
+  d.open = false; // what Esc does
+  fireEvent(d, new Event('close'));
+  expect(onClose).toHaveBeenCalledOnce();
 });

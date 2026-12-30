@@ -4,7 +4,7 @@ import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
 import { IconButton } from '../icon-button/IconButton';
 import { breakpoints } from '../../tokens/static';
-import { Scrim, useDialog } from '../../internal/modal';
+import { Scrim, useDialog, closedByBrowser } from '../../internal/modal';
 import { useWidthAtLeast } from '../../internal/useWidthAtLeast';
 import './side-sheet.css';
 
@@ -82,7 +82,7 @@ export function SideSheet({ open, onClose, title, subtitle, headerActions, child
         ref={ref}
         className={cx('ydw-side-sheet', detached && 'ydw-side-sheet-detached', contained && 'ydw-side-sheet-contained', className)}
         aria-labelledby={titleId}
-        onClose={onClose}
+        onClose={closedByBrowser(open, onClose)}
         onClick={onBackdrop}
       >
         {content}

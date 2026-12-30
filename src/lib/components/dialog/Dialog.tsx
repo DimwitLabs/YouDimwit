@@ -3,7 +3,7 @@ import { ButtonVariantContext } from '../../internal/buttonVariant';
 import { cx } from '../../internal/interaction';
 import { Icon } from '../icon/Icon';
 import { IconButton } from '../icon-button/IconButton';
-import { Scrim, useDialog } from '../../internal/modal';
+import { Scrim, useDialog, closedByBrowser } from '../../internal/modal';
 import { useWidthAtLeast } from '../../internal/useWidthAtLeast';
 import { breakpoints } from '../../tokens/static';
 import { Stepper } from '../stepper/Stepper';
@@ -99,7 +99,7 @@ export function Dialog({ open, onClose, headline, icon, children, actions, stack
         aria-labelledby={label ? undefined : headline ? titleId : bodyId}
         aria-describedby={(headline || label) && children ? bodyId : undefined}
         data-scrolls={scrolls || undefined}
-        onClose={onClose}
+        onClose={closedByBrowser(open, onClose)}
         onClick={(e) => {
           if (!persistent && !contained && e.target === e.currentTarget) onClose();
         }}

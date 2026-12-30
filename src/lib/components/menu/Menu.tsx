@@ -105,6 +105,7 @@ export function Menu({ trigger, width, header, footer, children, ...rest }: Menu
   };
 
   const onToggle = (e: ToggleEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return; // a submenu's
     const open = e.newState === 'open';
     triggerRef.current?.setAttribute('aria-expanded', String(open));
     if (open && focusOnOpen.current) focusEdge(menuRef.current, focusOnOpen.current);
@@ -343,6 +344,7 @@ export function SubMenu({ label, icon, disabled, children, ...rest }: SubMenuPro
         className="ydw-menu ydw-menu-sub ydw-popover ydw-anchored"
         style={popoverStyle}
         onToggle={(e) => {
+          if (e.target !== e.currentTarget) return;
           setOpen(e.newState === 'open');
           if (e.newState === 'closed' && e.currentTarget.contains(document.activeElement)) triggerRef.current?.focus();
         }}

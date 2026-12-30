@@ -1,6 +1,7 @@
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { Anchor } from '../../internal/link';
 import { cx, useRipple } from '../../internal/interaction';
+import { closedByBrowser } from '../../internal/modal';
 import './navigation-drawer.css';
 
 export interface NavigationDrawerProps {
@@ -39,7 +40,7 @@ export function NavigationDrawer({ modal, open, onClose, headline, children, cla
       ref={ref}
       aria-label={rest['aria-label']}
       className={cx('ydw-drawer ydw-drawer-modal', className)}
-      onClose={onClose}
+      onClose={closedByBrowser(open, onClose)}
       onClick={(e) => e.target === e.currentTarget && onClose?.()}
     >
       {body}

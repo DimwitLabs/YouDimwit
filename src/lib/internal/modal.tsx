@@ -1,4 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, type RefObject, type SyntheticEvent } from 'react';
+
+/** React passes `close` and `cancel` up through parent components, so a dialog must ignore those of one opened from inside it. */
+export const own = (fn: ((e: SyntheticEvent) => void) | undefined) => (e: SyntheticEvent) => {
+  if (e.target === e.currentTarget) fn?.(e);
+};
+
+/** For `onClose` on a <dialog>: `close` also fires after `open` turned false, when the parent already knows, so only the browser's own closing is passed on. */
+export const closedByBrowser = (open: boolean | undefined, onClose: (() => void) | undefined) =>
+  own((e) => open && !(e.currentTarget as HTMLDialogElement).open && onClose?.());
 
 /**
  * Opens and closes a <dialog> with `open`: as a modal over the window, or, when `contained`, in place over its nearest positioned ancestor.
@@ -36,8 +45,10 @@ export function useDialog(ref: RefObject<HTMLElement | null>, open: boolean, con
     for (const el of covered) el.setAttribute('inert', '');
     // show() gives no cancel event on Esc, and a click on the scrim or on plain text moves focus to the body, so listen on the document.
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || d.querySelector(':popover-open')) return;
-      if (e.target === document.body || d.contains(e.target as Node)) close.current?.();
+      if (e.key !== 'Escape' || d.querySelector(':popover-open') || d.querySelector('dialog[open]')) return;
+      if (e.target !== document.body && !d.contains(e.target as Node)) return;
+      e.preventDefault(); // or the same press closes a modal around this one
+      close.current?.();
     };
     document.addEventListener('keydown', onKeyDown);
     return () => {

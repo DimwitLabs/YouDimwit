@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/interaction';
+import { closedByBrowser } from '../../internal/modal';
 import { useAnchor } from '../../internal/anchor';
 import { Icon } from '../icon/Icon';
 import { IconButton } from '../icon-button/IconButton';
@@ -409,6 +410,7 @@ export function DockedDatePicker({ value, onChange, label = 'Date', locale, ...c
         className="ydw-date-docked-menu ydw-popover ydw-anchored"
         style={popoverStyle}
         onToggle={(e) => {
+          if (e.target !== e.currentTarget) return;
           const nowOpen = e.newState === 'open';
           setOpen(nowOpen);
           if (nowOpen) setDraft(value);
@@ -537,7 +539,7 @@ export function DateRangePickerDialog({ open, value, onClose, onConfirm, headlin
 
   const [start, end] = draft;
   return (
-    <dialog ref={ref} className="ydw-date-full" aria-labelledby={titleId} onClose={onClose}>
+    <dialog ref={ref} className="ydw-date-full" aria-labelledby={titleId} onClose={closedByBrowser(open, onClose)}>
       <div className="ydw-date-full-top">
         <IconButton icon={<Icon name="close" />} aria-label="Close without saving" onClick={onClose} />
         <Button variant="text" disabled={!start} onClick={() => onConfirm(draft)}>Save</Button>
