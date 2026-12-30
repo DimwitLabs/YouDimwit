@@ -77,18 +77,26 @@ const nowhere = () => {};
 /** Shows one snackbar at a time and queues the rest, as M3 specifies. Shows in the nearest SnackbarHost; for a handle to update or close one, use `snackbar`. */
 export const useSnackbar = () => useContext(SnackbarContext) ?? nowhere;
 
+export interface SnackbarHostProps {
+  children?: ReactNode;
+  /** How many show at once, the rest waiting their turn. M3 shows one; `Infinity` never makes a message wait behind an unread error. @default 1 */
+  max?: number;
+}
+
 /** Where snackbars show. While a modal dialog or sheet is open they sit inside it, so their buttons keep working, and they go back to the page when it closes. */
-export function SnackbarHost({ children }: { children: ReactNode }) {
+export function SnackbarHost({ children, max = 1 }: SnackbarHostProps) {
   const [queue, setQueue] = useState<Item[]>([]);
   const nested = useContext(SnackbarContext) !== null;
+  const limit = useRef(max);
+  limit.current = max;
   // One on screen fades out when closed; one still waiting just goes.
-  const change = useCallback<Edit>((by) => setQueue((q) => by(q).filter((i, at) => !i.closing || at === 0)), []);
+  const change = useCallback<Edit>((by) => setQueue((q) => by(q).filter((i, at) => !i.closing || at < limit.current)), []);
   const show = useCallback((message: string, options: SnackbarOptions = {}) => change(add({ id: nextId++, message, ...options })), [change]);
   const dismiss = useCallback((id: number) => setQueue((q) => q.filter((i) => i.id !== id)), []);
   const home = useRef<HTMLDivElement>(null);
   // An element of our own, so it can move between the page and a dialog without React starting its snackbars over.
   const [region, setRegion] = useState<HTMLElement | null>(null);
-  const shown = queue.slice(0, 1);
+  const shown = queue.slice(0, max);
   const latest = shown.at(-1)?.id;
 
   useEffect(() => {
@@ -128,14 +136,19 @@ export function SnackbarHost({ children }: { children: ReactNode }) {
     return watchModals(place);
   }, [region, latest]);
 
+  const bars = (errors: boolean) => shown.filter((i) => (i.tone === 'error') === errors).map((i) => <Snackbar key={i.id} item={i} onDone={dismiss} />);
+
   return (
     <SnackbarContext.Provider value={show}>
       {children}
       <div ref={home} className="ydw-snackbar-home" />
       {region &&
         createPortal(
-          // Stays on the page while empty, so the first message is read out too.
-          <div className="ydw-snackbar-stack" role="status">{shown.map((i) => <Snackbar key={i.id} item={i} onDone={dismiss} />)}</div>,
+          // Both stay on the page while empty, so the first message is read out too.
+          <>
+            <div className="ydw-snackbar-stack" role="status">{bars(false)}</div>
+            <div className="ydw-snackbar-stack" role="alert">{bars(true)}</div>
+          </>,
           region,
         )}
     </SnackbarContext.Provider>

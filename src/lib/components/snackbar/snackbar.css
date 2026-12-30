@@ -24,6 +24,11 @@
   flex-direction: column;
   align-items: var(--ydw-snackbar-justify, center);
 }
+/* A margin, not a gap: the two stacks are always there, even empty. */
+.ydw-snackbar + .ydw-snackbar,
+.ydw-snackbar-stack:not(:empty) + .ydw-snackbar-stack > .ydw-snackbar:first-child {
+  margin-top: 8px;
+}
 .ydw-snackbar {
   pointer-events: auto;
   display: flex;

@@ -144,6 +144,18 @@ test('a bottom sheet holds them too', () => {
   undo();
 });
 
+test('max shows several, errors in the alert region, and closes the right one', () => {
+  render(<SnackbarHost max={2}><span /></SnackbarHost>);
+  let second: ReturnType<typeof snackbar>;
+  act(() => { snackbar('Broken', { tone: 'error' }); second = snackbar('Reading', { tone: 'loading' }); snackbar('Third'); });
+  expect(screen.getByRole('alert').textContent).toContain('Broken');
+  expect(screen.getAllByRole('status')[0].textContent).toContain('Reading');
+  expect(bars()).toHaveLength(2);
+  act(() => second.close());
+  fireEvent.transitionEnd(document.querySelector('[data-leaving]')!);
+  expect(bars().sort()).toEqual(['Broken', 'Third']);
+});
+
 test('a fade that never ends still lets the next one through', () => {
   vi.useFakeTimers();
   render(<SnackbarHost><span /></SnackbarHost>);
