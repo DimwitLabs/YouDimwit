@@ -342,9 +342,11 @@ button.ydw-table-card-face {
 [aria-expanded='true'] > .ydw-table-card-mark {
   rotate: 180deg;
 }
+.ydw-table-card-open {
+  flex-basis: 100%;
+}
 .ydw-table-card-details {
   display: grid;
-  flex-basis: 100%;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin: 0;
@@ -381,5 +383,18 @@ button.ydw-table-card-face {
 }
 .ydw-table-bar .ydw-table-count {
   white-space: nowrap;
+}
+}
+@layer ydw.components {
+.ydw-table-card-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding-inline-end: 8px;
+}
+.ydw-table-card-open > .ydw-table-card-actions {
+  justify-content: flex-end;
+  padding: 0 16px 12px;
 }
 }

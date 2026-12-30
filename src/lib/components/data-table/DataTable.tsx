@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
+import { Fragment, useId, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cx, useRipple } from '../../internal/interaction';
 import { useWidthAtLeast } from '../../internal/useWidthAtLeast';
 import { Button } from '../button/Button';
@@ -13,14 +13,16 @@ export interface Column<T> {
   header: ReactNode;
   /** What the cell shows; defaults to `row[key]`. */
   cell?: (row: T) => ReactNode;
+  /** What it shows on a card, where that differs. */
+  card?: (row: T) => ReactNode;
   /** What the column sorts by; setting it makes the column sortable. */
   sortBy?: (row: T) => string | number;
   /** Right-aligns the column with tabular figures. */
   numeric?: boolean;
   /** Any CSS width. */
   width?: string;
-  /** Where the column goes on a card (`narrow="cards"`): `title` (the first column, unless another says so), `meta` under it, `value` at the end, or `detail` (the rest), shown when the card opens. The first three sit inside a button, so keep them to text and icons. */
-  role?: 'title' | 'meta' | 'value' | 'detail';
+  /** Where the column goes on a card (`narrow="cards"`): `title` (the first column, unless another says so), `meta` under it, `value` at the end, `detail` (the rest), shown when the card opens, or `actions`, buttons with no heading: last in the opened card, or beside a card that does not open. `none` leaves it off the card. `title`, `meta` and `value` sit inside a button, so keep them to text and icons. */
+  role?: 'title' | 'meta' | 'value' | 'detail' | 'actions' | 'none';
 }
 
 export interface SortState {
@@ -38,6 +40,8 @@ export interface DataTableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 
   /** Giving both shows a checkbox column. */
   selected?: ReadonlySet<string>;
   onSelectedChange?: (next: Set<string>) => void;
+  /** Every key there is, when `rows` is one page of more: selecting all and the count then cover them, not only the page. */
+  allKeys?: readonly string[];
   /** Uncontrolled starting sort. */
   defaultSort?: SortState;
   /** Controlled sort, for callers that page or filter: sort everything with `sortRows` first, then pass the page. */
@@ -56,6 +60,8 @@ export interface DataTableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 
   actions?: ReactNode;
   /** Replaces the title row while rows are selected, with a button to select the rest. The bar stays in view as the page scrolls: set `--ydw-table-bar-top` or `--ydw-table-bar-bottom` to clear an app bar or navigation bar. */
   selectionActions?: ReactNode;
+  /** The button that selects the rest, given how many there are in all. @default (n) => `All ${n}` */
+  selectAllLabel?: (count: number) => string;
   /** Shown in place of rows when `rows` is empty. */
   empty?: ReactNode;
   /** Below the rows: a total, paging. */
@@ -76,6 +82,9 @@ export function sortRows<T>(rows: T[], columns: Column<T>[], sort: SortState | n
   });
 }
 
+/** The column that names a row. */
+const titleOf = <T,>(columns: Column<T>[]) => columns.find((c) => c.role === 'title') ?? columns.find((c) => !c.role);
+
 const unmeasured = { current: null };
 
 /** A sortable, selectable table built from M3 colour, type and shape tokens; M3 publishes no table component. */
@@ -86,6 +95,7 @@ export function DataTable<T>({
   label,
   selected,
   onSelectedChange,
+  allKeys,
   defaultSort,
   sort: controlledSort,
   onSortChange,
@@ -96,6 +106,7 @@ export function DataTable<T>({
   title,
   actions,
   selectionActions,
+  selectAllLabel,
   empty,
   footer,
   className,
@@ -112,9 +123,11 @@ export function DataTable<T>({
   const sorted = useMemo(() => sortRows(rows, columns, sort), [rows, columns, sort]);
 
   const keys = sorted.map(rowKey);
-  const count = selectable ? keys.filter((k) => selected.has(k)).length : 0;
+  const named = titleOf(columns) ?? columns[0];
+  const pool = allKeys ?? keys;
+  const count = selectable ? pool.filter((k) => selected.has(k)).length : 0;
 
-  const toggleAll = () => onSelectedChange?.(count === keys.length ? new Set() : new Set(keys));
+  const toggleAll = () => onSelectedChange?.(count === pool.length ? new Set() : new Set(pool));
   const toggle = (key: string) => {
     const next = new Set(selected);
     if (next.has(key)) next.delete(key);
@@ -136,7 +149,7 @@ export function DataTable<T>({
         {count} selected
       </span>
       <span className="ydw-table-actions">
-        {count < keys.length && <Button variant="text" aria-label={`Select all ${keys.length}`} onClick={toggleAll}>{`All ${keys.length}`}</Button>}
+        {count < pool.length && <Button variant="text" aria-label={selectAllLabel ? undefined : `Select all ${pool.length}`} onClick={toggleAll}>{selectAllLabel?.(pool.length) ?? `All ${pool.length}`}</Button>}
         {selectionActions}
       </span>
     </>
@@ -164,7 +177,7 @@ export function DataTable<T>({
                 key={keys[i]}
                 row={row}
                 columns={columns}
-                cellOf={cellOf}
+                cellOf={(r, c) => (c.card ? c.card(r) : cellOf(r, c))}
                 onRowClick={onRowClick}
                 selected={selectable ? selected.has(keys[i]) : undefined}
                 onToggle={() => toggle(keys[i])}
@@ -192,10 +205,10 @@ export function DataTable<T>({
                     </span>
                     <Checkbox
                       aria-label="Select all rows"
-                      checked={keys.length > 0 && count === keys.length}
-                      indeterminate={count > 0 && count < keys.length}
+                      checked={pool.length > 0 && count === pool.length}
+                      indeterminate={count > 0 && count < pool.length}
                       onChange={toggleAll}
-                      disabled={!keys.length}
+                      disabled={!pool.length}
                     />
                   </th>
                 )}
@@ -243,7 +256,7 @@ export function DataTable<T>({
                     {columns.map((c, j) => {
                       const Cell = j === 0 ? 'th' : 'td';
                       return (
-                        <Cell key={c.key} id={j === 0 ? `${id}-${i}` : undefined} scope={j === 0 ? 'row' : undefined} className={cx(c.numeric && 'ydw-table-numeric')}>
+                        <Cell key={c.key} id={c === named ? `${id}-${i}` : undefined} scope={j === 0 ? 'row' : undefined} className={cx(c.numeric && 'ydw-table-numeric')}>
                           {cellOf(row, c)}
                         </Cell>
                       );
@@ -269,11 +282,12 @@ function RowCard<T>({ row, columns, cellOf, onRowClick, selected, onToggle }: { 
   const id = useId();
   const ripple = useRipple<HTMLElement>();
   const [open, setOpen] = useState(false);
-  const title = columns.find((c) => c.role === 'title') ?? columns.find((c) => !c.role);
+  const title = titleOf(columns);
   const pick = (role: Column<T>['role']) => columns.filter((c) => c !== title && (c.role ?? 'detail') === role);
-  const [metas, values, details] = [pick('meta'), pick('value'), pick('detail')];
+  const [metas, values, details, actions] = [pick('meta'), pick('value'), pick('detail'), pick('actions')];
   const opens = !onRowClick && details.length > 0;
   const Face = opens || onRowClick ? 'button' : 'div';
+  const buttons = actions.length > 0 && <div className="ydw-table-card-actions">{actions.map((c) => <Fragment key={c.key}>{cellOf(row, c)}</Fragment>)}</div>;
   return (
     <li className="ydw-table-card" data-selected={selected || undefined}>
       {selected !== undefined && <Checkbox aria-labelledby={`${id}-select ${id}-title`} checked={selected} onChange={onToggle} />}
@@ -294,15 +308,19 @@ function RowCard<T>({ row, columns, cellOf, onRowClick, selected, onToggle }: { 
         {values.map((c) => <span key={c.key} className="ydw-table-card-value">{cellOf(row, c)}</span>)}
         {(opens || onRowClick) && <Icon name={onRowClick ? 'chevron_right' : 'expand_more'} className="ydw-table-card-mark" />}
       </Face>
+      {!opens && buttons}
       {opens && open && (
-        <dl id={`${id}-details`} className="ydw-table-card-details">
-          {details.map((c) => (
-            <div key={c.key}>
-              <dt>{c.header}</dt>
-              <dd>{cellOf(row, c)}</dd>
-            </div>
-          ))}
-        </dl>
+        <div id={`${id}-details`} className="ydw-table-card-open">
+          <dl className="ydw-table-card-details">
+            {details.map((c) => (
+              <div key={c.key}>
+                <dt>{c.header}</dt>
+                <dd>{cellOf(row, c)}</dd>
+              </div>
+            ))}
+          </dl>
+          {buttons}
+        </div>
       )}
     </li>
   );

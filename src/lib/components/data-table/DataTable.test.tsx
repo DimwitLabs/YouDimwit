@@ -87,3 +87,28 @@ test('narrow cards open to their details, or go to the row when it can be clicke
   expect(open).toHaveBeenCalledWith(rows[2]);
   vi.unstubAllGlobals();
 });
+
+test('allKeys makes select all and the count cover more than the page', () => {
+  const change = vi.fn();
+  const table = (selected: string[]) => <DataTable label="Fruit" rows={rows} columns={columns} rowKey={(r) => r.id} allKeys={['a', 'b', 'c', 'd', 'e']} selected={new Set(selected)} onSelectedChange={change} selectionActions="Move" />;
+  const { rerender } = render(table(['a', 'e']));
+  screen.getByText('2 selected');
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Select all rows' }));
+  expect(change).toHaveBeenLastCalledWith(new Set(['a', 'b', 'c', 'd', 'e']));
+  rerender(table(['a', 'b', 'c', 'd', 'e']));
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Select all rows' }));
+  expect(change).toHaveBeenLastCalledWith(new Set());
+});
+
+test('a row checkbox is named by the title column', () => {
+  render(<DataTable label="Fruit" rows={rows} columns={[{ key: 'qty', header: 'Qty', role: 'value' }, { key: 'name', header: 'Name', role: 'title' }]} rowKey={(r) => r.id} selected={new Set()} onSelectedChange={() => {}} />);
+  screen.getByRole('checkbox', { name: 'Select Pear' });
+});
+
+test('a card whose columns all have other roles gets no title, so no buttons land inside its own', () => {
+  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+  const { container } = render(<DataTable narrow="cards" label="Fruit" rows={rows} onRowClick={() => {}} rowKey={(r) => r.id} columns={[{ key: 'edit', header: '', role: 'actions', cell: () => <button type="button">Edit</button> }, { key: 'name', header: 'Name', role: 'meta' }]} />);
+  expect(screen.getAllByText('Edit')).toHaveLength(3);
+  expect(container.querySelector('button button, .ydw-table-card-title')).toBeNull();
+  vi.unstubAllGlobals();
+});
