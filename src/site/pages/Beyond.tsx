@@ -27,7 +27,7 @@ const mapping: { theirs: [string, App][]; ours: string; route: string }[] = [
   { theirs: [['Tile', 'Ebenezer']], ours: 'Choice card', route: 'example-choice-cards' },
   { theirs: [['SelectionBar', 'Ebenezer']], ours: 'Table selection actions', route: 'tables' },
   { theirs: [['IconMenu', 'Parcourse']], ours: 'Menu', route: 'menus' },
-  { theirs: [['NotesDrawer', 'Parcourse']], ours: 'Side sheet', route: 'side-sheets' },
+  { theirs: [['NotesDrawer', 'Parcourse']], ours: 'Pullout', route: 'pullout' },
   { theirs: [['NotesSheet', 'Parcourse']], ours: 'Bottom sheet', route: 'bottom-sheets' },
   { theirs: [['SecretField', 'Ebenezer'], ['PasswordInput', 'Parcourse']], ours: 'Text field with a trailing icon button', route: 'text-fields' },
   { theirs: [['CanvasBackground', 'Parcourse']], ours: 'Dot grid, with an opt-in spotlight', route: 'dot-grid' },

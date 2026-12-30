@@ -100,6 +100,7 @@ export const extras: { id: string; name: string; icon: string; note: string }[] 
   { id: 'tag', icon: 'sell', name: 'Tag', note: 'A status or category label, in six tones' },
   { id: 'step-progress', icon: 'checklist', name: 'Step progress', note: 'A running job, step by step, that can stop to ask' },
   { id: 'fold-card', icon: 'expand_circle_down', name: 'Fold card', note: 'A card that opens, with its summary on the closed face' },
+  { id: 'pullout', icon: 'right_panel_open', name: 'Pullout', note: 'A tab on the edge that pulls out a panel, full screen on a phone' },
   { id: 'segmented-bar', icon: 'data_usage', name: 'Segmented bar', note: 'One whole split into parts, with a legend' },
   { id: 'round-checkbox', icon: 'check_circle', name: 'Round checkbox', note: 'A softer checkbox and radio, alone or as a whole row' },
   { id: 'avatar', icon: 'account_circle', name: 'Avatar', note: 'A person as a picture or their initials' },

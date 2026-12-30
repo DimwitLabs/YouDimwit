@@ -1574,6 +1574,38 @@ function PagedOrders({ page }: { page: number }) {
     },
   ],
 
+  pullout: [
+    {
+      code: `import { useState } from 'react';
+import { Pullout, Button } from '@dimwitlabs/youdimwit';
+
+function Notes() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Pullout
+      label="Notes"
+      subtitle="Linear algebra, chapter 1"
+      open={open}
+      onOpen={() => setOpen(true)}
+      onClose={() => setOpen(false)}
+      actions={<Button variant="tonal" onClick={save}>Save as PDF</Button>}
+    >
+      {open && <NotesEditor />}
+    </Pullout>
+  );
+}`,
+    },
+    {
+      title: 'Over one region of the page',
+      code: `<div style={{ position: 'relative', overflow: 'hidden' }}>
+  {lesson}
+  <Pullout contained label="Notes" open={open} onOpen={show} onClose={close}>
+    <NotesEditor />
+  </Pullout>
+</div>`,
+    },
+  ],
+
   'fold-card': [
     {
       code: `import { FoldCard, Tag } from '@dimwitlabs/youdimwit';

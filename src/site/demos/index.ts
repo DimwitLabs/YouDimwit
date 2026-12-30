@@ -21,6 +21,7 @@ import { SentenceFilterDemo } from './SentenceFilter';
 import { DialogsDemo, MenusDemo } from './Overlays';
 import { SnackbarDemo, TooltipsDemo } from './Feedback';
 import { AvatarDemo, FoldCardDemo, HeroCardDemo, KbdDemo, LinkDemo, RoundCheckboxDemo, SegmentedBarDemo, StepProgressDemo, TagDemo } from './Pieces';
+import { PulloutDemo } from './Pullout';
 import { SecretFieldDemo } from './MoreOptions';
 import { BannerDemo, ChatDemo, ColourPickerDemo, DotGridDemo, DropZoneDemo, EmptyStateDemo, MiddleTruncateDemo, StatsDemo } from './Beyond';
 
@@ -41,6 +42,7 @@ export const demos: Record<string, ComponentType> = {
   tag: TagDemo,
   'step-progress': StepProgressDemo,
   'fold-card': FoldCardDemo,
+  pullout: PulloutDemo,
   'segmented-bar': SegmentedBarDemo,
   'round-checkbox': RoundCheckboxDemo,
   avatar: AvatarDemo,

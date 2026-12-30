@@ -1,0 +1,12 @@
+.po-lesson {
+  min-height: 520px;
+}
+.po-page {
+  padding: 32px 56px 32px 32px; /* the tab's width stays clear of the text */
+}
+.po-page > h3 {
+  margin-top: 0;
+}
+.po-lesson .ydw-field {
+  width: 100%;
+}
