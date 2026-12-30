@@ -26,3 +26,16 @@ it('is a button or a link when it does something, and takes other props', () => 
   expect(screen.getByRole('button', { name: 'Grace' }).getAttribute('popovertarget')).toBe('menu');
   expect(screen.getByRole('link', { name: 'Alan' }).title).toBe('Alan');
 });
+
+it('takes other initials, and keeps the name for the label', () => {
+  render(<Avatar name="noname@example.com" initials="NO" />);
+  expect(screen.getByRole('img', { name: 'noname@example.com' }).textContent).toBe('NO');
+});
+
+it('hides a picture that fails, and tries again with a new one', () => {
+  const { container, rerender } = render(<Avatar name="Ada" src="gone.png" />);
+  fireEvent.error(container.querySelector('img')!);
+  expect(container.querySelector('img')!.hidden).toBe(true);
+  rerender(<Avatar name="Ada" src="new.png" />);
+  expect(container.querySelector('img')!.hidden).toBe(false);
+});

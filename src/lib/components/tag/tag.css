@@ -89,3 +89,17 @@
   background: currentColor;
 }
 }
+@layer ydw.components {
+.ydw-tag-interactive {
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+}
+@layer ydw.components {
+.ydw-tag:is(:disabled, [aria-disabled='true']) {
+  background: rgb(from var(--md-sys-color-on-surface) r g b / 0.1);
+  color: rgb(from var(--md-sys-color-on-surface) r g b / 0.38);
+  cursor: default;
+}
+}
