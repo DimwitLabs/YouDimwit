@@ -36,6 +36,12 @@ const iconSet = { check: <CheckIcon />, close: <CloseIcon />, /* … */ };
 const sizing = `/* One control 8px shorter, with the rest of the page as it was. */
 .toolbar .ydw-button { --ydw-dense: -8px; }`;
 
+const skin = `/* skin.css, outside any layer: it beats the kit without !important. */
+.ydw-theme { -webkit-font-smoothing: auto; } /* the kit thins text on a Mac; this puts yours back */
+.ydw-fold { border-radius: 28px; }
+.ydw-tab { font-weight: 600; }
+.ydw-field-soft .ydw-field-box { min-height: 40px; border-radius: 20px; }`;
+
 const staticCss = `import { themeVars } from '@dimwitlabs/youdimwit';
 
 const css = Object.entries(themeVars({ seed: '#2456b8' })).map(([name, value]) => \`\${name}: \${value};\`).join('\\n');
@@ -71,6 +77,7 @@ const parts: Pair[] = [
   ['.badge, .pill', '<Tag>'],
   ['.alert, .callout', '<Banner>'],
   ['toast()', 'snackbar()'],
+  ['Drawer opened from a tab on the edge', '<Pullout>'],
   ['Header with a logo and links', '<TopNavigation>'],
   ['Page title with buttons', '<PageHeader>'],
   ['Settings with a side menu', '<SettingsLayout>'],
@@ -115,6 +122,12 @@ export function MoveAnApp() {
         Buttons keep M3's heights: 32, 40, 56, 96 and 136px. When yours falls between two, take the smaller. To tighten a whole screen use <code>density</code>. To tighten one control, set <code>--ydw-dense</code> on it. Cards take their corner from <code>--ydw-card-corner</code>, and elevated ones their shadow from <code>--ydw-card-shadow</code>.
       </p>
       <Usage heading={null} snippets={[{ code: sizing }]} />
+
+      <h2>6. Keep the last details of your own look</h2>
+      <p>
+        When an app must look exactly as it did, put what is left in one stylesheet of your own, a block per component. Start with the theme and the type tokens, so that file stays short. A snackbar moves into whichever dialog is open, so do not count on <code>:last-child</code> there. If you keep your own toasts, draw them inside the open dialog or sheet too, as the rest of the page cannot be pressed until it closes. The class names beginning with <code>ydw-</code> are there for you to use: the changelog says so when one changes.
+      </p>
+      <Usage heading={null} snippets={[{ code: skin }]} />
 
       <h2>Ship less while you move</h2>
       <p>

@@ -7,6 +7,59 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Pullout:** A tab on the edge of the window that pulls out a panel, for notes and the like. On a phone the tab sits near the thumb and the panel fills the screen.
+- **Snackbar host:** `max` shows several snackbars at once. The default stays one, as in M3.
+- **Dialog:** `close` puts a close button at the start or end of the header, on basic dialogs too, and `initialFocus` picks what takes focus as it opens. `locked` keeps it open whatever is pressed, Escape included, while something runs.
+- **Tag:** `onClick`, `href` or a menu's trigger props make it a button or a link, and `disabled` turns it off.
+- **Tabs:** `activation="manual"` waits for Enter before opening a tab, and `fade` fades a scrolling edge that has more tabs behind it. `scrollable="auto"` shares the width while the labels fit, and `arrows` adds a button at an edge with more tabs.
+- **Empty state, drop zone:** `badge` swaps the shape behind the icon for a rounded square, or for nothing.
+- **Data table:** `allKeys` lets selecting all, and the count, cover more than the page on show. On a card, a column can show something else with `card`, hold buttons with `role: 'actions'`, or stay off it with `role: 'none'`. `selectAllLabel` words the button that selects the rest.
+- **Section card:** `note` puts a line under the title, and `toggle="header"` folds the card from its whole header. It takes a `ref`, an `id` and any other attribute.
+- **Copy button:** `onCopied` and `onFailed`.
+- **Chat:** `live={false}` leaves announcing replies to you, for ones typed out piece by piece.
+- **Step progress:** Any step can have `actions`, and `note` can hold a progress bar.
+- **Menu item:** `check="end"` keeps a selected item's icon and puts the check at the end.
+- **Select:** `compact`, and a label that can hold a small button, on a soft one. `aria-label` then names it for screen readers.
+- **Select:** `hideLabel` keeps the label for screen readers only, as on a text field. `searchPlaceholder` words the hint in its search box.
+- **Secret field:** Its label can hold a small button too.
+- **Avatar:** `initials`, when the letters should not come from the name.
+- **Tooltip:** `instant` shows and hides a plain one with the pointer, without the wait.
+- **Settings layout:** `foldBelow` sets the width at which the side menu becomes a row of tabs.
+- **Dialog, `data-scrolled`:** Set while its body is scrolled from the top, for your own styles.
+- **Linear progress:** `wavelength` and `amplitude` shape the wave.
+- **Navigation rail and bar items:** `title`.
+- **Your own look:** The `ydw-` class names are now yours to restyle, and a change to one is listed here. Move an app shows how.
+
+### Changed
+
+- **Dialogs, sheets, drawers, date range picker:** `onClose` runs once, when a person closes one. It ran again after you set `open` to false, even after a date range was saved. If you relied on that, call it yourself.
+- **Snackbars:** An error interrupts the screen reader as soon as it shows.
+- **Step progress:** `actions` on a step now show in every state, where only a blocked step showed them. Leave them out of the steps that should have none.
+- **Tag:** One with `onClick` is now a real button, with a 48px touch target. Do not put it inside another button or link.
+
+### Fixed
+
+- **Snackbars:** Their buttons work while a modal dialog, sheet, drawer or date picker is open, and a message raised as one closes is not lost.
+- **Dialogs, sheets, drawers:** Escape closes only the one on top, not the one it was opened from.
+- **Dialog:** A `Button` or `TextField` with `autoFocus` takes focus as the dialog opens. The first button did, even when that was Delete.
+- **Dialog:** With a scrolling body, the first control in view takes focus, not the body.
+- **Dialog:** A button at the edge of a short body no longer makes it scroll by a few pixels.
+- **Dialog:** The lines around a scrolling body show for content that arrives after it opens.
+- **Tabs:** Scrollable ones no longer pull the page back to them each time the app draws again.
+- **Dialog:** A full-screen one's header keeps its height when the body scrolls.
+- **Dialog:** One opened from inside another sits in the middle of the window, with its own spacing.
+- **Side sheet:** A `contained` one no longer scrolls its region sideways as it opens.
+- **Side sheet:** On a phone, one that covers the window stays above the keyboard.
+- **Data table:** A row's checkbox is named by the `title` column, not always the first.
+- **Page header:** The subtitle can hold a block, such as a tooltip.
+- **Theme icons:** A line icon in `iconSet`, one with `fill="none"`, stays a line. It was filled in.
+- **Tooltip:** A menu's button inside one opens its menu beside the button, not in the corner of the window.
+- **Avatar:** A picture that fails to load gives way to the initials.
+- **Text field:** A small button in a soft field's label no longer makes the label taller.
+- **Menus, fold cards, date picker, sentence filter:** Opening or closing something inside them no longer counts as opening or closing them.
+
 ## [0.4.1] - 2026-12-30
 
 ### Fixed
