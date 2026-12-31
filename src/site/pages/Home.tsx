@@ -8,33 +8,17 @@ import { Slider } from '../../lib/components/slider/Slider';
 import { Stat, StatGroup } from '../../lib/components/stat/Stat';
 import { Switch } from '../../lib/components/switch/Switch';
 import { Timeline } from '../../lib/components/timeline/Timeline';
-import changelog from '../../../CHANGELOG.md?raw';
 import { Icon } from '../../lib/components/icon/Icon';
 import { List, ListGroup } from '../../lib/components/list/List';
 import { materialShapeNames, type MaterialShapeName } from '../../lib/shapes';
 import { schemeVariants } from '../../lib/tokens/color';
 import { components, examplePages as examples, extras, foundations } from '../registry';
+import { releases, stateOf } from '../releases';
 import { href, navigate } from '../router';
 import { EntryIndex, Scoped } from './EntryIndex';
 import { ShapeBadge } from '../../lib/components/shape-badge/ShapeBadge';
 
 const repo = 'https://github.com/DimwitLabs/YouDimwit';
-
-// What is merged but not yet released comes first, then the two latest releases.
-export const releases = changelog
-  .split(/^## \[/m)
-  .slice(1)
-  .map((section) => {
-    const [, version, date] = section.match(/^([^\]]+)\](?: - (\S+))?/) ?? [];
-    return {
-      version,
-      date: date && new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
-      // Each heading (Added, Changed, Fixed) with how many entries sit under it.
-      counts: section.split(/^### /m).slice(1).map((part): [string, number] => [part.split('\n')[0].trim(), (part.match(/^- /gm) ?? []).length]),
-    };
-  })
-  .filter((r) => r.counts.length)
-  .slice(0, 3);
 
 const paths: { to: string; title: string; text: string; hue: number; art: [MaterialShapeName, string][] }[] = [
   { to: 'foundations', title: 'Foundations', text: 'Colour, type, shape, elevation, motion, layout and interaction states.', hue: 0, art: [['flower', 'palette'], ['cookie12Sided', 'match_case'], ['pill', 'animation']] },
@@ -141,36 +125,27 @@ export function Home() {
         ))}
       </StatGroup>
       <h2>Releases</h2>
-      <Card variant="outlined" className="home-releases">
+      <Card variant="outlined" href={href('releases')} className="home-releases" aria-label="All releases">
         <Timeline
-          steps={releases.map((r) => ({
-            state: !r.date ? 'upcoming' : r === releases.find((x) => x.date) ? 'current' : 'done',
-            title: r.date ? (
+          steps={releases.slice(0, 3).map((r) => ({
+            state: stateOf(r),
+            title: (
               <>
-                <a className="ydw-focus" href={`${repo}/releases/tag/v${r.version}`}>
-                  Version {r.version}
-                </a>{' '}
-                <span className="home-release-date">{r.date}</span>
-              </>
-            ) : (
-              <>
-                <a className="ydw-focus" href={`${repo}/blob/main/CHANGELOG.md`}>
-                  Coming next
-                </a>{' '}
-                <span className="home-release-date">Merged, in the next release</span>
+                {r.date ? `Version ${r.version}` : 'Coming next'} <span className="home-release-date">{r.date ?? 'Not released yet'}</span>
               </>
             ),
             note: (
               <span className="home-release-counts">
-                {r.counts.map(([name, n]) => (
+                {r.groups.map(([name, entries]) => (
                   <span key={name}>
-                    {name} <b>{n}</b>
+                    {name} <b>{entries.length}</b>
                   </span>
                 ))}
               </span>
             ),
           }))}
         />
+        <Icon name="arrow_forward" />
       </Card>
       <h2>Foundations</h2>
       <EntryIndex entries={foundations} shape="cookie12Sided" />

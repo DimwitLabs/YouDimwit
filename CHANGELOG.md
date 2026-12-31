@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Releases:** A page on the showcase with every version on a timeline, and what changed in each.
+
 ### Fixed
 
 - **Timeline:** A step's title and note can hold a block, such as a heading, a list or a card.

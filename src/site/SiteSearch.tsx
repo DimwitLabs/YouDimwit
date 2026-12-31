@@ -10,6 +10,7 @@ const pages: SearchResult[] = [
   { id: 'move-an-app', label: 'Move an app', supporting: 'Layers, colours, parts and sizes', icon: <Icon name="move_up" />, group: 'Guides' },
   { id: 'get-started', label: 'Get started', supporting: 'Install, set up and theme options', icon: <Icon name="rocket_launch" />, group: 'Guides' },
   { id: 'agents', label: 'Agents', supporting: 'The you-dimwit skill and how Dimwittery installs it', icon: <Icon name="robot_2" />, group: 'Guides' },
+  { id: 'releases', label: 'Releases', supporting: 'Every version and what changed in it', icon: <Icon name="history" />, group: 'Guides' },
   { id: 'credits', label: 'Credits', supporting: 'Thanks to Material Design, and what the kit is built on', icon: <Icon name="favorite" />, group: 'Guides' },
   ...foundations.map((e) => ({ id: e.id, label: e.name, supporting: 'Foundation', icon: <Icon name={e.icon} />, group: 'Foundations' })),
   ...components

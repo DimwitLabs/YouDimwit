@@ -17,6 +17,7 @@ import { GetStarted } from './pages/GetStarted';
 import { MoveAnApp } from './pages/MoveAnApp';
 import { Agents } from './pages/Agents';
 import { Credits } from './pages/Credits';
+import { Releases } from './pages/Releases';
 import { Home } from './pages/Home';
 import { ComponentIndex, EntryIndex, groupOf } from './pages/EntryIndex';
 import { ShapeBadge } from '../lib/components/shape-badge/ShapeBadge';
@@ -87,7 +88,7 @@ const githubMark = (
 
 const footerLinks: [heading: string, links: [label: string, to: string][]][] = [
   ['Docs', [['Get started', href('get-started')], ['Move an app', href('move-an-app')], ['Agents', href('agents')], ['Foundations', href('foundations')], ['Components', href('components')]]],
-  ['Project', [['GitHub', repo], ['npm', 'https://www.npmjs.com/package/@dimwitlabs/youdimwit'], ['Changelog', `${repo}/blob/main/CHANGELOG.md`], ['Credits', href('credits')]]],
+  ['Project', [['GitHub', repo], ['npm', 'https://www.npmjs.com/package/@dimwitlabs/youdimwit'], ['Releases', href('releases')], ['Credits', href('credits')]]],
   ['Elsewhere', [['Dimwit Labs', 'https://dimwit.me'], ['Dimwittery', 'https://dimwit.me/dimwittery'], ['Ebenezer', 'https://github.com/DimwitLabs/Ebenezer'], ['Parcourse', 'https://parcourse.study']]],
 ];
 
@@ -456,6 +457,7 @@ function resolve(route: string): ResolvedPage {
   if (route === 'move-an-app') return { title: fixedTitle[route], overline: 'From your own styles', render: () => <MoveAnApp /> };
   if (route === 'get-started') return { title: fixedTitle[route], overline: 'Install and set up', render: () => <GetStarted /> };
   if (route === 'agents') return { title: fixedTitle[route], overline: 'The you-dimwit skill', render: () => <Agents /> };
+  if (route === 'releases') return { title: fixedTitle[route], overline: `Now at ${version}`, render: () => <Releases /> };
   if (route === 'credits') return { title: fixedTitle[route], overline: 'With thanks', render: () => <Credits /> };
   if (route === 'coverage') return { title: fixedTitle[route], overline: 'Against the spec', render: () => <Coverage /> };
   if (route === 'foundations') {
