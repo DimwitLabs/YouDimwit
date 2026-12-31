@@ -8,7 +8,7 @@ import './settings-layout.css';
 export interface SettingsLayoutProps {
   /** Names the sections for assistive tech. */
   'aria-label': string;
-  /** The sections. Give each an `href` when it has its own address. */
+  /** Give each an `href` when it has its own address. */
   sections: TabItem[];
   /** The current section's id. */
   value: string;
@@ -16,7 +16,6 @@ export interface SettingsLayoutProps {
   onChange?: (id: string) => void;
   /** The layout's own width in px under which the list becomes tabs across the top; 840 unless set. */
   foldBelow?: number;
-  /** The current section's content. */
   children: ReactNode;
   className?: string;
 }

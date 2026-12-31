@@ -48,7 +48,6 @@
   opacity: 0.6;
   background: radial-gradient(currentColor 1px, transparent 1.5px) 0 0 / 4px 4.67px;
 }
-/* Out of the way of what people read, and in reach of a thumb. */
 .ydw-pullout-compact {
   inset-block: auto 88px;
 }
@@ -82,7 +81,6 @@
 .ydw-pullout-panel-compact::backdrop {
   background: var(--md-sys-color-surface-container-low);
 }
-/* With the keyboard up, the room goes to what is being typed. */
 .ydw-pullout-panel-compact[data-keyboard] > .ydw-side-sheet-actions {
   display: none;
 }

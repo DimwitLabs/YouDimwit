@@ -215,7 +215,6 @@ export interface MenuItemProps {
   supporting?: ReactNode;
   /** A keyboard shortcut or short value at the end. */
   trailingText?: ReactNode;
-  /** An icon at the end. */
   trailingIcon?: ReactNode;
   /** A Badge, after the label. */
   badge?: ReactNode;

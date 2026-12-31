@@ -18,7 +18,6 @@ export interface DropZoneProps {
   hint?: ReactNode;
   /** As on a file input. Dropped files are not filtered by it: check them in `onFiles`. */
   accept?: string;
-  /** Takes several files at once. */
   multiple?: boolean;
   /** Shows a loading indicator in place of the icon and stops taking files. */
   busy?: boolean;

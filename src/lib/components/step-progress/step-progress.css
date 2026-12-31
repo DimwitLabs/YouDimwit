@@ -103,7 +103,7 @@
 }
 }
 @layer ydw.components {
-/* The bar's own track is the colour of the running step. */
+/* The bar's usual track is the running step's own colour, so it would not show. */
 .ydw-step-note .ydw-linear-track {
   background: rgb(from currentColor r g b / 0.24);
 }

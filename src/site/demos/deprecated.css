@@ -1,5 +1,3 @@
-/* Page-specific layout for the segmented button, bottom app bar and navigation drawer demos. */
-
 .dep-panel {
   display: flex;
   flex-direction: column;

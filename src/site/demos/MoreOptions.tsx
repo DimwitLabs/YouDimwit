@@ -15,7 +15,8 @@ import { snackbar } from '../../lib/components/snackbar/Snackbar';
 import { Tag } from '../../lib/components/tag/Tag';
 import { TextField } from '../../lib/components/text-field/TextField';
 
-/** More sections for options that go beyond M3, each shown on the page of the component it belongs to. */
+// Sections for options that go beyond M3, each shown on the page of the component it belongs to.
+
 const models: SelectOption[] = [
   { value: 'small', label: 'Small', supporting: 'Quick, for short notes', group: 'Recommended', badge: 'Cheap' },
   { value: 'large', label: 'Large', supporting: 'Slower, for long documents', group: 'Recommended', badge: 'Best' },

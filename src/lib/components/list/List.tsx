@@ -21,7 +21,6 @@ export function List({ segmented, children, className, ...rest }: ListProps) {
 }
 
 interface ItemContent {
-  /** The main line. */
   headline: ReactNode;
   /** A line or two under the headline. */
   supporting?: ReactNode;
@@ -128,7 +127,6 @@ export function ListItem(props: ListItemProps) {
 }
 
 export interface ListGroupProps extends ItemContent {
-  /** The nested items, revealed when the group expands. */
   children: ReactNode;
   defaultOpen?: boolean;
 }

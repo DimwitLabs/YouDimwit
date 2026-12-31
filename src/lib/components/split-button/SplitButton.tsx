@@ -11,7 +11,6 @@ export interface SplitButtonProps {
   /** The leading button's label, and its accessible name when `iconOnly`. */
   label: string;
   icon?: ReactNode;
-  /** Shows only the icon in the leading button. */
   iconOnly?: boolean;
   /** Called for the main button. */
   onClick?: () => void;

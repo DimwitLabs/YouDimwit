@@ -11,7 +11,8 @@ import { Stat, StatGroup } from '../../lib/components/stat/Stat';
 import { TextField } from '../../lib/components/text-field/TextField';
 import './pieces.css';
 
-/** Sections for options that go beyond M3, each shown at the end of the page of the component it belongs to. */
+// Sections for options that go beyond M3, each shown at the end of the page of the component it belongs to.
+
 export function LinkButtons() {
   return (
     <>

@@ -10,7 +10,7 @@ export interface PulloutProps extends Omit<SideSheetProps, 'title' | 'modal' | '
   /** The word on the tab. Keep it to one, as it runs up the edge. */
   label: string;
   onOpen: () => void;
-  /** The panel's title. @default the label */
+  /** @default the label */
   title?: ReactNode;
   /** Stays in place while closed. To start afresh each time, or load only when wanted, pass `open && …`. */
   children: ReactNode;

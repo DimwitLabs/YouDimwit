@@ -21,9 +21,9 @@ export interface SnackbarOptions {
    * since M3 keeps actionable snackbars on screen. On the web, also show auto-dismissed messages inline.
    */
   duration?: number;
-  /** Replaces the snackbar on screen at once, for an update that makes it outdated, instead of queueing. */
+  /** Clears every snackbar, showing or waiting, and shows this one at once: for an update that makes them outdated. */
   replace?: boolean;
-  /** Colours the snackbar and adds an icon; `info` keeps the plain colours. `error` stays until dismissed by default. `loading` shows a spinner and stays until the next snackbar replaces it. */
+  /** Colours the snackbar and adds an icon; `info` keeps the plain colours. `error` stays until dismissed by default. `loading` shows a spinner and stays until updated, closed or replaced (`replace`); others wait behind it. */
   tone?: 'info' | 'success' | 'warning' | 'error' | 'loading';
   /** A Material Symbols name or your own icon replacing the tone's icon, or false for none. */
   icon?: ReactNode;
@@ -74,7 +74,7 @@ export function snackbar(message: string, options: SnackbarOptions = {}): Snackb
 const SnackbarContext = createContext<((message: string, options?: SnackbarOptions) => void) | null>(null);
 const nowhere = () => {};
 
-/** Shows one snackbar at a time and queues the rest, as M3 specifies. Shows in the nearest SnackbarHost; for a handle to update or close one, use `snackbar`. */
+/** Shows a snackbar in the nearest SnackbarHost, whose `max` sets how many show at once. For a handle to update or close one, use `snackbar`. */
 export const useSnackbar = () => useContext(SnackbarContext) ?? nowhere;
 
 export interface SnackbarHostProps {

@@ -7,7 +7,7 @@ export type SliderSize = 'xs' | 's' | 'm' | 'l' | 'xl';
 interface Common {
   min?: number;
   max?: number;
-  /** The size of one step. */
+  /** @default 1 */
   step?: number;
   /** Shows a dot at each step: the stops configuration. */
   stops?: boolean;

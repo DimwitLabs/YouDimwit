@@ -25,7 +25,6 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   tone?: 'danger';
   /** Shows a loading indicator in place of the content, at the same width, and ignores presses. It keeps focus, which `disabled` would drop. */
   loading?: boolean;
-  /** Fills the width it is given. */
   fullWidth?: boolean;
   /** Renders a link that looks like a button. With `disabled` it stays a button, since a link cannot be disabled. */
   href?: string;

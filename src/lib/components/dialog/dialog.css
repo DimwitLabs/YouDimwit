@@ -247,7 +247,7 @@
 .ydw-dialog-header-end > .ydw-icon-button:last-child:not(.ydw-dialog-header-actions + *) {
   margin-inline-start: auto;
 }
-/* A basic dialog has its own padding. */
+/* Pulled back out of the padding a basic dialog already has. */
 .ydw-dialog:not(.ydw-dialog-fullscreen) > .ydw-dialog-header {
   min-height: 40px;
   margin: -8px -8px 16px;

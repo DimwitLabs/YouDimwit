@@ -33,6 +33,10 @@ function App({ persistent }: { persistent?: boolean }) {
 }
 
 const dialog = () => document.querySelector('dialog')!;
+const pressEsc = (d: HTMLDialogElement) => {
+  d.open = false;
+  fireEvent(d, new Event('close'));
+};
 const scrim = () => document.querySelector<HTMLElement>('.ydw-scrim')!;
 
 test('Esc closes a contained dialog', () => {
@@ -90,8 +94,7 @@ test('nothing closes a locked dialog', () => {
   expect(fireEvent(d, new Event('cancel', { cancelable: true }))).toBe(false);
   fireEvent.click(d);
   expect(screen.getByLabelText<HTMLButtonElement>('Close').disabled).toBe(true);
-  d.open = false; // a second Esc, which the browser does not let us cancel
-  fireEvent(d, new Event('close'));
+  pressEsc(d); // a second one, which the browser does not let us cancel
   expect(d.open).toBe(true);
   expect(onClose).not.toHaveBeenCalled();
 });
@@ -197,8 +200,7 @@ test('closing a dialog opened from inside another leaves the outer one open', ()
   const inner = vi.fn();
   render(<Dialog open onClose={outer} headline="Outer"><Dialog open onClose={inner} headline="Inner" /></Dialog>);
   const d = document.querySelectorAll('dialog')[1];
-  d.open = false; // what Esc does
-  fireEvent(d, new Event('close'));
+  pressEsc(d);
   expect(inner).toHaveBeenCalledOnce();
   expect(outer).not.toHaveBeenCalled();
 });
@@ -218,8 +220,7 @@ test('a dialog whose parent closes it a moment later does not come back first', 
   const onClose = vi.fn();
   render(<Dialog open onClose={onClose} headline="Draft">Text</Dialog>);
   const d = dialog();
-  d.open = false; // what Esc does
-  fireEvent(d, new Event('close'));
+  pressEsc(d);
   expect(onClose).toHaveBeenCalledOnce();
   expect(d.open).toBe(false);
 });
@@ -273,7 +274,6 @@ test.each([
   fireEvent(d, new Event('close'));
   expect(onClose).not.toHaveBeenCalled();
   rerender(draw(true, onClose));
-  d.open = false; // what Esc does
-  fireEvent(d, new Event('close'));
+  pressEsc(d);
   expect(onClose).toHaveBeenCalledOnce();
 });

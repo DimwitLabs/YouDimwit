@@ -82,7 +82,6 @@ export function sortRows<T>(rows: T[], columns: Column<T>[], sort: SortState | n
   });
 }
 
-/** The column that names a row. */
 const titleOf = <T,>(columns: Column<T>[]) => columns.find((c) => c.role === 'title') ?? columns.find((c) => !c.role);
 
 const unmeasured = { current: null };

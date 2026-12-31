@@ -22,7 +22,6 @@ const canSpotlight = () =>
 export function DotGrid({ spacing = 24, tone = 'default', spotlight, className, style, children, ...rest }: DotGridProps) {
   const ref = useRef<HTMLDivElement>(null);
 
-  // The approved exception to "hover only changes a state layer".
   useEffect(() => {
     const el = ref.current;
     if (!spotlight || !el || !canSpotlight()) return;

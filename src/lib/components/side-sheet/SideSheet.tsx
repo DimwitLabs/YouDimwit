@@ -56,7 +56,7 @@ export function SideSheet({ open, onClose, title, subtitle, headerActions, child
     const page = window.scrollY;
     const fit = () => {
       const zoomed = Math.abs(area.scale - 1) > 0.01;
-      // More than a browser's own bars take. Focus alone does not tell: Android can put its keyboard away and leave the field focused.
+      // A browser's own bars take less than 150px. Focus is no guide: Android can put its keyboard away and leave the field focused.
       sheet.toggleAttribute('data-keyboard', !zoomed && window.innerHeight - area.height > 150);
       if (contained) return;
       sheet.style.setProperty('--ydw-visible-top', zoomed ? null : `${area.offsetTop}px`);
