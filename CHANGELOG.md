@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-31
+
 ### Added
 
 - **Pullout:** A tab on the edge of the window that pulls out a panel, for notes and the like. On a phone the tab sits near the thumb and the panel fills the screen.
