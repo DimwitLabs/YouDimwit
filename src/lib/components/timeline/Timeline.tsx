@@ -17,8 +17,8 @@ export function Timeline({ steps, className }: { steps: TimelineStep[]; classNam
       {steps.map((s, i) => (
         <li key={i} data-state={s.state} aria-current={s.state === 'current' ? 'step' : undefined}>
           <span className="ydw-timeline-dot">{s.state === 'done' && <Icon name="check" size={14} />}</span>
-          <span className="ydw-timeline-title">{s.title}</span>
-          {s.note && <span className="ydw-timeline-note">{s.note}</span>}
+          <div className="ydw-timeline-title">{s.title}</div>
+          {s.note && <div className="ydw-timeline-note">{s.note}</div>}
         </li>
       ))}
     </ol>

@@ -8,7 +8,7 @@
   flex-direction: column;
   color: var(--md-sys-color-on-surface);
 }
-.ydw-timeline li {
+.ydw-timeline > li {
   --dot: 12px;
   position: relative;
   display: flex;
@@ -16,7 +16,7 @@
   gap: 2px;
   padding: 0 0 var(--md-sys-measurement-space250) 40px;
 }
-.ydw-timeline li:last-child {
+.ydw-timeline > li:last-child {
   padding-bottom: 0;
 }
 .ydw-timeline-dot {
@@ -32,7 +32,7 @@
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
 }
-.ydw-timeline li:not(:last-child)::after {
+.ydw-timeline > li:not(:last-child)::after {
   content: '';
   position: absolute;
   left: 11px;
@@ -42,24 +42,24 @@
   border-radius: 1px;
   background: var(--md-sys-color-outline-variant);
 }
-.ydw-timeline li[data-state='done'] {
+.ydw-timeline > li[data-state='done'] {
   --dot: 20px;
 }
-.ydw-timeline li[data-state='done']:not(:last-child)::after {
+.ydw-timeline > li[data-state='done']:not(:last-child)::after {
   background: var(--md-sys-color-primary);
 }
-.ydw-timeline li[data-state='current'] {
+.ydw-timeline > li[data-state='current'] {
   --dot: 20px;
 }
-.ydw-timeline li[data-state='current'] .ydw-timeline-dot {
+.ydw-timeline > li[data-state='current'] .ydw-timeline-dot {
   background: var(--md-sys-color-primary-container);
   box-shadow: inset 0 0 0 6px var(--md-sys-color-primary);
 }
-.ydw-timeline li[data-state='upcoming'] .ydw-timeline-dot {
+.ydw-timeline > li[data-state='upcoming'] .ydw-timeline-dot {
   background: transparent;
   box-shadow: inset 0 0 0 2px var(--md-sys-color-outline);
 }
-.ydw-timeline li[data-state='upcoming'] .ydw-timeline-title {
+.ydw-timeline > li[data-state='upcoming'] .ydw-timeline-title {
   color: var(--md-sys-color-on-surface-variant);
 }
 .ydw-timeline-title {
