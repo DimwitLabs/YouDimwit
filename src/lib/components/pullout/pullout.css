@@ -83,9 +83,7 @@
   background: var(--md-sys-color-surface-container-low);
 }
 /* With the keyboard up, the room goes to what is being typed. */
-@media (pointer: coarse) {
-  .ydw-pullout-panel-compact:has(:read-write:focus) > .ydw-side-sheet-actions {
-    display: none;
-  }
+.ydw-pullout-panel-compact[data-keyboard] > .ydw-side-sheet-actions {
+  display: none;
 }
 }

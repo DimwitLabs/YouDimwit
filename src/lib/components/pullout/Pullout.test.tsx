@@ -43,9 +43,29 @@ test('an open sheet fits the area above the keyboard, but ignores a pinch zoom',
   area.dispatchEvent(new Event('resize'));
   expect(height()).toBe('460px');
   expect(sheet().style.getPropertyValue('--ydw-visible-top')).toBe('40px');
+  expect(sheet().hasAttribute('data-keyboard')).toBe(true);
   Object.assign(area, { height: 200, scale: 2 });
   area.dispatchEvent(new Event('resize'));
   expect(height()).toBe('');
+  Object.assign(area, { offsetTop: 0, height: 740, scale: 1 });
+  area.dispatchEvent(new Event('resize'));
+  expect(sheet().hasAttribute('data-keyboard')).toBe(false);
+});
+
+test('when the browser moves the page to show the caret, the sheet scrolls by as much and the page goes back', () => {
+  const area = Object.assign(new EventTarget(), { offsetTop: 0, height: 800, scale: 1 });
+  vi.stubGlobal('visualViewport', area);
+  vi.stubGlobal('scrollY', 500);
+  vi.stubGlobal('scrollTo', ({ top }: ScrollToOptions) => vi.stubGlobal('scrollY', top));
+  render(<Notes />);
+  fireEvent.click(screen.getByRole('button', { name: 'Notes' }));
+  Object.assign(area, { offsetTop: 142, height: 384 });
+  vi.stubGlobal('scrollY', 642);
+  // Safari tells of one move twice.
+  area.dispatchEvent(new Event('resize'));
+  area.dispatchEvent(new Event('scroll'));
+  expect(window.scrollY).toBe(500);
+  expect(document.querySelector('.ydw-side-sheet-body')!.scrollTop).toBe(142);
 });
 
 test('fills a narrow window, and slides over a wide one', () => {

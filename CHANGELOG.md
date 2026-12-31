@@ -53,7 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Dialog:** A full-screen one's header keeps its height when the body scrolls.
 - **Dialog:** One opened from inside another sits in the middle of the window, with its own spacing.
 - **Side sheet:** A `contained` one no longer scrolls its region sideways as it opens.
-- **Side sheet:** On a phone, one that covers the window stays above the keyboard.
+- **Side sheet:** On a phone, one that covers the window stays above the keyboard, with the line being typed in view, and the page behind keeps its place.
 - **Data table:** A row's checkbox is named by the `title` column, not always the first.
 - **Page header:** The subtitle can hold a block, such as a tooltip.
 - **Theme icons:** A line icon in `iconSet`, one with `fill="none"`, stays a line. It was filled in.

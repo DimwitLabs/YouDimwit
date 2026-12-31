@@ -94,6 +94,12 @@
   padding: 0 24px 24px;
   overflow-x: hidden;
 }
+/* Keeps the line being typed clear of the toolbar Safari floats over the page above its keyboard. */
+@media (pointer: coarse) {
+  .ydw-side-sheet-body {
+    scroll-padding-bottom: 72px;
+  }
+}
 .ydw-side-sheet-actions {
   display: flex;
   gap: 8px;
