@@ -110,6 +110,26 @@ jobs:
           subject-digest: ${{ steps.push.outputs.digest }}
           push-to-registry: true
 
+  # The server also checks for a new `latest` every hour, so a failed call here only delays the site.
+  deploy:
+    name: Deploy
+    needs: image
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Deploy the Site
+        env:
+          URL: ${{ secrets.DEPLOY_URL }}
+          API_KEY: ${{ secrets.DEPLOY_API_KEY }}
+          SECRET_KEY: ${{ secrets.DEPLOY_SECRET_KEY }}
+        # These logs are public: print only the status, as the reply and curl's own errors can name the server.
+        run: |
+          curl --fail --silent --max-time 60 --output /dev/null --write-out 'HTTP %{http_code}\n' \
+            -H "X-Api-Key: $API_KEY" -H "X-Api-Secret: $SECRET_KEY" -H "Content-Type: application/json" \
+            -d '{"type":"DeployStack","params":{"stack":"youdimwit"}}' \
+            "$URL/execute"
+
   release:
     name: Release
     needs: [publish, image]
