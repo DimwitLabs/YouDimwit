@@ -1290,6 +1290,10 @@ a.coverage-name:focus-visible {
   inset-inline-end: var(--md-sys-measurement-space300);
   color: var(--md-sys-color-on-surface-variant);
 }
+.releases-filter {
+  max-width: 560px;
+  margin-block: var(--md-sys-measurement-space300);
+}
 .releases {
   --row: 56px; /* the big shape */
   --small: 36px;

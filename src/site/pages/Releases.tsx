@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
+import { Button } from '../../lib/components/button/Button';
+import { ButtonGroup } from '../../lib/components/button-group/ButtonGroup';
 import { FoldCard } from '../../lib/components/fold-card/FoldCard';
 import { animateSpring } from '../../lib/motion/animate';
 import { motionSchemes } from '../../lib/motion/tokens';
@@ -20,9 +22,13 @@ function inline(text: string): ReactNode[] {
   });
 }
 
+const levels = ['Major', 'Minor', 'Patch'] as const;
+type Level = (typeof levels)[number];
+/** Nothing for what is still to come: its number is not picked yet. */
+const levelOf = (r: Release): Level | undefined => (!r.date ? undefined : r.version.endsWith('.0.0') ? 'Major' : r.version.endsWith('.0') ? 'Minor' : 'Patch');
+const newest = (level?: Level) => releases.find((r) => r.date && (!level || levelOf(r) === level))?.version;
 const nameOf = (r: Release) => (r.date ? `Version ${r.version}` : 'Coming next');
-/** A new minor or major version, such as 0.5.0. */
-const isBig = (r: Release) => r.version.endsWith('.0');
+const isBig = (r: Release) => !!r.date && levelOf(r) !== 'Patch';
 
 /** A circle for a small release and a cookie for a big one; both spring into a sun while the card is open. */
 function ReleaseShape({ big, open }: { big: boolean; open: boolean }) {
@@ -49,7 +55,14 @@ function ReleaseShape({ big, open }: { big: boolean; open: boolean }) {
 const total = (r: Release) => r.groups.reduce((n, [, entries]) => n + entries.length, 0);
 
 export function Releases() {
-  const [open, setOpen] = useState(() => releases.find((r) => r.date)?.version);
+  const [level, setLevel] = useState<Level>();
+  const [open, setOpen] = useState(() => newest());
+  const shown = releases.filter((r) => !level || levelOf(r) === level);
+
+  const pick = (next?: Level) => {
+    setLevel(next);
+    setOpen(newest(next));
+  };
   const list = useRef<HTMLOListElement>(null);
   const toggle = (version: string, on: boolean) => {
     if (on === (open === version)) return; // the late event from the card this closed
@@ -65,8 +78,20 @@ export function Releases() {
   return (
     <>
       <p className="lead">Every version of YouDimwit, newest first, and what changed in each.</p>
+      <div className="releases-filter">
+        <ButtonGroup connected aria-label="Size of release">
+          <Button variant="tonal" selected={!level} onClick={() => pick()}>
+            All
+          </Button>
+          {levels.map((l) => (
+            <Button key={l} variant="tonal" selected={level === l} disabled={!releases.some((r) => levelOf(r) === l)} onClick={() => pick(l)}>
+              {l}
+            </Button>
+          ))}
+        </ButtonGroup>
+      </div>
       <ol className="releases" ref={list}>
-        {releases.map((r) => {
+        {shown.map((r) => {
           const isOpen = open === r.version;
           return (
             <li key={r.version} data-version={r.version} data-big={isBig(r) || undefined} data-open={isOpen || undefined}>
