@@ -1302,6 +1302,28 @@ a.coverage-name:focus-visible {
 .releases .ydw-fold {
   margin-top: var(--md-sys-measurement-space100);
 }
+.releases section {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: start;
+  padding-block: var(--md-sys-measurement-space200);
+}
+.releases section + section {
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+.releases h3 {
+  position: sticky; /* a long list keeps its tag in view */
+  top: 88px;
+  display: flex;
+  margin: 0;
+}
+.site[data-window='compact'] .releases section {
+  grid-template-columns: 1fr;
+  gap: var(--md-sys-measurement-space150);
+}
+.site[data-window='compact'] .releases h3 {
+  position: static;
+}
 .releases ul {
   display: grid;
   gap: var(--md-sys-measurement-space100);
@@ -1316,22 +1338,29 @@ a.coverage-name:focus-visible {
   font-size: var(--md-sys-typescale-body-medium-size);
   font-weight: var(--md-sys-typescale-body-medium-weight);
 }
-.home-release-counts {
+.release-tags {
   display: flex;
   flex-wrap: wrap;
   gap: var(--md-sys-measurement-space100);
+}
+.home-releases .release-tags {
   margin-top: var(--md-sys-measurement-space50);
 }
-.home-release-counts > span {
-  padding: 2px var(--md-sys-measurement-space150);
-  border-radius: var(--md-sys-shape-corner-small);
-  background: var(--md-sys-color-surface-container-high);
-  font-family: var(--md-sys-typescale-label-large-font);
-  font-size: var(--md-sys-typescale-label-large-size);
-  line-height: var(--md-sys-typescale-label-large-line-height);
-  font-weight: var(--md-sys-typescale-label-large-weight);
+/* Three tags must fit one line on a phone, or the folded cards differ in height. */
+.site[data-window='compact'] .release-tags {
+  gap: var(--md-sys-measurement-space50);
 }
-.home-release-counts b {
-  margin-inline-start: 2px;
-  color: var(--md-sys-color-primary);
+.site[data-window='compact'] .releases .ydw-fold-head {
+  gap: var(--md-sys-measurement-space50);
+  padding-inline: var(--md-sys-measurement-space200) var(--md-sys-measurement-space150);
+}
+.site[data-window='compact'] .releases .ydw-fold > .ydw-fold-body {
+  padding-inline: var(--md-sys-measurement-space200);
+}
+.site[data-window='compact'] .release-tags .ydw-tag {
+  padding-inline: var(--md-sys-measurement-space100);
+  letter-spacing: 0;
+}
+.site[data-window='compact'] .release-tags .ydw-icon {
+  display: none;
 }

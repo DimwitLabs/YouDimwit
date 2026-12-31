@@ -15,6 +15,7 @@ import { schemeVariants } from '../../lib/tokens/color';
 import { components, examplePages as examples, extras, foundations } from '../registry';
 import { releases, stateOf } from '../releases';
 import { href, navigate } from '../router';
+import { ReleaseTags } from './ReleaseTags';
 import { EntryIndex, Scoped } from './EntryIndex';
 import { ShapeBadge } from '../../lib/components/shape-badge/ShapeBadge';
 
@@ -131,18 +132,10 @@ export function Home() {
             state: stateOf(r),
             title: (
               <>
-                {r.date ? `Version ${r.version}` : 'Coming next'} <span className="home-release-date">{r.date ?? 'Not released yet'}</span>
+                {r.date ? `Version ${r.version}` : 'Coming next'} {r.date && <span className="home-release-date">{r.date}</span>}
               </>
             ),
-            note: (
-              <span className="home-release-counts">
-                {r.groups.map(([name, entries]) => (
-                  <span key={name}>
-                    {name} <b>{entries.length}</b>
-                  </span>
-                ))}
-              </span>
-            ),
+            note: <ReleaseTags release={r} />,
           }))}
         />
         <Icon name="arrow_forward" />
