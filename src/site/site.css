@@ -1290,17 +1290,91 @@ a.coverage-name:focus-visible {
   inset-inline-end: var(--md-sys-measurement-space300);
   color: var(--md-sys-color-on-surface-variant);
 }
-.releases h2 {
-  display: inline;
+.releases {
+  --row: 56px; /* the big shape */
+  --small: 36px;
+  --gutter: var(--md-sys-measurement-space200);
+  overflow-anchor: none; /* the page puts the opened card back itself, and Chrome would do it twice */
+  list-style: none;
   margin: 0;
-  font: inherit;
-  letter-spacing: inherit;
+  padding: 0;
+}
+.site[data-window='compact'] .releases {
+  --row: 40px;
+  --small: 28px;
+  --gutter: var(--md-sys-measurement-space100);
+}
+.releases > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--row) minmax(0, 1fr);
+  column-gap: var(--gutter);
+  padding-block-end: var(--md-sys-measurement-space200);
+}
+.releases > li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(var(--row) + var(--md-sys-measurement-space50)) var(--md-sys-measurement-space50);
+  inset-inline-start: calc(var(--row) / 2 - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--md-sys-color-outline-variant);
+}
+.release-shape {
+  position: relative;
+  display: grid;
+  place-items: center;
+  place-self: center;
+  width: var(--small);
+  height: var(--small);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--md-sys-color-on-secondary-container);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight-emphasized);
+  cursor: pointer;
+}
+[data-big] > .release-shape {
+  width: var(--row);
+  height: var(--row);
+}
+.release-shape > * {
+  grid-area: 1 / 1;
+}
+.release-shape svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--md-sys-color-secondary-container);
+  transition: fill var(--ydw-default-effects);
+}
+[data-open] > .release-shape {
+  color: var(--md-sys-color-on-primary);
+}
+[data-open] > .release-shape svg {
+  fill: var(--md-sys-color-primary);
+}
+.release-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  min-height: var(--row);
+}
+.releases h2 {
+  margin: 0;
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  font-weight: var(--md-sys-typescale-title-large-weight);
 }
 .releases h2 a {
   color: inherit;
 }
 .releases .ydw-fold {
-  margin-top: var(--md-sys-measurement-space100);
+  grid-column: 2;
 }
 .releases section {
   display: grid;
